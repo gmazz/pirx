@@ -1,0 +1,14 @@
+name = "pirx"
+version = "0.1.0"
+defaultTargets = ["pirx"]
+
+[[lean_lib]]
+name = "Pirx"
+
+[[lean_exe]]
+name = "pirx"
+root = "Main"
+
+[[lean_exe]]
+name = "shape-test"
+root = "Tests.Shape"

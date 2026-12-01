@@ -1,0 +1,134 @@
+# Pirx compiler: implementation plan
+
+Spec: `Pirx_Language_Specification_Draft_0.2.md`. Implementation language: Lean 4
+(toolchain pinned in `lean-toolchain`). Milestones follow section 21 of the spec.
+Each step lists what "done" means. Status: `[ ]` open, `[~]` in progress, `[x]` done.
+
+## Ground rules
+
+- Only build what the spec has settled. Open questions (section 21) are not
+  implemented; where the reader needs a choice the spec does not make, the choice
+  is recorded in "Decisions" below and flagged for the spec.
+- Every module has tests before the next module builds on it.
+- The interpreter (M1) is the reference behavior; backends are tested against it.
+- No Mathlib. Core Lean and `Std` only, to keep builds fast.
+
+## M0. Reader (in progress)
+
+Contract: `docs/reader.md`. Entry point: `Pirx.read : String -> Except ReadError (Array Tree)`.
+
+1. [x] Project scaffold: lake package, `Tree` type and printer, `pirx read FILE`, test runner.
+2. [~] Lexer: tokens, numbers, strings, chars, comments, `spaceBefore` flag,
+   layout (indent/dedent, line continuation on a leading binary operator, free
+   newlines inside brackets). Owner: reader agent.
+3. [~] Parser, tier 1: operator table, application, named arguments, holes,
+   index and slices, array literals, braces, tuples, `fn`, `if`, `let`, `where`,
+   `match`, `do`, definitions (typed params, defaults, result types, `where`
+   requirements, element heads), type expressions, `var`, `use`, quote/unquote.
+   Owner: reader agent.
+4. [~] Parser, tier 2: `type`/`record`/`distinct`, `trait`/`impl`, `extern`,
+   `macro`, `with`, `when`, `defer`, `by`, `loop`, annotations, `deriving`.
+   Tree shapes are chosen by the implementer and added to `docs/reader.md`.
+   Owner: reader agent.
+5. [~] Test corpus written from the spec, independently of the implementation:
+   golden trees for tier 1, accept-only for tier 2 and every example in section
+   20, reject cases. Owner: testing agent.
+6. [ ] Triage: run the corpus against the reader; each mismatch is a reader bug,
+   a test bug or a spec gap. Owner: lead.
+7. [ ] Quote and unquote evaluation over trees (needs the M1 interpreter for `~x`
+   values; the reader only produces `quote`/`unquote` nodes).
+
+Done when: every section 20 example reads, all golden tests pass, `pirx read`
+prints one tree per top-level form.
+
+## M1. Type checker and interpreter
+
+1. [~] Shape solver: linear arithmetic over sizes (spec section 4, rules 3 and 4),
+   standalone, with its own tests. Owner: solver agent.
+2. [ ] Kernel terms: the 7 forms plus literals, de Bruijn or locally nameless,
+   substitution, universe levels. Blocked on the "kernel rules" open question for
+   anything beyond the term data type.
+3. [ ] Kernel checker: typing and definitional equality following Lean 4
+   (needs the rules written out in the spec first).
+4. [ ] Name resolution and scopes: modules, `use`, `var`, `pub`, block scopes
+   (`with` opens one, `when` does not).
+5. [ ] Hole resolution and light signatures: `_` boundaries, grouped parameters,
+   `var` types, auto-bound sizes and type variables (with the typo warning).
+6. [ ] Elaborator core: definitions, `fn`, `let`, `match`, records, unions,
+   untyped literals and constants, numeric defaults.
+7. [ ] Traits: declaration, `impl`, resolution with the coherence rules,
+   pointwise lifting over arrays and functions.
+8. [ ] Arrays: index sets (`Fin`, `Range`, enums, products), `tabulate`, index,
+   `fold`, `loop`, element definitions, shifted indices, slices, array literals.
+9. [ ] Frame rule: lifting over leading axes, prefix agreement, the
+   reduction warning.
+10. [ ] Bounded arrays and selections: `filter`, `|@`, `group`, `where_at`,
+    `capped`, per-selection lengths.
+11. [ ] `|>` rule (apply, compose, rejected case) and function arithmetic.
+12. [ ] Effects and context: `IO`, `Rand`, `Ctx`, `do`, `with`, `?`, `Result`.
+13. [ ] Tree-walking interpreter over elaborated terms; REPL (`pirx repl`).
+14. [ ] `core` prelude subset in Pirx, enough for the section 20 examples
+    without `grad`.
+
+Done when: section 20 examples (except `forces`) type-check and run in the
+interpreter; shape errors are reported with source positions.
+
+## M2. Device backend
+
+1. [ ] Array IR after elaboration: first-order, shapes resolved, fused.
+2. [ ] Splitter: device eligibility and the size threshold.
+3. [ ] StableHLO emission for `tabulate`, index, `fold`, `loop`.
+4. [ ] Selections lowered to `select` and segment reductions.
+5. [ ] Lowering rules tagged `proved` or `rounded`; `#lower`.
+6. [ ] IREE runtime binding: CPU first, then Metal and Vulkan.
+7. [ ] Differential tests against the interpreter.
+
+## M3. Host backend
+
+1. [ ] Host IR with explicit reference counting and reuse analysis.
+2. [ ] C emission, one file per module, `#line` directives.
+3. [ ] Runtime library in C: arrays, strings, reference counting.
+4. [ ] Driver: `pirx run`, `pirx build`, cache, C compiler discovery.
+
+## M4. Macros and packages
+
+1. [ ] Hygienic expander with scope sets; `macro`, `intro`.
+2. [ ] `tree.of`, compile-time interpreter sandbox, `embed`.
+3. [ ] `use pkg.syntax` scoping.
+4. [ ] Manifest, lockfile, minimal version selection, git sources.
+
+## M5. Numerics
+
+1. [ ] Reverse and forward mode AD on the array IR, with the masked-gradient rule.
+2. [ ] `grad_rule`, zero-cotangent test mode.
+3. [ ] Threefry in Pirx, `Rand` threading.
+4. [ ] PJRT binding for NVIDIA GPUs and TPUs; DLPack.
+
+## M6. Foreign code and tooling
+
+1. [ ] `extern` with clauses and trust levels; `pirx trust`; `require`.
+2. [ ] `vendor` bindings (BLAS/LAPACK first).
+3. [ ] Formatter (`pirx fmt`), language server (`pirx lsp`).
+
+## M7. Proofs
+
+1. [ ] Tactic framework, `by`, `simp`, `induction`.
+2. [ ] Library of proved array laws.
+
+## Decisions made for the reader (to confirm, then fold into the spec)
+
+1. **Named argument vs binding.** `step atoms dt:=0.001` on its own row could
+   also be read as defining `step atoms dt`. The reader treats `:=` with no
+   space on either side as a named argument, and any other `:=` as a binding.
+2. **Parentheses in the tree.** Parentheses are dropped, except when they are the
+   boundary of a hole: `(_ * 2)` reads as `(paren (* _ 2))`. Index brackets and
+   pipeline stages are already visible in the tree, so they keep a bare `_`.
+3. **Open slice bounds** are written `()` in the tree: `x[1..]` is
+   `(index x (.. 1 ()))`.
+4. **A block with one statement** reads as that statement, with no `block` node.
+5. **Source positions** are carried on every node but not printed.
+
+## Log
+
+- 2026-12-01: plan written; Lean 4.36.0 (stable) and elan 4.5.0 installed;
+  scaffold builds; reader, testing and solver agents started.
