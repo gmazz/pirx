@@ -1,0 +1,2 @@
+-- error: unknown name `Foo`
+f (x: Foo) := x

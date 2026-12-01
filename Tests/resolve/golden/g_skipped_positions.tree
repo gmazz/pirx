@@ -1,0 +1,4 @@
+(:= Atom (record (: pos (arr (shape 3) f32)) (: vel (arr (shape 3) f32))))
+(def mk (implicit) (params (: p (arr (shape 3) f32))) (result ()) (requires) (brace (:= pos p) (:= vel p)))
+(def vel_of (implicit) (params (: a Atom)) (result ()) (requires) (. (. a vel) x))
+(def upd (implicit) (params (: a Atom) (: p (arr (shape 3) f32))) (result ()) (requires) (update a (:= pos p)))

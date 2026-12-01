@@ -1,0 +1,7 @@
+-- error: `y` is defined twice
+when flag:
+  y := 1
+  y := 2
+else:
+  y := 3
+flag := true

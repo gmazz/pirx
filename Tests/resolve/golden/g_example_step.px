@@ -1,0 +1,5 @@
+Atom := record { pos: [3] f32, vel: [3] f32 }
+
+step (atoms: [n] Atom, dt: f32) :=
+  atoms.vel += dt
+  atoms

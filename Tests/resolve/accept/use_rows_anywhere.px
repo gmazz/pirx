@@ -1,0 +1,7 @@
+g (x: f32) := lj x + pairwise x
+
+use md.forces (lj)
+
+h (x: f32) := g x
+
+use md.pair (pairwise)

@@ -1,0 +1,3 @@
+(def f (implicit) (params (: p (tuple f32 f32))) (result ()) (requires) (match p (=> (tuple 0 y) y) (=> (tuple x _) x)))
+(def g (implicit) (params (: o (Option f32))) (result ()) (requires) (match o (=> (Some v) v) (=> None 0)))
+(def h (implicit) (params (: r (Result f32 Error))) (result ()) (requires) (match r (=> (Ok v) v) (=> (Err e) 0)))

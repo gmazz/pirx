@@ -1,0 +1,4 @@
+cap := 10
+f (x: [<= cap] f32, y: [1..lim] f32, z: [lo..hi] f32) := x
+g (x: [K, <= cap] f32) := x
+K := 3

@@ -1,0 +1,14 @@
+f (p: (f32, f32)) :=
+  match p:
+    (0, y) => y
+    (x, _) => x
+
+g (o: Option f32) :=
+  match o:
+    Some v => v
+    None => 0
+
+h (r: Result f32 Error) :=
+  match r:
+    Ok v => v
+    Err e => 0

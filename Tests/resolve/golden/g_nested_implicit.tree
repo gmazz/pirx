@@ -1,0 +1,1 @@
+(def f (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (block (def g (implicit m) (params (: y (arr (shape n) f32)) (: z (arr (shape m) f32))) (result ()) (requires) y) (g x x)))

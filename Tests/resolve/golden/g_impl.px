@@ -1,0 +1,8 @@
+impl Num f32:
+  neg y := 0 - y
+  add := prim.add_f32
+  mul (a b: f32) := a * b
+
+impl Num ([s] t) where Num t:
+  zero := 0
+  one (x: t) := x

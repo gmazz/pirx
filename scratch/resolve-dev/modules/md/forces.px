@@ -1,0 +1,10 @@
+-- helper module for the dev cases: public lj, coulomb, Shape, Smooth, lapack.gesv
+use nowhere.at_all
+pub lj (r: f32) : f32 := r
+pub coulomb (r: f32) : f32 := r
+helper (r: f32) := undefined_here r
+pub type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+pub trait Smooth a:
+  smooth : a -> a
+pub extern lapack.gesv (a: [n] f64) : [n] f64
+  pure

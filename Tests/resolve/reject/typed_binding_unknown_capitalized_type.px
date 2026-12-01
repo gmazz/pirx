@@ -1,0 +1,4 @@
+-- error: unknown name `Zork`
+f (x: f32) :=
+  z: Zork := x
+  z

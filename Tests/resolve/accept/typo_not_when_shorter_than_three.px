@@ -1,0 +1,1 @@
+f (abc: nat, x: [ab] f32) := abc

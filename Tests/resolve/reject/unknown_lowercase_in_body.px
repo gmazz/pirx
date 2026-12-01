@@ -1,0 +1,2 @@
+-- error: unknown name `m` (auto-binding applies to signatures only)
+f (x: [n] f32) := x + m

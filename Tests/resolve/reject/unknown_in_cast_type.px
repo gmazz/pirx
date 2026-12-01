@@ -1,0 +1,2 @@
+-- error: unknown name `k` (cast types are not signatures)
+f (x: f32) := cast [k] f32 x

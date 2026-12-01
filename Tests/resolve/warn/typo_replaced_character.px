@@ -1,0 +1,2 @@
+-- warning: `size` ... did you mean `sire`? (`size` is used once and differs from the parameter `sire` by one replaced letter)
+f (sire: nat, x: [size] f32) := sire

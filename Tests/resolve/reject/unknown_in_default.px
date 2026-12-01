@@ -1,0 +1,2 @@
+-- error: unknown name `z` (defaults are not signatures)
+f (x: f32, y: f32 := z) := x + y

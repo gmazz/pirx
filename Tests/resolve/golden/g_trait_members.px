@@ -1,0 +1,10 @@
+trait Describe a:
+  describe : a -> str
+  tag : a
+
+f (x: f32) := describe x
+g := Describe.tag
+
+impl Describe f32:
+  describe x := "f32"
+  tag := 0.0

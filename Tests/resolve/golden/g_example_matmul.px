@@ -1,0 +1,1 @@
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] : f32 := dot a[i] b[_, j]

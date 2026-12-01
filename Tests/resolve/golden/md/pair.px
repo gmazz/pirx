@@ -1,0 +1,2 @@
+pub lj (r: f32) : f32 := r + 1
+pub pairwise (r: f32) : f32 := r

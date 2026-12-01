@@ -1,0 +1,3 @@
+-- warning: `atom` ... did you mean `atoms`?
+atoms := 3
+f (x: [atom] f32) := x

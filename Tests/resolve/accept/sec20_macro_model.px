@@ -1,0 +1,2 @@
+macro model (name, body) :=
+  '(~name : Model := log_density (fn params: ~(to_density body)))

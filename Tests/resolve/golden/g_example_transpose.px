@@ -1,0 +1,1 @@
+transpose (a: [m, n] t) [i, j] := a[j, i]

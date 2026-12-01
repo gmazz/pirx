@@ -1,0 +1,1 @@
+pub twice (x: f32) : f32 := x + x

@@ -1,0 +1,2 @@
+pub lj (r: f32) : f32 := r
+pub pair_energy (r: f32) : f32 := r

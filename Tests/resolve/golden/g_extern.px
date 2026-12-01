@@ -1,0 +1,6 @@
+pub extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol "dgesv_"
+  pure
+  check x => norm (a @ x - b) <= 1e-8 * norm b
+
+solve (a: [n, n] f64, b: [n] f64) := lapack.gesv a b

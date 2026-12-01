@@ -1,0 +1,1 @@
+dot (a b: [n] f32) := sum (a * b)

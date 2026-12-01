@@ -1,0 +1,1 @@
+(def matmul (implicit m k n) (params (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) (result ()) (requires) (elements (indices i j) f32 (dot (index a i) (fn (params _1) (index b _1 j)))))

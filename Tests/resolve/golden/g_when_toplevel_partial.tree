@@ -1,0 +1,2 @@
+(when big (block (def sq (implicit) (params (: x f32)) (result ()) (requires) (* x x)) (def y (implicit) (params) (result ()) (requires) (sq 2))))
+(def big (implicit) (params) (result ()) (requires) true)

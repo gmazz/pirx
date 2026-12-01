@@ -1,0 +1,4 @@
+-- error: unknown name `a`
+trait Tr a:
+  m : a
+f := a

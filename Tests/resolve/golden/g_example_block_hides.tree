@@ -1,0 +1,1 @@
+(def f (implicit) (params (: a f32)) (result ()) (requires) (block (:= x a) (:= x (+ x 1)) x))

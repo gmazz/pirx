@@ -1,0 +1,3 @@
+(def f (implicit) (params (: x f32) (:= (: dt f32) 0.1)) (result ()) (requires) (+ x dt))
+(def g (implicit) (params (: x f32)) (result ()) (requires) (f x (:= dt 0.5)))
+(def h (implicit) (params (: x f32)) (result ()) (requires) (f x (:= dt x)))

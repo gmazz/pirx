@@ -1,0 +1,4 @@
+-- error: unknown name `m`
+f (x: f32) :=
+  g (z: [m] f32) := z
+  m

@@ -1,0 +1,5 @@
+(def a (implicit) (params) (result ()) (requires) (+ b 1))
+(def b (implicit) (params) (result ()) (requires) (* c 2))
+(def c (implicit) (params) (result ()) (requires) 3)
+(def f (implicit) (params (: x f32)) (result ()) (requires) (g x))
+(def g (implicit) (params (: y f32)) (result ()) (requires) (+ y a))

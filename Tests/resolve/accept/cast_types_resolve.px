@@ -1,0 +1,2 @@
+f (n: nat, x: f32) := cast [n] f32 x
+g (x: f32) := cast f64 x

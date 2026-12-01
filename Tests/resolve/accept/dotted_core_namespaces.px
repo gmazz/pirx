@@ -1,0 +1,1 @@
+f (x: f32) := prim.whatever x + stablehlo.dot_general x x + target.anything + tree.nonsense x

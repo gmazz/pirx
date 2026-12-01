@@ -1,0 +1,1 @@
+(def f (implicit n) (params (: x (arr (shape n) f32)) (:= (: k nat) n)) (result ()) (requires) k)

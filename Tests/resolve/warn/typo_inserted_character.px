@@ -1,0 +1,2 @@
+-- warning: `sizee` ... did you mean `size`?
+f (size: nat, x: [sizee] f32) := size

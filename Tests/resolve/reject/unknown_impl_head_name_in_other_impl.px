@@ -1,0 +1,5 @@
+-- error: unknown name `s` (auto-bound names of an impl head are not visible outside it)
+impl Num ([s] t) where Num t:
+  zero := 0
+
+f (x: f32) := s

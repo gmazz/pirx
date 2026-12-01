@@ -1,0 +1,3 @@
+(def k (implicit) (params) (result ()) (requires) 3)
+(def f (implicit) (params (: x (arr (shape k) f32))) (result ()) (requires) x)
+(def g (implicit m) (params (: y (arr (shape m) f32))) (result ()) (requires) y)

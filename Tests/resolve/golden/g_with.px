@@ -1,0 +1,4 @@
+run (k: nat, x: f32) :=
+  y := with rng := key 42, device := gpu:
+    iterate k (fn y: y + x) x
+  y

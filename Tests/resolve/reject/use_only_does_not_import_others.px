@@ -1,0 +1,3 @@
+-- error: unknown name `coulomb` (public in md.forces but not listed in `only`)
+use md.forces (lj)
+f (x: f32) := coulomb x

@@ -1,0 +1,9 @@
+-- every use form against the helper modules in modules/ (copied next to it by all.sh)
+use md.forces (lj)
+use md.forces as mf
+use md.pair (pair_energy)
+use util
+use core.linalg
+
+e (r: f32) := lj r + mf.coulomb r + md.forces.coulomb r + pair_energy r + twice r
+s (x: md.forces.Shape) := x

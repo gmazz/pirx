@@ -1,0 +1,1 @@
+(def zeros (implicit) (params (brace (: n nat))) (result (arr (shape n) f32)) (requires) (fill 0))

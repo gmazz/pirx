@@ -1,0 +1,228 @@
+# Name resolution dev cases. Format: see run.sh. ↵ = newline, ⇥ = two spaces.
+
+## Contract examples
+dot (a b: [n] f32) := sum (a * b) ⟹ (def dot (implicit n) (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result ()) (requires) (sum (* a b)))
+transpose (a: [m, n] t) [i, j] := a[j, i] ⟹ (def transpose (implicit m n t) (params (: a (arr (shape m n) t))) (result ()) (requires) (elements (indices i j) () (index a j i)))
+zeros {n: nat} : [n] f32 := fill 0 ⟹ (def zeros (implicit) (params (brace (: n nat))) (result (arr (shape n) f32)) (requires) (fill 0))
+tol : f64 := 1e-9 ⟹ (def tol (implicit) (params) (result f64) (requires) 1e-9)
+mean (x: [n] t) : t where Float t := sum x / n ⟹ (def mean (implicit n t) (params (: x (arr (shape n) t))) (result t) (requires (Float t)) (/ (sum x) n))
+f (x: f32) := x + y ⟹ ERROR@1:19 unknown name `y`
+f (x: Foo) := x ⟹ ERROR@1:7 unknown name `Foo`
+f (x: f32) := fn (v: [k] f32): v ⟹ ERROR unknown name `k`
+a := 1↵a := 2 ⟹ ERROR@2:1 `a` is defined twice (first at 1:1)
+f (x: f32) :=↵⇥x := 1↵⇥x := x + 1↵⇥x ⟹ OK
+mass := 1↵f (x: f32) :=↵⇥mass.H := 2↵⇥x ⟹ ERROR cannot rebind `mass`: it is not a local name
+Atom := record { vel: f32 }↵step (atoms: [n] Atom, dt: f32) :=↵⇥atoms.vel += dt↵⇥atoms ⟹ OK
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)↵area (s: Shape) := match s:↵⇥Circle r => r↵⇥Rect w h => w * h ⟹ OK
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)↵area (s: Shape) := match s:↵⇥Sphere r => r↵⇥Rect w h => w * h ⟹ ERROR@3:3 unknown constructor `Sphere`
+scale (xs: [natoms] f32, ys: [natom] f32) := xs ⟹ WARN `natom` is used only once and becomes a new implicit parameter; did you mean `natoms`?
+
+## Auto-binding
+center (x: [n] f32) := x - sum x / n ⟹ (def center (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (- x (/ (sum x) n)))
+f (x: [n] f32) : [m] f32 := x ⟹ (def f (implicit n m) (params (: x (arr (shape n) f32))) (result (arr (shape m) f32)) (requires) x)
+f (n: nat, x: [n] f32) := x ⟹ (def f (implicit) (params (: n nat) (: x (arr (shape n) f32))) (result ()) (requires) x)
+f (x: [n] f32, tol: f64 := 1e-9 * n) := x ⟹ (def f (implicit n) (params (: x (arr (shape n) f32)) (:= (: tol f64) (* 1e-9 n))) (result ()) (requires) x)
+f (tol: f64 := 1e-9 * n, x: [n] f32) := x ⟹ (def f (implicit n) (params (:= (: tol f64) (* 1e-9 n)) (: x (arr (shape n) f32))) (result ()) (requires) x)
+f (x: f32, y: f32 := x) := y ⟹ OK
+f (x: f32 := y, y: f32) := y ⟹ ERROR unknown name `y`
+f (x: f32) : f32 := n ⟹ ERROR unknown name `n`
+f (x: Fin n) := x ⟹ (def f (implicit n) (params (: x (Fin n))) (result ()) (requires) x)
+c[i: Fin n] := i ⟹ (def c (implicit n) (params) (result ()) (requires) (elements (indices (: i (Fin n))) () i))
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] : f32 := dot a[i] b[_, j] ⟹ (def matmul (implicit m k n) (params (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) (result ()) (requires) (elements (indices i j) f32 (dot (index a i) (fn (params _1) (index b _1 j)))))
+f (x: [n] t) [i] : [k] t := x ⟹ (def f (implicit n t k) (params (: x (arr (shape n) t))) (result ()) (requires) (elements (indices i) (arr (shape k) t) x))
+f (g: (n: nat) -> [n] f32) := g ⟹ (def f (implicit) (params (: g (-> (: n nat) (arr (shape n) f32)))) (result ()) (requires) g)
+f (g: (n: nat) -> [m] f32) := m ⟹ (def f (implicit m) (params (: g (-> (: n nat) (arr (shape m) f32)))) (result ()) (requires) m)
+f (p: (n: nat, [n] Atom)) := p↵Atom := record { x: f32 } ⟹ OK
+f (p: (n: nat, [n] f32)) := n ⟹ ERROR unknown name `n`
+f (x: [<= cap] t) := x ⟹ (def f (implicit cap t) (params (: x (arr (shape (<= cap)) t))) (result ()) (requires) x)
+f (x: [lo..hi] f32) := x ⟹ (def f (implicit lo hi) (params (: x (arr (shape (.. lo hi)) f32))) (result ()) (requires) x)
+f (x: [n] f32) := cast [m] f32 x ⟹ ERROR unknown name `m`
+f (x: f32) :=↵⇥y: [k] f32 := x↵⇥y ⟹ ERROR unknown name `k`
+rev_rev (x: [n] t) : rev (rev x) = x := refl ⟹ (def rev_rev (implicit n t) (params (: x (arr (shape n) t))) (result (= (rev (rev x)) x)) (requires) refl)
+f {n m: nat} (x: [n] f32) : [m] f32 := x ⟹ (def f (implicit) (params (brace (: (names n m) nat)) (: x (arr (shape n) f32))) (result (arr (shape m) f32)) (requires) x)
+
+## Nested definitions get (implicit ...)
+f (x: [n] f32) :=↵⇥g (y: [n] f32) := y↵⇥g x ⟹ (def f (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (block (def g (implicit) (params (: y (arr (shape n) f32))) (result ()) (requires) y) (g x)))
+f (x: f32) :=↵⇥g (y: [k] f32) := y↵⇥g x ⟹ (def f (implicit) (params (: x f32)) (result ()) (requires) (block (def g (implicit k) (params (: y (arr (shape k) f32))) (result ()) (requires) y) (g x)))
+f (x: f32) :=↵⇥g (y: [k] f32) := y↵⇥k ⟹ ERROR unknown name `k`
+f (x: f32) :=↵⇥let e := exp x↵⇥e ⟹ (def f (implicit) (params (: x f32)) (result ()) (requires) (block (let (def e (implicit) (params) (result ()) (requires) (exp x))) e))
+softmax (x: [n] f32) := e / sum e where e := exp (x - max x) ⟹ (def softmax (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (where (/ e (sum e)) (def e (implicit) (params) (result ()) (requires) (exp (- x (max x))))))
+f (x: f32) := a + b where a := 1 where b := a ⟹ OK
+f (x: f32) := a + b where a := b where b := 1 ⟹ ERROR unknown name `b`
+f (x: f32) :=↵⇥let d[i] := x↵⇥d ⟹ OK
+f (x: f32) :=↵⇥g (y: f32) := g y↵⇥g x ⟹ OK
+f (x: f32) :=↵⇥let c := c + 1↵⇥c ⟹ ERROR unknown name `c`
+f (x: f32) :=↵⇥c := 1↵⇥let c := c + 1↵⇥c ⟹ OK
+
+## Module level
+g (x: f32) := h x↵h (x: f32) := x ⟹ OK
+x := 1↵x (y: f32) := y ⟹ ERROR `x` is defined twice (first at 1:1)
+type T := A | B↵type U := B | C ⟹ ERROR@2:11 `B` is defined twice (first at 1:15)
+trait Num2 a:↵⇥add : (a, a) -> a↵add := 1 ⟹ ERROR `add` is defined twice
+dot (a b: [n] f32) := a↵sum := 3 ⟹ OK
+f (x: f32) := undefined ⟹ ERROR unknown name `undefined`
+pub partial loopy (x: f32) : f32 := loopy x ⟹ OK
+#keep_tree↵f (x: f32) := x ⟹ (# keep_tree (def f (implicit) (params (: x f32)) (result ()) (requires) x))
+#lower stablehlo.dot_general↵f (x: f32) := x ⟹ OK
+var x: [n] f32↵center x := x - sum x / n ⟹ (def center (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (- x (/ (sum x) n)))
+require checked↵f (x: f32) := x ⟹ OK
+macro unless (c, body) := '(if not ~c then ~body else ())↵f (x: bool) := unless x 1 ⟹ OK
+f (x: f32) := '(zzz + yyy) ⟹ OK
+f (x: f32) : f32 := by induction n; simp ⟹ OK
+mass_by := undefined_thing↵x := 1 ⟹ ERROR unknown name `undefined_thing`
+
+## Types
+type Element := H | C | N | O deriving Eq, Index↵mass : [Element] f32 := {H := 1.008, C := 12.011, N := 14.007, O := 15.999} ⟹ OK
+type Element := H | C deriving Eq, Foo ⟹ ERROR unknown name `Foo`
+type Element := H | C deriving Eq, Element ⟹ ERROR `Element` is not a trait
+type Result2 e a := Ok2 a | Err2 e ⟹ OK
+type Bad := Ok3 q ⟹ ERROR unknown name `q`
+type Vec := [3] f32↵f (v: Vec) := v ⟹ OK
+type Id := Wrap↵f (v: Id) := match v:↵⇥Wrap => 1 ⟹ OK
+type Id := Wrap↵type Wrap := W↵f (v: Id) := match v:↵⇥Wrap => 1 ⟹ ERROR unknown constructor `Wrap`
+type Alias := Option f32 ⟹ OK
+type Pt := Pt2 (x: f32, y: f32)↵f (p: Pt) := match p:↵⇥Pt2 a b => a + b ⟹ OK
+Atom := record { pos: [3] f32, kind: Element }↵type Element := H | C ⟹ OK
+Atom := record { pos: [n] f32 } ⟹ ERROR unknown name `n`
+Meters := distinct f32↵f (m: Meters) := m ⟹ OK
+Meters := distinct g32 ⟹ ERROR unknown name `g32`
+P := record { eps: f32 := 1, sigma: f32 := eps } ⟹ ERROR unknown name `eps`
+
+## Traits and impls
+trait Num2 a:↵⇥add2 : (a, a) -> a↵⇥zero2 : a↵impl Num2 f32:↵⇥add2 := prim.add_f32↵⇥zero2 := 0↵f (x: f32) := Num2.add2 x x ⟹ OK
+trait Num2 a:↵⇥add2 : (a, a) -> a↵f (x: f32) := Num2.mul2 x x ⟹ ERROR `mul2` is not a member of trait `Num2`
+f (x: f32) := Num.whatever x x ⟹ OK
+trait Num2 a:↵⇥add2 : (a, a) -> a↵f (x: f32) := add2 x x ⟹ OK
+impl Num ([s] t) where Num t:↵⇥zero := 0 ⟹ (impl (implicit s t) (where (Num (arr (shape s) t)) (Num t)) (def zero (implicit) (params) (result ()) (requires) 0))
+impl Num ([s] t) where Num t:↵⇥neg y := zero - y↵⇥size := s ⟹ OK
+impl Num f32:↵⇥neg y := 0 - y ⟹ (impl (implicit) (Num f32) (def neg (implicit) (params y) (result ()) (requires) (- 0 y)))
+impl Num f32:↵⇥neg y := 0 - z ⟹ ERROR unknown name `z`
+trait Sized a:↵⇥size : [n] a -> nat ⟹ (trait (Sized a) (: size (-> (arr (shape n) a) nat)))
+trait Sized a:↵⇥size : [n] a -> Foo ⟹ ERROR unknown name `Foo`
+
+## extern
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64↵⇥symbol "dgesv_"↵⇥pure↵⇥check x => norm (a @ x - b) <= 1e-8 * norm b ⟹ (extern (implicit n) (: ((. lapack gesv) (: a (arr (shape n n) f64)) (: b (arr (shape n) f64))) (arr (shape n) f64)) (symbol "dgesv_") (pure) (check (=> x (<= (norm (- (@ a x) b)) (* 1e-8 (norm b))))))
+extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure↵f (x: [n] f64) := lapack.gesv x ⟹ OK
+extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure↵f (x: [n] f64) := lapack.getrf x ⟹ ERROR unknown name `lapack.getrf`
+extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure↵extern lapack.getrf (a: [n] f64) : [n] f64↵⇥pure↵f (x: [n] f64) := lapack.getrf x ⟹ OK
+extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure↵extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure ⟹ ERROR `lapack.gesv` is defined twice
+extern lapack.gesv (a: [n] f64) : [n] f64↵⇥pure↵lapack := 1 ⟹ ERROR `lapack` is defined twice
+extern bar (a b: [n] f32)↵⇥pure↵f (x: [n] f32) := bar x x ⟹ (def f (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (bar x x))
+extern bar (a: Foo)↵⇥pure ⟹ ERROR unknown name `Foo`
+
+## Dotted names, core namespaces
+f (x: f32) := prim.whatever x ⟹ OK
+f (x: f32) := stablehlo.dot_general x ⟹ OK
+f (x: f32) := tree.of f ⟹ OK
+Atom := record { vel: f32 }↵f (p: Atom) := p.vel.x ⟹ OK
+f (x: f32) := q.vel ⟹ ERROR unknown name `q`
+f (x: (f32, f32)) := x.1 ⟹ OK
+when target.has tpu:↵⇥batch := 128↵else:↵⇥batch := 32↵g := batch ⟹ OK
+
+## Module-level when
+when target.has tpu:↵⇥batch := 128↵g := batch ⟹ ERROR unknown name `batch`
+when target.has tpu:↵⇥batch := 128↵⇥b2 := batch↵else:↵⇥batch := 32 ⟹ OK
+when target.has tpu:↵⇥batch := 128↵⇥extra := 1↵else:↵⇥batch := 32↵g := extra ⟹ ERROR unknown name `extra`
+when target.has tpu:↵⇥batch := 128↵else:↵⇥batch := 32↵batch := 4 ⟹ ERROR `batch` is defined twice
+when target.has tpu:↵⇥batch := 128↵batch := 4 ⟹ ERROR `batch` is defined twice
+when target.has tpu:↵⇥batch := 128↵⇥batch := 3↵else:↵⇥batch := 32 ⟹ ERROR `batch` is defined twice
+when target.has tpu:↵⇥a := 1↵else when target.has gpu:↵⇥a := 2↵else:↵⇥a := 3↵g := a ⟹ OK
+when target.has tpu:↵⇥a := 1↵else when target.has gpu:↵⇥b := 2↵else:↵⇥a := 3↵g := a ⟹ ERROR unknown name `a`
+when undefined_cond:↵⇥a := 1↵else:↵⇥a := 2 ⟹ ERROR unknown name `undefined_cond`
+
+## Blocks, scopes
+f (x: f32) :=↵⇥y := with rng := key 42:↵⇥⇥z := 1↵⇥⇥z↵⇥y ⟹ OK
+f (x: f32) :=↵⇥y := with rng := key 42:↵⇥⇥z := 1↵⇥⇥z↵⇥z ⟹ ERROR unknown name `z`
+f (x: bool) :=↵⇥y := if x then↵⇥⇥z := 1↵⇥⇥z↵⇥else 2↵⇥z ⟹ ERROR unknown name `z`
+f (x: f32) :=↵⇥when target.has tpu:↵⇥⇥b := 1↵⇥else:↵⇥⇥b := 2↵⇥b ⟹ OK
+f (x: f32) :=↵⇥when target.has tpu:↵⇥⇥b := 1↵⇥b ⟹ ERROR unknown name `b`
+f (x: f32) :=↵⇥when target.has tpu:↵⇥⇥b := 1↵⇥⇥c := 1↵⇥else:↵⇥⇥b := 2↵⇥c ⟹ ERROR unknown name `c`
+f (x: f32) :=↵⇥(a, b) := (x, x)↵⇥a + b ⟹ OK
+f (x: f32) :=↵⇥(a, (b, _)) := (x, (x, x))↵⇥a + b ⟹ OK
+f (x: f32) :=↵⇥(a, a) := (x, x)↵⇥a ⟹ ERROR `a` is bound twice in this pattern
+f (x: f32) :=↵⇥(_, a) := (x, x)↵⇥_1 ⟹ ERROR unknown name `_1`
+f (x: f32) :=↵⇥hist[k] += 1↵⇥x ⟹ ERROR unknown name `hist`
+f (x: [n] f32) :=↵⇥k := 0↵⇥x[k] += 1↵⇥x ⟹ OK
+f (x: [n] f32) :=↵⇥x[k] += 1↵⇥x ⟹ ERROR unknown name `k`
+f (x: f32) :=↵⇥x += 1↵⇥x ⟹ OK
+g := 1↵f (x: f32) :=↵⇥g += 1↵⇥x ⟹ ERROR cannot rebind `g`
+f (x: f32) :=↵⇥sum += 1↵⇥x ⟹ ERROR cannot rebind `sum`
+f (n: [k] f32) :=↵⇥k += 1↵⇥n ⟹ OK
+main : IO (Result Error ()) := do↵⇥atoms := read "x" ?↵⇥out := with rng := key 42:↵⇥⇥iterate 1000 (step _ dt:=0.001) atoms↵⇥print (cast f64 out)↵⇥Ok ()↵read (p: str) := p↵step (a: f32, dt: f32) := a ⟹ OK
+f (x: f32) := g x dt:=0.1↵g (a: f32, dt: f32) := a ⟹ OK
+f (x: f32) := loop max:=10 x: x ⟹ OK
+f (x: f32) :=↵⇥defer cleanup x↵⇥x ⟹ ERROR unknown name `cleanup`
+f (x: f32) := x |> (_ ^ 2) |> sum ⟹ OK
+f (x: f32) := fn (p q: f32, r): p + q + r ⟹ OK
+f (x: f32) := fn (p: f32, r := p): p + r ⟹ OK
+f (x: f32) := (fn p: p) p ⟹ ERROR unknown name `p`
+f (x: f32) := {pos := x, vel := x} ⟹ OK
+f (x: f32) := {pos := x, vel := y} ⟹ ERROR unknown name `y`
+f (x: f32) := ... ⟹ OK
+
+## Patterns
+f (x: Option f32) := match x:↵⇥Some v => v↵⇥None => 0 ⟹ OK
+f (x: f32) := match x:↵⇥1 => 0↵⇥-1 => 1↵⇥_ => 2 ⟹ OK
+f (x: f32) := match x:↵⇥Foo => 0 ⟹ ERROR unknown constructor `Foo`
+f (x: (f32, f32)) := match x:↵⇥(a, b) => a + b ⟹ OK
+f (x: (f32, f32)) := match x:↵⇥(a, a) => a ⟹ ERROR bound twice
+f (x: (f32, f32)) := match x:↵⇥(a, b) => a↵⇥_ => b ⟹ ERROR unknown name `b`
+f (x: bool) := match x:↵⇥true => 1↵⇥false => 0 ⟹ OK
+f (x: Result Error f32) := match x:↵⇥Ok v => v↵⇥Err e => 0 ⟹ OK
+f (x: f32) := match x:↵⇥Bogus v => v ⟹ ERROR unknown constructor `Bogus`
+Atom := record { pos: f32, vel: f32 }↵f (a: Atom) := match a:↵⇥{pos := p, vel} => p + vel ⟹ OK
+f (x: f32) := match partial x:↵⇥1 => 2 ⟹ OK
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)↵f (s: Shape) := match s:↵⇥Circle r => match r:↵⇥⇥r2 => r2 + r↵⇥Rect w h => w ⟹ OK
+
+## Typo warning
+f (x: [natoms] f32, y: [natoms] f32) := x ⟹ OK
+f (x: [natom] f32, natoms: nat) := x ⟹ WARN did you mean `natoms`?
+f (x: [dim1] f32, y: [dim2] f32) := x ⟹ OK
+f (x: [dim] f32, y: [dim1] f32) := x ⟹ OK
+f (x: [nn] f32, y: [n] f32) := x ⟹ OK
+f (x: [natom] f32) := x↵natoms := 3 ⟹ WARN did you mean `natoms`?
+f (x: [ntaoms] f32, y: [natoms] f32) := x↵g (z: [natoms] f32) := z ⟹ WARN `natoms` is used only once and becomes a new implicit parameter; did you mean `ntaoms`?
+f (x: [natom] f32, y: [natoms] f32) := natom ⟹ WARN `natoms` is used only once
+f (x: [natom] f32, y: [natoms] f32) := natom + natoms ⟹ OK
+f (x: [size] f32, sizes: nat) := x ⟹ WARN did you mean `sizes`?
+f (x: [len] f32, lens: nat) := len ⟹ OK
+f (x: [abc] f32, abd: nat) := x ⟹ WARN did you mean `abd`?
+f (x: [abc] f32, acb: nat) := x ⟹ WARN did you mean `acb`?
+f (x: [abc] f32, xyz: nat) := x ⟹ OK
+f (x: [atom] f32) := x↵Atom := record { x: f32 } ⟹ WARN did you mean `Atom`?
+
+## use
+use md.forces↵f (r: f32) := lj r + coulomb r ⟹ OK
+use md.forces↵f (r: f32) := helper r ⟹ ERROR unknown name `helper`
+use md.forces (lj)↵f (r: f32) := lj r ⟹ OK
+use md.forces (lj)↵f (r: f32) := coulomb r ⟹ ERROR unknown name `coulomb`
+use md.forces (lj)↵f (r: f32) := md.forces.coulomb r ⟹ OK
+use md.forces (helper) ⟹ ERROR@1:16 `helper` is not public in `md.forces`
+use md.forces as mf↵f (r: f32) := mf.lj r ⟹ OK
+use md.forces as mf↵f (r: f32) := mf.helper r ⟹ ERROR `helper` is not public in `md.forces`
+use md.forces as mf↵f (r: f32) := lj r ⟹ ERROR unknown name `lj`
+use md.forces↵f (r: f32) := md.forces.lj r ⟹ OK
+use md.forces↵f (r: f32) := md.forces.helper r ⟹ ERROR `helper` is not public in `md.forces`
+use md.forces↵use md.pair↵f (r: f32) := coulomb r + pair_energy r ⟹ OK
+use md.forces↵use md.pair↵f (r: f32) := lj r ⟹ ERROR `lj` is ambiguous: it comes from `md.forces` and `md.pair`
+use md.forces↵use md.pair↵lj (r: f32) := r↵f (r: f32) := lj r ⟹ OK
+use md.forces↵use md.forces (lj)↵f (r: f32) := lj r ⟹ OK
+f (r: f32) := lj r↵use md.forces ⟹ OK
+use md.forces↵f (s: Shape) := match s:↵⇥Circle r => r↵⇥Rect w h => w ⟹ OK
+use md.forces↵f (r: [n] f64) := lapack.gesv r ⟹ OK
+use md.forces↵f (r: f32) := smooth r ⟹ OK
+use md.nowhere ⟹ ERROR module `md.nowhere` not found (looked for
+use md.bad ⟹ STDERR md/bad.px:2:3: error: parameter `y` has no type
+use util↵f (x: f32) := twice x ⟹ OK
+use core.linalg↵f (x: f32) := x ⟹ OK
+use core↵f (x: f32) := x ⟹ OK
+
+## Alias rule: the declared name itself does not count as a type
+type Pt := Pt (x: f32, y: f32) ⟹ ERROR `Pt` is defined twice
+type Unit2 := Unit2 ⟹ ERROR `Unit2` is defined twice
+type (Box a) := a ⟹ OK
+type (Box a) := Wrap a↵f (b: Box f32) := match b:↵⇥Wrap v => v ⟹ OK
+
+## Prelude additions
+copy (path: str) : IO (Result Error ()) := do↵⇥f := open path ?↵⇥defer close f↵⇥Ok () ⟹ OK
+f (x: [n] f32) := x[1..] |> rebase |> mask (_ < 2) 0 ⟹ OK

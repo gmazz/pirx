@@ -1,0 +1,6 @@
+f (o: Option f32) :=
+  match o:
+    Some v =>
+      t := v + 1
+      t * 2
+    None => 0

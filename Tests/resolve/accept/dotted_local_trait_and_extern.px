@@ -1,0 +1,10 @@
+trait Tr a:
+  m : a
+  k : a
+
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol "dgesv_"
+extern lapack.gels (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol "dgels_"
+
+f (a: [n, n] f64, b: [n] f64) := Tr.m + Tr.k + lapack.gesv a b + lapack.gels a b

@@ -1,0 +1,2 @@
+f (k: nat, x: f32) :=
+  loop max:=k x: x + 1

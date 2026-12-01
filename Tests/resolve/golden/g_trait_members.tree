@@ -1,0 +1,4 @@
+(trait (Describe a) (: describe (-> a str)) (: tag a))
+(def f (implicit) (params (: x f32)) (result ()) (requires) (describe x))
+(def g (implicit) (params) (result ()) (requires) (. Describe tag))
+(impl (implicit) (Describe f32) (def describe (implicit) (params x) (result ()) (requires) "f32") (def tag (implicit) (params) (result ()) (requires) 0.0))

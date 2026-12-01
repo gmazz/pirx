@@ -1,0 +1,20 @@
+var x: [n] f32
+
+center x := x - sum x / n
+diff x := x[1..] - x[..n-1]
+positives x := filter (_ > 0) x
+spread := max - min
+rms := (_ ^ 2) |> mean |> sqrt
+col_sums (a: [n, m] f32) := sum a
+row_sums (a: [n, m] f32) := map sum a
+
+roughness :=
+  center
+  |> diff
+  |> (_ ^ 2)
+  |> sum
+
+upper_sum (a: [n, n] f32) :=
+  a
+  |@ (_ < _)
+  |> sum

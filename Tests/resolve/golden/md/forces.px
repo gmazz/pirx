@@ -1,0 +1,9 @@
+pub lj (r: f32) : f32 := r
+pub coulomb (r: f32) : f32 := r
+secret (r: f32) : f32 := r
+pub type Kind := Light | Heavy
+type Hidden := Dim | Bright
+pub trait Pot p:
+  energy : p -> f32
+pub Atom := record { pos: [3] f32 }
+pub limit : f32 := 1.0

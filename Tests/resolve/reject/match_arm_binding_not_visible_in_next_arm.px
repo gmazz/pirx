@@ -1,0 +1,5 @@
+-- error: unknown name `v`
+f (o: Option f32) :=
+  match o:
+    Some v => v
+    None => v

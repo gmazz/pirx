@@ -1,0 +1,2 @@
+-- error: unknown name `k` (fn parameter types are not signatures)
+f (x: f32) := fn (v: [k] f32): v

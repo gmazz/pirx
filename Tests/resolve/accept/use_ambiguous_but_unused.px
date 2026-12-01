@@ -1,0 +1,4 @@
+use md.forces
+use md.pair
+
+g (x: f32) := pairwise x + coulomb x

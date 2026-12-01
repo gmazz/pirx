@@ -1,0 +1,10 @@
+when fa:
+  n_items := 1
+else when fb:
+  n_items := 2
+else:
+  n_items := 3
+
+total := n_items
+fa := true
+fb := false

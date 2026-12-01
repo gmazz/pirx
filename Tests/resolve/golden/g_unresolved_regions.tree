@@ -1,0 +1,7 @@
+(var (: v (arr (shape n) f32)))
+(require checked)
+(intro name)
+(macro (:= (twice c body) (zork c body)))
+(def q (implicit) (params) (result ()) (requires) (quote (+ unknown_a (unquote unknown_b))))
+(def p (implicit) (params (: x f32)) (result f32) (requires) (by (induction zork) simp))
+(def r (implicit) (params (: x f32)) (result ()) (requires) (twice x 1))

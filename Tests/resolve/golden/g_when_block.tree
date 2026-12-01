@@ -1,0 +1,1 @@
+(def f (implicit) (params (: c bool)) (result ()) (requires) (block (when c (:= r 1) (:= r 2)) (+ r 1)))

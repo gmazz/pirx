@@ -1,0 +1,8 @@
+f (a: f32) :=
+  match a:
+    {pos := q, vel} => q + vel
+    _ => 0
+g (a: f32) :=
+  match a:
+    {pos := (x, y)} => x + y
+    _ => 0

@@ -1,0 +1,7 @@
+(pub (def dot2 (implicit n) (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result f32) (requires) (sum (* a b))))
+(partial (def spin (implicit) (params (: k nat)) (result nat) (requires) (spin (+ k 1))))
+(pub (partial (def loopy (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (loopy x))))
+(# (frobnicate (. zork quux)) (pub (def g (implicit) (params (: y f32)) (result ()) (requires) (+ y 1))))
+(deriving (type Element H C) Eq Index)
+(pub (type Other P Q))
+(deriving (:= Atom (record (: pos (arr (shape 3) f32)))) Eq)

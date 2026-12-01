@@ -1,0 +1,1 @@
+(def step (implicit n) (params (: atoms (arr (shape n) f32)) (: dt f32)) (result ()) (requires) (block (:= v atoms) (+= v dt) (-= (index v 0) dt) (*= (. atoms vel) dt) v))

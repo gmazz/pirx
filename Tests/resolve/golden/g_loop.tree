@@ -1,0 +1,1 @@
+(def f (implicit) (params (: k nat) (: x f32)) (result ()) (requires) (loop (:= max k) x (+ x 1)))

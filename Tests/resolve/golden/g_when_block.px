@@ -1,0 +1,6 @@
+f (c: bool) :=
+  when c:
+    r := 1
+  else:
+    r := 2
+  r + 1

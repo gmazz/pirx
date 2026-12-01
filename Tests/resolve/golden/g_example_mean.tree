@@ -1,0 +1,1 @@
+(def mean (implicit n t) (params (: x (arr (shape n) t))) (result t) (requires (Float t)) (/ (sum x) n))

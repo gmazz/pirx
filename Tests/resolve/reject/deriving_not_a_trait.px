@@ -1,0 +1,3 @@
+-- error: `Atom` is not a trait
+Atom := record { x: f32 }
+type Kind2 := A | B deriving Atom

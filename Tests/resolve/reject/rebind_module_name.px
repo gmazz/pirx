@@ -1,0 +1,5 @@
+-- error: cannot rebind `mass`: it is not a local name
+mass := 1
+f (x: f32) :=
+  mass.H := 2
+  x

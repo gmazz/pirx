@@ -1,0 +1,5 @@
+-- error: duplicate variable `w` in pattern
+type Shape := Rect (w: f32, h: f32)
+f (s: Shape) :=
+  match s:
+    Rect w w => w

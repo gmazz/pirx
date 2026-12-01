@@ -1,0 +1,2 @@
+-- the contract's typo example
+scale (xs: [natoms] f32, ys: [natom] f32) := xs

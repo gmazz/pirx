@@ -1,0 +1,1 @@
+f (x: [n] f32) : [m] t where Num t := x

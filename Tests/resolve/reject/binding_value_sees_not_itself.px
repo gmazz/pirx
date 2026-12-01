@@ -1,0 +1,4 @@
+-- error: unknown name `z`
+f (x: f32) :=
+  z := z + x
+  z

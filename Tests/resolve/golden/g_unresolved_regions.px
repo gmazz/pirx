@@ -1,0 +1,7 @@
+var v: [n] f32
+require checked
+intro name
+macro twice (c, body) := zork c body
+q := '(unknown_a + ~unknown_b)
+p (x: f32) : f32 := by induction zork; simp
+r (x: f32) := twice x 1

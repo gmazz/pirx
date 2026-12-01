@@ -1,0 +1,1 @@
+(def apply (implicit m) (params (: g (-> (: m nat) (arr (shape m) f32))) (: x (arr (shape m) f32))) (result ()) (requires) (g 3))

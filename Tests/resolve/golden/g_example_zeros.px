@@ -1,0 +1,1 @@
+zeros {n: nat} : [n] f32 := fill 0

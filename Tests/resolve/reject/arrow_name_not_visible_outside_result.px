@@ -1,0 +1,2 @@
+-- error: unknown name `m`
+f (g: (m: nat) -> f32) := m

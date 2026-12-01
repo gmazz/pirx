@@ -1,0 +1,1 @@
+f (size: nat, x: [foo] f32) := size

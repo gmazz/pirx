@@ -1,0 +1,1 @@
+(def run (implicit) (params (: k nat) (: x f32)) (result ()) (requires) (block (:= y (with (bindings (:= rng (key 42)) (:= device gpu)) (iterate k (fn (params y) (+ y x)) x))) y))

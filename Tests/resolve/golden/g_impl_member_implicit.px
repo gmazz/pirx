@@ -1,0 +1,2 @@
+impl Num f32:
+  scale (v: [k] f32) := v

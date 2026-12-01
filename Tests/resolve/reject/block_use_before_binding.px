@@ -1,0 +1,5 @@
+-- error: unknown name `x` (block bindings are visible only in later statements)
+f (a: f32) :=
+  y := x
+  x := a
+  y

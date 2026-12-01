@@ -1,0 +1,2 @@
+-- error: unknown name `y`
+f (x: f32) := x + y

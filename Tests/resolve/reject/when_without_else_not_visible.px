@@ -1,0 +1,5 @@
+-- error: unknown name `h` (a `when` without `else` defines nothing outside)
+when flag:
+  h := 1
+flag := true
+g := h

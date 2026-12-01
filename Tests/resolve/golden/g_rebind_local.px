@@ -1,0 +1,6 @@
+step (atoms: [n] f32, dt: f32) :=
+  v := atoms
+  v += dt
+  v[0] -= dt
+  atoms.vel *= dt
+  v

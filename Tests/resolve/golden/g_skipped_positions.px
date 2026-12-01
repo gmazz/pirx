@@ -1,0 +1,4 @@
+Atom := record { pos: [3] f32, vel: [3] f32 }
+mk (p: [3] f32) := {pos := p, vel := p}
+vel_of (a: Atom) := a.vel.x
+upd (a: Atom, p: [3] f32) := update a pos:=p

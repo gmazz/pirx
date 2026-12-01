@@ -1,0 +1,1 @@
+(impl (implicit) (Num f32) (def scale (implicit k) (params (: v (arr (shape k) f32))) (result ()) (requires) v))

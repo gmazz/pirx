@@ -1,0 +1,2 @@
+-- warning: `natom` ... did you mean `natoms`? (both are auto-bound and used once)
+f (x: [natom] f32, y: [natoms] f32) := x

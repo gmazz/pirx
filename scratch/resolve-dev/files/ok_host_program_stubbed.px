@@ -1,0 +1,14 @@
+-- Section 20 host program, with the library names it needs defined as stubs
+Atom := record { pos: [3] f32, vel: [3] f32 }
+read_pdb (path: str) : IO (Result Error (n: nat, [n] Atom)) := ...
+write_xyz (path: str, atoms: [n] Atom) : IO (Result Error ()) := ...
+kinetic (atoms: [n] Atom) : f32 := sum (norm2 atoms.vel)
+step (atoms: [n] Atom, dt: f32 := 0.002) : [n] Atom := atoms
+
+main : IO (Result Error ()) := do
+  atoms := read_pdb "protein.pdb" ?
+  out := with rng := key 42:
+    iterate 1000 (step _ dt:=0.001) atoms
+  write_xyz "out.xyz" out ?
+  print (cast f64 (kinetic out))
+  Ok ()

@@ -1,0 +1,1 @@
+(def f (implicit) (params (: p (tuple (: k nat) (arr (shape k) f32)))) (result ()) (requires) p)

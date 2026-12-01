@@ -1,0 +1,5 @@
+when big:
+  sq (x: f32) := x * x
+  y := sq 2
+
+big := true

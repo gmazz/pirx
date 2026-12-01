@@ -1,0 +1,1 @@
+(def f (implicit) (params (: x (arr (shape count) f32))) (result ()) (requires) x)

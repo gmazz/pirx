@@ -1,0 +1,11 @@
+type Shape := Circle (r: f32) | Rect (w: f32)
+Atom := record { x: f32 }
+sum (x: f32) := x
+
+f (sum: f32, dot: f32) := sum + dot
+g (f: f32) := f
+h (Shape: f32) := Shape
+k (x: f32) :=
+  x := x + 1
+  x := (x, x)
+  x

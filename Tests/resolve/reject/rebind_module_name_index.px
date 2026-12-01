@@ -1,0 +1,5 @@
+-- error: cannot rebind `table`: it is not a local name
+table := [1 2 3]
+f (x: f32) :=
+  table[0] := x
+  x

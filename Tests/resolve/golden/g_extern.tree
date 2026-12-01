@@ -1,0 +1,2 @@
+(pub (extern (implicit n) (: ((. lapack gesv) (: a (arr (shape n n) f64)) (: b (arr (shape n) f64))) (arr (shape n) f64)) (symbol "dgesv_") (pure) (check (=> x (<= (norm (- (@ a x) b)) (* 1e-8 (norm b)))))))
+(def solve (implicit n) (params (: a (arr (shape n n) f64)) (: b (arr (shape n) f64))) (result ()) (requires) ((. lapack gesv) a b))

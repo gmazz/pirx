@@ -1,0 +1,1 @@
+mean (x: [n] t) : t where Float t := sum x / n

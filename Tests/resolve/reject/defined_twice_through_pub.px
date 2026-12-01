@@ -1,0 +1,3 @@
+-- error: `f` is defined twice
+pub f (x: f32) := x
+partial f (y: f32) := y

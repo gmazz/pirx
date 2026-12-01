@@ -1,0 +1,1 @@
+(def f (implicit) (params (: a f32)) (result ()) (requires) (block (:= x (+ a 1)) (:= x (* x 2)) (:= (: z f32) x) (:= (tuple p q) (tuple x z)) (:= (tuple _ r) (tuple p q)) (:= (tuple (tuple u v) w) (tuple (tuple p q) r)) (+ (+ p q) r)))

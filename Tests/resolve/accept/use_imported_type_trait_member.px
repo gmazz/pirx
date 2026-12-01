@@ -1,0 +1,8 @@
+use md.forces
+
+f (a: Atom, k: Kind) := energy a + Pot.energy a + Pot.whatever
+
+g (k: Kind) :=
+  match k:
+    Light => 0
+    Heavy => 1

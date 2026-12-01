@@ -1,0 +1,5 @@
+f (x: f32) := c + b
+  where a := x
+  where b := a * 2
+  where g (y: f32) := y + a
+  where c := g b

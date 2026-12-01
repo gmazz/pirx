@@ -1,0 +1,2 @@
+(when ((. target has) tpu) (def batch (implicit) (params) (result ()) (requires) 128) (def batch (implicit) (params) (result ()) (requires) 32))
+(def after (implicit) (params) (result ()) (requires) (* batch 2))

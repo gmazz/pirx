@@ -1,0 +1,5 @@
+-- error: unknown name `zork`
+when zork:
+  a := 1
+else:
+  a := 2

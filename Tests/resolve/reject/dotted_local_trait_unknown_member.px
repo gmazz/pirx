@@ -1,0 +1,4 @@
+-- error: `nothing` is not a member of trait `Tr`
+trait Tr a:
+  m : a
+f := Tr.nothing

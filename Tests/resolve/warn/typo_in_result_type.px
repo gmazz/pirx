@@ -1,0 +1,2 @@
+-- warning: `natom` ... did you mean `natoms`?
+f (x: [natoms] f32, k: nat) : [natom] f32 := x

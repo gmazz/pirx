@@ -1,0 +1,9 @@
+type Element := H | C | N
+Atom := record { pos: [3] f32, kind: Element }
+Meters := distinct f32
+type Vec := [3] f32
+type Res e a := Good a | Bad e
+Len := Meters
+type Id := Wrap
+type Fn := f32 -> f32
+mk (k: Element) : Atom := {pos := [0 0 0], kind := k}

@@ -1,0 +1,3 @@
+-- error: unknown name `zork` (`use core.x` imports nothing)
+use core.math
+f (x: f32) := zork x

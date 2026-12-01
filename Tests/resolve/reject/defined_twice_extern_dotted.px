@@ -1,0 +1,5 @@
+-- error: `lapack.gesv` is defined twice
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol "dgesv_"
+extern lapack.gesv (a: [n, n] f32, b: [n] f32) : [n] f32
+  symbol "sgesv_"

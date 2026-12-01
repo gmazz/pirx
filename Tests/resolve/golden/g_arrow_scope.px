@@ -1,0 +1,1 @@
+apply (g: (m: nat) -> [m] f32, x: [m] f32) := g 3

@@ -1,0 +1,4 @@
+-- error: cannot rebind `sum`: it is not a local name
+f (x: f32) :=
+  sum.a += x
+  x

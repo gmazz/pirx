@@ -1,0 +1,1 @@
+f (natoms: nat, x: [nator] f32) := natoms

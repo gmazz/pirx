@@ -1,0 +1,1 @@
+(def f (implicit n) (params (: x (arr (shape n) f32))) (result ()) (requires) (block (let (def e (implicit) (params) (result ()) (requires) (exp x))) (def sq (implicit) (params (: z f32)) (result ()) (requires) (* z z)) (def g (implicit) (params (: w (arr (shape n) f32))) (result ()) (requires) w) (where (/ e (sum e)) (def s (implicit) (params) (result ()) (requires) 1))))

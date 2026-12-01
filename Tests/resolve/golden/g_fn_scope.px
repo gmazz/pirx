@@ -1,0 +1,4 @@
+f (xs: [n] f32) := map (fn x: x * 2) xs
+g (xs: [n] f32) := map (_ + 1) xs
+h := fn (a b: f32): a + b
+k (xs: [n] f32) := fold (fn acc x: acc + x) 0 xs

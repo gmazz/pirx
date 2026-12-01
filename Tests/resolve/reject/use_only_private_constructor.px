@@ -1,0 +1,3 @@
+-- error: `Dim` is not public (constructor of a private type)
+use md.forces (Dim)
+f (x: f32) := x

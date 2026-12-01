@@ -1,0 +1,17 @@
+Atom := record { pos: [3] f32 }
+
+extern read_pdb (path: str) : IO (Result ([n] Atom) Error)
+  symbol "read_pdb"
+extern write_xyz (path: str, atoms: [n] Atom) : IO (Result () Error)
+  symbol "write_xyz"
+
+step (atoms: [n] Atom, dt: f32) := atoms
+kinetic (atoms: [n] Atom) := 0.0
+
+main : IO (Result Error ()) := do
+  atoms := read_pdb "protein.pdb" ?
+  out := with rng := key 42:
+    iterate 1000 (step _ dt:=0.001) atoms
+  write_xyz "out.xyz" out ?
+  print (cast f64 (kinetic out))
+  Ok ()

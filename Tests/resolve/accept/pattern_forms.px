@@ -1,0 +1,16 @@
+sum2 := 0
+f (o: Option f32, p: (f32, bool), s: str) :=
+  match o:
+    Some 0 => 0
+    Some v => v
+    None => 1
+g (p: (bool, bool)) :=
+  match p:
+    (true, true) => 1
+    (false, _) => 2
+    (sum2, false) => sum2
+h (s: str) :=
+  match s:
+    "a" => 1
+    'b' => 2
+    sum => sum

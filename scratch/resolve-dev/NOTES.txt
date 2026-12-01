@@ -1,0 +1,31 @@
+Name resolution dev tests (written by the implementer, not the independent corpus).
+
+Run everything:  scratch/resolve-dev/all.sh
+
+cases.txt   one-line cases, grouped by section headers (## ...). Format in run.sh.
+            Sections: the contract's Examples table; auto-binding (order of
+            implicit names, defaults seeing later auto-bound names, brace
+            params, `->` and tuple binders, cast/block-binding types are not
+            signatures); nested defs get (implicit ...); module level (order,
+            defined twice, wrappers, var/require/macro/quote/by untouched);
+            types (alias rule, constructors, record/distinct, deriving);
+            traits and impls (Num.member check, impl head auto-binding);
+            extern (dotted names, whole-path check, root clash); dotted names
+            and core namespaces; module-level when (all-branches rule,
+            defined twice across branches, nested else-when); blocks and
+            scopes (with/if boundaries, block when, tuple bindings, rebinding
+            errors, named args, fn params, braces); patterns; typo warning
+            (one edit, digits exempt, length >= 3, used once, module-name
+            candidates); use (plain, only, as, M.name, ambiguity, hiding,
+            not found, desugar error in a module, core paths); alias-rule
+            self name; prelude additions.
+run.sh      runner for cases.txt; copies modules/ next to each case.
+modules/    helper modules: md/forces.px (lj, coulomb, private helper, Shape
+            with Circle/Rect, trait Smooth, extern lapack.gesv, and an
+            unresolved `use` and unknown name, both ignored since module
+            bodies and imports are not followed), md/pair.px (lj,
+            pair_energy), md/bad.px (desugar error), util.px (twice).
+files/      whole files: ok_* must resolve silently (section 10/17/20 examples,
+            the host program with its library names stubbed, every use form),
+            warn_typo.px must warn, err_* must fail (host program as written:
+            read_pdb is unknown; ambiguous import; missing module).

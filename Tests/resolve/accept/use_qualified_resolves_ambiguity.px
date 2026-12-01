@@ -1,0 +1,4 @@
+use md.forces
+use md.pair
+
+g (x: f32) := md.forces.lj x + md.pair.lj x

@@ -1,0 +1,1 @@
+(def dot (implicit n) (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result ()) (requires) (sum (* a b)))

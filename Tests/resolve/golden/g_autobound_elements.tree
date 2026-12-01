@@ -1,0 +1,2 @@
+(def x (implicit) (params) (result ()) (requires) (array 1 2 3))
+(def c (implicit n) (params) (result ()) (requires) (elements (indices (: i (Fin n))) () (index x i)))

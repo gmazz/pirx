@@ -1,0 +1,1 @@
+(def ab (implicit) (params (: x f32)) (result ()) (requires) (where (+ a b) (def a (implicit) (params) (result ()) (requires) x) (def b (implicit) (params) (result ()) (requires) (* a 2))))

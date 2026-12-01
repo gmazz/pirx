@@ -1,0 +1,4 @@
+-- error: `zero2` is defined twice
+trait Tr a:
+  zero2 : a
+zero2 := 0

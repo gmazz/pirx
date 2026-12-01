@@ -1,0 +1,2 @@
+-- error: unknown name `t` (type declarations do not auto-bind)
+type P := Mk (x: t) | Other

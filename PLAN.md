@@ -50,7 +50,7 @@ prints one tree per top-level form.
    anything beyond the term data type.
 3. [ ] Kernel checker: typing and definitional equality following Lean 4
    (needs the rules written out in the spec first).
-4. [ ] Name resolution and scopes: modules, `use`, `var`, `pub`, block scopes
+4. [x] Name resolution and scopes (contract `docs/resolve.md`, `pirx resolve`): modules, `use`, `var`, `pub`, block scopes
    (`with` opens one, `when` does not).
 5. [x] Desugar pass (contract `docs/desugar.md`): holes become functions,
    definitions get one normal form, grouped parameters split, `var` types

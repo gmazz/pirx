@@ -1,0 +1,5 @@
+f (x: [n] f32) :=
+  let e := exp x
+  sq (z: f32) := z * z
+  g (w: [n] f32) := w
+  e / sum e where s := 1

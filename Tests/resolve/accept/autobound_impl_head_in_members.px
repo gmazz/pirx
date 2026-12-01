@@ -1,0 +1,4 @@
+impl Num ([s] t) where Num t:
+  zero := s
+  one (x: t) := x + s
+  two (v: [s] t) := v

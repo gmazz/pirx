@@ -1,0 +1,3 @@
+use md.forces (lj)
+
+f (x: f32) := lj x + md.forces.coulomb x

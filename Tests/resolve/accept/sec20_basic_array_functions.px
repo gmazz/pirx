@@ -1,0 +1,10 @@
+dot (a b: [n] f32) := sum (a * b)
+
+transpose (a: [m, n] t) [i, j] := a[j, i]
+
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] :=
+  dot a[i] b[_, j]
+
+softmax (x: [n] f32) := e / sum e where e := exp (x - max x)
+
+mean (x: [n] t) : t where Float t := sum x / n

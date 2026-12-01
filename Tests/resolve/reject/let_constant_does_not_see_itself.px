@@ -1,0 +1,4 @@
+-- error: unknown name `y` (a constant does not see itself)
+f (a: f32) :=
+  let y := y + a
+  y

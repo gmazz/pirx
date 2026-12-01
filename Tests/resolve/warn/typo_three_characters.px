@@ -1,0 +1,2 @@
+-- warning: `abc` ... did you mean `abd`?
+f (abd: nat, x: [abc] f32) := abd

@@ -1,0 +1,4 @@
+-- error: duplicate variable `a` in pattern
+f (p: (f32, f32)) :=
+  (a, a) := p
+  a

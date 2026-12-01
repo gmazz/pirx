@@ -1,0 +1,7 @@
+trait Tr c:
+  first : [n] c -> c
+  second : [n] c -> c
+
+extern lib.f (a: [n] f32) : [m] f32
+  symbol "f"
+  check x => zork_in_clause a x

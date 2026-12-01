@@ -1,0 +1,1 @@
+(def transpose (implicit m n t) (params (: a (arr (shape m n) t))) (result ()) (requires) (elements (indices i j) () (index a j i)))

@@ -1,0 +1,7 @@
+f (c: bool, x: f32) :=
+  if c then
+    t := x + 1
+    t * 2
+  else
+    t := x - 1
+    t

@@ -1,0 +1,2 @@
+(impl (implicit) (Num f32) (def neg (implicit) (params y) (result ()) (requires) (- 0 y)) (def add (implicit) (params) (result ()) (requires) (. prim add_f32)) (def mul (implicit) (params (: a f32) (: b f32)) (result ()) (requires) (* a b)))
+(impl (implicit s t) (where (Num (arr (shape s) t)) (Num t)) (def zero (implicit) (params) (result ()) (requires) 0) (def one (implicit) (params (: x t)) (result ()) (requires) x))

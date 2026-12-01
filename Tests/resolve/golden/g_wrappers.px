@@ -1,0 +1,10 @@
+pub dot2 (a b: [n] f32) : f32 := sum (a * b)
+partial spin (k: nat) : nat := spin (k + 1)
+pub partial loopy (x: [n] f32) := loopy x
+
+#frobnicate zork.quux
+pub g (y: f32) := y + 1
+
+type Element := H | C deriving Eq, Index
+pub type Other := P | Q
+Atom := record { pos: [3] f32 } deriving Eq

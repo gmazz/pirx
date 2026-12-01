@@ -1,0 +1,5 @@
+trait Describe a:
+  describe : a -> str
+
+type K := A | B deriving Describe, Eq
+Pt := record { x: f32 } deriving Hash

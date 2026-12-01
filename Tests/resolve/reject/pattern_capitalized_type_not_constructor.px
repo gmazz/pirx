@@ -1,0 +1,6 @@
+-- error: unknown constructor `Atom` (a type is not a constructor)
+Atom := record { x: f32 }
+f (s: f32) :=
+  match s:
+    Atom => 1
+    _ => 0

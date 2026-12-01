@@ -1,0 +1,8 @@
+-- error: unknown name `t`
+f (c: bool) :=
+  if c then
+    t := 1
+    t
+  else
+    0
+  t

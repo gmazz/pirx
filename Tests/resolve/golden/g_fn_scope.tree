@@ -1,0 +1,4 @@
+(def f (implicit n) (params (: xs (arr (shape n) f32))) (result ()) (requires) (map (fn (params x) (* x 2)) xs))
+(def g (implicit n) (params (: xs (arr (shape n) f32))) (result ()) (requires) (map (fn (params _1) (+ _1 1)) xs))
+(def h (implicit) (params) (result ()) (requires) (fn (params (: a f32) (: b f32)) (+ a b)))
+(def k (implicit n) (params (: xs (arr (shape n) f32))) (result ()) (requires) (fold (fn (params acc x) (+ acc x)) 0 xs))

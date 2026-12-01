@@ -1,0 +1,2 @@
+f (n: nat, x: [n] f32, k: nat := n) := k
+g (x: f32, y: f32 := x * 2) := y

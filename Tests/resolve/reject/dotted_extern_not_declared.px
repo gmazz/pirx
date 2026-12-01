@@ -1,0 +1,4 @@
+-- error: unknown name `lapack.gels` (only lapack.gesv is declared)
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol "dgesv_"
+f (a: [n, n] f64, b: [n] f64) := lapack.gels a b

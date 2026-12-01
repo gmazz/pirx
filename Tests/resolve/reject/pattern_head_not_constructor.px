@@ -1,0 +1,5 @@
+-- error: `rect` is not a constructor
+f (s: f32) :=
+  match s:
+    rect w h => w
+    _ => 0

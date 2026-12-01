@@ -1,0 +1,2 @@
+-- warning: `natom` is used only once and becomes a new implicit parameter; did you mean `natoms`?
+scale (xs: [natoms] f32, ys: [natom] f32) := xs

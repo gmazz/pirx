@@ -1,0 +1,3 @@
+ab (x: f32) := a + b
+  where a := x
+  where b := a * 2

@@ -1,0 +1,4 @@
+-- error: unknown name `k` (types of block bindings are not signatures)
+f (x: f32) :=
+  z: [k] f32 := x
+  z

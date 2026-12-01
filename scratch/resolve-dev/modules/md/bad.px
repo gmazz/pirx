@@ -1,0 +1,2 @@
+pub ok (x: f32) : f32 := x
+f y := y

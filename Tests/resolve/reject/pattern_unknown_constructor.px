@@ -1,0 +1,4 @@
+-- error: unknown constructor `Sphere`
+area (s: f32) :=
+  match s:
+    Sphere r => r

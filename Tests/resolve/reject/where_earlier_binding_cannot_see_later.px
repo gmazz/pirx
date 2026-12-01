@@ -1,0 +1,4 @@
+-- error: unknown name `b`
+ab (x: f32) := a + b
+  where a := b
+  where b := x

@@ -1,0 +1,7 @@
+-- error: unknown name `r` (bound in only one branch of a `when` in a block)
+f (c: bool) :=
+  when c:
+    r := 1
+  else:
+    s := 2
+  r

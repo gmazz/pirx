@@ -1,0 +1,3 @@
+(def dot (implicit) (params (: a f32) (: b f32)) (result ()) (requires) (* a b))
+(def sum (implicit) (params (: x f32)) (result ()) (requires) x)
+(def total (implicit) (params (: x f32)) (result ()) (requires) (sum (dot x x)))

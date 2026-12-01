@@ -1,0 +1,3 @@
+-- error: unknown name `Zork`
+trait Tr a:
+  m : a -> Zork

@@ -1,0 +1,4 @@
+use md.forces
+
+-- `limit` and `lj` come from the import; `sum` still comes from core
+g (x: f32) := lj x + limit + sum [x x]

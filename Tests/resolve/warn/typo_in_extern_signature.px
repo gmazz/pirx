@@ -1,0 +1,3 @@
+-- warning: `siz` ... did you mean `size`?
+extern lib.f (size: nat, a: [siz] f32) : f32
+  symbol "f"

@@ -1,0 +1,2 @@
+(:= Atom (record (: pos (arr (shape 3) f32)) (: vel (arr (shape 3) f32))))
+(def step (implicit n) (params (: atoms (arr (shape n) Atom)) (: dt f32)) (result ()) (requires) (block (+= (. atoms vel) dt) atoms))

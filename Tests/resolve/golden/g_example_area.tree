@@ -1,0 +1,2 @@
+(type Shape (Circle (: r f32)) (Rect (: w f32) (: h f32)))
+(def area (implicit) (params (: s Shape)) (result ()) (requires) (match s (=> (Circle r) r) (=> (Rect w h) (* w h))))

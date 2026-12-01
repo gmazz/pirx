@@ -1,0 +1,7 @@
+fact (k: nat) : nat := if k == 0 then 1 else k * fact (k - 1)
+
+pre[i: Fin n] : f32 := if i == 0 then 0 else pre[i - 1]
+
+outer (x: f32) :=
+  go (k: nat) : nat := if k == 0 then 0 else go (k - 1)
+  go 3

@@ -1,0 +1,2 @@
+-- error: unknown name `t` (distinct does not auto-bind)
+Meters := distinct t
