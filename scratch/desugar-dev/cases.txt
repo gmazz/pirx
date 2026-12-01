@@ -1,0 +1,177 @@
+# ===== Section 1: holes table (docs/desugar.md) =====
+y := (_ * 2) ⟹ (def y (params) (result ()) (requires) (fn (params _1) (* _1 2)))
+y := (_ < _) ⟹ (def y (params) (result ()) (requires) (fn (params _1 _2) (< _1 _2)))
+y := a[_, j] ⟹ (def y (params) (result ()) (requires) (fn (params _1) (index a _1 j)))
+y := x |> pow _ 2 ⟹ (def y (params) (result ()) (requires) (|> x (fn (params _1) (pow _1 2))))
+y := (_ |> f |> g) ⟹ (def y (params) (result ()) (requires) (fn (params _1) (|> (|> _1 f) g)))
+y := map (f _) xs ⟹ (def y (params) (result ()) (requires) (map (fn (params _1) (f _1)) xs))
+y := (_, x) ⟹ (def y (params) (result ()) (requires) (fn (params _1) (tuple _1 x)))
+y := (f _ (g _)) ⟹ (def y (params) (result ()) (requires) (fn (params _1) (f _1 (fn (params _1) (g _1)))))
+y := (a[_] + 1) ⟹ (def y (params) (result ()) (requires) (+ (fn (params _1) (index a _1)) 1))
+y := a |@ (_ < _) |> sum ⟹ (def y (params) (result ()) (requires) (|> (|@ a (fn (params _1 _2) (< _1 _2))) sum))
+y := _ + 1 ⟹ ERROR@1:6 hole outside parentheses, index brackets or a pipeline stage
+
+# ----- holes: more rules -----
+# |@ stage
+y := a |@ _ < 3 ⟹ (def y (params) (result ()) (requires) (|@ a (fn (params _1) (< _1 3))))
+y := a |@ lt _ 3 ⟹ (def y (params) (result ()) (requires) (|@ a (fn (params _1) (lt _1 3))))
+# stage that is itself a paren: the paren is the boundary, the stage gets no extra fn
+y := x |> (_ ^ 2) ⟹ (def y (params) (result ()) (requires) (|> x (fn (params _1) (^ _1 2))))
+# stage without holes is untouched
+y := x |> f |> g ⟹ (def y (params) (result ()) (requires) (|> (|> x f) g))
+# head of a pipeline is not a stage
+y := _ |> f ⟹ ERROR@1:6 hole outside
+y := g (_ + 1 |> f) ⟹ (def y (params) (result ()) (requires) (g (fn (params _1) (|> (+ _1 1) f))))
+# stage holes numbered left to right
+y := x |> f _ 2 _ ⟹ (def y (params) (result ()) (requires) (|> x (fn (params _1 _2) (f _1 2 _2))))
+# hole in the indexed expression belongs to the enclosing boundary
+y := _[i] ⟹ ERROR@1:6 hole outside
+y := (_[i] + 1) ⟹ (def y (params) (result ()) (requires) (fn (params _1) (+ (index _1 i) 1)))
+y := (_[1] + _[_]) ⟹ (def y (params) (result ()) (requires) (fn (params _1 _2) (+ (index _1 1) (fn (params _1) (index _2 _1)))))
+# index with no hole is untouched; several holes in one index
+y := a[i, j] ⟹ (def y (params) (result ()) (requires) (index a i j))
+y := a[_, _] ⟹ (def y (params) (result ()) (requires) (fn (params _1 _2) (index a _1 _2)))
+# hole inside an index argument expression
+y := a[_ + 1] ⟹ (def y (params) (result ()) (requires) (fn (params _1) (index a (+ _1 1))))
+# paren inside index brackets
+y := a[(_ + 1)] ⟹ (def y (params) (result ()) (requires) (index a (fn (params _1) (+ _1 1))))
+# a hole in fn body with no boundary is an error; inside parens fine
+y := fn x: _ + x ⟹ ERROR hole outside
+y := fn x: (_ + x) ⟹ (def y (params) (result ()) (requires) (fn (params x) (fn (params _1) (+ _1 x))))
+# hole in a named argument
+y := iterate 1000 (step _ dt:=0.001) atoms ⟹ (def y (params) (result ()) (requires) (iterate 1000 (fn (params _1) (step _1 (:= dt 0.001))) atoms))
+# hole in a top-level expression statement
+x |> f _ ⟹ (|> x (fn (params _1) (f _1)))
+# ----- not holes -----
+# pattern
+y := match s:↵  (_, b) => (_ + b)↵  _ => 0 ⟹ (def y (params) (result ()) (requires) (match s (=> (tuple _ b) (fn (params _1) (+ _1 b))) (=> _ 0)))
+# parameter list of fn
+y := fn (p, _): p ⟹ (def y (params) (result ()) (requires) (fn (params p _) p))
+# left side of := and += family in a block (wildcard kept)
+var x: [n] f32↵f x :=↵  (_, atoms) := e↵  _ := g x↵  a[_] += 1↵  b[_] -= 1↵  c[_] *= 1↵  d[_] /= 1↵  atoms ⟹ (def f (params (: x (arr (shape n) f32))) (result ()) (requires) (block (:= (tuple _ atoms) e) (:= _ (g x)) (+= (index a _) 1) (-= (index b _) 1) (*= (index c _) 1) (/= (index d _) 1) atoms))
+# types: second operand of :, first operand of cast
+y : (_, f32) := (1, 2) ⟹ (def y (params) (result (tuple _ f32)) (requires) (tuple 1 2))
+f (x: (_, f32)) := x ⟹ (def f (params (: x (tuple _ f32))) (result ()) (requires) x)
+y := cast (_, f32) z ⟹ (def y (params) (result ()) (requires) (cast (tuple _ f32) z))
+y := cast f32 (_ + 1) ⟹ (def y (params) (result ()) (requires) (cast f32 (fn (params _1) (+ _1 1))))
+# regions left alone: quote, macro, extern, trait, by
+d := '(f _) ⟹ (def d (params) (result ()) (requires) (quote (f _)))
+d := '(f (_ + 1)) ⟹ (def d (params) (result ()) (requires) (quote (f (paren (+ _ 1)))))
+macro unless (c, body) := '(if not ~c then ~body else (_ + 1)) ⟹ (macro (:= (unless c body) (quote (if (not (unquote c)) (unquote body) (paren (+ _ 1))))))
+macro m x := g x _ ⟹ (macro (:= (m x) (g x _)))
+extern f (a: f32) : f32↵  check x => x == (_ + 1) ⟹ (extern (: (f (: a f32)) f32) (check (=> x (== x (paren (+ _ 1))))))
+trait T a:↵  f : a -> a ⟹ (trait (T a) (: f (-> a a)))
+t := by simp _ ⟹ (def t (params) (result ()) (requires) (by (simp _)))
+# no paren remains: paren in a default value
+f (g: f32 := (_ + 1)) := g ⟹ (def f (params (:= (: g f32) (fn (params _1) (+ _1 1)))) (result ()) (requires) g)
+
+# ===== Section 2: where := is a definition =====
+# top level, and branches of a top-level when
+when target.has tpu:↵  batch := 128↵else:↵  batch := 32 ⟹ (when ((. target has) tpu) (def batch (params) (result ()) (requires) 128) (def batch (params) (result ()) (requires) 32))
+var x: f32↵when c:↵  a := 1↵  b x := x↵else:↵  q := 2 ⟹ (when c (block (def a (params) (result ()) (requires) 1) (def b (params (: x f32)) (result ()) (requires) x)) (def q (params) (result ()) (requires) 2))
+when a:↵  p := 1↵else when b:↵  p := 2↵else:↵  p := 3 ⟹ (when a (def p (params) (result ()) (requires) 1) (when b (def p (params) (result ()) (requires) 2) (def p (params) (result ()) (requires) 3)))
+# when inside a body: := in branches is a block statement
+f :=↵  when c:↵    a := 1↵  else:↵    a := 2 ⟹ (def f (params) (result ()) (requires) (when c (:= a 1) (:= a 2)))
+# impl body
+impl Num f32:↵  add := prim.add_f32↵  zero := 0 ⟹ (impl (Num f32) (def add (params) (result ()) (requires) (. prim add_f32)) (def zero (params) (result ()) (requires) 0))
+impl Num ([s] t) where Num t:↵  zero := 0 ⟹ (impl (where (Num (arr (shape s) t)) (Num t)) (def zero (params) (result ()) (requires) 0))
+# let and where
+var x: f32↵f x :=↵  let e := exp x↵  let z: f32 := 1↵  e ⟹ (def f (params (: x f32)) (result ()) (requires) (block (let (def e (params) (result ()) (requires) (exp x))) (let (def z (params) (result f32) (requires) 1)) e))
+k := y where a := 1 where b := 2 ⟹ (def k (params) (result ()) (requires) (where y (def a (params) (result ()) (requires) 1) (def b (params) (result ()) (requires) 2)))
+var x: f32↵k := g y where g x := x + 1 ⟹ (def k (params) (result ()) (requires) (where (g y) (def g (params (: x f32)) (result ()) (requires) (+ x 1))))
+# block: local function heads become definitions
+var y: f32↵f := do↵  g y := y↵  h (z: f32) : f32 := z↵  g 1 ⟹ (def f (params) (result ()) (requires) (do (def g (params (: y f32)) (result ()) (requires) y) (def h (params (: z f32)) (result f32) (requires) z) (g 1)))
+# block: other forms left as written (holes resolved)
+f := do↵  x := e↵  z: f32 := 1↵  p.f := 2↵  a[i] := 3↵  (a, b) := e↵  atoms.vel += dt * f↵  w := x |> pow _ 2↵  w ⟹ (def f (params) (result ()) (requires) (do (:= x e) (:= (: z f32) 1) (:= (. p f) 2) (:= (index a i) 3) (:= (tuple a b) e) (+= (. atoms vel) (* dt f)) (:= w (|> x (fn (params _1) (pow _1 2)))) w))
+# unchanged in every context: tuple heads, capitalized heads
+(n, atoms) := e ⟹ (:= (tuple n atoms) e)
+Atom := record { pos: [3] f32 } ⟹ (:= Atom (record (: pos (arr (shape 3) f32))))
+Meters := distinct f32 ⟹ (:= Meters (distinct f32))
+Vec3 : Type := f32 ⟹ (:= (: Vec3 Type) f32)
+Pair a b := (a, b) ⟹ (:= (Pair a b) (tuple a b))
+f := do↵  Foo x := x↵  1 ⟹ (def f (params) (result ()) (requires) (do (:= (Foo x) x) 1))
+# wrappers
+pub tol : f64 := 1e-9 ⟹ (pub (def tol (params) (result f64) (requires) 1e-9))
+partial f (x: f32) := f x ⟹ (partial (def f (params (: x f32)) (result ()) (requires) (f x)))
+#keep_tree↵f (x: f32) := x ⟹ (# keep_tree (def f (params (: x f32)) (result ()) (requires) x))
+#lower stablehlo.dot_general↵#keep_tree↵f (x: f32) := x ⟹ (# (lower (. stablehlo dot_general)) (# keep_tree (def f (params (: x f32)) (result ()) (requires) x)))
+type Element := H | C deriving Eq, Index ⟹ (deriving (type Element H C) Eq Index)
+f (x: f32) := x deriving Eq ⟹ (deriving (def f (params (: x f32)) (result ()) (requires) x) Eq)
+impl Num f32:↵  pub neg y := 0 - y ⟹ (impl (Num f32) (pub (def neg (params y) (result ()) (requires) (- 0 y))))
+
+# ===== Section 2: definition examples table (var x: [n] f32 earlier) =====
+var x: [n] f32↵tol : f64 := 1e-9 ⟹ (def tol (params) (result f64) (requires) 1e-9)
+var x: [n] f32↵spread := max - min ⟹ (def spread (params) (result ()) (requires) (- max min))
+var x: [n] f32↵dot (a b: [n] f32) := sum (a * b) ⟹ (def dot (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result ()) (requires) (sum (* a b)))
+var x: [n] f32↵center x := x - sum x / n ⟹ (def center (params (: x (arr (shape n) f32))) (result ()) (requires) (- x (/ (sum x) n)))
+var x: [n] f32↵lj (r: f32, eps sigma: f32 := 1) := 4 * eps ⟹ (def lj (params (: r f32) (:= (: eps f32) 1) (:= (: sigma f32) 1)) (result ()) (requires) (* 4 eps))
+var x: [n] f32↵sum (x: [n] t) : t where Num t, Ord t := fold add zero x ⟹ (def sum (params (: x (arr (shape n) t))) (result t) (requires (Num t) (Ord t)) (fold add zero x))
+var x: [n] f32↵zeros {n: nat} : [n] f32 := fill 0 ⟹ (def zeros (params (brace (: n nat))) (result (arr (shape n) f32)) (requires) (fill 0))
+var x: [n] f32↵transpose (a: [m, n] t) [i, j] := a[j, i] ⟹ (def transpose (params (: a (arr (shape m n) t))) (result ()) (requires) (elements (indices i j) () (index a j i)))
+var x: [n] f32↵matmul (a: [m, k] f32, b: [k, n] f32) [i, j] : f32 := dot a[i] b[_, j] ⟹ (def matmul (params (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) (result ()) (requires) (elements (indices i j) f32 (dot (index a i) (fn (params _1) (index b _1 j)))))
+var x: [n] f32↵c[i: Fin n] := x[i] ⟹ (def c (params) (result ()) (requires) (elements (indices (: i (Fin n))) () (index x i)))
+var x: [n] f32↵g := fn (p q: f32, r): p ⟹ (def g (params) (result ()) (requires) (fn (params (: p f32) (: q f32) r) p))
+var x: [n] f32↵pub partial loopy x := loopy x ⟹ (pub (partial (def loopy (params (: x (arr (shape n) f32))) (result ()) (requires) (loopy x))))
+var x: [n] f32↵f :=↵  let e := exp x↵  e ⟹ (def f (params) (result ()) (requires) (block (let (def e (params) (result ()) (requires) (exp x))) e))
+var x: [n] f32↵f :=↵  let d[i] := e[i+1] - e[i]↵  d ⟹ (def f (params) (result ()) (requires) (block (let (def d (params) (result ()) (requires) (elements (indices i) () (- (index e (+ i 1)) (index e i))))) d))
+var x: [n] f32↵f := e / sum e where s := 1 ⟹ (def f (params) (result ()) (requires) (where (/ e (sum e)) (def s (params) (result ()) (requires) 1)))
+var x: [n] f32↵f :=↵  w := x |> pow _ 2↵  w ⟹ (def f (params) (result ()) (requires) (block (:= w (|> x (fn (params _1) (pow _1 2)))) w))
+var x: [n] f32↵f :=↵  z: f32 := 1↵  z ⟹ (def f (params) (result ()) (requires) (block (:= (: z f32) 1) z))
+var x: [n] f32↵f :=↵  atoms.vel += dt * f↵  atoms ⟹ (def f (params) (result ()) (requires) (block (+= (. atoms vel) (* dt f)) atoms))
+var x: [n] f32↵impl Num f32:↵  neg y := 0 - y ⟹ (impl (Num f32) (def neg (params y) (result ()) (requires) (- 0 y)))
+var x: [n] f32↵Atom := record { pos: [3] f32 } ⟹ (:= Atom (record (: pos (arr (shape 3) f32))))
+var x: [n] f32↵f y := y ⟹ ERROR@2:3 parameter `y` has no type; give it one or declare `var y: T`
+# element definition with indices and a function head and result type
+f (x: f32) [i] : f32 := x ⟹ (def f (params (: x f32)) (result ()) (requires) (elements (indices i) f32 x))
+c[i] := x[i] ⟹ (def c (params) (result ()) (requires) (elements (indices i) () (index x i)))
+
+# ===== Section 2: parameters table =====
+f (a: T) := a ⟹ (def f (params (: a T)) (result ()) (requires) a)
+f (a b: T) := a ⟹ (def f (params (: a T) (: b T)) (result ()) (requires) a)
+f (a b c: T) := a ⟹ (def f (params (: a T) (: b T) (: c T)) (result ()) (requires) a)
+step (atoms: A, dt: f32 := 0.002) := atoms ⟹ (def step (params (: atoms A) (:= (: dt f32) 0.002)) (result ()) (requires) atoms)
+f (eps sigma: f32 := 1) := eps ⟹ (def f (params (:= (: eps f32) 1) (:= (: sigma f32) 1)) (result ()) (requires) eps)
+zeros {n: nat} := fill 0 ⟹ (def zeros (params (brace (: n nat))) (result ()) (requires) (fill 0))
+f {a b: nat} (x: f32) := x ⟹ (def f (params (brace (: (names a b) nat)) (: x f32)) (result ()) (requires) x)
+var x: [n] f32↵f x := x ⟹ (def f (params (: x (arr (shape n) f32))) (result ()) (requires) x)
+var x: [n] f32↵f (x := 0) := x ⟹ (def f (params (:= (: x (arr (shape n) f32)) 0)) (result ()) (requires) x)
+var atoms: [n] Atom↵step (atoms, dt: f32 := 0.002) := atoms ⟹ (def step (params (: atoms (arr (shape n) Atom)) (:= (: dt f32) 0.002)) (result ()) (requires) atoms)
+f x := x ⟹ ERROR@1:3 parameter `x` has no type; give it one or declare `var x: T`
+f (x := 0) := x ⟹ ERROR@1:4 parameter `x` has no type; give it one or declare `var x: T`
+f (a: f32, b) := a ⟹ ERROR@1:12 parameter `b` has no type
+# var scoping: file order, later var replaces, names declares both, var kept
+f x := x↵var x: f32 ⟹ ERROR@1:3 parameter `x` has no type
+var x: f32↵f x := x↵var x: f64↵g x := x ⟹ ALL (var (: x f32)) ⏎ (def f (params (: x f32)) (result ()) (requires) x) ⏎ (var (: x f64)) ⏎ (def g (params (: x f64)) (result ()) (requires) x)
+var a b: f32↵f a b := a ⟹ ALL (var (: (names a b) f32)) ⏎ (def f (params (: a f32) (: b f32)) (result ()) (requires) a)
+# var applies to local functions in blocks
+var y: f32↵f :=↵  g y := y↵  g 1 ⟹ (def f (params) (result ()) (requires) (block (def g (params (: y f32)) (result ()) (requires) y) (g 1)))
+f :=↵  g y := y↵  g 1 ⟹ ERROR@2:5 parameter `y` has no type
+# impl: bare parameters stay bare, never an error; grouped names still split
+impl Num f32:↵  add x y := x↵  mul (a b: f32) := a↵  sub (x := 0) := x ⟹ (impl (Num f32) (def add (params x y) (result ()) (requires) x) (def mul (params (: a f32) (: b f32)) (result ()) (requires) a) (def sub (params (:= x 0)) (result ()) (requires) x))
+var y: f32↵impl Num f32:↵  neg y := 0 - y ⟹ (impl (Num f32) (def neg (params y) (result ()) (requires) (- 0 y)))
+# fn parameters: split, bare stay bare
+y := fn (p q: f32 := 1, r): p ⟹ (def y (params) (result ()) (requires) (fn (params (:= (: p f32) 1) (:= (: q f32) 1) r) p))
+y := fn x y: x ⟹ (def y (params) (result ()) (requires) (fn (params x y) x))
+
+# ===== Not changed by this pass =====
+var x: [n] f32 ⟹ (var (: x (arr (shape n) f32)))
+use md.forces (lj, coulomb) ⟹ (use (. md forces) (only lj coulomb))
+require checked ⟹ (require checked)
+type Result e a := Ok a | Err e ⟹ (type (Result e a) (Ok a) (Err e))
+x : f32 ⟹ (: x f32)
+zeros {n: nat} : [n] f32 ⟹ (: (zeros (brace (: n nat))) (arr (shape n) f32))
+y := if c then a else b ⟹ (def y (params) (result ()) (requires) (if c a b))
+y := with rng := key 42: g rng ⟹ (def y (params) (result ()) (requires) (with (bindings (:= rng (key 42))) (g rng)))
+y := loop max:=k state: state ⟹ (def y (params) (result ()) (requires) (loop (:= max k) state state))
+y := read x ? ⟹ (def y (params) (result ()) (requires) (? (read x)))
+y := {pos := p, vel := v} ⟹ (def y (params) (result ()) (requires) (brace (:= pos p) (:= vel v)))
+
+# ===== extra edge cases =====
+y := (_) ⟹ (def y (params) (result ()) (requires) (fn (params _1) _1))
+y := x |> _ ⟹ (def y (params) (result ()) (requires) (|> x (fn (params _1) _1)))
+y := (x |> f _) ⟹ (def y (params) (result ()) (requires) (|> x (fn (params _1) (f _1))))
+var x: f32↵f :=↵  g x [i] := x↵  g ⟹ (def f (params) (result ()) (requires) (block (def g (params (: x f32)) (result ()) (requires) (elements (indices i) () x)) g))
+k := y↵  where a := 1↵  where b := 2 ⟹ (def k (params) (result ()) (requires) (where y (def a (params) (result ()) (requires) 1) (def b (params) (result ()) (requires) 2)))
+f := g where (a, b) := e ⟹ (def f (params) (result ()) (requires) (where g (:= (tuple a b) e)))
+y := f (g: f32 := 1) ⟹ (def y (params) (result ()) (requires) (f (:= (: g f32) 1)))
+f (g: f32 := _ + 1) := g ⟹ ERROR@1:14 hole outside

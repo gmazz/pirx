@@ -10,9 +10,9 @@ Layout rules:
 * Otherwise the first token of a line is compared with the indentation stack:
   deeper pushes and gives `indent`, equal gives `newline`, shallower pops and
   gives one `dedent` per level followed by `newline`.
-* A deeper line is allowed only after a line ending in `:`, `:=`, `do` or `by`
-  (also `then` and `else`, for an `if` with block branches), or after an
-  `extern` head; anywhere else it is an "unexpected indentation" error.
+* A deeper line is allowed only after a line ending in `:`, `:=`, `do`, `by`,
+  `then`, `else` or `=>`, or after an `extern` head; anywhere else it is an
+  "unexpected indentation" error.
 * A line whose first token is a binary operator other than `-` (or `|`,
   `where`, `deriving`) continues the previous line whatever its indentation:
   it gives no layout token and leaves the indentation stack alone.
@@ -175,6 +175,8 @@ def lex (src : String) : Except Err (Array Token) := do
               break
             else if esc == 'n' then text := text.push '\n'
             else if esc == 't' then text := text.push '\t'
+            else if esc == 'r' then text := text.push '\r'
+            else if esc == '0' then text := text.push '\x00'
             else if esc == '\\' then text := text.push '\\'
             else if esc == '"' then text := text.push '"'
             else
@@ -192,6 +194,8 @@ def lex (src : String) : Except Err (Array Token) := do
           let esc := at' (i + 2)
           if esc == 'n' then text := "\n"
           else if esc == 't' then text := "\t"
+          else if esc == 'r' then text := "\r"
+          else if esc == '0' then text := "\x00"
           else if esc == '\\' then text := "\\"
           else if esc == '"' then text := "\""
           else if esc == '\'' then text := "'"
@@ -225,11 +229,11 @@ def lex (src : String) : Except Err (Array Token) := do
           pure ()
         else if col > indents.headD 1 then
           let prev := toks.back?.getD default
-          let opens := (prev.kind == .op && (prev.text == ":" || prev.text == ":=")) ||
+          let opens := (prev.kind == .op && (prev.text == ":" || prev.text == ":=" || prev.text == "=>")) ||
             (prev.kind == .kw && (prev.text == "do" || prev.text == "by" ||
               prev.text == "then" || prev.text == "else"))
           if !(opens || rowExtern) then
-            throw { pos, msg := "unexpected indentation (only a line ending in ':', ':=', 'do' or 'by', or an 'extern' head, opens an indented block)" }
+            throw { pos, msg := "unexpected indentation (only a line ending in ':', ':=', 'do', 'by', 'then', 'else' or '=>', or an 'extern' head, opens an indented block)" }
           if indents.length > maxNesting then
             throw { pos, msg := "blocks are nested too deeply" }
           indents := col :: indents

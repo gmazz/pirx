@@ -1,0 +1,4 @@
+dot (a b: [n] f32) := sum (a * b)
+dist (p q: [3] f32) := norm (p - q)
+lj (r: f32, eps sigma: f32 := 1) := 4 * eps
+mix (a b: nat, c: f32, d e: f32 := 0) := a

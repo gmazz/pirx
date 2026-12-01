@@ -62,7 +62,7 @@ x:=1	ERROR write 'x := 1'
 p.x:=1	ERROR put spaces around it
 a[i]:=1	ERROR put spaces around it
 f x where Num t := e	(where (f x) (:= (Num t) e))
-f x := a + b↵  where a := 1↵  where b := 2	(:= (f x) (where (+ a b) (:= a (where 1 (:= b 2)))))
+f x := a + b↵  where a := 1↵  where b := 2	(:= (f x) (where (+ a b) (:= a 1) (:= b 2)))
 x := e where↵  a := 1	ERROR unexpected indentation
 (x: T, a b: T := d, y := v)	(tuple (: x T) (:= (: (names a b) T) d) (:= y v))
 {x: T, a b: T := d, y := v}	(brace (: x T) (:= (: (names a b) T) d) (:= y v))
@@ -81,12 +81,21 @@ p : sum [_ 1] = 2	(: p (= (sum (array _ 1)) 2))
 [a +b]	(array (+ a b))
 [a *b c]	(array (* a b) c)
 (a,)	ERROR trailing ','
-match s:↵  A =>↵    1	ERROR unexpected indentation
+match s:↵  A =>↵    1	(match s (=> A 1))
 f x :=↵  a↵|> g	(:= (f x) (|> a g))
 f x :=↵  a↵where a := 1	(:= (f x) (where a (:= a 1)))
 trait T a:↵  f : a↵deriving Eq	(trait (T a) (deriving (: f a) Eq))
-"\r"	ERROR unknown escape
-"\0"	ERROR unknown escape
-'\0'	ERROR unknown escape
+"\r"	"\r"
+"\0"	"\0"
+'\0'	'\0'
+"\x"	ERROR unknown escape
 "\'"	ERROR unknown escape
 '\''	'\''
+e where a := 1↵  where b := 2	(where e (:= a 1) (:= b 2))
+e where a := (1) where b := 2	(where e (:= a 1) (:= b 2))
+e where a := fn x: y where b := 1	(where e (:= a (fn (params x) y)) (:= b 1))
+e where a := [fn x: y where b := 1] where c := 2	(where e (:= a (array (fn (params x) (where y (:= b 1))))) (:= c 2))
+f x :=↵  a↵  where a :=↵    b↵    where b := 1	(:= (f x) (where a (:= a (where b (:= b 1)))))
+e where a := match s:↵  A => x where b := 1↵  B => 2	(where e (:= a (match s (=> A (where x (:= b 1))) (=> B 2))))
+extern f (x: f64) : f64↵  check x =>↵    x	ERROR unexpected indentation
+x := a↵  b	ERROR unexpected indentation

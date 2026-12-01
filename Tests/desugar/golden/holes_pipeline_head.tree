@@ -1,0 +1,4 @@
+(def h1 (params) (result ()) (requires) (|> (|> (fn (params _1) (^ _1 2)) mean) sqrt))
+(def h2 (params) (result ()) (requires) (fn (params _1) (|> (|> _1 f) g)))
+(def h3 (params) (result ()) (requires) (fn (params _1) (|> _1 (fn (params _2) (f _2)))))
+(def h4 (params) (result ()) (requires) (f (fn (params _1) (|> _1 g))))

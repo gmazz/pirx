@@ -1,0 +1,6 @@
+(def i1 (params) (result ()) (requires) (fn (params _1) (index a _1 j)))
+(def i2 (params) (result ()) (requires) (fn (params _1) (index a i _1)))
+(def i3 (params) (result ()) (requires) (fn (params _1 _2) (index a _1 _2)))
+(def i4 (params) (result ()) (requires) (+ (fn (params _1) (index a _1)) 1))
+(def i5 (params) (result ()) (requires) (fn (params _1) (+ (index _1 i) 1)))
+(def i6 (params) (result ()) (requires) (f (fn (params _1) (index a _1)) (fn (params _1) (index b _1))))

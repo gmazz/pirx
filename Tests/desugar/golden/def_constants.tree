@@ -1,0 +1,4 @@
+(def tol (params) (result f64) (requires) 1e-9)
+(def spread (params) (result ()) (requires) (- max min))
+(def n (params) (result ()) (requires) 10)
+(def mass (params) (result (arr (shape Element) f32)) (requires) (brace (:= H 1.008) (:= C 12.011)))

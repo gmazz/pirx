@@ -1,0 +1,4 @@
+(var (: x f32))
+(def g (params) (result ()) (requires) (fn (params (: p f32) (: q f32) r) p))
+(def h (params) (result ()) (requires) (fn (params x y) x))
+(def k (params) (result ()) (requires) (fn (params (: a nat) (: b nat)) a))

@@ -52,7 +52,11 @@ prints one tree per top-level form.
    (needs the rules written out in the spec first).
 4. [ ] Name resolution and scopes: modules, `use`, `var`, `pub`, block scopes
    (`with` opens one, `when` does not).
-5. [ ] Hole resolution and light signatures: `_` boundaries, grouped parameters,
+5. [x] Desugar pass (contract `docs/desugar.md`): holes become functions,
+   definitions get one normal form, grouped parameters split, `var` types
+   filled in. Remaining part of this step, done with step 4 because it needs
+   scopes: auto-bound sizes and type variables (with the typo warning).
+   Original wording: hole resolution and light signatures: `_` boundaries, grouped parameters,
    `var` types, auto-bound sizes and type variables (with the typo warning).
 6. [ ] Elaborator core: definitions, `fn`, `let`, `match`, records, unions,
    untyped literals and constants, numeric defaults.
@@ -131,3 +135,6 @@ for a ruling are listed at the end of `docs/reader.md` and in
 - 2026-12-01: reader rules approved (`not` level, prefix operands, braces use
   `:=`, type positions, hole boundaries, layout for `by` and `extern`). Reader
   and corpus revised; corpus now 174/174 (77 golden, 63 accept, 34 reject).
+- 2026-12-01: reader touch-ups (`then`/`else`/`=>` open blocks, sibling
+  `where`, `\r` and `\0`); desugar pass implemented. Corpora: reader 180/180,
+  desugar 53/53.

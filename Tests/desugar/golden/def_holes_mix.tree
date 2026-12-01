@@ -1,0 +1,7 @@
+(var (: x (arr (shape n) f32)))
+(var (: atoms (arr (shape n) Atom)))
+(def positives (params (: x (arr (shape n) f32))) (result ()) (requires) (filter (fn (params _1) (> _1 0)) x))
+(def rms (params) (result ()) (requires) (|> (|> (fn (params _1) (^ _1 2)) mean) sqrt))
+(def roughness (params) (result ()) (requires) (|> (|> (|> center diff) (fn (params _1) (^ _1 2))) sum))
+(def upper_sum (params (: a (arr (shape n n) f32))) (result ()) (requires) (|> (|@ a (fn (params _1 _2) (< _1 _2))) sum))
+(def potential (params (: atoms (arr (shape n) Atom))) (result ()) (requires) (|> (|> (|@ (outer dist (. atoms pos) (. atoms pos)) (fn (params _1 _2) (< _1 _2))) lj) sum))

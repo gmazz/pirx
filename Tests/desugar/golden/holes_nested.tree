@@ -1,0 +1,4 @@
+(def n1 (params) (result ()) (requires) (fn (params _1) (f _1 (fn (params _2) (g _2)))))
+(def n2 (params) (result ()) (requires) (fn (params _2) (f (fn (params _1) (g _1)) _2)))
+(def n3 (params) (result ()) (requires) (fn (params _2) (map (fn (params _1) (+ _1 1)) _2)))
+(def n4 (params) (result ()) (requires) (fn (params _3) (f (fn (params _1 _2) (g _1 _2)) _3)))

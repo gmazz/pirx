@@ -1,0 +1,9 @@
+when target.has tpu:
+  batch := 128
+else:
+  batch := 32
+
+after := batch * 2
+
+when big:
+  sq (x: f32) := x * x

@@ -83,3 +83,16 @@ Genuinely unspecified (not in golden):
   only.
 - Reject cases not written: unterminated character, empty input (not clearly
   errors); `rewrite`, `intro`, `grad_rule` forms (no example in the spec).
+
+## Second batch additions (2026-12-01)
+
+Added six golden cases for the four rules of the second batch of spec edits
+(`docs/reader.md`, `docs/spec-edits.md`): `layout_match_arm_block` and
+`layout_if_blocks` (`=>`, `then`, `else` open blocks; one statement unwrapped,
+several in `(block ...)`), `where_siblings_rows` and `where_siblings_one_row`
+(`(where body (:= a 1) (:= b 2))`), `escapes_cr_nul` (`\r`, `\0` in strings and
+characters, printed back escaped), `cast_array_type` (`cast [n] f32 x`).
+No existing case contradicted the new rules, so none was changed. Note that the
+bullets "Layout", "Strings read the escapes" and the `where` bullet under
+"Reader decisions" in `docs/reader.md` (tier 2 section) still state the old
+rules; the implementer should update them.

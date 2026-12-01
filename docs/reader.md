@@ -20,8 +20,8 @@ exits with status 1.
 | --- | --- | --- |
 | `foo`, `Atom`, `true`, `_` | symbol | printed as is |
 | `3`, `0.5`, `1e-6`, `0x1F` | number | source text kept; `_` separators removed (`1_000` prints `1000`) |
-| `"a\nb"` | string | printed with quotes; escapes `\\ \" \n \t` |
-| `'a'`, `'\n'`, `'('` | character | printed as `'a'`, `'\n'`, `'('`; escapes `\\ \' \" \n \t` are read and printed back escaped |
+| `"a\nb"` | string | printed with quotes; escapes `\\ \" \n \t \r \0` |
+| `'a'`, `'\n'`, `'('` | character | printed as `'a'`, `'\n'`, `'('`; escapes `\\ \' \" \n \t \r \0` are read and printed back escaped |
 
 `1..n` is the number `1`, the operator `..` and `n`; a `.` directly followed by
 another `.` never belongs to a number.
@@ -127,7 +127,9 @@ as `rev (rev x) = x`). What changes there is the reading of brackets: a bracket
 group directly followed by another operand is an array type, and it takes
 everything to its right at application level as its element type; a bracket
 group not followed by an operand is an array literal. An array type used as a
-type argument must therefore be the last argument or be parenthesized.
+type argument must therefore be the last argument or be parenthesized. The one
+exception is `cast`: its first argument is a type whose element type is a single
+operand, so `cast [n] f32 x` is `(cast (arr (shape n) f32) x)`.
 
 | Source | Tree |
 | --- | --- |
@@ -172,7 +174,17 @@ type argument must therefore be the last argument or be parenthesized.
 | `softmax (x: [n] f32) := e / sum e where e := exp x` | `(:= (softmax (: x (arr (shape n) f32))) (where (/ e (sum e)) (:= e (exp x))))` |
 | `rev_rev (x: [n] t) : rev (rev x) = x := refl` | `(:= (: (rev_rev (: x (arr (shape n) t))) (= (rev (rev x)) x)) refl)` |
 
-A `where` after a body belongs to the body. A `where` with trait requirements
+A `where` after a body belongs to the body. Several `where` rows after one body
+are siblings, in source order:
+
+```
+f x := a + b
+  where a := 1
+  where b := 2
+```
+
+reads as `(:= (f x) (where (+ a b) (:= a 1) (:= b 2)))`, and so does the one-row
+form `f x := a + b where a := 1 where b := 2`. A `where` with trait requirements
 is read only after a result type; requirements without a result type are not
 written (they are inferred).
 
@@ -188,9 +200,11 @@ though a space precedes it.
 | `do` block | `(do s1 s2 ...)` (always wrapped, even with one statement) |
 | `match s:` with arms `P => e` | `(match s (=> P1 e1) (=> P2 e2))` |
 | pattern `Circle r` | `(Circle r)` |
+| arm `P =>` followed by an indented block | `(=> P body)`, body shaped like any block |
+| `if c then` block `else` block | `(if c a b)`, each branch shaped like any block |
 
-Layout (spec section 2): a line ending in `:`, `:=`, `do` or `by` opens an
-indented block, and an `extern` head is followed by an indented clause block.
+Layout (spec section 2): a line ending in `:`, `:=`, `do`, `by`, `then`, `else`
+or `=>` opens an indented block, and an `extern` head is followed by an indented clause block.
 A deeper-indented row anywhere else, unless it is a continuation, is an
 "unexpected indentation" error. Inside parentheses, brackets and braces
 newlines are free. A line that begins with a binary operator other than `-`
@@ -321,10 +335,17 @@ further blocks.
   one binding. `f x where Num t := e`, with no result type, is therefore read
   as an expression with a local binding of `Num t`:
   `(where (f x) (:= (Num t) e))`. A `where` holds one binding, and a line
-  ending in `where` does not open a block. A second `where` row belongs to
-  the body of the binding before it: `f x := a + b`, then rows
-  `where a := 1` and `where b := 2`, is
-  `(:= (f x) (where (+ a b) (:= a (where 1 (:= b 2)))))`.
+  ending in `where` does not open a block. Several `where` after one
+  expression are siblings in one node, `(where e b1 b2 ...)`, whether they
+  are on one row or on continuation rows: the value of a `where` binding
+  never takes a further `where`, also when that value ends in an inline
+  `fn`, `if`, `do` or other body
+  (`e where a := fn x: y where b := 1` is
+  `(where e (:= a (fn (params x) y)) (:= b 1))`). Brackets and indented
+  blocks start afresh: a `where` inside `( )`, `[ ]`, `{ }`, `'( )`, an
+  indented block, a `match` arm row or a `by` tactic row belongs to the
+  expression there (`e where a := (b where b := 1) where c := 2` is
+  `(where e (:= a (where b (:= b 1))) (:= c 2))`).
 - Parentheses and braces read their items the same way: `x: T` is `(: x T)`,
   `a b: T` is `(: (names a b) T)`, `x := v` is `(:= x v)` and `a b: T := d` is
   `(:= (: (names a b) T) d)`, in every position.
@@ -346,17 +367,20 @@ further blocks.
   comma are those of definition heads, `fn`, `extern` heads, `macro` heads and
   union alternatives. `use m (a, b,)`, index lists, shapes and `with`
   bindings do not.
-- Layout: besides `:`, `:=`, `do`, `by` and an `extern` head, a line ending
-  in `then` or `else` opens an indented block, for an `if` with block
-  branches. A line ending in `=>`, `where` or anything else does not, so a
-  match arm body that starts on the next row is an "unexpected indentation"
-  error.
+- Layout: a line ending in `:`, `:=`, `do`, `by`, `then`, `else` or `=>`, or
+  an `extern` head, opens an indented block. A line ending in `where` or
+  anything else does not ("unexpected indentation"). A match arm `P =>`
+  followed by an indented block is `(=> P body)`, also in a one-line
+  `match s: P =>`. Only a match arm takes a block after `=>`: an `extern`
+  clause `name pattern =>` followed by a deeper row is an "unexpected
+  indentation" error, and a deeper row after any other line ending in `=>`
+  is an error too.
 - A continuation row produces no layout token, whatever its indentation: it
   joins the last row read, even when that row is inside a deeper block. So a
   `where` or `|>` row at the indentation of a definition, after an indented
   body, continues the last row of the body, and a `deriving` row after an
   indented `trait` or `impl` body attaches to that body's last row.
-- Strings read the escapes `\\ \" \n \t`; characters also `\'`. Any other
-  escape (`\r`, `\0`, `\'` in a string) is an error.
+- Strings read the escapes `\\ \" \n \t \r \0`; characters also `\'`. Any
+  other escape (`\'` in a string, `\x`, `\q`, ...) is an error.
 - Nesting is limited: 500 levels of brackets or blocks, 2000 levels of
   expression. Deeper input is an error, not a crash.

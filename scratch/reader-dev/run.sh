@@ -3,13 +3,13 @@
 # In the source, the character ↵ stands for a line break.
 # An expected value "ERROR" passes when the reader reports an error;
 # "ERROR text" also requires the message to contain "text".
-bin=/Users/gio/Projects/pirx/.lake/build/bin/pirx
+bin=/Users/gio/Projects/pirx/.lake/build/bin/pirx-read
 tmp=$(mktemp -d)
 pass=0; fail=0
 while IFS="$(printf '\t')" read -r src exp; do
   [ -z "$src" ] && continue
   printf '%s\n' "$src" | perl -pe 's/\xe2\x86\xb5/\n/g' > "$tmp/t.px"
-  got=$("$bin" read "$tmp/t.px" 2>&1); st=$?
+  got=$("$bin" "$tmp/t.px" 2>&1); st=$?
   case "$exp" in
     ERROR*)
       want=${exp#ERROR}; want=${want# }

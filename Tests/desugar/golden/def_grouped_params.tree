@@ -1,0 +1,4 @@
+(def dot (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result ()) (requires) (sum (* a b)))
+(def dist (params (: p (arr (shape 3) f32)) (: q (arr (shape 3) f32))) (result ()) (requires) (norm (- p q)))
+(def lj (params (: r f32) (:= (: eps f32) 1) (:= (: sigma f32) 1)) (result ()) (requires) (* 4 eps))
+(def mix (params (: a nat) (: b nat) (: c f32) (:= (: d f32) 0) (:= (: e f32) 0)) (result ()) (requires) a)

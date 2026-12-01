@@ -1,0 +1,6 @@
+var atoms: [n] Atom
+var scale: f32
+
+step (atoms, dt: f32 := 0.002) := atoms
+pow2 (x: f32 := 2) := x
+rescale (scale := 2) := scale

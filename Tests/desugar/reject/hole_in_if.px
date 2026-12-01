@@ -1,0 +1,1 @@
+y := if _ then 1 else 2

@@ -1,0 +1,2 @@
+c[i: Fin n] := x[i]
+r[i: Fin n] : f32 := x[i] * 2

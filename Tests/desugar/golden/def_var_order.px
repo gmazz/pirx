@@ -1,0 +1,6 @@
+var x: f32
+f x := x
+var x: [n] f32
+g x := x
+var y: nat
+h x y := x

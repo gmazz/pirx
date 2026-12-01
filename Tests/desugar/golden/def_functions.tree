@@ -1,0 +1,3 @@
+(def sq (params (: x f32)) (result ()) (requires) (* x x))
+(def inc (params (: x nat)) (result nat) (requires) (+ x 1))
+(def sum (params (: x (arr (shape n) t))) (result t) (requires (Num t)) (fold add zero x))

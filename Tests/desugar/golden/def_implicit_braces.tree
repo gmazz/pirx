@@ -1,0 +1,3 @@
+(def zeros (params (brace (: n nat))) (result (arr (shape n) f32)) (requires) (fill 0))
+(def ones (params (brace (: (names n m) nat))) (result ()) (requires) (fill 1))
+(def fives (params (brace (:= n 5))) (result ()) (requires) (fill 5))

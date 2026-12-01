@@ -1,0 +1,22 @@
+var x: [n] f32
+var atoms: [n] Atom
+
+positives x := filter (_ > 0) x
+rms := (_ ^ 2) |> mean |> sqrt
+
+roughness :=
+  center
+  |> diff
+  |> (_ ^ 2)
+  |> sum
+
+upper_sum (a: [n, n] f32) :=
+  a
+  |@ (_ < _)
+  |> sum
+
+potential atoms :=
+  outer dist atoms.pos atoms.pos
+  |@ (_ < _)
+  |> lj
+  |> sum

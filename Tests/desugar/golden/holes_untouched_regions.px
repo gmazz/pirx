@@ -1,0 +1,13 @@
+q := '(_ * 2)
+
+macro m (a, b) := f _ a
+
+extern lib.f (a: [n] f32) : f32
+  symbol "f"
+  check x => g a[_] x
+
+trait Twice a:
+  twice : a -> a
+  viaf x := x |> f _
+
+p (x: [n] t) : rev (rev x) = x := by induction n; simp a[_]

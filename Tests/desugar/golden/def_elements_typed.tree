@@ -1,0 +1,2 @@
+(def c (params) (result ()) (requires) (elements (indices (: i (Fin n))) () (index x i)))
+(def r (params) (result ()) (requires) (elements (indices (: i (Fin n))) f32 (* (index x i) 2)))

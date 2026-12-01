@@ -1,0 +1,5 @@
+Atom := record { pos: [3] f32, kind: Element }
+Meters := distinct f32
+Zero := 0
+Pair (a b: f32) := (a, b)
+(n, atoms) := read x

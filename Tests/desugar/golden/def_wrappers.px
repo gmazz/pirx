@@ -1,0 +1,19 @@
+var x: [n] f32
+
+pub dot (a b: [n] f32) : f32 := sum (a * b)
+pub tol : f64 := 1e-9
+partial spin (n: nat) : nat := spin (n + 1)
+pub partial loopy x := loopy x
+
+#lower stablehlo.dot_general
+mm (a: [m, k] f32, b: [k, n] f32) [i, j] := dot a[i] b[_, j]
+
+#keep_tree
+g (y: f32) := y + 1
+
+#a
+#b
+h (y: f32) := y
+
+type Element := H | C deriving Eq, Index
+Atom := record { pos: [3] f32 } deriving Eq

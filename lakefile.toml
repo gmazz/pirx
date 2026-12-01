@@ -12,3 +12,7 @@ root = "Main"
 [[lean_exe]]
 name = "shape-test"
 root = "Tests.Shape"
+
+[[lean_exe]]
+name = "pirx-read"
+root = "ReadMain"

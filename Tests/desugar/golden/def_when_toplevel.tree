@@ -1,0 +1,3 @@
+(when ((. target has) tpu) (def batch (params) (result ()) (requires) 128) (def batch (params) (result ()) (requires) 32))
+(def after (params) (result ()) (requires) (* batch 2))
+(when big (def sq (params (: x f32)) (result ()) (requires) (* x x)))

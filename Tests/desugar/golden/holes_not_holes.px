@@ -1,0 +1,19 @@
+f (x: t) :=
+  match x:
+    (_, a) => a
+    _ => 0
+
+g (a: [_, 3] f32) := a
+
+k := fn _ x: x
+
+h (p: t) :=
+  (_, rest) := split p
+  rest
+
+m (x: t) :=
+  match x:
+    Some y => map (_ + y) ys
+    _ => (_ * 2)
+
+(_, w) := pair

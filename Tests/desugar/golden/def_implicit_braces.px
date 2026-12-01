@@ -1,0 +1,3 @@
+zeros {n: nat} : [n] f32 := fill 0
+ones {n m: nat} := fill 1
+fives {n := 5} := fill 5

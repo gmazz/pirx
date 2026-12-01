@@ -1,0 +1,5 @@
+(var (: atoms (arr (shape n) Atom)))
+(var (: scale f32))
+(def step (params (: atoms (arr (shape n) Atom)) (:= (: dt f32) 0.002)) (result ()) (requires) atoms)
+(def pow2 (params (:= (: x f32) 2)) (result ()) (requires) x)
+(def rescale (params (:= (: scale f32) 2)) (result ()) (requires) scale)

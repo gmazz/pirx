@@ -1,0 +1,5 @@
+(def t1 (params) (result ()) (requires) (fn (params _1) (tuple _1 x)))
+(def t2 (params) (result ()) (requires) (fn (params _1 _2) (tuple _1 _2)))
+(def t3 (params) (result ()) (requires) (tuple (fn (params _1) (tuple _1 x)) y))
+(def t4 (params) (result ()) (requires) (tuple a b))
+(def t5 (params) (result ()) (requires) (f (fn (params _1) (tuple x _1))))

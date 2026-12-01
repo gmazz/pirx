@@ -1,0 +1,11 @@
+f c a b :=
+  if c then
+    g a
+  else
+    x := h b
+    x + 1
+
+if p then
+  go 1
+else
+  go 2

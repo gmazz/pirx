@@ -1,0 +1,7 @@
+main : IO (Result Error ()) := do
+  atoms := read_pdb "protein.pdb" ?
+  out := with rng := key 42:
+    iterate 1000 (step _ dt:=0.001) atoms
+  write_xyz "out.xyz" out ?
+  print (cast f64 (kinetic out))
+  Ok ()

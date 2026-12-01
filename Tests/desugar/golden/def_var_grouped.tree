@@ -1,0 +1,4 @@
+(var (: (names a b) (arr (shape n) f32)))
+(var (: c nat))
+(def dot (params (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) (result ()) (requires) (sum (* a b)))
+(def both (params (: a (arr (shape n) f32)) (: c nat)) (result ()) (requires) a)

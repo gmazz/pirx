@@ -1,0 +1,4 @@
+(def transpose (params (: a (arr (shape m n) t))) (result ()) (requires) (elements (indices i j) () (index a j i)))
+(def matmul (params (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) (result ()) (requires) (elements (indices i j) f32 (dot (index a i) (fn (params _1) (index b _1 j)))))
+(def c (params) (result ()) (requires) (elements (indices i j) () (+ (index x i) (index y j))))
+(def d (params) (result ()) (requires) (elements (indices i) () (- (index e (+ i 1)) (index e i))))

@@ -1,0 +1,5 @@
+(:= Atom (record (: pos (arr (shape 3) f32)) (: kind Element)))
+(:= Meters (distinct f32))
+(:= Zero 0)
+(:= (Pair (: (names a b) f32)) (tuple a b))
+(:= (tuple n atoms) (read x))

@@ -1,0 +1,12 @@
+var x: [n] f32
+var k: nat
+
+center x := x - sum x / n
+diff x := x[1..] - x[..n-1]
+ident (x: f32) := x
+skip (k := 2) := k
+pair2 x k := x
+
+outer (a: f32) :=
+  inc k := k + 1
+  inc a

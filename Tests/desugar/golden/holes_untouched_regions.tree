@@ -1,0 +1,5 @@
+(def q (params) (result ()) (requires) (quote (* _ 2)))
+(macro (:= (m a b) (f _ a)))
+(extern (: ((. lib f) (: a (arr (shape n) f32))) f32) (symbol "f") (check (=> x (g (index a _) x))))
+(trait (Twice a) (: twice (-> a a)) (:= (viaf x) (|> x (f _))))
+(def p (params (: x (arr (shape n) t))) (result (= (rev (rev x)) x)) (requires) (by (induction n) (simp (index a _))))

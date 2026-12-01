@@ -34,6 +34,8 @@ def escapeChar (c : Char) : String :=
   | '"' => "\\\""
   | '\n' => "\\n"
   | '\t' => "\\t"
+  | '\r' => "\\r"
+  | '\x00' => "\\0"
   | c => c.toString
 
 def escapeString (s : String) : String :=

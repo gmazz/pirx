@@ -1,0 +1,5 @@
+var a b: [n] f32
+var c: nat
+
+dot a b := sum (a * b)
+both a c := a

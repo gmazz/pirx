@@ -1,0 +1,1 @@
+(def f (params (: atoms (arr (shape n) Atom)) (: dt f32)) (result ()) (requires) (block (:= x atoms) (:= (: z f32) 1) (:= w (|> atoms (fn (params _1) (pow _1 2)))) (+= (. atoms pos) (* dt 2)) (-= (. atoms vel) 1) (*= (. atoms vel) 2) (/= (. atoms vel) 2) (:= (. atoms pos) p) (:= (index c i) 3) (:= (tuple a b) pair) (:= (tuple _ atoms) (split atoms)) atoms))

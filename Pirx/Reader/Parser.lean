@@ -22,6 +22,10 @@ structure PState where
   pat : Bool := false
   /-- Current expression nesting depth, bounded by `maxDepth`. -/
   depth : Nat := 0
+  /-- Reading the binding of a `where`: a further `where` is left to the
+  expression that owns the first one, so several `where` are siblings.
+  Brackets and indented blocks start afresh. -/
+  noWhere : Bool := false
 
 abbrev P := EStateM Err PState
 
@@ -79,6 +83,13 @@ def withPat {α : Type} (b : Bool) (x : P α) : P α := do
   modify fun s => { s with pat := b }
   let r ← x
   modify fun s => { s with pat := old }
+  return r
+
+def withNoWhere {α : Type} (b : Bool) (x : P α) : P α := do
+  let old := (← get).noWhere
+  modify fun s => { s with noWhere := b }
+  let r ← x
+  modify fun s => { s with noWhere := old }
   return r
 
 /-- Run `x` inside a fresh hole boundary; returns the number of holes it saw. -/
@@ -247,7 +258,7 @@ partial def parsePrimary : P Tree := do
       if (← peek).isOp ")" then
         advance
         return node t.pos "quote" [node t.pos "tuple" []]
-      let (s, _) ← isolateHoles parseStmt
+      let (s, _) ← isolateHoles (withNoWhere false parseStmt)
       let _ ← expectOp ")"
       return node t.pos "quote" [s]
     else if t.text == "~" then
@@ -264,7 +275,7 @@ partial def parsePrimary : P Tree := do
 /-- One item of a parenthesized or braced list: an expression, `x: T`,
 `a b: T` (a parameter group), `x := v`, or `x: T := v`. The right side of `:`
 is always a type. -/
-partial def parseItem : P Tree := do
+partial def parseItem : P Tree := withNoWhere false do
   let first ← peek
   let e ← match (← namesAhead) with
     | some k =>
@@ -338,7 +349,7 @@ partial def parseBrace (p : Pos) (head : String) : P Tree := do
     else failAt t.pos s!"expected ',' or '}' but found {describe t}"
   return node p head items.toList
 
-partial def parseArrayLit : P Tree := do
+partial def parseArrayLit : P Tree := withNoWhere false do
   let open' ← expectOp "["
   let mkRow (r : Array Tree) : Tree := node ((r.getD 0 default).pos) "row" r.toList
   let mkMat (m : Array Tree) : Tree := node ((m.getD 0 default).pos) "mat" m.toList
@@ -378,7 +389,7 @@ partial def parseArrayLit : P Tree := do
 /-- `[ item, ... ]` as an index list or a shape. A fresh hole boundary. -/
 partial def parseIndexItems : P (List Tree) := do
   let _ ← expectOp "["
-  let (items, _) ← isolateHoles (withTy false do
+  let (items, _) ← isolateHoles (withTy false <| withNoWhere false do
     let mut items : Array Tree := #[]
     repeat
       let c ← peek
@@ -560,23 +571,27 @@ partial def binaryLoop (lhs0 : Tree) (minPrec : Nat) (noApp : Bool) : P Tree := 
       | none => pure ()
   return lhs
 
-/-- An expression, with trailing `where` bindings. In a type position: a type. -/
+/-- An expression, with trailing `where` bindings, which are siblings:
+`e where a := 1 where b := 2` is `(where e (:= a 1) (:= b 2))`. In a type
+position: a type. -/
 partial def parseExpr : P Tree := do
-  let mut e ← parseBinary 0 false
-  if (← get).ty then return e
+  let e ← parseBinary 0 false
+  let st ← get
+  if st.ty || st.noWhere then return e
+  let w ← peek
+  if !w.isKw "where" then return e
+  let mut ds : Array Tree := #[]
   repeat
-    let w ← peek
-    if !w.isKw "where" then break
+    if !(← peek).isKw "where" then break
     advance
-    let d ← parseDef
-    e := nodeAt e.pos w.pos "where" [e, d]
-  return e
+    ds := ds.push (← withNoWhere true parseDef)
+  return nodeAt e.pos w.pos "where" (e :: ds.toList)
 
 partial def parseType : P Tree :=
   withTy true (withPat false (parseBinary 0 false))
 
 /-- Statements of an indented block: `indent s1 newline s2 ... dedent`. -/
-partial def parseBlock : P (List Tree) := do
+partial def parseBlock : P (List Tree) := withNoWhere false do
   let t ← next
   if t.kind != .indent then failAt t.pos s!"expected an indented block but found {describe t}"
   let stmts ← parseStmts
@@ -669,7 +684,7 @@ partial def parseMatch : P Tree := do
   if (← peek).kind == .indent then
     advance
     repeat
-      arms := arms.push (← parseArm)
+      arms := arms.push (← withNoWhere false parseArm)
       let t ← next
       if t.kind == .dedent then break
       if t.kind != .newline then unexpected t
@@ -708,7 +723,7 @@ partial def parseBy : P Tree := do
   if (← peek).kind == .indent then
     advance
     repeat
-      tactics ← line tactics
+      tactics ← withNoWhere false (line tactics)
       let t ← next
       if t.kind == .dedent then break
       if t.kind != .newline then unexpected t

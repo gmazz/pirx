@@ -1,0 +1,13 @@
+var y: f32
+
+f (x: [n] f32) :=
+  let e := exp x
+  let d[i] := e[i+1] - e[i]
+  sq (z: f32) := z * z
+  e / sum e where s := 1
+
+g (x: f32) := h x where h y := y * 2
+
+ab (x: f32) := a + b
+  where a := 1
+  where b := 2

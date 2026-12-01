@@ -17,7 +17,9 @@ _	_
 '\"'	'\"'
 '\t'	'\t'
 '"'	'\"'
-'\r'	ERROR unknown escape
+'\r'	'\r'
+'\0'	'\0'
+'\q'	ERROR unknown escape
 "\'"	ERROR unknown escape
 '(a)	(quote a)
 '(f '(')	(quote (f '('))
@@ -184,7 +186,7 @@ x := a↵  - b	ERROR unexpected indentation
 x := a↵  b	ERROR unexpected indentation
 f x↵  y	ERROR unexpected indentation
 x := e where↵  a := 1	ERROR unexpected indentation
-match s:↵  A =>↵    1	ERROR unexpected indentation
+match s:↵  A =>↵    1	(match s (=> A 1))
 f x :=↵  e / sum e↵  where e := exp x	(:= (f x) (where (/ e (sum e)) (:= e (exp x))))
 x := by↵  simp	(:= x (by simp))
 extern f (x: f64) : f64↵  pure	(extern (: (f (: x f64)) f64) (pure))
@@ -226,3 +228,12 @@ a - -b	(- a (neg b))
 x |> -_	(|> x (neg _))
 cast f64 x	(cast f64 x)
 [1 2; 3 4;; 5 6; 7 8]	(array (mat (row 1 2) (row 3 4)) (mat (row 5 6) (row 7 8)))
+"a\r\0b"	"a\r\0b"
+"\q"	ERROR unknown escape
+match s:↵  A =>↵    x := 1↵    x + 2↵  B => 3	(match s (=> A (block (:= x 1) (+ x 2))) (=> B 3))
+match s: A =>↵  1	(match s (=> A 1))
+match s:↵  A =>↵  1	ERROR
+f x := a + b↵  where a := 1↵  where b := 2	(:= (f x) (where (+ a b) (:= a 1) (:= b 2)))
+f x := a + b where a := 1 where b := 2	(:= (f x) (where (+ a b) (:= a 1) (:= b 2)))
+f x :=↵  a + b↵  where a := 1↵  where b := 2	(:= (f x) (where (+ a b) (:= a 1) (:= b 2)))
+f x := a where a := (b where b := 1) where c := 2	(:= (f x) (where a (:= a (where b (:= b 1))) (:= c 2)))

@@ -1,0 +1,6 @@
+(var (: x f32))
+(def f (params (: x f32)) (result ()) (requires) x)
+(var (: x (arr (shape n) f32)))
+(def g (params (: x (arr (shape n) f32))) (result ()) (requires) x)
+(var (: y nat))
+(def h (params (: x (arr (shape n) f32)) (: y nat)) (result ()) (requires) x)

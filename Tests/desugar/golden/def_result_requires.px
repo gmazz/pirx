@@ -1,0 +1,3 @@
+f (x: nat) : nat := x
+sum (x: [n] t) : t where Num t := fold add zero x
+rev_rev (x: [n] t) : rev (rev x) = x := refl

@@ -1,0 +1,13 @@
+f (atoms: [n] Atom, dt: f32) :=
+  x := atoms
+  z: f32 := 1
+  w := atoms |> pow _ 2
+  atoms.pos += dt * 2
+  atoms.vel -= 1
+  atoms.vel *= 2
+  atoms.vel /= 2
+  atoms.pos := p
+  c[i] := 3
+  (a, b) := pair
+  (_, atoms) := split atoms
+  atoms

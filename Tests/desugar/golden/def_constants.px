@@ -1,0 +1,4 @@
+tol : f64 := 1e-9
+spread := max - min
+n := 10
+mass : [Element] f32 := {H := 1.008, C := 12.011}

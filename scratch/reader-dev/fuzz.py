@@ -10,7 +10,7 @@ for it in range(int(sys.argv[2])):
         src += random.choice(toks) + random.choice([' ', ' ', ''])
     open('fz.px','w').write(src + '\n')
     try:
-        r = subprocess.run(['../../.lake/build/bin/pirx','read','fz.px'], capture_output=True, timeout=5)
+        r = subprocess.run(['../../.lake/build/bin/pirx-read','fz.px'], capture_output=True, timeout=5)
     except subprocess.TimeoutExpired:
         print('TIMEOUT', repr(src)); bad += 1; continue
     if r.returncode == 0: ok += 1

@@ -1,0 +1,8 @@
+(var (: x (arr (shape n) f32)))
+(var (: k nat))
+(def center (params (: x (arr (shape n) f32))) (result ()) (requires) (- x (/ (sum x) n)))
+(def diff (params (: x (arr (shape n) f32))) (result ()) (requires) (- (index x (.. 1 ())) (index x (.. () (- n 1)))))
+(def ident (params (: x f32)) (result ()) (requires) x)
+(def skip (params (:= (: k nat) 2)) (result ()) (requires) k)
+(def pair2 (params (: x (arr (shape n) f32)) (: k nat)) (result ()) (requires) x)
+(def outer (params (: a f32)) (result ()) (requires) (block (def inc (params (: k nat)) (result ()) (requires) (+ k 1)) (inc a)))

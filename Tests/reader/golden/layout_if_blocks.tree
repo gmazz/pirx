@@ -1,0 +1,2 @@
+(:= (f c a b) (if c (g a) (block (:= x (h b)) (+ x 1))))
+(if p (go 1) (go 2))

@@ -1,0 +1,5 @@
+var x: f32
+
+g := fn (p q: f32, r): p
+h := fn x y: x
+k := fn (a b: nat): a

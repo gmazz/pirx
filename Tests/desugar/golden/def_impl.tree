@@ -1,0 +1,3 @@
+(var (: y f32))
+(impl (Num f32) (def neg (params y) (result ()) (requires) (- 0 y)) (def add (params) (result ()) (requires) (. prim add_f32)) (def mul (params (: a f32) (: b f32)) (result ()) (requires) (* a b)))
+(impl (where (Num (arr (shape s) t)) (Num t)) (def zero (params) (result ()) (requires) 0))

@@ -1,0 +1,6 @@
+(def s1 (params) (result ()) (requires) (|> x (fn (params _1) (pow _1 2))))
+(def s2 (params) (result ()) (requires) (|> (|> x (fn (params _1) (f _1))) (fn (params _1) (g _1 1))))
+(def s3 (params) (result ()) (requires) (|> (|@ a (fn (params _1 _2) (< _1 _2))) sum))
+(def s4 (params) (result ()) (requires) (|> x (fn (params _1) (+ _1 1))))
+(def s5 (params) (result ()) (requires) (|> x (f (fn (params _1) (index a _1)))))
+(def s6 (params) (result ()) (requires) (|> x f))

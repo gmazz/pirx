@@ -1,0 +1,3 @@
+cast [n] f32 x
+cast [n, 3] f32 (f x)
+cast f64 x

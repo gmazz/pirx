@@ -1,0 +1,3 @@
+extern lib.f (a: [n] f32) : f32
+  symbol "f"
+  check x => g (_ + 1) x

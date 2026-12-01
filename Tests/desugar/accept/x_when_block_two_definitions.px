@@ -1,0 +1,6 @@
+when big:
+  batch := 128
+  size := 2
+else:
+  batch := 32
+  size := 1

@@ -1,0 +1,104 @@
+sum (x: [n] t) : t where Num t, Ord t := fold add zero x
+
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] : f32 := dot a[i] b[_, j]
+
+f (g: f32 := (_ + 1)) := g
+
+f (g: f32 := 1, _) := g
+
+f x := match x:
+  (_, y) => y
+  _ => 0
+
+g := fn (p q: f32, r): p
+
+h := fn (p q: f32 := 1, _): p
+
+let_ex x :=
+  let e := exp x
+  let d[i] := e[i+1] - e[i]
+  let z: f32 := 1
+  g y := y
+  g2 (y: f32) : f32 := y
+  w := x |> pow _ 2
+  z: f32 := 1
+  atoms.vel += dt * f
+  (n, atoms) := e
+  _ := 3
+  c[i] := 4
+  d
+
+impl Num f32:
+  neg y := 0 - y
+  add := prim.add_f32
+
+impl Num ([s] t) where Num t:
+  zero := 0
+
+pub partial loopy x := loopy x
+
+#keep_tree
+f x := x
+
+k := y where a := 1 where b := 2
+
+k := y
+  where a := 1
+  where b := 2
+
+c[i: Fin n] := x[i]
+
+y := (_, x)
+
+v : f32 := cast f32 (_ + 1)
+
+q := a[(_ + 1)]
+
+q := (a[_] + 1)
+
+q := (_[1] + _[_])
+
+r := a |@ (_ < _) |> sum
+
+f (x: f32) [i] := x
+
+let x := 1
+
+x : f32
+
+zeros {n: nat} : [n] f32 := fill 0
+
+p.x := 3
+
+(a, b) := e
+
+Foo x := e
+
+Vec3 : Type := f32
+
+f x := y := 1
+
+lam := fn x: (_ + x)
+
+do_ex := do
+  f x := x
+  r := (_ * 2)
+  r
+
+when c:
+  a := 1
+  b x := x
+else:
+  q := 2
+
+w := with rng := key 42: (_ + 1)
+
+m := loop max:=k state: state
+
+x |> f _
+
+d := '(f _)
+
+t := by simp
+
+f (x: (_ , f32)) := x

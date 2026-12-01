@@ -1,0 +1,5 @@
+(def a (params) (result ()) (requires) (fn (params _1) (* _1 2)))
+(def b (params) (result ()) (requires) (fn (params _1 _2) (< _1 _2)))
+(def c (params) (result ()) (requires) (fn (params _1 _2) (f _1 1 _2)))
+(def d (params) (result ()) (requires) (map (fn (params _1) (f _1)) xs))
+(def e (params) (result ()) (requires) (* (fn (params _1) (- _1 1)) 2))

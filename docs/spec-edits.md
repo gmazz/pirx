@@ -71,6 +71,23 @@ Values in braces use `:=`; `:` in braces always introduces a type.
   (`sum (x: [n] t) : t where Num t := ...`). Without a result type,
   requirements are left to inference.
 
+## Second batch, approved later on 2026-12-01
+
+- **Section 2, layout:** `then`, `else` and `=>` at the end of a row also open
+  an indented block, so multi-row `if` branches and match arms work.
+- **Section 2, escapes:** strings and characters also accept `\r` and `\0`.
+- **Section 3, type positions:** `cast` is the one exception to "an array type
+  takes everything to its right": `cast [n] f32 x` is `cast ([n] f32) x`.
+- **Sections 6 and 7, `where`:** several `where` rows after one body are
+  siblings; each binds a name for the body.
+
+Consequences of the rules, to state in the spec so they do not surprise:
+
+- `x: [n]` reads `[n]` as an array literal; an array type always has an element
+  type after the brackets.
+- There is no one-element tuple: `(a,)` is an error.
+- A `deriving` row attaches to the declaration row it follows.
+
 ## Still open, raised by the shape solver
 
 - **Empty slices and ranges.** `x[1..] - x[..-1]` is typed `[n-1]`, but for

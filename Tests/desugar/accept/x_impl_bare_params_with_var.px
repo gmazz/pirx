@@ -1,0 +1,4 @@
+var y: f32
+
+impl Num f32:
+  neg y := 0 - y

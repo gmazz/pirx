@@ -1,0 +1,4 @@
+(var (: y f32))
+(def f (params (: x (arr (shape n) f32))) (result ()) (requires) (block (let (def e (params) (result ()) (requires) (exp x))) (let (def d (params) (result ()) (requires) (elements (indices i) () (- (index e (+ i 1)) (index e i))))) (def sq (params (: z f32)) (result ()) (requires) (* z z)) (where (/ e (sum e)) (def s (params) (result ()) (requires) 1))))
+(def g (params (: x f32)) (result ()) (requires) (where (h x) (def h (params (: y f32)) (result ()) (requires) (* y 2))))
+(def ab (params (: x f32)) (result ()) (requires) (where (+ a b) (def a (params) (result ()) (requires) 1) (def b (params) (result ()) (requires) 2)))
