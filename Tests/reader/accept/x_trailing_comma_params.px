@@ -1,0 +1,2 @@
+step (atoms, dt: f32 := 0.002,) := atoms
+dot (a: [n] f32, b: [n] f32,) : f32 := sum (a * b)

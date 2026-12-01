@@ -1,0 +1,4 @@
+e where x := v
+e / sum e where e := exp (x - max x)
+a + b where a := 1
+sum c where c[i] := x[i] * 2

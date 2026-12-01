@@ -1,0 +1,8 @@
+(: a (Rand (arr (shape n) f32)))
+(: b (Result (arr (shape n) f32) e))
+(: c (arr (shape n) (Option f32)))
+(: d (-> (arr (shape n) f32) f32))
+(: e (-> (arr (shape n) (Option f32)) f32))
+(: f (tuple (: n nat) (arr (shape n) Atom)))
+(: g (IO (Result Error (tuple (: n nat) (arr (shape n) Atom)))))
+(: h (Rand (arr (shape n 3) f32)))

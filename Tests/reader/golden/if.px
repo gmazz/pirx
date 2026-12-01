@@ -1,0 +1,5 @@
+if c then a else b
+if a < b then a + 1 else b * 2
+if a then b else if c then d else e
+f (if c then a else b)
+if c then f x else g y

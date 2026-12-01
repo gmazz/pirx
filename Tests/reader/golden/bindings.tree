@@ -1,0 +1,8 @@
+(:= x e)
+(:= (index c i j) e)
+(let (:= x e))
+(let (:= (index c i) e))
+(:= (. atoms pos) p)
+(:= (tuple n atoms) (? (read_pdb path)))
+(let (:= e (exp (- x (max x)))))
+(:= pi 3.141592653589793)

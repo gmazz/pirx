@@ -1,0 +1,4 @@
+(:= (f x) (block (:= y (block (:= a (+ x 1)) (* a 2))) (+ y 1)))
+(:= (g x) (block (:= y (* x 2)) (:= z (block (:= a y) a)) z))
+(:= (h x) (block (:= y (:= z x)) y))
+(:= k 1)

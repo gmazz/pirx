@@ -1,0 +1,1 @@
+rev_rev2 (x: [n] t) : rev (rev x) = x := refl

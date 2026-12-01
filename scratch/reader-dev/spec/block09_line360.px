@@ -1,0 +1,2 @@
+sum (x: [n] t) : t where Num t :=
+  fold add zero x

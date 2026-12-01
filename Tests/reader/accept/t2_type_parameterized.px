@@ -1,0 +1,2 @@
+type Result e a := Ok a | Err e
+type Option a := Some a | None

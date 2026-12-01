@@ -1,0 +1,9 @@
+trait Num a:
+  add : (a, a) -> a
+  mul : (a, a) -> a
+  zero : a
+
+impl Num f32:
+  add := prim.add_f32
+  mul := prim.mul_f32
+  zero := 0

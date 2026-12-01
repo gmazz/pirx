@@ -1,0 +1,1 @@
+type Element := H | C | N | O deriving Eq, Ord, Show, Index

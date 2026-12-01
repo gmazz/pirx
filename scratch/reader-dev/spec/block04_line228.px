@@ -1,0 +1,5 @@
+var atoms: [n] Atom
+
+dot (a b: [n] f32) := sum (a * b)
+kinetic atoms := sum (0.5 * mass[atoms.kind] * norm2 atoms.vel)
+step (atoms, dt: f32 := 0.002) := ...

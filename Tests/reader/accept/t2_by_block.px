@@ -1,0 +1,3 @@
+rev_rev (x: [n] t) : rev (rev x) = x := by
+  induction n
+  simp

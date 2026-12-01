@@ -1,0 +1,7 @@
+(:= (f x) e)
+(:= (f x y) (+ x y))
+(:= (dot (: (names a b) (arr (shape n) f32))) (sum (* a b)))
+(:= (step atoms (:= (: dt f32) 0.002)) e)
+(:= (: (f (: x A)) B) e)
+(:= (: (dot (: a (arr (shape n) f32)) (: b (arr (shape n) f32))) f32) (sum (* a b)))
+(:= (lj (: r f32) (:= (: (names eps sigma) f32) 1)) e)

@@ -1,0 +1,3 @@
+(:= (where (: (sum (: x (arr (shape n) t))) t) (Num t)) e)
+(:= (where (: (mean (: x (arr (shape n) t))) t) (Float t)) (/ (sum x) n))
+(:= (where (: (sum (: x (arr (shape n) t))) t) (Num t)) (fold add zero x))

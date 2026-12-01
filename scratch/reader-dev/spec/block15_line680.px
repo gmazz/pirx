@@ -1,0 +1,32 @@
+type Element := H | C | N | O deriving Eq, Index
+
+mass : [Element] f32 := {H := 1.008, C := 12.011, N := 14.007, O := 15.999}
+
+Atom := record { pos: [3] f32, vel: [3] f32, kind: Element }
+
+var atoms: [n] Atom
+
+lj (r: f32, eps sigma: f32 := 1) :=
+  4 * eps * ((sigma / r)^12 - (sigma / r)^6)
+
+dist (p q: [3] f32) := norm (p - q)
+
+potential atoms :=
+  outer dist atoms.pos atoms.pos
+  |@ (_ < _)
+  |> lj
+  |> sum
+
+kinetic atoms := sum (0.5 * mass[atoms.kind] * norm2 atoms.vel)
+
+forces atoms := - grad (fn p: potential (update atoms pos:=p)) atoms.pos
+
+mass_by_kind atoms :=
+  mass[atoms.kind]
+  |> group atoms.kind
+  |> map sum
+
+step (atoms, dt: f32 := 0.002) :=
+  atoms.vel += dt * forces atoms / mass[atoms.kind]
+  atoms.pos += dt * atoms.vel
+  atoms

@@ -1,0 +1,2 @@
+(:= f (block a (neg b)))
+(:= g (block a (neg b)))

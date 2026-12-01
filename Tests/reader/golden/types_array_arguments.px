@@ -1,0 +1,8 @@
+a: Rand [n] f32
+b: Result ([n] f32) e
+c: [n] Option f32
+d: [n] f32 -> f32
+e: [n] Option f32 -> f32
+f: (n: nat, [n] Atom)
+g: IO (Result Error (n: nat, [n] Atom))
+h: Rand [n, 3] f32

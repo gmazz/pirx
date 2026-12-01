@@ -1,0 +1,7 @@
+type Element := H | C
+  | N | O
+  deriving Eq, Index
+
+type Shape :=
+  | Circle (r: f32)
+  | Rect (w: f32, h: f32)

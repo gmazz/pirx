@@ -1,0 +1,1 @@
+out := with rng := key 42: run_sim p

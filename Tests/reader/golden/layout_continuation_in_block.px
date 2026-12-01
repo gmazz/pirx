@@ -1,0 +1,15 @@
+potential atoms :=
+  outer dist atoms.pos atoms.pos
+  |@ (_ < _)
+  |> lj
+  |> sum
+
+mass_by_kind atoms :=
+  mass[atoms.kind]
+  |> group atoms.kind
+  |> map sum
+
+f x :=
+  y := x
+  |> g
+  y + 1

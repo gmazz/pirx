@@ -1,0 +1,10 @@
+kinetic atoms := sum (0.5 * mass[atoms.kind] * norm2 atoms.vel)
+center x := x - sum x / n
+diff x := x[1..] - x[..n-1]
+positives x := filter (_ > 0) x
+spread := max - min
+rms := (_ ^ 2) |> mean |> sqrt
+col_sums (a: [n, m] f32) := sum a
+row_sums (a: [n, m] f32) := map sum a
+forces atoms := - grad (fn p: potential (update atoms pos:=p)) atoms.pos
+dist (p q: [3] f32) := norm (p - q)

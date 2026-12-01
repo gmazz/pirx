@@ -1,0 +1,2 @@
+Atom := record { pos: [3] f32, vel: [3] f32, kind: Element }
+P := record { pos: [3] f32, vel: [3] f32 }

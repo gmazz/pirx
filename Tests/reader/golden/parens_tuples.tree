@@ -1,0 +1,11 @@
+(* (+ a b) c)
+a
+a
+(f x)
+(* a (+ b c))
+(tuple a b)
+(tuple)
+(tuple a b c)
+(tuple (tuple a b) c)
+(tuple (+ a b) (f x))
+(neg x)

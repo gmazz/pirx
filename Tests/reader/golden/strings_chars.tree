@@ -1,0 +1,13 @@
+"hello"
+""
+"a\nb"
+"tab\there"
+"say \"hi\""
+"back\\slash"
+"-- not a comment"
+"{- nor this -}"
+"naïve café"
+'a'
+'Z'
+'1'
+(f 'a' "b")

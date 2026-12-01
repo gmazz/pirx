@@ -1,0 +1,3 @@
+(:= (: main (IO (Result Error (tuple)))) (do (:= atoms (? (read_pdb "protein.pdb"))) (? (write_xyz "out.xyz" atoms)) (Ok (tuple))))
+(:= (: hello (IO (tuple))) (do (print "hi")))
+(:= run (do (print "hi")))

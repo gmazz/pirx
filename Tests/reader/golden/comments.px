@@ -1,0 +1,8 @@
+-- a line comment
+x := 1 -- trailing
+y := 2 {- inline -} + 3
+{- nested {- inner -} still comment -}
+z := "-- not a comment"
+{- multi
+   line -}
+w := a - -b

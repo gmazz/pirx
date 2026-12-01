@@ -1,0 +1,7 @@
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol    "dgesv_"
+  layout    col_major
+  pure
+  reference solve_ref
+
+tol : f64 := 1e-9

@@ -1,0 +1,4 @@
+sum (x: [n] t) : t where Num t := e
+mean (x: [n] t) : t where Float t := sum x / n
+sum (x: [n] t) : t where Num t :=
+  fold add zero x

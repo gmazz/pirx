@@ -1,0 +1,4 @@
+copy (path: str) : IO (Result Error ()) := do
+  f := open path ?
+  defer close f
+  Ok ()

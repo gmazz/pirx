@@ -1,0 +1,1 @@
+(:= (: (index (matmul (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) i j) f32) e)

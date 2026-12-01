@@ -1,0 +1,2 @@
+pub dot (a b: [n] f32) : f32 := sum (a * b)
+pub tol : f64 := 1e-9

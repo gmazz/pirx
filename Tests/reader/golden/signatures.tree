@@ -1,0 +1,4 @@
+(: (zeros (brace (: n nat))) (arr (shape n) f32))
+(: (sample (: n nat)) (Rand (arr (shape n) f32)))
+(: (read_pdb (: path str)) (IO (Result Error (tuple (: n nat) (arr (shape n) Atom)))))
+(: (solve (: a (arr (shape n n) f64)) (:= (: tol f64) (* 1e-9 n))) (arr (shape n) f64))

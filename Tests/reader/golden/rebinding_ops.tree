@@ -1,0 +1,6 @@
+(+= (. p vel) e)
+(-= x 1)
+(*= y 2)
+(/= z 3)
+(+= (index hist k) 1)
+(+= (. atoms vel) (/ (* dt (forces atoms)) (index mass (. atoms kind))))

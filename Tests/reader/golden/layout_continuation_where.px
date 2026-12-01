@@ -1,0 +1,7 @@
+f x :=
+  e
+  where e := x
+
+g (x: [n] f32) :=
+  e / sum e
+  where e := exp x

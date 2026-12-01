@@ -1,0 +1,3 @@
+radius (s: Shape) : f32 :=
+  match partial s:
+    Circle r => r

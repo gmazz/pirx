@@ -1,0 +1,9 @@
+fn x: x * 2
+fn i j: i < j
+fn (x: A): b
+fn i j k: i < j and j < k
+map (fn x: x + 1) xs
+fn x: fn y: x + y
+fn (x: [n] f32): sum x
+d |> where_at (fn i j: i < j and d[i, j] < rc)
+grad (fn p: potential (update atoms pos:=p)) atoms.pos

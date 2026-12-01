@@ -1,0 +1,5 @@
+(:= (index (transpose (: a (arr (shape m n) t))) i j) (index a j i))
+(:= (index s i) (+ (+ (index x (- i 1)) (index x i)) (index x (+ i 1))))
+(:= (index d i) (- (index x (+ i 1)) (index x i)))
+(:= (index (outer (: f (-> (tuple s u) v)) (: x (arr (shape m) s)) (: y (arr (shape n) u))) i j) (f (index x i) (index y j)))
+(:= (index (matmul (: a (arr (shape m k) f32)) (: b (arr (shape k n) f32))) i j) (sum (* (index a i) (index b _ j))))

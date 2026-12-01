@@ -1,0 +1,8 @@
+(:= x (f (+ a b) c))
+(:= y (tuple a b))
+(:= z (index a i j))
+(:= m (array 1 2 3 4))
+(:= r (brace (:= H 1.0) (:= C 2.0)))
+(:= k (array (row 1 2) (row 3 4)))
+(:= t (g (tuple a b)))
+(:= u (- a b))

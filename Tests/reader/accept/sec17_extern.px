@@ -1,0 +1,8 @@
+extern lapack.gesv (a: [n, n] f64, b: [n] f64) : [n] f64
+  symbol    "dgesv_"
+  layout    col_major
+  target    cpu
+  pure
+  reference solve_ref
+  check     x => norm (a @ x - b) <= 1e-8 * norm b
+  grad      gesv_vjp

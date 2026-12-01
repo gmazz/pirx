@@ -1,0 +1,8 @@
+#device
+f (x: [n] f32) := x * 2
+
+#host
+g (x: [n] f32) := x + 1
+
+#shapes dynamic
+h (x: [n] f32) := x - 1

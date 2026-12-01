@@ -1,0 +1,3 @@
+(:= (step atoms (:= (: dt f32) 0.002)) (block (+= (. atoms vel) (/ (* dt (forces atoms)) (index mass (. atoms kind)))) (+= (. atoms pos) (* dt (. atoms vel))) atoms))
+(:= (f x) (+ x 1))
+(:= y (block (let (:= a 1)) (+ a 1)))

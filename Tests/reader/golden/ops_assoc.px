@@ -1,0 +1,12 @@
+a - b - c
+a - b + c
+a / b * c
+a % b / c
+a @ b @ c
+a ^ b ^ c
+a and b and c
+a or b or c
+x |> f |> g
+a |@ p |> f
+x |> f |@ p
+x |> f a |> g

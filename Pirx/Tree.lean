@@ -44,7 +44,7 @@ partial def toString : Tree → String
   | sym _ name => name
   | num _ text => text
   | str _ value => "\"" ++ escapeString value ++ "\""
-  | chr _ value => "'" ++ value.toString ++ "'"
+  | chr _ value => "'" ++ (if value == '\'' then "\\'" else escapeChar value) ++ "'"
   | list _ items => "(" ++ " ".intercalate (items.map toString) ++ ")"
 
 instance : ToString Tree := ⟨toString⟩

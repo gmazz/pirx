@@ -1,0 +1,5 @@
+r: Result e a
+main: IO (Result Error ())
+x: f32
+u: IO ()
+zero : a

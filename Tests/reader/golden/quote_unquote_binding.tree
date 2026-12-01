@@ -1,0 +1,2 @@
+(quote (+ (unquote a) (unquote b)))
+(quote (f (unquote x) (unquote-splice rest)))

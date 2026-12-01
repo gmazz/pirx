@@ -1,0 +1,8 @@
+'(a + b)
+~x
+~@xs
+'(f x)
+'(x)
+'(if not ~c then ~body else ())
+~(to_density body)
+f '(a + b) y

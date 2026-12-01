@@ -1,0 +1,4 @@
+impl Num f32:
+  add := prim.add_f32
+  mul := prim.mul_f32
+  zero := 0

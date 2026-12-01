@@ -1,0 +1,7 @@
+(: x (arr (shape n 3) f32))
+(: (names a b) (arr (shape n) f32))
+(var (: x (arr (shape n) f32)))
+(var (: atoms (arr (shape n) Atom)))
+(:= (: tol f64) 1e-9)
+(:= (: tol f64) 1e-9)
+(:= (: mass (arr (shape Element) f32)) (brace (:= H 1.008) (:= C 12.011)))

@@ -1,0 +1,3 @@
+(. (. a b) c)
+(index (index a i) j)
+(f x y z)

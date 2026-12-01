@@ -1,0 +1,6 @@
+{pos: [3] f32, eps: f32 := 1}
+{n: nat}
+{pos: [3] f32, vel: [3] f32, kind: Element}
+{eps: f32 := 1, sigma: f32 := 1}
+{r: Rand [n] f32}
+zeros {n: nat}

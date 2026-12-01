@@ -1,0 +1,10 @@
+(f x y)
+f
+(f (g x) y)
+(f (g x) (h y z))
+(f "s" 1 'c')
+(f (tuple a b))
+(f (tuple))
+(Ok (tuple))
+(map sum a)
+(print (cast f64 (kinetic out)))

@@ -1,0 +1,8 @@
+(f (neg x))
+(- f x)
+(- a b)
+(array x (neg 1))
+(array (- x 1))
+(neg x)
+(* a (neg b))
+(index x (.. () (neg 1)))

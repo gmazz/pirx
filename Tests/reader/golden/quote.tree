@@ -1,0 +1,8 @@
+(quote (+ a b))
+(unquote x)
+(unquote-splice xs)
+(quote (f x))
+(quote x)
+(quote (if (not (unquote c)) (unquote body) (tuple)))
+(unquote (to_density body))
+(f (quote (+ a b)) y)

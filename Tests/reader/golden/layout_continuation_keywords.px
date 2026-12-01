@@ -1,0 +1,4 @@
+ok :=
+  a < b
+  and c < d
+  or e

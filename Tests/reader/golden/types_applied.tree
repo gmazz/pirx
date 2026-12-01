@@ -1,0 +1,5 @@
+(: r (Result e a))
+(: main (IO (Result Error (tuple))))
+(: x f32)
+(: u (IO (tuple)))
+(: zero a)

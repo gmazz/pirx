@@ -1,0 +1,2 @@
+macro unless (c, body) :=
+  '(if not ~c then ~body else ())

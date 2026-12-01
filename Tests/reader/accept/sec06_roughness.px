@@ -1,0 +1,5 @@
+roughness :=
+  center
+  |> diff
+  |> (_ ^ 2)
+  |> sum

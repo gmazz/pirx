@@ -1,0 +1,10 @@
+not a == b
+not a < b and c
+not a and b
+not a or b
+a and not b
+a and not b == c
+a and not b and c
+a or not b and c
+not f x == y
+not not x

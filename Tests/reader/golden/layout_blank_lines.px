@@ -1,0 +1,10 @@
+
+f a :=
+  b := a + 1
+
+  -- comment at block indentation
+
+  b * 2
+
+
+g := 1

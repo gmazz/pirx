@@ -6,7 +6,9 @@ def usage : String :=
   "usage: pirx read FILE    print the tree of each top-level form"
 
 def runRead (path : String) : IO UInt32 := do
-  let src ← IO.FS.readFile path
+  let src ← try IO.FS.readFile path catch e =>
+    IO.eprintln s!"{path}: error: cannot read file ({e})"
+    return 1
   match Pirx.read src path with
   | .ok trees =>
     for t in trees do

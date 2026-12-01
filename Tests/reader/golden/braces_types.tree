@@ -1,0 +1,6 @@
+(brace (: pos (arr (shape 3) f32)) (:= (: eps f32) 1))
+(brace (: n nat))
+(brace (: pos (arr (shape 3) f32)) (: vel (arr (shape 3) f32)) (: kind Element))
+(brace (:= (: eps f32) 1) (:= (: sigma f32) 1))
+(brace (: r (Rand (arr (shape n) f32))))
+(zeros (brace (: n nat)))

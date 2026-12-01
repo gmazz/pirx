@@ -1,0 +1,7 @@
+(and (== a b) (!= c d))
+(or (and a b) c)
+(or a (and b c))
+(or (and (< a b) (> c d)) e)
+(|> x (or f g))
+(|> (or a b) f)
+(and (= a b) c)

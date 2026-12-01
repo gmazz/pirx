@@ -1,0 +1,10 @@
+x: [n, 3] f32
+m: [Element] f32
+b: [<= cap] t
+s: [1..n-1] t
+g: [K, <= n] t
+v: [3] f32
+a: [n] Atom
+d: [hi - lo] t
+e: [n-1] t
+k: [Element, 3] f32

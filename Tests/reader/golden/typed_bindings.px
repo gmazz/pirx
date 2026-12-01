@@ -1,0 +1,7 @@
+x: [n, 3] f32
+a b: [n] f32
+var x: [n] f32
+var atoms: [n] Atom
+tol : f64 := 1e-9
+tol: f64 := 1e-9
+mass : [Element] f32 := {H := 1.008, C := 12.011}

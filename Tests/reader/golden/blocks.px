@@ -1,0 +1,11 @@
+step (atoms, dt: f32 := 0.002) :=
+  atoms.vel += dt * forces atoms / mass[atoms.kind]
+  atoms.pos += dt * atoms.vel
+  atoms
+
+f x :=
+  x + 1
+
+y :=
+  let a := 1
+  a + 1

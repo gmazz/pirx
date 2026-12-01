@@ -1,0 +1,2 @@
+(:= (f x) (where e (:= e x)))
+(:= (g (: x (arr (shape n) f32))) (where (/ e (sum e)) (:= e (exp x))))

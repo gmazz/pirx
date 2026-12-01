@@ -1,0 +1,8 @@
+(brace (:= H 1.0) (:= C 2.0))
+(brace (:= n 5))
+(brace (:= H 1.008) (:= C 12.011) (:= N 14.007) (:= O 15.999))
+(brace (:= pos p) (:= vel v))
+(brace (:= x (+ a b)) (:= y (f z)))
+(brace (:= n 5) (:= m 6))
+(f (brace (:= pos p) (:= vel v)))
+(brace (:= pos (array 1 2 3)))

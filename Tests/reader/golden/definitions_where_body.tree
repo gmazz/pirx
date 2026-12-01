@@ -1,0 +1,3 @@
+(:= (softmax (: x (arr (shape n) f32))) (where (/ e (sum e)) (:= e (exp (- x (max x))))))
+(:= (softmax2 x) (where (/ e (sum e)) (:= e (exp x))))
+(:= (f x) (where (+ a b) (:= a 1)))

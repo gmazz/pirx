@@ -1,0 +1,3 @@
+softmax (x: [n] f32) := e / sum e where e := exp (x - max x)
+softmax2 x := e / sum e where e := exp x
+f x := a + b where a := 1

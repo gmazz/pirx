@@ -1,0 +1,12 @@
+#lower stablehlo.dot_general
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] :=
+  sum (a[i] * b[_, j])
+
+#layout aos
+Atom := record { pos: [3] f32, vel: [3] f32, kind: Element }
+
+#shapes static
+f (x: [n] f32) := x * 2
+
+#keep_tree
+g (x: f32) := x + 1

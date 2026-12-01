@@ -1,0 +1,6 @@
+(index x i)
+(f (array 1 2 3))
+(f (index x i))
+(f x (array i))
+(f (index x i) (index y j))
+(f (index x i))

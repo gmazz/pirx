@@ -1,0 +1,12 @@
+a ^ -b
+a ^ -b ^ c
+x ^ -1
+a ^ -f x
+a * -b
+a / -b + c
+a + -b * c
+a - -b
+a .. -b
+a == -b
+a < -b + c
+-a ^ b

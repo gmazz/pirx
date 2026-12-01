@@ -1,0 +1,8 @@
+(paren (tuple _ a))
+(tuple a b)
+(f (paren (tuple _ a)))
+(tuple (paren (tuple _ a)) b)
+(paren (tuple (f _) a))
+(tuple (paren (+ _ 1)) a)
+(paren (tuple _ _))
+(fn (params x) (tuple x a))

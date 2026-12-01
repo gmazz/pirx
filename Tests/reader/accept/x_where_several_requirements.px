@@ -1,0 +1,1 @@
+clamp_sum (x: [n] t) : t where Num t, Ord t := sum x

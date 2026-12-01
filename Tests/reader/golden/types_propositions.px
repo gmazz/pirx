@@ -1,0 +1,4 @@
+rev_rev (x: [n] t) : rev (rev x) = x := refl
+check : sum [1 2 3] = 6 := refl
+p: rev (rev x) = x
+q: sum [1 2 3] = 6

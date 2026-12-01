@@ -1,0 +1,8 @@
+x := e
+c[i, j] := e
+let x := e
+let c[i] := e
+atoms.pos := p
+(n, atoms) := read_pdb path ?
+let e := exp (x - max x)
+pi := 3.141592653589793

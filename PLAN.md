@@ -13,27 +13,27 @@ Each step lists what "done" means. Status: `[ ]` open, `[~]` in progress, `[x]` 
 - The interpreter (M1) is the reference behavior; backends are tested against it.
 - No Mathlib. Core Lean and `Std` only, to keep builds fast.
 
-## M0. Reader (in progress)
+## M0. Reader (steps 1-6 done)
 
 Contract: `docs/reader.md`. Entry point: `Pirx.read : String -> Except ReadError (Array Tree)`.
 
 1. [x] Project scaffold: lake package, `Tree` type and printer, `pirx read FILE`, test runner.
-2. [~] Lexer: tokens, numbers, strings, chars, comments, `spaceBefore` flag,
+2. [x] Lexer: tokens, numbers, strings, chars, comments, `spaceBefore` flag,
    layout (indent/dedent, line continuation on a leading binary operator, free
    newlines inside brackets). Owner: reader agent.
-3. [~] Parser, tier 1: operator table, application, named arguments, holes,
+3. [x] Parser, tier 1: operator table, application, named arguments, holes,
    index and slices, array literals, braces, tuples, `fn`, `if`, `let`, `where`,
    `match`, `do`, definitions (typed params, defaults, result types, `where`
    requirements, element heads), type expressions, `var`, `use`, quote/unquote.
    Owner: reader agent.
-4. [~] Parser, tier 2: `type`/`record`/`distinct`, `trait`/`impl`, `extern`,
+4. [x] Parser, tier 2: `type`/`record`/`distinct`, `trait`/`impl`, `extern`,
    `macro`, `with`, `when`, `defer`, `by`, `loop`, annotations, `deriving`.
    Tree shapes are chosen by the implementer and added to `docs/reader.md`.
    Owner: reader agent.
-5. [~] Test corpus written from the spec, independently of the implementation:
+5. [x] Test corpus written from the spec, independently of the implementation:
    golden trees for tier 1, accept-only for tier 2 and every example in section
    20, reject cases. Owner: testing agent.
-6. [ ] Triage: run the corpus against the reader; each mismatch is a reader bug,
+6. [x] Triage: run the corpus against the reader; each mismatch is a reader bug,
    a test bug or a spec gap. Owner: lead.
 7. [ ] Quote and unquote evaluation over trees (needs the M1 interpreter for `~x`
    values; the reader only produces `quote`/`unquote` nodes).
@@ -43,7 +43,7 @@ prints one tree per top-level form.
 
 ## M1. Type checker and interpreter
 
-1. [~] Shape solver: linear arithmetic over sizes (spec section 4, rules 3 and 4),
+1. [x] Shape solver: linear arithmetic over sizes (spec section 4, rules 3 and 4),
    standalone, with its own tests. Owner: solver agent.
 2. [ ] Kernel terms: the 7 forms plus literals, de Bruijn or locally nameless,
    substitution, universe levels. Blocked on the "kernel rules" open question for
@@ -115,20 +115,19 @@ interpreter; shape errors are reported with source positions.
 1. [ ] Tactic framework, `by`, `simp`, `induction`.
 2. [ ] Library of proved array laws.
 
-## Decisions made for the reader (to confirm, then fold into the spec)
+## Decisions
 
-1. **Named argument vs binding.** `step atoms dt:=0.001` on its own row could
-   also be read as defining `step atoms dt`. The reader treats `:=` with no
-   space on either side as a named argument, and any other `:=` as a binding.
-2. **Parentheses in the tree.** Parentheses are dropped, except when they are the
-   boundary of a hole: `(_ * 2)` reads as `(paren (* _ 2))`. Index brackets and
-   pipeline stages are already visible in the tree, so they keep a bare `_`.
-3. **Open slice bounds** are written `()` in the tree: `x[1..]` is
-   `(index x (.. 1 ()))`.
-4. **A block with one statement** reads as that statement, with no `block` node.
-5. **Source positions** are carried on every node but not printed.
+Reader rules approved on 2026-12-01 are in `docs/reader.md` (contract) and
+`docs/spec-edits.md` (edits to apply to the spec). Reader choices still waiting
+for a ruling are listed at the end of `docs/reader.md` and in
+`Tests/reader/NOTES.md`.
 
 ## Log
 
 - 2026-12-01: plan written; Lean 4.36.0 (stable) and elan 4.5.0 installed;
   scaffold builds; reader, testing and solver agents started.
+- 2026-12-01: reader (lexer, layout, parser) and shape solver implemented.
+  Reader passes the independent corpus 152/152; shape solver 11,416 checks.
+- 2026-12-01: reader rules approved (`not` level, prefix operands, braces use
+  `:=`, type positions, hole boundaries, layout for `by` and `extern`). Reader
+  and corpus revised; corpus now 174/174 (77 golden, 63 accept, 34 reject).

@@ -1,0 +1,4 @@
+trait Num a:
+  add : (a, a) -> a
+  mul : (a, a) -> a
+  zero : a

@@ -1,0 +1,1 @@
+(:= (: main (IO (tuple))) (do (:= x (? (read "a"))) (:= y (block (let (:= z (+ x 1))) (* z 2))) (print y)))

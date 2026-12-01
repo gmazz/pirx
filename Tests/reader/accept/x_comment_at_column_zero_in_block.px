@@ -1,0 +1,4 @@
+f a :=
+  b := a + 1
+-- comment at column 0 inside a block
+  b * 2

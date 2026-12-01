@@ -1,0 +1,2 @@
+out := with rng := key 42:
+  iterate 1000 (step _ dt:=0.001) atoms

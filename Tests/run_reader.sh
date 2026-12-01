@@ -19,13 +19,14 @@ for src in "$ROOT"/golden/*.px; do
   [ -e "$src" ] || continue
   want="${src%.px}.tree"
   got=$("$PIRX" read "$src" 2>&1)
-  if [ "$got" = "$(cat "$want")" ]; then
+  status=$?
+  if [ "$status" -eq 0 ] && [ "$got" = "$(cat "$want")" ]; then
     pass=$((pass + 1))
   else
     fail=$((fail + 1))
     echo "FAIL golden $src"
-    echo "  want: $(cat "$want" | head -5)"
-    echo "  got:  $(echo "$got" | head -5)"
+    printf '  want: %s\n' "$(head -5 "$want")"
+    printf '  got (exit %s): %s\n' "$status" "$(printf '%s\n' "$got" | head -5)"
   fi
 done
 
@@ -36,7 +37,7 @@ for src in "$ROOT"/accept/*.px; do
   else
     fail=$((fail + 1))
     echo "FAIL accept $src"
-    echo "  $(echo "$out" | head -2)"
+    printf '  %s\n' "$(printf '%s\n' "$out" | head -2)"
   fi
 done
 

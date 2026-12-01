@@ -1,0 +1,3 @@
+with rng := key 42, device := gpu: run_sim p
+with rng := key 42, deterministic := true: run_sim p
+with mesh := (x, y): train p batch

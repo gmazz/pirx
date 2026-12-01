@@ -1,0 +1,2 @@
+zeros {n: nat} : [n] f32 := tabulate (fn i: 0)
+z := zeros {n:=5}

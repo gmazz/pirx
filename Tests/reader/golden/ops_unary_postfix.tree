@@ -1,0 +1,7 @@
+(neg x)
+(not x)
+(? x)
+(neg x)
+(not (not x))
+(? (f x))
+(? (read_pdb "file"))

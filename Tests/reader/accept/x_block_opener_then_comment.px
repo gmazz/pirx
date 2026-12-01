@@ -1,0 +1,3 @@
+f a := -- the body follows
+  b := a + 1
+  b * 2

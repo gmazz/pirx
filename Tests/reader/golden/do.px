@@ -1,0 +1,10 @@
+main : IO (Result Error ()) := do
+  atoms := read_pdb "protein.pdb" ?
+  write_xyz "out.xyz" atoms ?
+  Ok ()
+
+hello : IO () := do
+  print "hi"
+
+run := do
+  print "hi"

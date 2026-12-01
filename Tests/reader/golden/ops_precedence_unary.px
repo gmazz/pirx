@@ -1,0 +1,9 @@
+-x ^ 2
+-a * b
+-a + b
+a * -b + c
+not a == b
+not a and b
+a + b ?
+x ? ^ 2
+-x ?

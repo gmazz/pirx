@@ -1,0 +1,4 @@
+(where e (:= x v))
+(where (/ e (sum e)) (:= e (exp (- x (max x)))))
+(where (+ a b) (:= a 1))
+(where (sum c) (:= (index c i) (* (index x i) 2)))

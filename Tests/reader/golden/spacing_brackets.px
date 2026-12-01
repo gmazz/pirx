@@ -1,0 +1,6 @@
+x[i]
+f [1 2 3]
+f x[i]
+f x [i]
+f x[i] y[j]
+f (x)[i]

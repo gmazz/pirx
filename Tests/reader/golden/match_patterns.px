@@ -1,0 +1,14 @@
+match n:
+  0 => a
+  _ => b
+
+match p:
+  (a, b) => a + b
+
+match o:
+  Some (Circle r) => r
+  _ => 0
+
+y := match x:
+  Some v => v
+  None => 0

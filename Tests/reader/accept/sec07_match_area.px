@@ -1,0 +1,4 @@
+area (s: Shape) : f32 :=
+  match s:
+    Circle r => pi * r^2
+    Rect w h => w * h

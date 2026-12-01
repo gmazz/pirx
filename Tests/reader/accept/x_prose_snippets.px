@@ -1,0 +1,14 @@
+x |> filter (_ > 0)
+x |@ (_ < 3)
+c |@ (fn i j k: i < j and j < k)
+m |> group kind |> map sum
+a |> mask (_ < _) 0
+a |> where_at (_ < _)
+d |> where_at (fn i j: i < j and d[i, j] < rc)
+d |> where_at p |> capped 64
+mass[atoms.kind] * atoms.vel
+x |> or_else 0
+a |@ (fn i j: i % 2 == 0)
+x - sum x / n
+loss |> grad
+(_ |> g |> Some)

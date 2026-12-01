@@ -1,0 +1,6 @@
+main : IO () := do
+  x := read "a" ?
+  y :=
+    let z := x + 1
+    z * 2
+  print y

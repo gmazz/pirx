@@ -1,0 +1,3 @@
+(:= roughness (|> (|> center diff) sum))
+(:= roughness2 (|> (|> (|> center diff) (paren (^ _ 2))) sum))
+(:= (upper_sum (: a (arr (shape n n) f32))) (|> (|@ a (paren (< _ _))) sum))

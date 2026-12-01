@@ -1,0 +1,11 @@
+f -x y
+f -v.x y
+f -x ^ 2
+f -x[i] y
+f x -y
+f -x -y
+f -1 2
+f -g x
+f -x + 1
+f -x * 2
+-f x

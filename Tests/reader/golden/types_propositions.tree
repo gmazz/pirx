@@ -1,0 +1,4 @@
+(:= (: (rev_rev (: x (arr (shape n) t))) (= (rev (rev x)) x)) refl)
+(:= (: check (= (sum (array 1 2 3)) 6)) refl)
+(: p (= (rev (rev x)) x))
+(: q (= (sum (array 1 2 3)) 6))

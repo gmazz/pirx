@@ -1,0 +1,9 @@
+transpose (a: [m, n] t) [i, j] := a[j, i]
+s[i] := x[i-1] + x[i] + x[i+1]
+d[i] := x[i+1] - x[i]
+
+outer (f: (s, u) -> v, x: [m] s, y: [n] u) [i, j] :=
+  f x[i] y[j]
+
+matmul (a: [m, k] f32, b: [k, n] f32) [i, j] :=
+  sum (a[i] * b[_, j])

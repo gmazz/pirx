@@ -1,0 +1,7 @@
+package := {
+  name := "md-tools",
+  version := "0.3.0",
+  needs := ["core >= 1.0" "chemfiles-bind >= 0.4"],
+  targets := [cpu gpu tpu],
+  trust := checked,
+}
