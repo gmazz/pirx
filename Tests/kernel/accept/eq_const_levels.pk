@@ -1,0 +1,4 @@
+-- constants with equal level arguments are equal
+(axiom ax (u) (sort u))
+(check-eq () (@ ax (succ 0)) (@ ax 1))
+(check-eq (u) (@ ax (max u u)) (@ ax u))

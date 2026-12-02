@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (A Type) (fn (x A) x)) (pi (B Type) (-> B B)))
+(check-type () (fn (a A) a) (-> A A))
+(check-type () (fn (x A) (fn (x (-> A A)) x)) (-> A (-> (-> A A) (-> A A))))

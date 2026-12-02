@@ -1,0 +1,11 @@
+-- eta twice
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (fn (x A) (fn (y A) (h x y))) h)
+(check-eq () h (fn (x A) (fn (y A) (h x y))))

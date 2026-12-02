@@ -1,0 +1,5 @@
+(axiom P () Prop)
+(axiom p () P)
+(axiom F () (-> P Type))
+(axiom G () (-> P Type))
+(check-eq () (F p) (G p))

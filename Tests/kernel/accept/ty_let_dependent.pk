@@ -1,0 +1,12 @@
+-- the let value is visible to the body's type-checking and to later let values
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-type () (let (T Type A) (let (y T a) y)) A)
+(check-eq () (let (T Type A) (let (y T a) y)) a)
+(check-eq () (let (T Type A) (fn (x T) (h x x))) (fn (z A) (h z z)))

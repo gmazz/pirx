@@ -1,0 +1,2 @@
+-- error: failed check-level-eq (imax is not max when the right side may be 0)
+(check-level-eq (u v) (imax u v) (max u v))

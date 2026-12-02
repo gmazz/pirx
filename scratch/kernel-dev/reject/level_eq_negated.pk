@@ -1,0 +1,1 @@
+(check-level-neq (u v) (max u v) (max v u))

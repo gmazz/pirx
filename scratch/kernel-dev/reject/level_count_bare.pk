@@ -1,0 +1,2 @@
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () id id)

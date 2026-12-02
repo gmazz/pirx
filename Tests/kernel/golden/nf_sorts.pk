@@ -1,0 +1,11 @@
+-- universes
+(nf () Prop)
+(nf () Type)
+(nf () (Type 2))
+(nf () (sort 4))
+(nf () (sort (max 1 2)))
+(nf () (sort (imax 2 0)))
+(nf () (sort (succ (succ 0))))
+(nf (u) (sort u))
+(nf (u) (sort (succ u)))
+(nf (u) (Type u))

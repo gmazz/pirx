@@ -1,0 +1,7 @@
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(axiom F () (-> P Type))
+(theorem t () P p)
+(axiom x () (F t))
+(check-type () x (F q))

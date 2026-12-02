@@ -1,0 +1,3 @@
+(check-type () Type Type)
+
+-- ===================== printing and nf =====================

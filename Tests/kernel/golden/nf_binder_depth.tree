@@ -1,0 +1,3 @@
+(fn (x0 A) (fn (x1 A) (fn (x2 A) x0)))
+(fn (x0 A) (fn (x1 A) (fn (x2 A) x1)))
+(fn (x0 A) (fn (x1 A) (fn (x2 A) (h x0 x2))))

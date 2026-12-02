@@ -1,6 +1,6 @@
 # Kernel rules (draft for review)
 
-Status: **draft, not approved.** This fills the "Kernel rules" open question of
+Status: decisions 1 to 6 of section 12 were approved as proposed on 2026-12-02; 7 and 8 are still open. This fills the "Kernel rules" open question of
 spec section 21 for typing and definitional equality, and proposes erasure. It
 follows Lean 4's kernel, as section 14 says, and lists every place where it
 departs from Lean or where the spec leaves a choice. Decisions needed are

@@ -1,0 +1,3 @@
+-- error: level name `u` is not a parameter of this command (parameters of a declaration do not carry over)
+(axiom ax (u) (sort u))
+(check-type () (sort u) (sort (succ u)))

@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom h () (-> A (-> A A)))
+(check-eq () (fn (x A) (h x x)) (h a))

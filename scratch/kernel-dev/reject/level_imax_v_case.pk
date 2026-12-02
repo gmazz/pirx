@@ -1,0 +1,1 @@
+(check-level-eq (u v) (max (imax u v) v) (max u v))

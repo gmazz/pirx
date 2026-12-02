@@ -1,0 +1,10 @@
+-- max laws
+(check-level-eq (u v) (max u v) (max v u))
+(check-level-eq (u) (max u u) u)
+(check-level-eq (u) (max u 0) u)
+(check-level-eq (u) (max 0 u) u)
+(check-level-eq (u v w) (max u (max v w)) (max (max u v) w))
+(check-level-eq (u v) (max u (max u v)) (max u v))
+(check-level-eq (u v) (succ (max u v)) (max (succ u) (succ v)))
+(check-level-eq (u) (max (succ u) 1) (succ u))
+(check-level-eq (u) u u)

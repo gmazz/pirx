@@ -1,0 +1,10 @@
+-- number literals have type Nat
+(axiom Nat () Type)
+(check-type () 0 Nat)
+(check-type () 42 Nat)
+(check-type () 123456789012345678901234567890 Nat)
+(def N () Type Nat)
+(check-type () 3 N)
+(axiom S () (-> Nat Nat))
+(check-type () (S 3) Nat)
+(check-type () (fn (n Nat) n) (-> N Nat))

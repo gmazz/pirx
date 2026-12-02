@@ -1,0 +1,2 @@
+(axiom String () Type)
+(check-type () "abc String)

@@ -1,0 +1,12 @@
+-- beta
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () ((fn (x A) x) a))
+(nf () ((fn (x A) (h x x)) b))
+(nf () (((fn (x A) (fn (y A) (h y x))) a) b))

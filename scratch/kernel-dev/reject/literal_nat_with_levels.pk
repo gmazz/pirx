@@ -1,0 +1,3 @@
+(axiom Nat (u) (sort (succ u)))
+(axiom f () (-> (@ Nat 0) (@ Nat 0)))
+(check-type () (f 1) (@ Nat 0))

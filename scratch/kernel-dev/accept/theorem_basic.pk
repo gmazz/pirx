@@ -1,0 +1,8 @@
+(axiom P () Prop)
+(axiom p () P)
+(theorem t () P p)
+(theorem t2 () (-> P P) (fn (h P) h))
+(theorem t3 (u) (pi (X (sort u)) (-> P P)) (fn (X (sort u)) (fn (h P) h)))
+(theorem t4 () (pi (Q Prop) (-> Q Q)) (fn (Q Prop) (fn (h Q) h)))
+(def Q () Prop P)
+(theorem t5 () Q p)

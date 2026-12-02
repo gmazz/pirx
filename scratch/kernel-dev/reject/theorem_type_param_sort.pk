@@ -1,0 +1,1 @@
+(theorem t (u) (sort u) Prop)

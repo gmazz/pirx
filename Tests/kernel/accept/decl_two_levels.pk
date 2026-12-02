@@ -1,0 +1,13 @@
+-- two level parameters
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def K (u v) (pi (X (sort u)) (pi (Y (sort v)) (-> X (-> Y X)))) (fn (X (sort u)) (fn (Y (sort v)) (fn (x X) (fn (y Y) x)))))
+(check-eq () ((@ K 1 1) A A a b) a)
+(check-eq () ((@ K 1 0) A P a p) a)
+(check-type () ((@ K 0 1) P A p) (-> A P))

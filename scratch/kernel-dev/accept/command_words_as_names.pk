@@ -1,0 +1,4 @@
+(axiom axiom () Type)
+(axiom def () axiom)
+(axiom nf () (-> axiom axiom))
+(nf () (nf def))

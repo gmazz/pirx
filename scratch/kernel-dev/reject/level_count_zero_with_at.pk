@@ -1,0 +1,2 @@
+(axiom c () Type)
+(check-type () (@ c 1) Type)

@@ -1,0 +1,6 @@
+(axiom A () Type)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(def k () (pi (x A) (B x)) (fn (y A) (mk y)))
+(nf () k)
+(nf () (fn (y A) (k y)))

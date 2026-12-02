@@ -1,0 +1,3 @@
+(axiom A () Type)
+(axiom f () (-> A A))
+(nf () (fn (x A) (f x)))

@@ -1,0 +1,4 @@
+-- error: literal needs a constant `Nat` (only String is declared)
+(axiom String () Type)
+(check-type () "s" String)
+(check-type () 1 String)

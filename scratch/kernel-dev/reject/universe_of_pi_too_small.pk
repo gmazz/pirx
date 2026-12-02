@@ -1,0 +1,1 @@
+(check-type (u v) (pi (X (sort u)) (sort v)) (sort (max u v)))

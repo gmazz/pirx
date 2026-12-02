@@ -1,0 +1,4 @@
+(pi (x0 A) (B x0))
+(fn (x0 A) (g x0))
+(g a)
+(pi (x0 A) (B x0))

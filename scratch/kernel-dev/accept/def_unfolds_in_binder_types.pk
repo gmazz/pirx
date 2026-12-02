@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom a () A)
+(def T () Type (-> A A))
+(def k () (-> T T) (fn (f T) (fn (y A) (f y))))
+(check-eq () k (fn (f (-> A A)) f))

@@ -1,0 +1,6 @@
+-- a comment (axiom ignored () Type)
+(axiom A () Type) -- trailing comment
+(axiom x () A)
+(nf () (fn (x A) x))
+(nf () (fn (A Type) (fn (y A) y)))
+(nf () x)

@@ -1,0 +1,2 @@
+(axiom A () Type)
+(check-type () (fn (x A) (@ x 1)) (-> A A))

@@ -1,0 +1,2 @@
+(axiom T (u) (sort u))
+(check-type (u v) (@ T u) (sort v))

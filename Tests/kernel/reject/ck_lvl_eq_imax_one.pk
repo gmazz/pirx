@@ -1,0 +1,2 @@
+-- error: failed check-level-eq (fails for u = 0)
+(check-level-eq (u) (imax 1 u) (max 1 u))

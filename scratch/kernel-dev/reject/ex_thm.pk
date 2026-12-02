@@ -1,0 +1,1 @@
+(axiom A () Type) (axiom a () A) (theorem t () A a)

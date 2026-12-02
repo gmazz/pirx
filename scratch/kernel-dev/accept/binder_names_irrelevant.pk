@@ -1,0 +1,4 @@
+(axiom A () Type)
+(check-eq () (fn (x A) x) (fn (y A) y))
+(check-eq () (pi (x A) A) (-> A A))
+(check-type () (fn (x A) x) (pi (z A) A))

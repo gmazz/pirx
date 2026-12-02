@@ -1,0 +1,13 @@
+-- composition, level polymorphic in three levels
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def comp (u v w) (pi (X (sort u)) (pi (Y (sort v)) (pi (Z (sort w)) (-> (-> Y Z) (-> (-> X Y) (-> X Z)))))) (fn (X (sort u)) (fn (Y (sort v)) (fn (Z (sort w)) (fn (g (-> Y Z)) (fn (k (-> X Y)) (fn (x X) (g (k x)))))))))
+(check-eq () ((@ comp 1 1 1) A A A f f a) (f (f a)))
+(check-type () ((@ comp 1 1 1) A A A f f) (-> A A))
+(check-eq () ((@ comp 1 1 0) A A P (fn (x A) p) f) (fn (x A) p))

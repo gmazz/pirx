@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom B () Type)
+(axiom b () B)
+(def x () A b)

@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom B () (-> A Type))
+(axiom a () A)
+(nf () (fn (x (let (y A a) (B y))) x))
+(nf () (let (T Type A) (fn (z T) z)))

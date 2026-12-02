@@ -1,0 +1,12 @@
+-- proof irrelevance: two proofs of the same proposition
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () p q)
+(check-eq () q p)
+(check-eq () p p)

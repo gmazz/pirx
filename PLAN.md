@@ -45,10 +45,10 @@ prints one tree per top-level form.
 
 1. [x] Shape solver: linear arithmetic over sizes (spec section 4, rules 3 and 4),
    standalone, with its own tests. Owner: solver agent.
-2. [ ] Kernel terms (rules drafted in `docs/kernel.md`, awaiting approval): the 7 forms plus literals, de Bruijn or locally nameless,
+2. [x] Kernel terms (rules in `docs/kernel.md`, decisions 1 to 6 approved 2026-12-02; text format in `docs/kernel-format.md`): the 7 forms plus literals, de Bruijn or locally nameless,
    substitution, universe levels. Blocked on the "kernel rules" open question for
    anything beyond the term data type.
-3. [ ] Kernel checker: typing and definitional equality following Lean 4
+3. [ ] Kernel checker (round 1 done: levels, terms, declarations, inference, equality without inductives; `pirx kernel`, 176 cases in Tests/kernel; round 2: inductives, recursors, record eta, literal arithmetic, quotients): typing and definitional equality following Lean 4
    (needs the rules written out in the spec first).
 4. [x] Name resolution and scopes (contract `docs/resolve.md`, `pirx resolve`): modules, `use`, `var`, `pub`, block scopes
    (`with` opens one, `when` does not).

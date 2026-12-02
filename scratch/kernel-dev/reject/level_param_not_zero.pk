@@ -1,0 +1,4 @@
+(axiom T (u) (sort u))
+(axiom x (u) (@ T u))
+(axiom y (u) (@ T u))
+(check-eq (u) (@ x u) (@ y u))

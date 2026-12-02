@@ -1,0 +1,6 @@
+-- constants print with their level arguments
+(axiom ax (u) (sort u))
+(nf () (@ ax 1))
+(nf (v) (@ ax (succ v)))
+(nf () (@ ax (max 1 2)))
+(nf (v) (@ ax v))

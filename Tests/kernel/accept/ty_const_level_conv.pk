@@ -1,0 +1,11 @@
+-- level arguments of a constant are compared as levels
+(axiom A () Type)
+(axiom T (u) Type)
+(axiom t1 () (@ T 1))
+(axiom tm () (@ T (max 0 1)))
+(axiom useT1 () (-> (@ T 1) A))
+(check-type () (useT1 t1) A)
+(check-type () (useT1 tm) A)
+(check-eq () (@ T (succ 0)) (@ T 1))
+(check-eq (u) (@ T (max u u)) (@ T u))
+(check-eq (u v) (@ T (imax u (succ v))) (@ T (max u (succ v))))

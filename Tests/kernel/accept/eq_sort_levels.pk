@@ -1,0 +1,5 @@
+-- Sort u == Sort v when u, v are equal levels
+(check-eq (u) (sort (max u 0)) (sort u))
+(check-eq (u) (sort (imax u (succ u))) (sort (succ u)))
+(check-eq () (sort (max 1 2)) (Type 1))
+(check-eq (u v) (sort (max u v)) (sort (max v u)))

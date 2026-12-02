@@ -1,0 +1,8 @@
+-- names with underscore, dot, quote and digits
+(axiom A.b_c'1 () Type)
+(axiom x' () A.b_c'1)
+(axiom _under () Type)
+(axiom Nat.succ () Type)
+(axiom n2 () Type)
+(check-type () x' A.b_c'1)
+(check-type () (fn (y'' A.b_c'1) y'') (-> A.b_c'1 A.b_c'1))

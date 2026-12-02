@@ -1,0 +1,7 @@
+(axiom A () Type)
+(axiom a () A)
+(def idA () (-> A A) (fn (x A) x))
+(check-type () (let (T Type A) (fn (y T) (idA y))) (-> A A))
+(check-type () (let (T Type A) (fn (y T) (idA y))) (let (T Type A) (-> T A)))
+(check-type () (let (x A a) x) A)
+(def k () (-> A A) (let (T Type A) (fn (y T) (idA y))))

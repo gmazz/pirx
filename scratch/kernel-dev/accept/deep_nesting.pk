@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom f () (-> A A))
+(check-type () (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f a)))))))))))))))))))) A)

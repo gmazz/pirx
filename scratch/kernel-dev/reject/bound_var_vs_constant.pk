@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom a () A)
+(check-eq () (fn (a A) a) (fn (x A) a))
+
+-- ===================== more =====================

@@ -1,0 +1,4 @@
+(h a a)
+(h (h a a) a)
+(fn (x0 A) (h x0 x0))
+(fn (x0 A) x0)

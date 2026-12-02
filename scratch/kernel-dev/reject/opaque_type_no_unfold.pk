@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom a () A)
+(opaque O () Type A)
+(check-type () a O)

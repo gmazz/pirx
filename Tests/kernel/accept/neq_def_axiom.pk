@@ -1,0 +1,12 @@
+-- unfolding a definition does not make it equal to something else
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def d () A a)
+(check-neq () d b)
+(check-neq () d (f a))

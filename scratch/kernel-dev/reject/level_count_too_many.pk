@@ -1,0 +1,3 @@
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(axiom A () Type)
+(check-type () (@ id 1 2) (pi (T Type) (-> T T)))

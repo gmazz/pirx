@@ -1,0 +1,13 @@
+-- let is eliminated
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () (let (x A a) (h x x)))
+(nf () (let (x A a) (let (y A (h x x)) (h y x))))
+(nf () (fn (z A) (let (x A z) (h x x))))
+(nf () (let (T Type A) (fn (x T) x)))

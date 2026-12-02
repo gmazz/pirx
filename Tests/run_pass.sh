@@ -8,10 +8,12 @@
 # these directories are cases; helper modules live in subdirectories.
 # Prints one line per failure and a summary; exits 1 if anything failed.
 
-# Usage: Tests/run_pass.sh PASS   (PASS is a pirx subcommand: read, desugar, resolve)
+# Usage: Tests/run_pass.sh PASS   (PASS is a pirx subcommand: read, desugar, resolve, kernel)
 PASS="${1:?usage: Tests/run_pass.sh PASS}"
 PIRX="${PIRX:-.lake/build/bin/pirx}"
 case "$PASS" in read) ROOT="Tests/reader" ;; *) ROOT="Tests/$PASS" ;; esac
+# Kernel cases are .pk files (docs/kernel-format.md); every other pass reads .px.
+case "$PASS" in kernel) EXT=pk ;; *) EXT=px ;; esac
 pass=0
 fail=0
 
@@ -20,9 +22,9 @@ if [ ! -x "$PIRX" ]; then
   exit 2
 fi
 
-for src in "$ROOT"/golden/*.px; do
+for src in "$ROOT"/golden/*."$EXT"; do
   [ -e "$src" ] || continue
-  want="${src%.px}.tree"
+  want="${src%.*}.tree"
   got=$("$PIRX" "$PASS" "$src" 2>&1)
   status=$?
   if [ "$status" -eq 0 ] && [ "$got" = "$(cat "$want")" ]; then
@@ -35,7 +37,7 @@ for src in "$ROOT"/golden/*.px; do
   fi
 done
 
-for src in "$ROOT"/accept/*.px; do
+for src in "$ROOT"/accept/*."$EXT"; do
   [ -e "$src" ] || continue
   if out=$("$PIRX" "$PASS" "$src" 2>&1) && ! printf '%s\n' "$out" | grep -q ': warning: '; then
     pass=$((pass + 1))
@@ -46,7 +48,7 @@ for src in "$ROOT"/accept/*.px; do
   fi
 done
 
-for src in "$ROOT"/reject/*.px; do
+for src in "$ROOT"/reject/*."$EXT"; do
   [ -e "$src" ] || continue
   "$PIRX" "$PASS" "$src" >/dev/null 2>&1
   if [ $? -eq 1 ]; then
@@ -57,7 +59,7 @@ for src in "$ROOT"/reject/*.px; do
   fi
 done
 
-for src in "$ROOT"/warn/*.px; do
+for src in "$ROOT"/warn/*."$EXT"; do
   [ -e "$src" ] || continue
   if out=$("$PIRX" "$PASS" "$src" 2>&1) && printf '%s\n' "$out" | grep -q ': warning: '; then
     pass=$((pass + 1))

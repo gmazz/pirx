@@ -1,0 +1,12 @@
+-- eta, function on the left
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (fn (x A) (f x)) f)
+(check-eq () f (fn (x A) (f x)))
+(check-eq () (fn (x A) (h a x)) (h a))

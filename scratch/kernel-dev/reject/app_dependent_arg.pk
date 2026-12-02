@@ -1,0 +1,7 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom c () A)
+(axiom B () (-> A Type))
+(axiom C () (pi (x A) (-> (B x) Type)))
+(axiom mk () (pi (x A) (B x)))
+(check-type () (C a (mk c)) Type)

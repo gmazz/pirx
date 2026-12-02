@@ -1,0 +1,5 @@
+(sort (succ u))
+(sort (max u (succ v)))
+(sort u)
+(@ c u)
+(sort (imax u v))

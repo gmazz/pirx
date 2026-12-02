@@ -1,0 +1,3 @@
+(axiom Nat () Type)
+(axiom String () Type)
+(check-type () "1" Nat)

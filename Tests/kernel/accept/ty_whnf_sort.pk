@@ -1,0 +1,13 @@
+-- a binder type whose type must be reduced to a Sort
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def S () (Type 1) Type)
+(def AA () S A)
+(check-type () (fn (x AA) x) (-> A A))
+(check-type () a AA)

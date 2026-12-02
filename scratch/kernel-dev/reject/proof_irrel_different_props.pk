@@ -1,0 +1,5 @@
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(check-eq () p q)

@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom a () A)
+(def b () A a)
+(check-neq () a b)

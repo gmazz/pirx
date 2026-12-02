@@ -1,0 +1,3 @@
+-- error: level name `v` is not a parameter of the command
+(axiom ax (u) (sort u))
+(check-eq (u) (@ ax v) (@ ax v))

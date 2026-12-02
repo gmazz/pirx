@@ -1,0 +1,4 @@
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom q () Q)
+(theorem t () P q)

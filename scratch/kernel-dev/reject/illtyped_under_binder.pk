@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom B () Type)
+(axiom g () (-> B B))
+(def f () (-> A A) (fn (x A) (g x)))

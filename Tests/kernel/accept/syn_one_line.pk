@@ -1,0 +1,2 @@
+-- several commands on one line
+(axiom A () Type) (axiom a () A) (check-type () a A) (check-eq () a a)

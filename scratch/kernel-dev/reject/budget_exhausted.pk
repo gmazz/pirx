@@ -1,0 +1,6 @@
+(axiom A () Type)
+(axiom a () A)
+(def N () (Type 1) (pi (X Type) (-> (-> X X) (-> X X))))
+(def ten () N (fn (X Type) (fn (s (-> X X)) (fn (z X) (s (s (s (s (s (s (s (s (s (s z))))))))))))))
+(def mul () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (fn (s (-> X X)) (m X (n X s)))))))
+(check-eq () ((mul ten (mul ten (mul ten (mul ten (mul ten (mul ten (mul ten ten))))))) A (fn (x A) x) a) a)

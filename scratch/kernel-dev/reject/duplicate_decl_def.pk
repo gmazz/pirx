@@ -1,0 +1,2 @@
+(axiom A () Type)
+(def A () Type Prop)

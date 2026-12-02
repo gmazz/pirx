@@ -1,0 +1,10 @@
+-- eta under a binder, from the contract
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (fn (f (-> A A)) (fn (x A) (f x))) (fn (f (-> A A)) f))

@@ -1,0 +1,4 @@
+(axiom α () Type)
+(axiom x' () α)
+(axiom a.b_c () α)
+(check-type () x' α)

@@ -1,0 +1,2 @@
+(axiom Nat () Type)
+(check-type () "s" Nat)

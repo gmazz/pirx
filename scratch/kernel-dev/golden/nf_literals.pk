@@ -1,0 +1,6 @@
+(axiom Nat () Type)
+(axiom String () Type)
+(axiom f () (-> Nat Nat))
+(nf () (f 12345678901234567890))
+(nf () "a\"b\\c\nd\te")
+(nf () ((fn (s String) s) "x"))

@@ -1,0 +1,7 @@
+(axiom A () Type)
+(axiom a () A)
+(opaque o () A a)
+(opaque O () Type A)
+(axiom x () O)
+(check-type () x O)
+(check-neq () o a)

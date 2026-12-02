@@ -1,0 +1,8 @@
+-- comment first line, (axiom Bad () Type) is ignored
+(axiom A () Type) -- trailing comment
+(axiom
+  a   -- comment inside a command
+  ()  -- the level list
+  A)
+---- many dashes
+(check-type () a A) -- ( unbalanced paren in a comment

@@ -1,0 +1,6 @@
+(axiom c (u) (sort u))
+(nf (u) (sort (max u (succ u))))
+(nf (u v) (sort (imax u (succ v))))
+(nf (u) (sort (imax 0 u)))
+(nf (u) (@ c (max 0 u)))
+(nf (u v) (sort (max (imax u v) v)))

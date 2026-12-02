@@ -1,0 +1,4 @@
+-- error: failed check-eq (no arithmetic on literals in round 1; S is an axiom)
+(axiom Nat () Type)
+(axiom S () (-> Nat Nat))
+(check-eq () (S 0) 1)

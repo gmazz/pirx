@@ -1,0 +1,2 @@
+-- error: failed check-level-neq (the levels are equal)
+(check-level-neq (u) (max u u) u)

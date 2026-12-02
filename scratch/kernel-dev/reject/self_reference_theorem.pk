@@ -1,0 +1,2 @@
+(axiom P () Prop)
+(theorem t () P t)

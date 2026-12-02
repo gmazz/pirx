@@ -1,0 +1,778 @@
+-- Development cases for `pirx kernel`. split.py turns each block into a file.
+=== golden example
+(axiom A () Type)
+(axiom a () A)
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () ((@ id 1) A a) A)
+(check-eq () ((@ id 1) A a) a)
+(nf () (fn (y A) ((@ id 1) A y)))
+(check-eq () (fn (f (-> A A)) (fn (x A) (f x))) (fn (f (-> A A)) f))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () p q)
+(axiom b () A)
+(check-neq () a b)
+(check-level-eq (u v) (max u v) (max v u))
+(check-level-eq (u) (imax u 0) 0)
+(check-level-le (u) u (succ u))
+(check-type (u) (sort u) (sort (succ u)))
+(check-type () (pi (x A) P) Prop)
+--- out
+(fn (x0 A) x0)
+=== reject ex_loop
+(def loop () Prop loop)
+=== reject ex_head
+(axiom A () Type) (axiom a () A) (check-type () (a a) A)
+=== reject ex_thm
+(axiom A () Type) (axiom a () A) (theorem t () A a)
+=== reject ex_typetype
+(check-type () Type Type)
+
+-- ===================== printing and nf =====================
+=== golden nf_binders
+(axiom A () Type)
+(axiom f () (-> A (-> A A)))
+(nf () (fn (x A) (fn (y A) (f x y))))
+(nf () (-> A A))
+(nf () (pi (x A) (pi (y A) A)))
+(nf () (fn (A Type) (fn (x A) x)))
+--- out
+(fn (x0 A) (fn (x1 A) (f x0 x1)))
+(pi (x0 A) A)
+(pi (x0 A) (pi (x1 A) A))
+(fn (x0 (sort 1)) (fn (x1 x0) x1))
+=== golden nf_delta_zeta_beta
+(axiom A () Type)
+(axiom a () A)
+(axiom g () (-> A (-> A A)))
+(def twice () (-> (-> A A) (-> A A)) (fn (h (-> A A)) (fn (x A) (h (h x)))))
+(nf () (twice (g a) a))
+(nf () (let (x A (g a a)) (g x x)))
+(nf () ((fn (x A) (fn (y A) (g y x))) a))
+(def T () Type (-> A A))
+(nf () T)
+(nf () (fn (h T) h))
+--- out
+(g a (g a a))
+(g (g a a) (g a a))
+(fn (x0 A) (g x0 a))
+(pi (x0 A) A)
+(fn (x0 (pi (x0 A) A)) x0)
+=== golden nf_no_unfold
+(axiom A () Type)
+(axiom a () A)
+(opaque o () A a)
+(axiom P () Prop)
+(axiom p () P)
+(theorem t () P p)
+(def d () A o)
+(nf () d)
+(nf () t)
+(nf () (fn (x P) t))
+--- out
+o
+t
+(fn (x0 P) t)
+=== golden nf_levels
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(nf (u) (@ id u))
+(nf (u) (@ id (succ u)))
+(nf (u v) (@ id (max u v)))
+(nf (u v) (@ id (imax u v)))
+(nf () (@ id (max 1 2)))
+(nf () (@ id (imax 3 0)))
+(nf (u) (sort (max u u)))
+(nf (u) (sort (imax u 0)))
+(nf () Prop)
+(nf () Type)
+(nf () (Type 2))
+(nf (u) (Type u))
+--- out
+(fn (x0 (sort u)) (fn (x1 x0) x1))
+(fn (x0 (sort (succ u))) (fn (x1 x0) x1))
+(fn (x0 (sort (max u v))) (fn (x1 x0) x1))
+(fn (x0 (sort (imax u v))) (fn (x1 x0) x1))
+(fn (x0 (sort 2)) (fn (x1 x0) x1))
+(fn (x0 (sort 0)) (fn (x1 x0) x1))
+(sort u)
+(sort 0)
+(sort 0)
+(sort 1)
+(sort 3)
+(sort (succ u))
+=== golden nf_consts_levels
+(axiom c (u v) (sort (max u v)))
+(nf (u) (@ c u 0))
+(nf () (@ c 1 0))
+--- out
+(@ c u 0)
+(@ c 1 0)
+=== golden nf_literals
+(axiom Nat () Type)
+(axiom String () Type)
+(axiom f () (-> Nat Nat))
+(nf () (f 12345678901234567890))
+(nf () "a\"b\\c\nd\te")
+(nf () ((fn (s String) s) "x"))
+--- out
+(f 12345678901234567890)
+"a\"b\\c\nd\te"
+"x"
+=== golden nf_eta_not_applied
+(axiom A () Type)
+(axiom f () (-> A A))
+(nf () (fn (x A) (f x)))
+--- out
+(fn (x0 A) (f x0))
+=== golden nf_dependent
+(axiom A () Type)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(def k () (pi (x A) (B x)) (fn (y A) (mk y)))
+(nf () k)
+(nf () (fn (y A) (k y)))
+--- out
+(fn (x0 A) (mk x0))
+(fn (x0 A) (mk x0))
+=== golden nf_comments_and_shadowing
+-- a comment (axiom ignored () Type)
+(axiom A () Type) -- trailing comment
+(axiom x () A)
+(nf () (fn (x A) x))
+(nf () (fn (A Type) (fn (y A) y)))
+(nf () x)
+--- out
+(fn (x0 A) x0)
+(fn (x0 (sort 1)) (fn (x1 x0) x1))
+x
+=== golden nf_church
+(axiom A () Type)
+(axiom a () A)
+(axiom s () (-> A A))
+(def N () (Type 1) (pi (X Type) (-> (-> X X) (-> X X))))
+(def two () N (fn (X Type) (fn (f (-> X X)) (fn (z X) (f (f z))))))
+(def add () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (fn (f (-> X X)) (fn (z X) (m X f (n X f z))))))))
+(def mul () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (fn (f (-> X X)) (m X (n X f)))))))
+(nf () (add two two A s a))
+(check-eq () (add two two) (mul two two))
+(check-neq () (add two two) (add two (add two two)))
+(nf () (mul two two))
+--- out
+(s (s (s (s a))))
+(fn (x0 (sort 1)) (fn (x1 (pi (x1 x0) x0)) (fn (x2 x0) (x1 (x1 (x1 (x1 x2)))))))
+=== golden nf_empty_file
+--- out
+
+-- ===================== typing: accepted =====================
+=== accept impredicative
+(axiom A () Type)
+(axiom P () Prop)
+(check-type () (pi (X Prop) X) Prop)
+(check-type () (-> A P) Prop)
+(check-type () (pi (X Type) X) (Type 1))
+(check-type (u) (pi (X (sort u)) X) (sort (imax (succ u) u)))
+(check-type (u) (pi (X (sort (succ u))) X) (sort (succ (succ u))))
+(check-type (u v) (pi (X (sort u)) (sort v)) (sort (max (succ u) (succ v))))
+(check-type (u) (-> A (sort u)) (sort (succ u)))
+(check-type (u) (pi (x A) P) (sort (imax 1 0)))
+=== accept let_body_uses_value
+(axiom A () Type)
+(axiom a () A)
+(def idA () (-> A A) (fn (x A) x))
+(check-type () (let (T Type A) (fn (y T) (idA y))) (-> A A))
+(check-type () (let (T Type A) (fn (y T) (idA y))) (let (T Type A) (-> T A)))
+(check-type () (let (x A a) x) A)
+(def k () (-> A A) (let (T Type A) (fn (y T) (idA y))))
+=== accept nested_lets
+(axiom A () Type)
+(axiom a () A)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(check-type () (let (x A a) (let (y (B x) (mk x)) y)) (B a))
+(check-type () (let (x A a) (let (y (B x) (mk a)) y)) (B a))
+(check-eq () (let (x A a) (let (y A x) y)) a)
+=== accept shadowing
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (A Type) (fn (x A) x)) (pi (B Type) (-> B B)))
+(check-type () (fn (a A) a) (-> A A))
+(check-type () (fn (x A) (fn (x (-> A A)) x)) (-> A (-> (-> A A) (-> A A))))
+=== accept delta_conversion
+(axiom A () Type)
+(axiom a () A)
+(def T () Type A)
+(def T2 () Type T)
+(check-type () a T)
+(check-type () a T2)
+(def f () (-> T2 A) (fn (x T) x))
+(check-type () (f a) T)
+(def U () (Type 1) Type)
+(check-type () A U)
+(axiom tA () U)
+(check-type () (fn (x tA) x) (-> tA tA))
+=== accept universe_poly
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(axiom A () Type)
+(axiom P () Prop)
+(axiom p () P)
+(check-type () ((@ id 0) P p) P)
+(check-type () ((@ id 2) Type A) Type)
+(check-type (v) (@ id v) (pi (T (sort v)) (-> T T)))
+(check-type (v) ((@ id (succ v)) (sort v)) (-> (sort v) (sort v)))
+(def id2 (w) (pi (T (sort w)) (-> T T)) (fn (T (sort w)) ((@ id w) T)))
+(check-eq (w) (@ id2 w) (@ id w))
+(check-neq () (@ id 1) (fn (T Type) (fn (x T) A)))
+=== accept proof_irrelevance
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (fn (h P) h) (fn (h P) p))
+(def PP () Prop P)
+(theorem t () PP p)
+(check-eq () t q)
+(check-eq (u) (fn (X (sort (imax u 0))) (fn (x X) (fn (y X) x))) (fn (X (sort (imax u 0))) (fn (x X) (fn (y X) y))))
+(check-eq () (fn (X Prop) (fn (x X) (fn (y X) x))) (fn (X Prop) (fn (x X) (fn (y X) y))))
+(axiom R () (-> P Prop))
+(axiom r () (pi (h P) (R h)))
+(check-type () (r q) (R p))
+=== accept eta
+(axiom A () Type)
+(axiom B () (-> A Type))
+(axiom f () (pi (x A) (B x)))
+(check-eq () (fn (x A) (f x)) f)
+(check-eq () f (fn (x A) (f x)))
+(axiom g () (-> A (-> A A)))
+(check-eq () (fn (x A) (fn (y A) (g x y))) g)
+(check-eq () (fn (x A) (g x)) g)
+(def F () (-> A A) (fn (y A) y))
+(check-eq () (fn (x A) (F x)) F)
+(check-eq () (fn (h (-> A A)) (fn (x A) (h x))) (fn (h (-> A A)) h))
+=== accept theorem_basic
+(axiom P () Prop)
+(axiom p () P)
+(theorem t () P p)
+(theorem t2 () (-> P P) (fn (h P) h))
+(theorem t3 (u) (pi (X (sort u)) (-> P P)) (fn (X (sort u)) (fn (h P) h)))
+(theorem t4 () (pi (Q Prop) (-> Q Q)) (fn (Q Prop) (fn (h Q) h)))
+(def Q () Prop P)
+(theorem t5 () Q p)
+=== accept opaque_typed_by_value
+(axiom A () Type)
+(axiom a () A)
+(opaque o () A a)
+(opaque O () Type A)
+(axiom x () O)
+(check-type () x O)
+(check-neq () o a)
+=== accept literals
+(axiom Nat () Type)
+(axiom String () Type)
+(check-type () 0 Nat)
+(check-type () 123456789012345678901234567890 Nat)
+(check-type () "hello" String)
+(check-eq () 5 5)
+(check-neq () 5 6)
+(check-neq () "a" "b")
+(check-eq () "a" "a")
+(def five () Nat 5)
+(check-eq () five 5)
+=== accept levels
+(check-level-eq (u v) (max u v) (max v u))
+(check-level-eq (u) (imax u 0) 0)
+(check-level-eq (u) (imax 0 u) u)
+(check-level-eq (u) (imax u u) u)
+(check-level-eq (u) (max u 0) u)
+(check-level-eq (u) (imax u (succ u)) (succ u))
+(check-level-eq (u v w) (imax u (imax v w)) (imax (max u v) w))
+(check-level-eq (u v w) (imax u (max v w)) (max (imax u v) (imax u w)))
+(check-level-eq (u) (max (succ u) u) (succ u))
+(check-level-eq () (max 3 (imax 5 0)) 3)
+(check-level-eq (u v) (imax u (succ v)) (max u (succ v)))
+(check-level-neq (u v) (max u (imax v u)) (max u v))
+(check-level-le (u v) u (max u v))
+(check-level-le (u v) (imax u v) (max u v))
+(check-level-le (u) 0 u)
+(check-level-le (u v) (imax u v) (imax (succ u) v))
+(check-level-le (u v) (succ (imax u v)) (max (succ u) (succ v)))
+(check-level-nle (u v) (max u v) (imax u v))
+(check-level-nle (u) (succ u) u)
+(check-level-nle (u v) u v)
+(check-level-nle (u) 1 u)
+(check-level-nle (u) 1 (imax 1 u))
+(check-level-le (u) 1 (imax u 1))
+(check-level-neq (u v) (imax u v) (max u v))
+(check-level-neq (u v) (max (imax u v) v) (max u v))
+(check-level-neq (u) u (succ u))
+(check-level-neq () 1 2)
+(check-level-eq () 1000 1000)
+(check-level-le (a b c d e f g h) (imax a (imax b (imax c (imax d (imax e (imax f (imax g h))))))) (max a (max b (max c (max d (max e (max f (max g h))))))))
+=== accept dependent_app
+(axiom A () Type)
+(axiom a () A)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(check-type () (mk a) (B a))
+(axiom C () (pi (x A) (-> (B x) Type)))
+(check-type () (C a (mk a)) Type)
+(def mk2 () (pi (x A) (B x)) mk)
+(check-type () (C a (mk2 a)) Type)
+=== accept binder_names_irrelevant
+(axiom A () Type)
+(check-eq () (fn (x A) x) (fn (y A) y))
+(check-eq () (pi (x A) A) (-> A A))
+(check-type () (fn (x A) x) (pi (z A) A))
+=== accept at_bound_variable
+(axiom A () Type)
+(check-type () (fn (x A) (@ x)) (-> A A))
+=== accept command_words_as_names
+(axiom axiom () Type)
+(axiom def () axiom)
+(axiom nf () (-> axiom axiom))
+(nf () (nf def))
+=== accept unicode_names
+(axiom α () Type)
+(axiom x' () α)
+(axiom a.b_c () α)
+(check-type () x' α)
+=== accept deep_nesting
+(axiom A () Type)
+(axiom a () A)
+(axiom f () (-> A A))
+(check-type () (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f (f a)))))))))))))))))))) A)
+=== accept defeq_same_head_different_args_unfold
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(def k () (-> A (-> A A)) (fn (x A) (fn (y A) x)))
+(check-eq () (k a a) (k a b))
+(check-neq () (k a a) (k b a))
+
+-- ===================== rejected =====================
+=== reject type_in_type_def
+(def bad () Type Type)
+=== reject type_in_type_axiom_use
+(axiom T () Type)
+(check-type () (pi (X Type) X) Type)
+=== reject sort_u_in_sort_u
+(def bad (u) (sort u) (sort u))
+=== reject level_succ_le
+(check-level-le (u) (succ u) u)
+=== reject level_imax_max_eq
+(check-level-eq (u v) (imax u v) (max u v))
+=== reject level_max_le_imax
+(check-level-le (u v) (max u v) (imax u v))
+=== reject level_eq_negated
+(check-level-neq (u v) (max u v) (max v u))
+=== reject level_nle_negated
+(check-level-nle (u) u (succ u))
+=== reject level_imax_v_case
+(check-level-eq (u v) (max (imax u v) v) (max u v))
+=== reject level_unknown_param
+(check-level-eq (u) u v)
+=== reject level_dup_param
+(check-level-eq (u u) u u)
+=== reject level_param_in_axiom_not_listed
+(axiom T () (sort u))
+=== reject level_count_bare
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () id id)
+=== reject level_count_too_many
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(axiom A () Type)
+(check-type () (@ id 1 2) (pi (T Type) (-> T T)))
+=== reject level_count_zero_with_at
+(axiom c () Type)
+(check-type () (@ c 1) Type)
+=== reject level_wrong_instance
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(axiom A () Type)
+(axiom a () A)
+(check-type () ((@ id 0) A a) A)
+=== reject level_param_mismatch_in_type
+(axiom T (u) (sort u))
+(check-type (u v) (@ T u) (sort v))
+=== reject level_param_not_zero
+(axiom T (u) (sort u))
+(axiom x (u) (@ T u))
+(axiom y (u) (@ T u))
+(check-eq (u) (@ x u) (@ y u))
+=== reject proof_irrel_needs_prop_sort_param
+(check-eq (u) (fn (X (sort u)) (fn (x X) (fn (y X) x))) (fn (X (sort u)) (fn (x X) (fn (y X) y))))
+=== reject proof_irrel_not_for_props_themselves
+(axiom P () Prop)
+(axiom Q () Prop)
+(check-eq () P Q)
+=== reject proof_irrel_different_props
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(check-eq () p q)
+=== reject proof_irrel_not_for_data
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(check-eq () a b)
+=== reject proof_irrel_not_for_type_level_param
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(check-eq () (fn (X Prop) a) (fn (X Prop) b))
+=== reject eta_wrong_body
+(axiom A () Type)
+(axiom a () A)
+(axiom f () (-> A A))
+(check-eq () (fn (x A) (f a)) f)
+=== reject eta_var_used_twice
+(axiom A () Type)
+(axiom a () A)
+(axiom h () (-> A (-> A A)))
+(check-eq () (fn (x A) (h x x)) (h a))
+=== reject eta_arg_order
+(axiom A () Type)
+(axiom g () (-> A (-> A A)))
+(check-eq () (fn (x A) (fn (y A) (g y x))) g)
+=== reject eta_not_a_function
+(axiom A () Type)
+(axiom a () A)
+(check-eq () (fn (x A) a) a)
+=== reject illtyped_under_binder
+(axiom A () Type)
+(axiom B () Type)
+(axiom g () (-> B B))
+(def f () (-> A A) (fn (x A) (g x)))
+=== reject illtyped_erased_by_beta
+(axiom A () Type)
+(axiom B () Type)
+(def f () (-> A A) (fn (x A) ((fn (y B) x) x)))
+=== reject illtyped_binder_type_unused
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (x (a a)) a) (-> A A))
+=== reject illtyped_binder_not_type
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (x a) x) (-> A A))
+=== reject pi_domain_not_type
+(axiom A () Type)
+(axiom a () A)
+(check-type () (pi (x a) A) Type)
+=== reject pi_codomain_not_type
+(axiom A () Type)
+(axiom a () A)
+(check-type () (pi (x A) a) Type)
+=== reject let_value_mismatch
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(axiom b () B)
+(check-type () (let (x A b) a) A)
+=== reject let_type_not_type
+(axiom A () Type)
+(axiom a () A)
+(check-type () (let (x a a) a) A)
+=== reject let_as_beta_redex
+(axiom A () Type)
+(axiom a () A)
+(def idA () (-> A A) (fn (x A) x))
+(check-type () ((fn (T Type) (fn (y T) (idA y))) A) (-> A A))
+=== reject let_value_not_in_type_scope
+(axiom A () Type)
+(axiom a () A)
+(axiom B () (-> A Type))
+(axiom b () (B a))
+(axiom c () A)
+(check-type () (let (x A c) b) (B x))
+=== reject let_wrong_result_type
+(axiom A () Type)
+(axiom a () A)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(axiom c () A)
+(check-type () (let (x A a) (mk x)) (B c))
+=== reject app_arg_mismatch
+(axiom A () Type)
+(axiom B () Type)
+(axiom b () B)
+(axiom f () (-> A A))
+(check-type () (f b) A)
+=== reject app_dependent_mismatch
+(axiom A () Type)
+(axiom a () A)
+(axiom c () A)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(check-type () (mk a) (B c))
+=== reject app_dependent_arg
+(axiom A () Type)
+(axiom a () A)
+(axiom c () A)
+(axiom B () (-> A Type))
+(axiom C () (pi (x A) (-> (B x) Type)))
+(axiom mk () (pi (x A) (B x)))
+(check-type () (C a (mk c)) Type)
+=== reject def_type_mismatch
+(axiom A () Type)
+(axiom B () Type)
+(axiom b () B)
+(def x () A b)
+=== reject def_type_not_type
+(axiom A () Type)
+(axiom a () A)
+(def x () a a)
+=== reject axiom_type_not_type
+(axiom A () Type)
+(axiom a () A)
+(axiom x () a)
+=== reject def_prop_vs_type
+(axiom A () Type)
+(def T () Prop A)
+=== reject theorem_type_param_sort
+(theorem t (u) (sort u) Prop)
+=== reject theorem_type_prop
+(theorem t () Prop (pi (X Prop) X))
+=== reject theorem_type_not_prop_via_def
+(axiom A () Type)
+(axiom a () A)
+(def T () Type A)
+(theorem t () T a)
+=== reject theorem_value_mismatch
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom q () Q)
+(theorem t () P q)
+=== reject opaque_no_unfold
+(axiom A () Type)
+(axiom a () A)
+(opaque o () A a)
+(check-eq () o a)
+=== reject opaque_type_no_unfold
+(axiom A () Type)
+(axiom a () A)
+(opaque O () Type A)
+(check-type () a O)
+=== reject theorem_no_unfold_type
+(axiom A () Type)
+(axiom a () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom F () (-> P Type))
+(theorem t () P p)
+(def u () (F t) (fn (x A) x))
+=== reject self_reference_theorem
+(axiom P () Prop)
+(theorem t () P t)
+=== reject self_reference_in_type
+(axiom T () T)
+=== reject duplicate_decl
+(axiom A () Type)
+(axiom A () Type)
+=== reject duplicate_decl_def
+(axiom A () Type)
+(def A () Type Prop)
+=== reject duplicate_level_param_decl
+(axiom T (u u) (sort u))
+=== reject reserved_binder
+(axiom A () Type)
+(check-type () (fn (fn A) A) (-> A A))
+=== reject reserved_decl_name
+(axiom succ () Type)
+=== reject reserved_level_param
+(axiom T (max) Type)
+=== reject reserved_in_term
+(axiom A () Type)
+(check-type () (succ A) Type)
+=== reject unknown_command
+(frobnicate () Type)
+=== reject unknown_name
+(check-type () x Type)
+=== reject unbalanced_open
+(axiom A () Type
+=== reject unbalanced_close
+(axiom A () Type))
+=== reject bad_escape
+(axiom String () Type)
+(check-type () "a\q" String)
+=== reject unterminated_string
+(axiom String () Type)
+(check-type () "abc String)
+=== reject literal_without_nat
+(check-type () 5 Nat)
+=== reject literal_without_string
+(axiom Nat () Type)
+(check-type () "s" Nat)
+=== reject literal_nat_with_levels
+(axiom Nat (u) (sort (succ u)))
+(axiom f () (-> (@ Nat 0) (@ Nat 0)))
+(check-type () (f 1) (@ Nat 0))
+=== reject literals_differ
+(axiom Nat () Type)
+(check-eq () 1 2)
+=== reject literal_wrong_type
+(axiom Nat () Type)
+(axiom String () Type)
+(check-type () "1" Nat)
+=== reject check_type_bad_type
+(axiom A () Type)
+(axiom a () A)
+(check-type () a (a a))
+=== reject check_eq_illtyped
+(axiom A () Type)
+(axiom a () A)
+(check-eq () (a a) (a a))
+=== reject check_neq_illtyped
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(check-neq () (a a) b)
+=== reject nf_illtyped
+(axiom A () Type)
+(axiom a () A)
+(nf () (fn (x A) (x x)))
+=== reject nf_illtyped_erased
+(axiom A () Type)
+(axiom a () A)
+(nf () ((fn (x A) a) (a a)))
+=== reject check_neq_equal
+(axiom A () Type)
+(axiom a () A)
+(def b () A a)
+(check-neq () a b)
+=== reject malformed_fn
+(axiom A () Type)
+(check-type () (fn x A) Type)
+=== reject malformed_fn_arity
+(axiom A () Type)
+(check-type () (fn (x A) A A) Type)
+=== reject malformed_empty_app
+(check-type () () Type)
+=== reject malformed_top_atom
+axiom
+=== reject malformed_command_arity
+(axiom A () Type Type)
+=== reject malformed_levels_list
+(axiom A u Type)
+=== reject malformed_name_digit
+(axiom 1A () Type)
+=== reject malformed_name_char
+(axiom A# () Type)
+=== reject level_numeral_too_large
+(check-level-eq () 100000000000 100000000000)
+=== reject level_as_term
+(axiom A () (max 1 2))
+=== reject arrow_binds_nothing
+(axiom A () Type)
+(check-type () (-> A _) Type)
+=== reject unknown_name_shadow_order
+(axiom A () Type)
+(check-type () (fn (x A) y) (-> A A))
+=== reject at_bound_with_levels
+(axiom A () Type)
+(check-type () (fn (x A) (@ x 1)) (-> A A))
+=== reject nesting_too_deep_generated
+(axiom A () Type)
+(check-type () (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((A)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) Type)
+=== reject budget_exhausted
+(axiom A () Type)
+(axiom a () A)
+(def N () (Type 1) (pi (X Type) (-> (-> X X) (-> X X))))
+(def ten () N (fn (X Type) (fn (s (-> X X)) (fn (z X) (s (s (s (s (s (s (s (s (s (s z))))))))))))))
+(def mul () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (fn (s (-> X X)) (m X (n X s)))))))
+(check-eq () ((mul ten (mul ten (mul ten (mul ten (mul ten (mul ten (mul ten ten))))))) A (fn (x A) x) a) a)
+=== reject term_too_large
+(axiom A () Type)
+(axiom a () A)
+(axiom s () (-> A A))
+(def N () (Type 1) (pi (X Type) (-> (-> X X) (-> X X))))
+(def two () N (fn (X Type) (fn (f (-> X X)) (fn (z X) (f (f z))))))
+(def pow () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (n (-> X X) (m X))))))
+(nf () (pow two (pow two (pow two (pow two two)))))
+=== reject sort_type_mismatch_level
+(check-type (u) (sort u) (sort u))
+=== reject pi_over_sort_u_may_be_prop
+(check-type (u) (pi (X (sort u)) X) (sort (succ u)))
+=== reject command_word_with_dash_as_name
+(axiom check-type () Type)
+=== reject universe_of_pi_too_small
+(check-type (u v) (pi (X (sort u)) (sort v)) (sort (max u v)))
+=== reject lambda_type_wrong_domain
+(axiom A () Type)
+(axiom B () Type)
+(check-type () (fn (x A) x) (-> B B))
+=== reject bound_var_vs_constant
+(axiom A () Type)
+(axiom a () A)
+(check-eq () (fn (a A) a) (fn (x A) a))
+
+-- ===================== more =====================
+=== golden nf_level_simplification
+(axiom c (u) (sort u))
+(nf (u) (sort (max u (succ u))))
+(nf (u v) (sort (imax u (succ v))))
+(nf (u) (sort (imax 0 u)))
+(nf (u) (@ c (max 0 u)))
+(nf (u v) (sort (max (imax u v) v)))
+--- out
+(sort (succ u))
+(sort (max u (succ v)))
+(sort u)
+(@ c u)
+(sort (imax u v))
+=== golden nf_let_in_type
+(axiom A () Type)
+(axiom B () (-> A Type))
+(axiom a () A)
+(nf () (fn (x (let (y A a) (B y))) x))
+(nf () (let (T Type A) (fn (z T) z)))
+--- out
+(fn (x0 (B a)) x0)
+(fn (x0 A) x0)
+=== golden nf_unicode_string
+(axiom String () Type)
+(nf () "αβ ∀")
+--- out
+"αβ ∀"
+=== golden nf_constant
+(axiom A () Type)
+(nf () A)
+--- out
+A
+=== accept theorem_in_types_via_irrelevance
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(axiom F () (-> P Type))
+(theorem t () P p)
+(axiom x () (F t))
+(check-type () x (F q))
+=== accept def_unfolds_in_binder_types
+(axiom A () Type)
+(axiom a () A)
+(def T () Type (-> A A))
+(def k () (-> T T) (fn (f T) (fn (y A) (f y))))
+(check-eq () k (fn (f (-> A A)) f))
+=== reject opaque_with_wrong_value
+(axiom A () Type)
+(axiom B () Type)
+(axiom b () B)
+(opaque o () A b)
+=== reject axiom_level_param_unused_dup
+(axiom T (u v u) Type)
+=== reject check_type_term_illtyped_under_let
+(axiom A () Type)
+(axiom a () A)
+(check-type () (let (x A a) (x x)) A)
+=== reject eta_with_mismatched_domain
+(axiom A () Type)
+(axiom B () Type)
+(axiom f () (-> A A))
+(check-eq () (fn (x B) (f x)) f)
+=== reject proof_irrel_does_not_make_types_equal
+(axiom P () Prop)
+(axiom p () P)
+(axiom F () (-> P Type))
+(axiom G () (-> P Type))
+(check-eq () (F p) (G p))
+=== reject check_level_imax_param_le_one
+(check-level-le (u) (imax 1 u) 0)

@@ -1,0 +1,8 @@
+-- rule pi with level parameters
+(check-type (u) (pi (T (sort u)) (-> T T)) (sort (imax (succ u) u)))
+(check-type (u) (-> (sort u) (sort u)) (sort (succ u)))
+(check-type (u v) (-> (sort u) (sort v)) (sort (max (succ u) (succ v))))
+(check-type (u v) (pi (T (sort u)) (sort v)) (sort (imax (succ u) (succ v))))
+(check-type (u) (pi (T (sort u)) T) (sort (imax (succ u) u)))
+(check-type () (pi (T Prop) (-> T T)) Prop)
+(check-type () (pi (T Type) (-> T T)) (sort 2))

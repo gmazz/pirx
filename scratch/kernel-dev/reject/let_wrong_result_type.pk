@@ -1,0 +1,6 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom B () (-> A Type))
+(axiom mk () (pi (x A) (B x)))
+(axiom c () A)
+(check-type () (let (x A a) (mk x)) (B c))

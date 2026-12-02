@@ -1,0 +1,13 @@
+-- the head of an application has a type that must be reduced to a pi
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def F () Type (-> A A))
+(def ff () F f)
+(check-type () (ff a) A)
+(check-type () (ff (ff a)) A)

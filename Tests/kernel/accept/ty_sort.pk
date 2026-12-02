@@ -1,0 +1,7 @@
+-- rule sort
+(check-type () Prop Type)
+(check-type () Type (Type 1))
+(check-type () (sort 5) (sort 6))
+(check-type (u) (sort u) (sort (succ u)))
+(check-type (u v) (sort (max u v)) (sort (succ (max u v))))
+(check-type (u) (sort (max u 0)) (sort (succ u)))

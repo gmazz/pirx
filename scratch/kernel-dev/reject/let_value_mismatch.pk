@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(axiom b () B)
+(check-type () (let (x A b) a) A)

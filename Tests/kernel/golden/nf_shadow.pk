@@ -1,0 +1,13 @@
+-- binders named like constants
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () (fn (a A) a))
+(nf () (fn (a A) (fn (a A) a)))
+(nf () (fn (a A) (fn (b A) (h a b))))
+(nf () (h a ((fn (a A) a) b)))

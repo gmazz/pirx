@@ -1,0 +1,12 @@
+-- binders are renamed by depth
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () (fn (u A) (fn (v A) (fn (w A) u))))
+(nf () (fn (u A) (fn (v A) (fn (w A) v))))
+(nf () (fn (u A) (fn (v A) (fn (w A) (h u w)))))

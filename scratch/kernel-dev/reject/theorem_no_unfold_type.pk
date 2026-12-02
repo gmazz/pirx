@@ -1,0 +1,7 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom F () (-> P Type))
+(theorem t () P p)
+(def u () (F t) (fn (x A) x))

@@ -1,0 +1,6 @@
+-- error: argument type mismatch (T.{0} against T.{1}, same constant different level)
+(axiom A () Type)
+(axiom T (u) Type)
+(axiom t0 () (@ T 0))
+(axiom useT1 () (-> (@ T 1) A))
+(check-type () (useT1 t0) A)

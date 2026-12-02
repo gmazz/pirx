@@ -1,0 +1,2 @@
+(axiom T () Type)
+(check-type () (pi (X Type) X) Type)

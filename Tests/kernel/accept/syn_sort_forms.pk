@@ -1,0 +1,7 @@
+-- Prop, Type, (Type l), (sort l) are the same universes
+(check-eq () Prop (sort 0))
+(check-eq () Type (sort 1))
+(check-eq () Type (Type 0))
+(check-eq () (Type (succ 0)) (sort 2))
+(check-eq () (Type 2) (sort 3))
+(check-type () (Type 0) (sort 2))

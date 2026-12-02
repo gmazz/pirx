@@ -1,13 +1,15 @@
 import Pirx.Reader
 import Pirx.Desugar
 import Pirx.Resolve
+import Pirx.Kernel
 
 open Pirx
 
 def usage : String :=
   "usage: pirx read FILE       print the tree of each top-level form\n" ++
   "       pirx desugar FILE    print the trees after hole and signature desugaring\n" ++
-  "       pirx resolve FILE    print the trees after name resolution (warnings on stderr)"
+  "       pirx resolve FILE    print the trees after name resolution (warnings on stderr)\n" ++
+  "       pirx kernel FILE     check the kernel declarations and commands of a .pk file"
 
 def printTrees (trees : Array Tree) : IO UInt32 := do
   for t in trees do
@@ -79,11 +81,23 @@ def runResolve (path : String) : IO UInt32 := do
       IO.eprintln s!"{path}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
     printTrees out
 
+/-- `pirx kernel FILE`: run the commands of a kernel text file
+(docs/kernel-format.md); `nf` lines on stdout, the first error on stderr. -/
+def runKernel (path : String) : IO UInt32 := do
+  let some src ← readSource path | return 1
+  let (out, err?) := Pirx.Kernel.Text.runFile src
+  for line in out do
+    IO.println line
+  match err? with
+  | some (pos, msg) => fail path pos msg
+  | none => return 0
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["read", path] => runRead path
   | ["desugar", path] => runDesugar path
   | ["resolve", path] => runResolve path
+  | ["kernel", path] => runKernel path
   | _ =>
     IO.eprintln usage
     return 2

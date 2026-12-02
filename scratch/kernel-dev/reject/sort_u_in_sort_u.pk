@@ -1,0 +1,1 @@
+(def bad (u) (sort u) (sort u))

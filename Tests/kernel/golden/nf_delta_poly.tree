@@ -1,0 +1,4 @@
+(fn (x0 (sort 1)) (fn (x1 x0) x1))
+a
+(fn (x0 A) x0)
+(fn (x0 A) x0)

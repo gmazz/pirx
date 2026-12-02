@@ -1,0 +1,1 @@
+(check-type (u) (pi (X (sort u)) X) (sort (succ u)))

@@ -1,0 +1,3 @@
+(axiom c (u v) (sort (max u v)))
+(nf (u) (@ c u 0))
+(nf () (@ c 1 0))

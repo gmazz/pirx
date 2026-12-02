@@ -1,0 +1,5 @@
+(g a (g a a))
+(g (g a a) (g a a))
+(fn (x0 A) (g x0 a))
+(pi (x0 A) A)
+(fn (x0 (pi (x0 A) A)) x0)

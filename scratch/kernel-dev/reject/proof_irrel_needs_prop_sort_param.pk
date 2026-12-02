@@ -1,0 +1,1 @@
+(check-eq (u) (fn (X (sort u)) (fn (x X) (fn (y X) x))) (fn (X (sort u)) (fn (x X) (fn (y X) y))))

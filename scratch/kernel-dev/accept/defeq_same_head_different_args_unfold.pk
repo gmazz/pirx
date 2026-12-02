@@ -1,0 +1,8 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(def k () (-> A (-> A A)) (fn (x A) (fn (y A) x)))
+(check-eq () (k a a) (k a b))
+(check-neq () (k a a) (k b a))
+
+-- ===================== rejected =====================

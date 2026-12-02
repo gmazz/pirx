@@ -1,0 +1,3 @@
+-- error: wrong number of level arguments (two given, one expected)
+(axiom ax (u) (sort u))
+(check-eq () (@ ax 0 1) (@ ax 0 1))

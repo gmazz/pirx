@@ -1,0 +1,7 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom s () (-> A A))
+(def N () (Type 1) (pi (X Type) (-> (-> X X) (-> X X))))
+(def two () N (fn (X Type) (fn (f (-> X X)) (fn (z X) (f (f z))))))
+(def pow () (-> N (-> N N)) (fn (m N) (fn (n N) (fn (X Type) (n (-> X X) (m X))))))
+(nf () (pow two (pow two (pow two (pow two two)))))
