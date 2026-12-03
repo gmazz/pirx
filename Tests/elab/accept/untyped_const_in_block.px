@@ -1,0 +1,4 @@
+-- accept: block bindings with number bodies are untyped
+f (x: f32, y: i64) :=
+  k := 2
+  (prim.add_f32 k x, prim.add_i64 k y)

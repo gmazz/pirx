@@ -1,0 +1,2 @@
+-- reject: not on an integer
+bad (a: i64) := not a

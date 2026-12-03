@@ -1,0 +1,5 @@
+-- reject: cast between two distinct types over one base
+Meters := distinct f32
+
+Seconds := distinct f32
+bad (m: Meters) : Seconds := cast Seconds m

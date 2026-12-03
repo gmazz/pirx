@@ -1,0 +1,7 @@
+-- accept: match on a positional union
+unwrap (o: Option i64, d: i64) : i64 :=
+  match o:
+    Some x => x
+    None => d
+t1 : unwrap (Some 3) 4 = 3 := refl
+t2 : unwrap None 4 = 4 := refl

@@ -1,0 +1,4 @@
+-- accept: i8 wraps
+a : prim.add_i8 127 1 = (-128) := refl
+b : prim.sub_i8 (-128) 1 = 127 := refl
+c : prim.mul_i8 64 2 = (-128) := refl

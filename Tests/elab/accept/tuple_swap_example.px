@@ -1,0 +1,5 @@
+-- accept: swap by destructuring
+swap (p: (a, b)) : (b, a) :=
+  (x, y) := p
+  (y, x)
+t5 : swap (1, true) = (true, 1) := refl

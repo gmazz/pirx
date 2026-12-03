@@ -1,0 +1,4 @@
+-- reject: a tuple pattern against a number
+bad (p: i64) : i64 :=
+  match p:
+    (a, b) => 1

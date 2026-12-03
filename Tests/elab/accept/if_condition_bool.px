@@ -1,0 +1,2 @@
+-- accept: bool condition (pair if_condition_not_bool)
+ok (c: bool) := if c then 1 else 2

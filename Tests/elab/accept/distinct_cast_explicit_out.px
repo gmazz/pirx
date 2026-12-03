@@ -1,0 +1,4 @@
+-- accept: explicit conversion (pair distinct_no_implicit_out)
+Meters := distinct f32
+
+ok (m: Meters) : f32 := cast f32 m

@@ -1,0 +1,9 @@
+-- accept: match on a named-payload union
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+width (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w h => w
+t : width (Rect 2 3) = 2 := refl
+u : width (Circle 5) = 5 := refl

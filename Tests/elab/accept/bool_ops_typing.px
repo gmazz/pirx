@@ -1,0 +1,5 @@
+-- accept: and, or, not on bool
+f (a: bool, b: bool) : bool := a and b
+g (a: bool, b: bool) : bool := a or b
+h (a: bool) : bool := not a
+k (a: bool, b: bool, c: bool) : bool := a and not b or c

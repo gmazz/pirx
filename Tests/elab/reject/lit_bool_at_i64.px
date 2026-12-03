@@ -1,0 +1,2 @@
+-- reject: true is not an i64 (pair lit_bool)
+a : i64 := true

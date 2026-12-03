@@ -1,0 +1,5 @@
+-- accept: defaults fill missing arguments
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+t1 : pick true 1 = 1 := refl
+t2 : pick false 1 = 7 := refl

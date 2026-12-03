@@ -1,0 +1,2 @@
+-- reject: a require is not supported yet
+require checked

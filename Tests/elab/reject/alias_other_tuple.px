@@ -1,0 +1,3 @@
+-- reject: an alias differs from another tuple type (pair alias_type_form)
+type Pair := (i64, i64)
+f (p: Pair) : (i64, i64, i64) := p

@@ -1,0 +1,2 @@
+-- accept: pub constant with a type (pair untyped_const_pub)
+pub two : i64 := 2

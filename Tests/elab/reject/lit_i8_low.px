@@ -1,0 +1,2 @@
+-- reject: -129 does not fit i8 (pair lit_i8_bounds)
+a : i8 := -129

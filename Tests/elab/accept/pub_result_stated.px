@@ -1,0 +1,2 @@
+-- accept: pub definition with a result type
+pub f (x: i64) : i64 := x

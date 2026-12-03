@@ -1,0 +1,4 @@
+-- accept: order of module-level definitions does not matter
+t : f 3 = 7 := refl
+f (x: i64) := g (prim.add_i64 x 1)
+g (y: i64) := prim.add_i64 y 3

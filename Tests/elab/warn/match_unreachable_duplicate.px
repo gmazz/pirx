@@ -1,0 +1,6 @@
+-- warn: a repeated constructor arm
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+    Some y => 1

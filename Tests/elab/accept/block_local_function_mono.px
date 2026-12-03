@@ -1,0 +1,4 @@
+-- accept: a local function with concrete types (pair block_local_function_generic)
+f (x: i64) : i64 :=
+  idl (a: i64) : i64 := a
+  idl x

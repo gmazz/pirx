@@ -1,0 +1,5 @@
+-- accept: a field of a record value computes
+Atom := record { pos: f32, charge: f32 := 0 }
+
+t : {pos := 1.5, charge := 2}.charge = 2 := refl
+u : {pos := 1.5}.pos = 1.5 := refl

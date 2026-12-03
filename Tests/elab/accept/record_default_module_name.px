@@ -1,0 +1,5 @@
+-- accept: a field default may use a module-level name
+k : f32 := 2
+A := record { a: f32, b: f32 := k }
+a0 : A := {a := 1}
+t : a0.b = 2 := refl

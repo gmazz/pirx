@@ -1,0 +1,3 @@
+-- accept: a constructor is a function
+map1 (f: i64 -> Option i64, x: i64) := f x
+t : map1 Some 3 = Some 3 := refl

@@ -1,0 +1,2 @@
+-- reject: two different variables are not equal
+t (x: i64, y: i64) : x = y := refl

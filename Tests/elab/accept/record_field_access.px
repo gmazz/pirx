@@ -1,0 +1,5 @@
+-- accept: field access on a record variable
+Atom := record { pos: f32, charge: f32 := 0 }
+
+get (a: Atom) : f32 := a.pos
+t : get {pos := 2.5} = 2.5 := refl

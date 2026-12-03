@@ -1,0 +1,6 @@
+-- accept: unsigned comparison
+a : prim.lt_u8 255 0 = false := refl
+b : prim.lt_u8 1 255 = true := refl
+c : prim.le_u16 2 1 = false := refl
+d : prim.lt_u32 4294967295 0 = false := refl
+e : prim.le_u64 18446744073709551615 18446744073709551615 = true := refl

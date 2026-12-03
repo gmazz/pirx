@@ -1,0 +1,5 @@
+-- accept: a record default may use a later module-level name
+A := record { x: i64, y: i64 := k }
+k : i64 := 9
+a0 : A := {x := 1}
+t : a0.y = 9 := refl

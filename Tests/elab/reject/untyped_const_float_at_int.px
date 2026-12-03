@@ -1,0 +1,3 @@
+-- reject: 1.5 used as i64
+x := 1.5
+bad : i64 := x

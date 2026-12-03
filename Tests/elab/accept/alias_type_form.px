@@ -1,0 +1,5 @@
+-- accept: an alias with the type keyword
+type Pair := (i64, i64)
+f (p: Pair) : (i64, i64) := p
+g (p: (i64, i64)) : Pair := p
+t : f (1, 2) = (1, 2) := refl

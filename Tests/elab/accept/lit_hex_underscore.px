@@ -1,0 +1,4 @@
+-- accept: hex and underscore integer literals
+a : u8 := 0xFF
+b : i64 := 1_000_000
+c : u16 := 0x1_00

@@ -1,0 +1,5 @@
+-- reject: arms of different types
+bad (b: bool) :=
+  match b:
+    true => 1
+    false => false

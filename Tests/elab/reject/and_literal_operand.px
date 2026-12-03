@@ -1,0 +1,2 @@
+-- reject: and with a number literal
+bad (a: bool) := a and 1

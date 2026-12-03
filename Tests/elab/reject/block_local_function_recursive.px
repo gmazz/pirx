@@ -1,0 +1,4 @@
+-- reject: a local function may not use itself
+f (x: i64) : i64 :=
+  go (a: i64) : i64 := go a
+  go x

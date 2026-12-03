@@ -1,0 +1,666 @@
+=== accept doc_examples
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+Atom := record { pos: f32, charge: f32 := 0 }
+Meters := distinct f32
+
+width (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w h => w
+
+swap (p: (a, b)) : (b, a) :=
+  (x, y) := p
+  (y, x)
+
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+t1 : pick true 1 = 1 := refl
+t2 : pick false 1 = 7 := refl
+t3 : pick false y:=3 x:=1 = 3 := refl
+t4 : width (Rect 2 3) = 2 := refl
+t5 : swap (1, true) = (true, 1) := refl
+a0 : Atom := {pos := 1.5}
+t6 : a0.charge = 0 := refl
+len : Meters := cast Meters 2.5
+t7 : cast f32 len = 2.5 := refl
+unwrap (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+t8 : unwrap None 4 = 4 := refl
+=== accept double_check
+double (x: i64) := prim.add_i64 x x
+check : double 21 = 42 := refl
+gen (x: i64) : double x = prim.add_i64 x x := refl
+=== accept prim_compute
+t1 : prim.add_i64 2 3 = 5 := refl
+t2 : prim.sub_u8 0 1 = 255 := refl
+t3 : prim.lt_i8 (-1) 0 = true := refl
+t4 : prim.sub_nat 2 5 = 0 := refl
+t5 : prim.mul_u8 16 16 = 0 := refl
+t6 : prim.add_i8 127 1 = -128 := refl
+t7 : prim.lt_i64 (-5) (-3) = true := refl
+t8 : prim.le_u64 18446744073709551615 0 = false := refl
+t9 : prim.eq_i32 (-1) (-1) = true := refl
+t10 : prim.sub_i16 0 1 = -1 := refl
+t11 : prim.mul_nat 1000000 1000000 = 1000000000000 := refl
+t12 : prim.lt_nat 3 3 = false := refl
+t13 : prim.le_nat 3 3 = true := refl
+t14 : prim.eq_u16 65535 65535 = true := refl
+t15 : prim.lt_i8 (-128) 127 = true := refl
+t16 : prim.le_i8 127 (-128) = false := refl
+t17 : prim.mul_i32 (-2) 3 = -6 := refl
+t18 : prim.sub_u64 0 1 = 18446744073709551615 := refl
+t19 : prim.add_u32 4294967295 1 = 0 := refl
+t20 : prim.lt_u8 255 0 = false := refl
+t21 : prim.eq_nat 5 5 = true := refl
+t22 : prim.add_nat 2 3 = 5 := refl
+=== reject prim_ne: not equal by computation
+t : prim.add_i64 2 3 = 6 := refl
+=== reject prim_unknown: unknown primitive
+t := prim.foo_i64 1 2
+=== reject prim_named: no named
+t := prim.add_i64 x:=1 y:=2
+=== accept float_lits
+a : f32 := 1.5
+t1 : a = 1.50 := refl
+t2 : a = 15e-1 := refl
+two : f64 := 2
+t3 : two = 2.0 := refl
+t4 : prim.add_f32 1 2 = prim.add_f32 1 2 := refl
+b : f64 := 1e300
+c : Real := 1e999
+d : f32 := 3.4e38
+e : f32 := -3.4e38
+z : f64 := 0.0
+t5 : z = 0 := refl
+=== reject float_no_compute: not equal
+t : prim.add_f32 1 2 = 3 := refl
+=== reject f32_too_big: largest finite
+x : f32 := 1e39
+=== reject f32_neg_too_big: largest finite
+x : f32 := -1e39
+=== reject f64_too_big: largest finite
+x : f64 := 2e308
+=== reject f32_int_too_big: largest finite
+x : f32 := 400000000000000000000000000000000000000
+=== reject float_values_differ: not equal
+a : f64 := 1.5
+t : a = 1.25 := refl
+=== reject u8_300: out of the range
+bad : u8 := 300
+=== reject u8_neg: out of the range
+bad : u8 := -1
+=== reject nat_neg: negative
+bad : nat := -1
+=== reject i8_128: out of the range
+bad : i8 := 128
+=== accept i8_neg128
+x : i8 := -128
+=== reject int_float: float literal
+bad : i64 := 1.5
+=== reject float_at_nat: float literal
+bad : nat := 1.0
+=== accept int_at_float
+x : f32 := 3
+y : Real := -7
+=== accept hex
+x : u8 := 0xFF
+t : x = 255 := refl
+=== reject hex_out: out of the range
+x : u8 := 0x100
+=== reject lit_distinct: cast
+Meters := distinct f32
+bad : Meters := 2.5
+=== accept u64_max
+x : u64 := 18446744073709551615
+=== reject u64_over: out of the range
+x : u64 := 18446744073709551616
+=== accept i64_min
+x : i64 := -9223372036854775808
+t : x = -9223372036854775808 := refl
+=== reject lit_bool: cannot have type
+bad : bool := 1
+=== reject lit_str: cannot have type
+bad : str := 1
+=== accept default_int_i64
+id1 (x: a) : a := x
+t : id1 3 = 3 := refl
+c := id1 3
+u : c = prim.add_i64 1 2 := refl
+=== reject default_int_is_i64: mismatch
+c := 3
+d := pick c
+pick (x: u8) : u8 := x
+e : u8 := c
+f := id2 3
+g : u8 := f
+id2 (x: a) : a := x
+=== accept default_mixed_real
+f (b: bool) := if b then 1 else 2.5
+g (x: Real) : Real := x
+u : g (f true) = 1 := refl
+=== accept literal_type_from_later_use
+f (x: u8) : u8 := x
+g := id2 300 where id2 (y: u16) : u16 := y
+=== accept untyped_const
+two := 2
+a := prim.add_f32 two 1.5
+b := prim.add_i64 two 1
+t : b = 3 := refl
+ng := -3
+c : i8 := ng
+=== reject untyped_const_range: out of the range
+big := 300
+c : u8 := big
+=== reject pub_untyped: public
+pub two := 2
+=== accept untyped_block
+f (x: f32) : f32 :=
+  k := 2
+  prim.add_f32 x k
+g (x: i64) : i64 :=
+  k := 2
+  prim.add_i64 x k
+=== reject rec_direct: recursive definition
+f (x: i64) : i64 := f x
+=== reject rec_mutual: recursive definition
+f (x: i64) : i64 := g x
+g (x: i64) : i64 := f x
+=== reject rec_const: recursive definition
+x : i64 := x
+=== reject rec_const_untyped: recursive definition
+x := x
+=== reject rec_local_fn: not supported yet
+f (x: i64) : i64 :=
+  g (y: i64) : i64 := g y
+  g x
+=== accept rec_type
+type Tree := Leaf | Node (l: Tree, r: Tree)
+isleaf (t: Tree) : bool :=
+  match t:
+    Leaf => true
+    Node l r => false
+t1 : isleaf (Node Leaf Leaf) = false := refl
+=== reject mutual_types: not supported yet
+type A := MkA (b: B) | NA
+type B := MkB (a: A) | NB
+=== reject nested_type: not supported yet
+type Tree := Node (kids: Option Tree)
+=== reject nested_tuple_type: not supported yet
+type Tree := Leaf | Node (kids: (Tree, Tree))
+=== accept param_list
+type List a := Nil | Cons (h: a, t: List a)
+isnil (l: List i64) : bool :=
+  match l:
+    Nil => true
+    Cons h t => false
+t : isnil (Cons 1 Nil) = false := refl
+=== reject param_list_nonuniform: not supported yet
+type L a := Nil | Cons (h: a, t: L (a, a))
+=== reject missing_arg: missing argument
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad := pick true
+=== reject too_many: too many
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad := pick true 1 2 3
+=== reject unknown_named: no parameter
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad := pick true 1 z:=3
+=== reject named_dup_pos: already given by position
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad := pick true 1 x:=3
+=== reject named_twice: given twice
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad := pick true y:=1 y:=2
+=== reject no_currying: too many
+f (x: i64) : i64 -> i64 := fn y: prim.add_i64 x y
+bad := f 1 2
+=== accept currying_paren
+f (x: i64) : i64 -> i64 := fn y: prim.add_i64 x y
+ok := (f 1) 2
+t : ok = 3 := refl
+=== accept fn_value
+apply2 (f: (a, a) -> a, x: a, y: a) : a := f x y
+t : apply2 prim.add_i64 1 2 = 3 := refl
+=== accept fn_value_def
+add (x: i64, y: i64) : i64 := prim.add_i64 x y
+apply2 (f: (a, a) -> a, x: a, y: a) : a := f x y
+t : apply2 add 1 2 = 3 := refl
+=== accept fn_value_default_ignored
+add (x: i64, y: i64 := 5) : i64 := prim.add_i64 x y
+apply2 (f: (i64, i64) -> i64) : i64 := f 1 2
+t : apply2 add = 3 := refl
+=== reject fn_value_default_not_one_arg: mismatch
+add (x: i64, y: i64 := 5) : i64 := prim.add_i64 x y
+apply1 (f: i64 -> i64) : i64 := f 1
+bad := apply1 add
+=== reject fnval_named: positional
+g (f: (i64, i64) -> i64) : i64 := f x:=1 y:=2
+=== reject fnval_too_many: too many
+g (f: i64 -> i64) : i64 := f 1 2
+=== reject fnval_missing: missing
+g (f: (i64, i64) -> i64) : i64 := f 1
+=== accept unit_fn
+g (h: () -> i64) : i64 := h ()
+=== reject args_list_vs_curry: mismatch
+f (g: (i64, i64) -> i64) : i64 := 0
+h (x: i64) : i64 -> i64 := fn y: y
+bad := f h
+=== accept ctor_named
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+s := Rect w:=1 h:=2
+w (s: Shape) : f32 :=
+  match s:
+    Rect a b => a
+    Circle r => r
+t : w s = 1 := refl
+=== reject ctor_positional_named: no named
+x := Some a:=3
+=== reject ctor_missing: missing
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+s := Rect 1
+=== accept ctor_as_value
+apply (f: i64 -> Option i64, x: i64) : Option i64 := f x
+t : apply Some 3 = Some 3 := refl
+=== accept implicit_brace
+f {n: nat} (x: nat) : nat := prim.add_nat n x
+t : f {n := 2} 3 = 5 := refl
+=== reject implicit_brace_unknown:
+f {n: nat} (x: nat) : nat := prim.add_nat n x
+t := f {m := 2} 3
+=== reject implicit_unknown: cannot infer
+f {n: nat} (x: nat) : nat := prim.add_nat n x
+bad := f 3
+=== accept implicit_from_prop
+sym {a: i64} {b: i64} (h: a = b) : bool := true
+t1 : prim.add_i64 1 1 = 2 := refl
+x := sym t1
+=== reject f32_f64: mismatch
+bad (x: f32) : f64 := x
+=== reject f64_real: mismatch
+bad (x: f64) : Real := x
+=== reject distinct_no_conv: mismatch
+Meters := distinct f32
+bad (m: Meters) : f32 := m
+=== reject i64_u64: mismatch
+bad (x: i64) : u64 := x
+=== reject tuple_shape: mismatch
+bad (p: (i64, i64, i64)) : (i64, (i64, i64)) := p
+=== reject tuple_shape2: mismatch
+bad (p: ((i64, i64), i64)) : (i64, (i64, i64)) := p
+=== reject if_branches: cannot have type
+bad (c: bool) := if c then 1 else true
+=== reject if_cond_not_bool: mismatch
+bad (c: i64) : i64 := if c then 1 else 2
+=== reject none_infer: cannot infer
+bad := None
+=== reject fn_infer: cannot infer
+bad := fn x: x
+=== accept fn_infer_ok
+f : i64 -> i64 := fn x: x
+t : f 3 = 3 := refl
+=== reject pub_no_result: public
+pub bad (x: i64) := x
+=== accept pub_ok
+pub ok (x: i64) : i64 := x
+pub T := record { x: i64 }
+pub type U := A | B
+=== reject refl_ne: not equal
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+bad : pick true 1 = 2 := refl
+=== reject refl_not_eq: proves an equality
+bad : i64 := refl
+=== reject refl_var_if: not equal
+f (b: bool) : i64 := if b then 1 else 1
+t (b: bool) : f b = 1 := refl
+=== accept refl_self
+f (b: bool) : i64 := if b then 1 else 2
+t (b: bool) : f b = f b := refl
+=== accept if_true
+t (x: i64, y: i64) : (if true then x else y) = x := refl
+=== accept let_unfold
+f (x: i64) : i64 :=
+  y := prim.add_i64 x 1
+  prim.add_i64 y y
+t : f 1 = 4 := refl
+=== accept where_unfold
+f (x: i64) : i64 := prim.add_i64 y y where y := prim.add_i64 x 1
+t : f 1 = 4 := refl
+=== accept where_two
+f (x: i64) : i64 := prim.add_i64 a b where a := x where b := prim.add_i64 a 1
+t : f 1 = 3 := refl
+=== accept record_eta
+Atom := record { pos: f32, kind: bool }
+e (p: Atom) : {pos := p.pos, kind := p.kind} = p := refl
+=== accept record_field
+Atom := record { pos: f32, kind: bool }
+t : {pos := 1.5, kind := true}.kind = true := refl
+=== accept cast_roundtrip
+Meters := distinct f32
+r (x: f32) : cast f32 (cast Meters x) = x := refl
+=== reject cast_other: cast
+bad (x: f32) : f64 := cast f64 x
+=== reject cast_wrong_base: mismatch
+Meters := distinct f32
+bad (x: f64) : Meters := cast Meters x
+=== accept theorem_use
+t1 : prim.add_i64 1 1 = 2 := refl
+usage (h: prim.add_i64 1 1 = 2) : bool := true
+x := usage t1
+=== reject theorem_use_wrong: different propositions
+t1 : prim.add_i64 1 1 = 2 := refl
+usage (h: prim.add_i64 1 2 = 2) : bool := true
+x := usage t1
+=== accept eq_as_prop
+p : Prop := 1 = 1
+=== reject nonexhaustive: does not cover
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+bad (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+=== warn unreachable: never reached
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+f (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w h => w
+    _ => 0
+=== warn unreachable_dup: never reached
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 2
+    true => 3
+=== accept nested_patterns
+f (o: Option (Option bool)) : i64 :=
+  match o:
+    Some (Some true) => 1
+    Some (Some false) => 2
+    Some None => 3
+    None => 4
+t1 : f (Some (Some false)) = 2 := refl
+t2 : f None = 4 := refl
+t3 : f (Some None) = 3 := refl
+=== reject nested_missing: Some (Some false)
+f (o: Option (Option bool)) : i64 :=
+  match o:
+    Some (Some true) => 1
+    Some None => 3
+    None => 4
+=== accept tuple_patterns
+f (p: (bool, bool)) : i64 :=
+  match p:
+    (true, true) => 1
+    (false, _) => 2
+    (_, false) => 3
+t : f (true, false) = 3 := refl
+=== reject tuple_missing: (true, false)
+f (p: (bool, bool)) : i64 :=
+  match p:
+    (true, true) => 1
+    (false, _) => 2
+=== accept record_pattern
+Atom := record { pos: f32, kind: bool }
+f (a: Atom) : f32 :=
+  match a:
+    {kind := true, pos := p} => p
+    {pos} => pos
+=== reject record_pattern_missing: kind := false
+Atom := record { pos: f32, kind: bool }
+f (a: Atom) : f32 :=
+  match a:
+    {kind := true, pos := p} => p
+=== reject ctor_wrong_arity: has 2 fields
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+bad (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w => w
+=== reject ctor_wrong_type: subject has type
+bad (o: Option i64) : i64 :=
+  match o:
+    true => 1
+    _ => 2
+=== reject number_pattern: not supported yet
+bad (x: i64) : i64 :=
+  match x:
+    1 => 1
+    _ => 2
+=== accept var_pattern
+f (x: i64) : i64 :=
+  match x:
+    y => y
+t : f 4 = 4 := refl
+=== accept bool_match
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 0
+t : f true = 1 := refl
+=== accept enum_match
+type E := A | B | C
+f (e: E) : i64 :=
+  match e:
+    A => 1
+    B => 2
+    C => 3
+t1 : f B = 2 := refl
+t2 : f C = 3 := refl
+=== reject enum_missing: `C` is missing
+type E := A | B | C
+f (e: E) : i64 :=
+  match e:
+    A => 1
+    B => 2
+=== accept rec_match
+type N2 := Z | S (n: N2)
+isz (n: N2) : bool :=
+  match n:
+    Z => true
+    S m => false
+t : isz (S Z) = false := refl
+=== accept result_type
+r (x: Result bool i64) : i64 :=
+  match x:
+    Ok v => v
+    Err e => 0
+t : r (Ok 5) = 5 := refl
+t2 : r (Err true) = 0 := refl
+=== reject block_ends_binding: must end
+f (x: i64) : i64 :=
+  y := x
+  z := y
+=== reject block_var: var
+f (x: i64) : i64 :=
+  var z: i64
+  x
+=== reject rebinding: not supported yet
+f (x: i64) : i64 :=
+  y := x
+  y += 1
+  y
+=== reject bare_stmt: not supported yet
+f (x: i64) : i64 :=
+  prim.add_i64 x 1
+  x
+=== accept shadowing
+f (x: i64) : i64 :=
+  y := prim.add_i64 x 1
+  y := prim.add_i64 y 1
+  y
+t : f 1 = 3 := refl
+=== accept local_fn
+f (x: i64) : i64 :=
+  g (y: i64, z: i64 := 10) : i64 := prim.add_i64 y z
+  g x
+t : f 1 = 11 := refl
+=== accept local_fn_named
+f (x: i64) : i64 :=
+  g (y: i64, z: i64 := 10) : i64 := prim.add_i64 y z
+  g z:=1 y:=x
+t : f 1 = 2 := refl
+=== reject local_generic: not supported yet
+f (x: i64) : i64 :=
+  g (y: t) : t := y
+  g x
+=== accept destructure_nested
+f (p: (i64, (bool, i64))) : i64 :=
+  (a, (_, c)) := p
+  prim.add_i64 a c
+t : f (1, (true, 2)) = 3 := refl
+=== accept destructure_record
+Atom := record { pos: f32, kind: bool }
+f (a: Atom) : bool :=
+  {kind} := a
+  kind
+t : f {pos := 1, kind := true} = true := refl
+=== reject destructure_refutable: does not cover
+f (o: Option i64) : i64 :=
+  (Some x, y) := (o, 1)
+  x
+=== accept typed_binding
+f (x: i64) : u8 :=
+  y : u8 := 3
+  y
+=== reject record_missing_field: missing
+Atom := record { pos: f32, kind: bool }
+bad : Atom := {pos := 1}
+=== reject record_unknown_field: has no field
+Atom := record { pos: f32, kind: bool }
+bad : Atom := {pos := 1, kind := true, mass := 2}
+=== reject record_dup_field: twice
+Atom := record { pos: f32, kind: bool }
+bad : Atom := {pos := 1, pos := 2, kind := true}
+=== reject record_ambiguous: several
+A := record { x: f32 }
+B := record { x: f32 }
+bad := {x := 1}
+=== accept record_by_fields
+A := record { x: f32 }
+B := record { x: f32, y: f32 }
+a := {x := 1}
+b := {x := 1, y := 2}
+t : b.y = 2 := refl
+=== reject record_default_bad_type: cannot have type
+A := record { x: f32, b: bool := 1 }
+=== accept record_default_uses_def
+z : f32 := 0
+A := record { x: f32, y: f32 := z }
+a : A := {x := 1}
+t : a.y = 0 := refl
+=== reject record_no_match: no record type
+A := record { x: f32 }
+bad := {q := 1}
+=== reject record_field_unknown: has no field
+A := record { x: f32 }
+a : A := {x := 1}
+bad := a.y
+=== reject field_of_nonrecord: has no field
+bad (x: i64) := x.y
+=== accept distinct_two
+M := distinct f32
+K := distinct f32
+f (m: M) : f32 := cast f32 m
+=== reject distinct_two_differ: mismatch
+M := distinct f32
+K := distinct f32
+bad (m: M) : K := m
+=== accept alias_interchange
+type Pair := (i64, i64)
+Pair2 := (i64, i64)
+f (p: Pair) : Pair2 := p
+g (p: (i64, i64)) : Pair := p
+=== accept alias_param
+type P a := (a, a)
+f (p: P bool) : (bool, bool) := p
+=== reject alias_arity: takes 1 type argument
+type P a := (a, a)
+f (p: P) : bool := true
+=== reject union_arity: needs 1 type argument
+f (p: Option) : bool := true
+=== accept fn_types
+apply (f: i64 -> i64, x: i64) : i64 := f x
+inc (x: i64) : i64 := prim.add_i64 x 1
+t : apply inc 1 = 2 := refl
+t2 : apply (fn x: prim.add_i64 x 2) 1 = 3 := refl
+=== accept fn_two_params
+apply (f: (i64, i64) -> i64) : i64 := f 1 2
+t : apply (fn x y: prim.add_i64 x y) = 3 := refl
+=== reject fn_param_count: mismatch
+apply (f: (i64, i64) -> i64) : i64 := f 1 2
+bad := apply (fn x: x)
+=== reject op_plus: not supported yet
+f (x: i64) : i64 := x + 1
+=== reject trait: not supported yet
+trait Num a:
+  zero : a
+=== reject arr_type: not supported yet
+f (x: [3] f32) : f32 := 0
+=== reject requires: not supported yet
+f (x: t) : t where Num t := x
+=== reject char_type: not supported yet
+f (c: char) : char := c
+=== reject neg_var: not supported yet
+f (x: i64) : i64 := -x
+=== reject array_lit: not supported yet
+f := [1 2 3]
+=== accept use_core
+use core
+x : i64 := 1
+=== accept var_ignored
+var x: i64
+f x := x
+=== reject implicit_unfixed: cannot infer the type of the implicit
+f (h: n = n) : bool := true
+=== accept implicit_value
+f (h: n = 3) : bool := true
+=== accept explicit_type_param
+idt (t: Type, x: t) : t := x
+y := idt i64 3
+u : y = 3 := refl
+=== accept strings
+s : str := "hello"
+t : s = "hello" := refl
+=== reject strings_ne: not equal
+s : str := "hello"
+t : s = "world" := refl
+=== accept bool_ops
+t1 : (true and false) = false := refl
+t2 : (true or false) = true := refl
+t3 : (not true) = false := refl
+=== reject and_not_bool: mismatch
+f (x: i64) : bool := x and true
+=== accept unit_value
+u : () := ()
+f (x: ()) : i64 := 1
+t : f () = 1 := refl
+=== accept generic_option
+get (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+t1 : get (Some true) false = true := refl
+t2 : get (Some 2.5) 1 = 2.5 := refl
+=== accept tuples_long
+p : (i64, bool, f32, u8, nat) := (1, true, 2.5, 3, 4)
+f (q: (i64, bool, f32, u8, nat)) : nat :=
+  (_, _, _, _, n) := q
+  n
+t : f p = 4 := refl
+=== accept order_independent
+a : i64 := b
+b : i64 := c
+c : i64 := 3
+t : a = 3 := refl
+x : T := MkT 1
+type T := MkT (v: i64)
+=== reject block_untyped_lit_range: out of the range
+f : u8 :=
+  k := 300
+  k
+=== accept lambda_annot
+f := fn (x: i64): prim.add_i64 x 1
+t : f 1 = 2 := refl
+=== reject lambda_annot_mismatch: mismatch
+apply (g: i64 -> i64) : i64 := g 1
+bad := apply (fn (x: u8): 1)

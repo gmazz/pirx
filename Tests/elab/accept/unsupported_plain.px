@@ -1,0 +1,2 @@
+-- accept: plain declarations around the unsupported forms (pair of the unsupported_* files)
+f (x: i64) : i64 := x

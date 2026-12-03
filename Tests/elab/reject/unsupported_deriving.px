@@ -1,0 +1,2 @@
+-- reject: deriving is not supported yet
+type K := A | B deriving Eq

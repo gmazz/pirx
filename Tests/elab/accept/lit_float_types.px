@@ -1,0 +1,6 @@
+-- accept: float literals at the three float types
+a : f32 := 1.5
+b : f64 := 1.5
+c : Real := 1.5
+d : f64 := 1e-9
+e : f32 := -2.5e3

@@ -1,0 +1,6 @@
+-- accept: destructuring a tuple value gives its components
+g (x: i64, y: i64) : i64 :=
+  (a, b) := (x, y)
+  a
+t : g 1 2 = 1 := refl
+u (x: i64, y: i64) : g x y = x := refl

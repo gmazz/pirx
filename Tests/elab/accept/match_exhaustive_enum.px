@@ -1,0 +1,8 @@
+-- accept: all enum values (pair match_not_exhaustive_enum)
+type Color := Red | Green | Blue
+ok (c: Color) : i64 :=
+  match c:
+    Red => 1
+    Green => 2
+    Blue => 3
+t : ok Green = 2 := refl

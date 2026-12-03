@@ -1,0 +1,2 @@
+-- reject: a string is not an i64 (pair lit_string)
+a : i64 := "hello"

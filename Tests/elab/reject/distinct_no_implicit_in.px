@@ -1,0 +1,4 @@
+-- reject: no implicit conversion into a distinct type
+Meters := distinct f32
+
+bad (x: f32) : Meters := x

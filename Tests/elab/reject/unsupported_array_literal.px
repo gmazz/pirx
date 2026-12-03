@@ -1,0 +1,2 @@
+-- reject: array literals are not supported yet
+f := [1 2 3]

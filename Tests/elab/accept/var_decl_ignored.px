@@ -1,0 +1,4 @@
+-- accept: a var declaration has no effect after desugaring
+var x: i64
+f x := prim.add_i64 x 1
+t : f 1 = 2 := refl

@@ -1,0 +1,5 @@
+-- reject: cast to the base of the base is not a single step
+Meters := distinct f32
+
+Mm := distinct Meters
+bad (m: Mm) : f32 := cast f32 m

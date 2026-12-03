@@ -1,0 +1,3 @@
+-- accept: unary minus on a number is the negative literal (pair unsupported_neg_variable)
+f : i64 := -5
+t : f = (-5) := refl

@@ -1,0 +1,2 @@
+-- accept: None with the type from the context (pair infer_none_alone)
+ok : Option i64 := None

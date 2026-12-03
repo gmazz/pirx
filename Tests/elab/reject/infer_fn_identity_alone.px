@@ -1,0 +1,2 @@
+-- reject: cannot infer the type of fn x: x
+bad := fn x: x

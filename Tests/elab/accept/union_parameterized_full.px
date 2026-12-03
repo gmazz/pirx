@@ -1,0 +1,2 @@
+-- accept: all parameters given (pair union_parameterized_arity)
+f (x: Result bool i64) := x

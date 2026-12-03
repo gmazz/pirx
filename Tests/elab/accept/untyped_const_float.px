@@ -1,0 +1,4 @@
+-- accept: pi-like constant at f32 and f64
+pi := 3.14
+a := prim.add_f32 pi pi
+b := prim.add_f64 pi pi

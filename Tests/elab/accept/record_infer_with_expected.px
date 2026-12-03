@@ -1,0 +1,4 @@
+-- accept: the expected type resolves the ambiguity (pair record_infer_ambiguous)
+A := record { pos: f32 }
+B := record { pos: f32 }
+ok : A := {pos := 1.5}

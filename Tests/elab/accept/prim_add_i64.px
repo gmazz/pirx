@@ -1,0 +1,4 @@
+-- accept: exact small sum
+t : prim.add_i64 2 3 = 5 := refl
+u : prim.sub_i64 2 5 = (-3) := refl
+v : prim.mul_i64 (-4) 5 = (-20) := refl

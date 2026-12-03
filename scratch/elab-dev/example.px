@@ -1,0 +1,23 @@
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+Atom := record { pos: f32, charge: f32 := 0 }
+Meters := distinct f32
+width (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w h => w
+swap (p: (a, b)) : (b, a) :=
+  (x, y) := p
+  (y, x)
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+t3 : pick false y:=3 x:=1 = 3 := refl
+t5 : swap (1, true) = (true, 1) := refl
+a0 : Atom := {pos := 1.5}
+t6 : a0.charge = 0 := refl
+len : Meters := cast Meters 2.5
+t9 : prim.lt_i8 (-1) 0 = true := refl
+unwrap (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+t8 : unwrap None 4 = 4 := refl
+g (f: (i64, i64) -> i64, h: () -> i64, k: (x: i64, y: i64) -> i64) := f 1 2

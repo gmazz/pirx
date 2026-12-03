@@ -1,0 +1,2 @@
+-- accept: branches of one type (pair if_branches_differ)
+ok (c: bool, x: f32, y: f32) := if c then x else y

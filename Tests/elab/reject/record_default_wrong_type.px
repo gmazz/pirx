@@ -1,0 +1,2 @@
+-- reject: the default is checked against the field type
+A := record { a: f32, b: f32 := true }

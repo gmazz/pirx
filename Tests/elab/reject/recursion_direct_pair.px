@@ -1,0 +1,3 @@
+-- reject: recursion through a second definition
+f (x: i64) : i64 := g x
+g (x: i64) : i64 := f x

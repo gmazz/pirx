@@ -1,0 +1,2 @@
+-- reject: a unit parameter given a number
+k (h: () -> i64) := h 1

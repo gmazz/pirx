@@ -1,0 +1,2 @@
+-- reject: 1 and 2 differ
+t : 1 = 2 := refl

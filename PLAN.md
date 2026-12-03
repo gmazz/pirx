@@ -61,8 +61,12 @@ prints one tree per top-level form.
    scopes: auto-bound sizes and type variables (with the typo warning).
    Original wording: hole resolution and light signatures: `_` boundaries, grouped parameters,
    `var` types, auto-bound sizes and type variables (with the typo warning).
-6. [ ] Elaborator core: definitions, `fn`, `let`, `match`, records, unions,
-   untyped literals and constants, numeric defaults.
+6. [~] Elaborator core (contract `docs/elab.md`, `pirx elab`). Round 1 done:
+   definitions, calls with named, default and implicit arguments, `fn`, `if`,
+   `match`, `let`, `where`, blocks, tuples, records, unions, distinct types,
+   untyped literals and constants, numeric defaults, `refl`. 359 cases in
+   Tests/elab. Not done: recursion, `partial`, number and string patterns,
+   rebinding, imports between modules.
 7. [ ] Traits: declaration, `impl`, resolution with the coherence rules,
    pointwise lifting over arrays and functions.
 8. [ ] Arrays: index sets (`Fin`, `Range`, enums, products), `tabulate`, index,
@@ -141,3 +145,6 @@ for a ruling are listed at the end of `docs/reader.md` and in
 - 2026-12-01: reader touch-ups (`then`/`else`/`=>` open blocks, sibling
   `where`, `\r` and `\0`); desugar pass implemented. Corpora: reader 180/180,
   desugar 53/53.
+- 2026-12-03: kernel round 2 pushed; elaborator round 1 implemented
+  (`Pirx/Elab`, provisional `core` in `Pirx/Elab/core.pk`). Corpora: reader
+  180, desugar 53, resolve 154, kernel 367, elab 359.

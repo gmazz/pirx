@@ -1,0 +1,3 @@
+-- accept: literal takes the parameter type
+f (x: u8, y: f32) := y
+a := f 200 1

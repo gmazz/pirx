@@ -1,0 +1,4 @@
+-- reject: repeated field
+Atom := record { pos: f32, charge: f32 := 0 }
+
+bad : Atom := {pos := 1.5, pos := 2}

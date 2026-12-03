@@ -1,0 +1,3 @@
+-- reject: -3 used as u8 behaves as the literal -3
+m := -3
+bad : u8 := m

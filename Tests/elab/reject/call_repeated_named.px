@@ -1,0 +1,4 @@
+-- reject: y given twice
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+bad := pick true 1 y:=2 y:=3

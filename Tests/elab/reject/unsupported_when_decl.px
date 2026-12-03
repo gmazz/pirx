@@ -1,0 +1,5 @@
+-- reject: a module-level when is not supported yet
+when target.has tpu:
+  batch := 128
+else:
+  batch := 32

@@ -1,0 +1,3 @@
+-- accept: a type declared after its use
+f (c: Color) : Color := c
+type Color := Red | Green

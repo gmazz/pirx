@@ -1,0 +1,7 @@
+-- reject: a constructor of another type
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+bad (o: Option i64) : i64 :=
+  match o:
+    Circle r => 1
+    _ => 0

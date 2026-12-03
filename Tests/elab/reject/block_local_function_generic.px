@@ -1,0 +1,4 @@
+-- reject: a local function may not be generic
+f (x: i64) : i64 :=
+  idl (a: b) : b := a
+  idl x

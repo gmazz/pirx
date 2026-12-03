@@ -1,0 +1,5 @@
+-- accept: constructors and records declared after use
+a : Atom := {pos := 1.5}
+b : Color := Green
+type Color := Red | Green
+Atom := record { pos: f32 }

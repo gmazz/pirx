@@ -1,0 +1,3 @@
+-- accept: an auto-bound parameter supplied by name
+id (x: a) : a := x
+u : id 3 {a := u8} = 3 := refl

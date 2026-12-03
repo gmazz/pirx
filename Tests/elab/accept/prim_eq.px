@@ -1,0 +1,6 @@
+-- accept: equality tests
+a : prim.eq_i64 3 3 = true := refl
+b : prim.eq_nat 2 3 = false := refl
+c : prim.eq_u8 7 7 = true := refl
+d : prim.lt_nat 2 3 = true := refl
+e : prim.le_nat 3 3 = true := refl

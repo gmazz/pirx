@@ -1,0 +1,3 @@
+-- reject: -1 passed to a u8 parameter
+f (x: u8) := x
+a := f (-1)

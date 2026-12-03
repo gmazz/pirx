@@ -1,0 +1,2 @@
+-- accept: two arguments to a two-argument function type (pair call_tuple_not_arglist)
+f (g: (i64, i64) -> i64) := g 1 2

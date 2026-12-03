@@ -1,0 +1,4 @@
+-- reject: false is missing
+bad (b: bool) : i64 :=
+  match b:
+    true => 1

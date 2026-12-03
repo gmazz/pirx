@@ -1,0 +1,5 @@
+-- accept: integer literals may have float types
+a : f32 := 3
+b : f64 := 3
+c : Real := 3
+d : f32 := -3

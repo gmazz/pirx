@@ -1,0 +1,3 @@
+-- reject: brace argument of the wrong type
+len_of {n: nat} (x: i64) : nat := n
+bad := len_of 1 {n := true}

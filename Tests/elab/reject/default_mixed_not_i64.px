@@ -1,0 +1,4 @@
+-- reject: the common type of 1 and 2.5 is Real, not i64 (pair default_mixed_is_real)
+use_i64 (x: i64) := x
+d (u: bool) := if u then 1 else 2.5
+bad := use_i64 (d true)

@@ -1,0 +1,3 @@
+-- reject: |> is not supported yet
+g (x: i64) := x
+f (x: i64) := x |> g

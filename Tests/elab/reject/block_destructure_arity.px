@@ -1,0 +1,4 @@
+-- reject: pattern with three components against a pair
+f (p: (i64, bool)) : i64 :=
+  (a, b, c) := p
+  a

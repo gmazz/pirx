@@ -1,0 +1,4 @@
+-- accept: a default may use a module-level name
+k : i64 := 5
+f (x: i64, y: i64 := k) := prim.add_i64 x y
+t : f 1 = 6 := refl

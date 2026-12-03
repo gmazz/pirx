@@ -1,0 +1,3 @@
+-- accept: a definition with a unit parameter
+f (u: ()) : i64 := 1
+t : f () = 1 := refl

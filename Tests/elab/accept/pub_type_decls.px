@@ -1,0 +1,5 @@
+-- accept: pub on types, records and distinct types
+pub type Color := Red | Green
+pub Atom := record { x: f32 }
+pub Meters := distinct f32
+pub Pair := (i64, i64)

@@ -1,0 +1,2 @@
+-- reject: refl is only a proof of an equality
+x : i64 := refl

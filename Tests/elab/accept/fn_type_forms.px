@@ -1,0 +1,5 @@
+-- accept: function types of all forms
+a : i64 -> i64 := fn x: x
+b : (i64, i64) -> i64 := fn (x: i64, y: i64): x
+c : (p: i64, q: i64) -> i64 := fn (x: i64, y: i64): y
+d : () -> i64 := fn (u: ()): 1

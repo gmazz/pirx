@@ -1,0 +1,4 @@
+-- reject: a number never has a distinct type
+Meters := distinct f32
+
+m : Meters := 2.5

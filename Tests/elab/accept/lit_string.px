@@ -1,0 +1,3 @@
+-- accept: string literal is a str
+a : str := "hello"
+b : str := "a\nb"

@@ -1,0 +1,4 @@
+-- reject: one binding used at two integer types
+f (c: bool) :=
+  y := if c then 1 else 2
+  (prim.add_u8 y 1, prim.add_i64 y 1)

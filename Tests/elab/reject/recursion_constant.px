@@ -1,0 +1,2 @@
+-- reject: a constant that uses itself
+x : i64 := x

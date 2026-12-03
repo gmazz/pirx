@@ -1,0 +1,2 @@
+-- reject: branches have different types
+bad (c: bool) := if c then 1 else true

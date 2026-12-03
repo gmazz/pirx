@@ -1,0 +1,3 @@
+-- accept: use of core is ignored
+use core.math
+f (x: i64) := x

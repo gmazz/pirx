@@ -1,0 +1,2 @@
+-- accept: consistent float types (pair prim_f32_with_f64)
+f (x: f32, y: f32) := prim.add_f32 x y

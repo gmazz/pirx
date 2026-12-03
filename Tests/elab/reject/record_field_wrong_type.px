@@ -1,0 +1,4 @@
+-- reject: field of the wrong type
+Atom := record { pos: f32, charge: f32 := 0 }
+
+bad : Atom := {pos := true}

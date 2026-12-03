@@ -1,0 +1,3 @@
+-- reject: a brace parameter left out and not inferable (pair implicit_brace_param)
+len_of {n: nat} (x: i64) : nat := n
+bad := len_of 1

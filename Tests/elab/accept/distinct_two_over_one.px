@@ -1,0 +1,6 @@
+-- accept: two distinct types over f32, each cast from f32 (pair distinct_cast_other_distinct)
+Meters := distinct f32
+
+Seconds := distinct f32
+a (x: f32) : Meters := cast Meters x
+b (x: f32) : Seconds := cast Seconds x

@@ -1,0 +1,6 @@
+-- accept: record with default
+Atom := record { pos: f32, charge: f32 := 0 }
+
+a0 : Atom := {pos := 1.5}
+t6 : a0.charge = 0 := refl
+t7 : a0.pos = 1.5 := refl

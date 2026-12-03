@@ -1,0 +1,6 @@
+-- accept: tuple arms each reachable (no warning; pair match_unreachable_tuple)
+f (p: (bool, bool)) : i64 :=
+  match p:
+    (true, true) => 2
+    (true, _) => 1
+    (false, _) => 3

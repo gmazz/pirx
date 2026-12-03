@@ -1,0 +1,2 @@
+-- reject: 256 does not fit u8 (pair lit_u8_bounds)
+a : u8 := 256

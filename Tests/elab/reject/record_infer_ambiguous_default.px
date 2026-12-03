@@ -1,0 +1,4 @@
+-- reject: a defaulted field makes a second candidate
+Q := record { x: i64 }
+R2 := record { x: i64, y: i64 := 0 }
+bad := {x := 1}

@@ -1,0 +1,6 @@
+-- accept: a later binding hides the earlier one
+f (x: i64) : bool :=
+  y := 1
+  y := true
+  y
+t : f 0 = true := refl

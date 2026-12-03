@@ -1,0 +1,5 @@
+-- accept: both fields given selects the record with both
+P := record { x: i64, y: i64 }
+Q := record { x: i64 }
+a := {x := 1, y := 2}
+t : a.y = 2 := refl

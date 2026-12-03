@@ -1,0 +1,5 @@
+-- accept: arms of one type (pair match_arms_differ)
+ok (b: bool) :=
+  match b:
+    true => 1
+    false => 2

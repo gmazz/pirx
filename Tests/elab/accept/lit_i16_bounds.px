@@ -1,0 +1,3 @@
+-- accept: i16 extremes
+a : i16 := 32767
+b : i16 := -32768

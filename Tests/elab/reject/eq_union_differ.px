@@ -1,0 +1,2 @@
+-- reject: Some vs None
+a : Some 3 = None := refl

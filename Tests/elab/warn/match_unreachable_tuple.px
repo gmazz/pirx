@@ -1,0 +1,6 @@
+-- warn: covered by an earlier tuple pattern
+f (p: (bool, bool)) : i64 :=
+  match p:
+    (true, _) => 1
+    (true, true) => 2
+    (false, _) => 3

@@ -1,0 +1,2 @@
+-- reject: one side is an integer, the other a bool
+bad : 1 = true := refl

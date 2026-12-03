@@ -1,0 +1,2 @@
+-- reject: the operator < is not supported yet
+f (x: i64, y: i64) : bool := x < y

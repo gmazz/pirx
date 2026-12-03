@@ -1,0 +1,5 @@
+-- reject: a constructor of the wrong arity as a function value
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+mk (f: (f32, f32) -> Shape) := f 1 2
+bad := mk Circle

@@ -1,0 +1,3 @@
+-- reject: two types that use each other are not supported yet
+type A1 := MkA (b: B1) | NoA
+type B1 := MkB (a: A1) | NoB

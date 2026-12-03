@@ -1,0 +1,6 @@
+-- accept: a local function using earlier bindings
+f (x: i64) : i64 :=
+  k := prim.add_i64 x 1
+  addk (a: i64) := prim.add_i64 a k
+  addk 10
+t : f 1 = 12 := refl

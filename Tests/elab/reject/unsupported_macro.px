@@ -1,0 +1,2 @@
+-- reject: a macro is not supported yet
+macro unless (c, body) := '(if ~c then 0 else ~body)

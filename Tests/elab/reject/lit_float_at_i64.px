@@ -1,0 +1,2 @@
+-- reject: 1.5 is not an i64 (pair lit_float_types)
+a : i64 := 1.5

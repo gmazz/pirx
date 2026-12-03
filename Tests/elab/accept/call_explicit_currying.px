@@ -1,0 +1,2 @@
+-- accept: (f 1) 2 on a function returning a function (pair call_no_currying)
+c (f: i64 -> i64 -> i64) := (f 1) 2

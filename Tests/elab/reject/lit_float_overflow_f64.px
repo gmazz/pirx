@@ -1,0 +1,2 @@
+-- reject: magnitude above the f64 maximum (pair lit_float_max_f32)
+a : f64 := 1.8e308

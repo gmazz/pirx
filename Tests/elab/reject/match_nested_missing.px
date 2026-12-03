@@ -1,0 +1,5 @@
+-- reject: Some None is missing
+bad (o: Option (Option i64)) : i64 :=
+  match o:
+    Some (Some x) => x
+    None => 1

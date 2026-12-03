@@ -1,0 +1,2 @@
+-- reject: the result of lt is bool
+f (x: i64, y: i64) : i64 := prim.lt_i64 x y

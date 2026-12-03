@@ -1,0 +1,5 @@
+-- accept: brace pattern destructuring a record
+Atom := record { pos: f32, charge: f32 }
+f (a: Atom) : f32 :=
+  {pos := p, charge := c} := a
+  prim.add_f32 p c

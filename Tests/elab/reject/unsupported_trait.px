@@ -1,0 +1,3 @@
+-- reject: a trait declaration is not supported yet
+trait Zero a:
+  zero : a

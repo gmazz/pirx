@@ -1,0 +1,3 @@
+-- accept: grouped parameters share a type
+add3 (a b c: i64) := prim.add_i64 a (prim.add_i64 b c)
+t : add3 1 2 3 = 6 := refl

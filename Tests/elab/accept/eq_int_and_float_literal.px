@@ -1,0 +1,7 @@
+-- accept: 2 and 2.0 at a float type
+a : f32 := 2
+b : f32 := 2.0
+c : f64 := 100
+d : f64 := 1e2
+t1 : a = b := refl
+t2 : c = d := refl

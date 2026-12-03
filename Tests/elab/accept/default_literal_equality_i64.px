@@ -1,0 +1,2 @@
+-- accept: literals in = default to i64
+t : 1 = 1 := refl

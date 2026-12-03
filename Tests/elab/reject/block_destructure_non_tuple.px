@@ -1,0 +1,4 @@
+-- reject: tuple pattern against a number
+f (p: i64) : i64 :=
+  (a, b) := p
+  a

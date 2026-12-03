@@ -1,0 +1,2 @@
+-- reject: f32 is not f64
+bad (x: f32) : f64 := x

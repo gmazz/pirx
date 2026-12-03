@@ -1,0 +1,4 @@
+-- reject: a float block constant at i64
+f (y: i64) :=
+  k := 2.5
+  prim.add_i64 k y

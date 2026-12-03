@@ -1,0 +1,2 @@
+-- reject: parameterized union applied to too many parameters
+f (x: Option i64 i64) := x

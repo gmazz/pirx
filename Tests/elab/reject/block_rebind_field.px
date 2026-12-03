@@ -1,0 +1,5 @@
+-- reject: rebinding p.f := e is not supported yet
+Atom := record { pos: f32, charge: f32 }
+f (a: Atom) : Atom :=
+  a.pos := 2
+  a

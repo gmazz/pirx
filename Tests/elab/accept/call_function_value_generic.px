@@ -1,0 +1,4 @@
+-- accept: implicit parameters of a function value come from the context
+id (x: a) : a := x
+apply1 (f: i64 -> i64, x: i64) := f x
+t : apply1 id 3 = 3 := refl

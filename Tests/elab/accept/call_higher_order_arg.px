@@ -1,0 +1,3 @@
+-- accept: a lambda argument
+apply1 (f: i64 -> i64, x: i64) := f x
+t : apply1 (fn x: prim.add_i64 x 1) 3 = 4 := refl

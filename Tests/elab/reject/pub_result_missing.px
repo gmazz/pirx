@@ -1,0 +1,2 @@
+-- reject: pub definition without a result type
+pub f (x: i64) := x

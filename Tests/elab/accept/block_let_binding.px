@@ -1,0 +1,5 @@
+-- accept: let in a block
+f (x: i64) : i64 :=
+  let y := prim.add_i64 x 1
+  y
+t : f 1 = 2 := refl

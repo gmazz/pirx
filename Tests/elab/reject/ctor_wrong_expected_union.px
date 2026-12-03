@@ -1,0 +1,4 @@
+-- reject: a constructor where another union is expected
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+bad : Shape := Some 1

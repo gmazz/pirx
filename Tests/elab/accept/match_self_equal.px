@@ -1,0 +1,6 @@
+-- accept: a match on a variable equals itself
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+g (o: Option i64) : f o = f o := refl

@@ -1,0 +1,3 @@
+-- accept: i8 holds -128 and 127
+a : i8 := 127
+b : i8 := -128

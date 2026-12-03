@@ -1,0 +1,6 @@
+-- warn: a wildcard after both bool arms
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 2
+    _ => 3

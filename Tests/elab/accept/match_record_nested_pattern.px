@@ -1,0 +1,7 @@
+-- accept: a constructor pattern inside a record pattern, exhaustive
+type Element := H | C
+Atom := record { pos: f32, kind: Element }
+f (a: Atom) : f32 :=
+  match a:
+    {kind := H, pos := p} => p
+    {kind := C} => 0

@@ -1,0 +1,8 @@
+-- accept: signed comparison on i8 to i64
+a : prim.lt_i8 (-1) 0 = true := refl
+b : prim.lt_i8 127 (-128) = false := refl
+c : prim.lt_i16 (-1) 1 = true := refl
+d : prim.lt_i32 (-1) 0 = true := refl
+e : prim.lt_i64 (-5) (-4) = true := refl
+f : prim.le_i64 (-5) (-5) = true := refl
+g : prim.le_i8 1 (-1) = false := refl

@@ -1,0 +1,9 @@
+-- accept: nested constructor patterns
+f (o: Option (Option i64)) : i64 :=
+  match o:
+    Some (Some x) => x
+    Some None => 0
+    None => 1
+t1 : f (Some (Some 3)) = 3 := refl
+t2 : f (Some None) = 0 := refl
+t3 : f None = 1 := refl

@@ -1,0 +1,4 @@
+-- accept: an unconstrained integer literal is i64
+use_i64 (x: i64) := x
+d (u: bool) := if u then 3 else 4
+ok := use_i64 (d true)

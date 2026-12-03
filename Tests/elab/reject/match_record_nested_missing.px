@@ -1,0 +1,6 @@
+-- reject: C is missing inside the record pattern
+type Element := H | C
+Atom := record { pos: f32, kind: Element }
+bad (a: Atom) : f32 :=
+  match a:
+    {kind := H, pos := p} => p

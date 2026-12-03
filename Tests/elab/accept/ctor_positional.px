@@ -1,0 +1,4 @@
+-- accept: positional payloads
+a : Option i64 := Some 3
+b : Result bool i64 := Ok 3
+c : Result bool i64 := Err true

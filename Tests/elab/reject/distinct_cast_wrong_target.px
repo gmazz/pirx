@@ -1,0 +1,4 @@
+-- reject: cast out of a distinct type to a type it was not made from
+Meters := distinct f32
+
+bad (m: Meters) : f64 := cast f64 m

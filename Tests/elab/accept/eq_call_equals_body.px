@@ -1,0 +1,4 @@
+-- accept: a call equals its body with the arguments put in, also for a variable
+double (x: i64) := prim.add_i64 x x
+check : double 21 = 42 := refl
+gen (y: i64) : double y = prim.add_i64 y y := refl

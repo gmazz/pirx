@@ -1,0 +1,7 @@
+-- accept: tuple patterns
+f (p: (bool, i64)) : i64 :=
+  match p:
+    (true, x) => x
+    (false, _) => 0
+t : f (true, 5) = 5 := refl
+u : f (false, 5) = 0 := refl

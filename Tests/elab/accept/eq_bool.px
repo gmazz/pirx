@@ -1,0 +1,2 @@
+-- accept: bool constants
+a : true = true := refl

@@ -1,0 +1,2 @@
+-- accept: the same shape with another type (pair type_nested_in_args)
+type Tree := Leaf | Node (kids: Option i64)

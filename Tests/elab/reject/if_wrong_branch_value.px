@@ -1,0 +1,2 @@
+-- reject: if true picks the first branch
+t : (if true then 1 else 2) = 2 := refl

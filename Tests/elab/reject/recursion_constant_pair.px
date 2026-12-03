@@ -1,0 +1,3 @@
+-- reject: two constants that use each other
+a : i64 := b
+b : i64 := a

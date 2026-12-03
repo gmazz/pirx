@@ -1,0 +1,5 @@
+-- accept: a binding with a stated type
+f (x: i64) : i64 :=
+  y : i64 := prim.add_i64 x 1
+  y
+t : f 1 = 2 := refl

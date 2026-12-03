@@ -1,0 +1,2 @@
+-- reject: an untyped constant that uses itself
+x := x

@@ -1,0 +1,2 @@
+-- reject: body type differs from the stated result (pair def_result_stated)
+f (x: i64) : bool := prim.mul_i64 x x

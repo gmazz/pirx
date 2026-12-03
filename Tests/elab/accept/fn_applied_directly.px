@@ -1,0 +1,2 @@
+-- accept: a lambda applied in place
+t : (fn (x: i64): prim.add_i64 x x) 4 = 8 := refl

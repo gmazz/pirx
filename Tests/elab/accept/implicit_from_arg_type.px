@@ -1,0 +1,5 @@
+-- accept: the argument type fixes the implicit
+first (p: (a, b)) : a :=
+  (x, _) := p
+  x
+t : first (1, true) = 1 := refl

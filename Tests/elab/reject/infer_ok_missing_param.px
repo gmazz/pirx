@@ -1,0 +1,2 @@
+-- reject: Ok 3 leaves the error type unknown
+bad := Ok 3

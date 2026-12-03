@@ -1,0 +1,4 @@
+-- reject: (false, _) is missing
+bad (p: (bool, i64)) : i64 :=
+  match p:
+    (true, x) => x

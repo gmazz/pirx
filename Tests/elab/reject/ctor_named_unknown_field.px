@@ -1,0 +1,4 @@
+-- reject: unknown payload field
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+bad : Shape := Rect w:=2 k:=3

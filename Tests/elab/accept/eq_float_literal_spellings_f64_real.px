@@ -1,0 +1,7 @@
+-- accept: the same at f64 and Real
+a1 : f64 := 0.1
+a2 : f64 := 0.10
+b1 : Real := 0.1
+b2 : Real := 1e-1
+t1 : a1 = a2 := refl
+t2 : b1 = b2 := refl

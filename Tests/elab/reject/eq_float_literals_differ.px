@@ -1,0 +1,4 @@
+-- reject: different decimal numbers
+c1 : f32 := 1.5
+c2 : f32 := 1.51
+t : c1 = c2 := refl

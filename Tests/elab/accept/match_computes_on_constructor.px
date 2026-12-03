@@ -1,0 +1,6 @@
+-- accept: a match on a constructor equals the arm
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => prim.add_i64 x 100
+    None => 0
+t : f (Some 1) = 101 := refl

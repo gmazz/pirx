@@ -1,0 +1,9 @@
+-- accept: named payload fields by position and by name
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+a : Shape := Circle 1
+b : Shape := Rect 2 3
+c : Shape := Rect w:=2 h:=3
+d : Shape := Rect h:=3 w:=2
+e : Shape := Rect 2 h:=3
+t : Rect h:=3 w:=2 = Rect 2 3 := refl

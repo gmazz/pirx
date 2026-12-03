@@ -1,0 +1,2 @@
+-- accept: Ok 3 with the type from the context
+ok : Result bool i64 := Ok 3

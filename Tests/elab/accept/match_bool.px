@@ -1,0 +1,7 @@
+-- accept: bool is matched by true and false
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 2
+t1 : f true = 1 := refl
+t2 : f false = 2 := refl

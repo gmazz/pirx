@@ -1,0 +1,4 @@
+-- reject: a block that ends in a binding
+f (x: i64) :=
+  y := x
+  z := y

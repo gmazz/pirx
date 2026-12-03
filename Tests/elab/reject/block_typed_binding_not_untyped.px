@@ -1,0 +1,4 @@
+-- reject: a block binding with a stated type is typed
+f (x: f32, y: i64) :=
+  k : i64 := 2
+  (prim.add_f32 k x, prim.add_i64 k y)

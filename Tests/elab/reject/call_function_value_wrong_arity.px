@@ -1,0 +1,4 @@
+-- reject: a one-parameter function where a two-parameter one is expected
+inc (a: i64) := prim.add_i64 a 1
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+bad := apply2 inc 1 2

@@ -1,0 +1,4 @@
+-- reject: x already filled by position
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+bad := pick true 1 x:=2

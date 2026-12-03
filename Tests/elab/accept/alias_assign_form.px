@@ -1,0 +1,4 @@
+-- accept: an alias with := is interchangeable with its type
+Pair := (i64, i64)
+f (p: Pair) : (i64, i64) := p
+g (p: (i64, i64)) : Pair := p

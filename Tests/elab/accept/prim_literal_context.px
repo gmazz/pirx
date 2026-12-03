@@ -1,0 +1,4 @@
+-- accept: literals take the prim parameter types
+a := prim.add_f32 1 2.5
+b := prim.add_u8 1 2
+t : b = 3 := refl

@@ -1,0 +1,4 @@
+-- accept: alias of an applied union
+OptI := Option i64
+f (o: OptI) : Option i64 := o
+t : f (Some 1) = Some 1 := refl

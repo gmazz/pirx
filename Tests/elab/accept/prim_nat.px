@@ -1,0 +1,6 @@
+-- accept: nat is exact and sub stops at 0
+a : prim.sub_nat 2 5 = 0 := refl
+b : prim.sub_nat 5 2 = 3 := refl
+c : prim.add_nat 18446744073709551615 1 = 18446744073709551616 := refl
+d : prim.mul_nat 6 7 = 42 := refl
+e : prim.mul_nat 18446744073709551616 18446744073709551616 = 340282366920938463463374607431768211456 := refl

@@ -1,0 +1,4 @@
+-- reject: missing argument with no default
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+bad := pick true

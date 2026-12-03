@@ -1,0 +1,3 @@
+-- accept: tuple values and types
+a : (i64, bool) := (1, true)
+t : a = (1, true) := refl

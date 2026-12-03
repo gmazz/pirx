@@ -1,0 +1,4 @@
+-- accept: -N is also untyped
+m := -2
+a : i8 := m
+b : f64 := m

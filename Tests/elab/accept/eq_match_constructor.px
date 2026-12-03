@@ -1,0 +1,8 @@
+-- accept: a match on a constructor equals the chosen arm
+type T3 := One (a: i64) | Two (a: i64, b: i64)
+f (t: T3) : i64 :=
+  match t:
+    One a => a
+    Two a b => prim.add_i64 a b
+g (x: i64, y: i64) : f (Two x y) = prim.add_i64 x y := refl
+h (x: i64) : f (One x) = x := refl

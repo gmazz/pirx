@@ -1,0 +1,2 @@
+-- reject: indexing is not supported yet
+f (x: i64) := x[0]

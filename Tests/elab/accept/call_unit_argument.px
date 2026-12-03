@@ -1,0 +1,2 @@
+-- accept: () -> R is a function of one unit argument
+k (h: () -> i64) := h ()

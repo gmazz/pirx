@@ -1,0 +1,4 @@
+-- reject: no such field
+Atom := record { pos: f32, charge: f32 := 0 }
+
+get (a: Atom) := a.mass

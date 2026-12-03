@@ -1,0 +1,5 @@
+-- accept: a record with another required field is not a candidate
+P := record { x: i64, y: i64 }
+Q := record { x: i64 }
+a := {x := 1}
+t : a.x = 1 := refl

@@ -1,0 +1,5 @@
+-- reject: Some needs a payload pattern
+bad (o: Option i64) : i64 :=
+  match o:
+    Some => 1
+    None => 0

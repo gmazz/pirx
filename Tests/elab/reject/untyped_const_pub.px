@@ -1,0 +1,2 @@
+-- reject: a pub untyped constant must state a type
+pub two := 2

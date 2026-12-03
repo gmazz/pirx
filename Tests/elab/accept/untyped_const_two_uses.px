@@ -1,0 +1,4 @@
+-- accept: an untyped constant takes the type of each use
+two := 2
+a := prim.add_f32 two 1.5
+b := prim.add_i64 two 1

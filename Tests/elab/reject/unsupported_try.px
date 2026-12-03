@@ -1,0 +1,2 @@
+-- reject: the ? operator is not supported yet
+f (r: Result bool i64) := r ?

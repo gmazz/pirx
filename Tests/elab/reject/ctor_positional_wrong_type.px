@@ -1,0 +1,2 @@
+-- reject: payload of the wrong type
+a : Option i64 := Some true

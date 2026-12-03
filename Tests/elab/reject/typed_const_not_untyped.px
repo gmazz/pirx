@@ -1,0 +1,3 @@
+-- reject: a constant with a stated type is typed (pair untyped_const_two_uses)
+two : i64 := 2
+bad := prim.add_f32 two 1.5

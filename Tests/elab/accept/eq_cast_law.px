@@ -1,0 +1,5 @@
+-- accept: cast T (cast Meters x) = x
+Meters := distinct f32
+
+law (x: f32) : cast f32 (cast Meters x) = x := refl
+t : cast f32 (cast Meters 2.5) = 2.5 := refl

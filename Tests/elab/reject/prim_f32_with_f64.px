@@ -1,0 +1,2 @@
+-- reject: f32 function with an f64 argument
+f (x: f32, y: f64) := prim.add_f32 x y

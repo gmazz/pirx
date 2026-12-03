@@ -1,0 +1,5 @@
+-- reject: an alias of a distinct type is still not its base type
+Meters := distinct f32
+
+Len := Meters
+bad (m: Len) : f32 := m

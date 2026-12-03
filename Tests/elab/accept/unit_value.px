@@ -1,0 +1,3 @@
+-- accept: the unit type and value
+u : () := ()
+t : u = () := refl

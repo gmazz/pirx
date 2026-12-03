@@ -1,0 +1,3 @@
+-- accept: a term is equal to itself
+t (x: i64) : x = x := refl
+u (x: i64, y: i64) : prim.add_i64 x y = prim.add_i64 x y := refl

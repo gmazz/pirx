@@ -1,0 +1,3 @@
+-- accept: a typed fn parameter without context
+a := fn (x: i64): prim.add_i64 x 1
+t : a 1 = 2 := refl

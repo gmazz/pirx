@@ -1,0 +1,2 @@
+-- reject: (a,b,c) is not (a,(b,c)) for the given nesting
+bad (p: (i64, i64, i64)) : (i64, (i64, i64)) := p

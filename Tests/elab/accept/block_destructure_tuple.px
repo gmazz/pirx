@@ -1,0 +1,5 @@
+-- accept: tuple destructuring, with a wildcard
+f (p: (i64, bool, u8)) : u8 :=
+  (_, _, c) := p
+  c
+t : f (1, true, 7) = 7 := refl

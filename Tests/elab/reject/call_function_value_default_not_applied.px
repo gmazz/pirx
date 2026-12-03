@@ -1,0 +1,4 @@
+-- reject: defaults do not apply to a function value
+g (a: i64, b: i64 := 1) := prim.add_i64 a b
+apply1 (f: i64 -> i64, x: i64) := f x
+bad := apply1 g 3

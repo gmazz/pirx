@@ -1,0 +1,2 @@
+-- accept: parameter type given by the context (pair infer_fn_param_unused)
+ok : bool -> i64 := fn x: 3

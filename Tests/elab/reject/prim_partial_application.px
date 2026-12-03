@@ -1,0 +1,2 @@
+-- reject: a prim function with too few arguments
+a := prim.add_i64 1

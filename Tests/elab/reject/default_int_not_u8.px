@@ -1,0 +1,4 @@
+-- reject: the default i64 is not u8 (pair default_int_is_i64)
+use_u8 (x: u8) := x
+d (u: bool) := if u then 3 else 4
+bad := use_u8 (d true)

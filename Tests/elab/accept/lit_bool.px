@@ -1,0 +1,3 @@
+-- accept: true and false are bool
+a : bool := true
+b : bool := false

@@ -1,0 +1,2 @@
+-- reject: a pair where a triple is expected
+a : (i64, bool, u8) := (1, true)

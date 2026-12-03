@@ -1,0 +1,4 @@
+-- accept: the true statement (pair eq_call_not_equal)
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+ok : pick true 1 = 1 := refl

@@ -1,0 +1,7 @@
+-- accept: the union parameter of a function argument is inferred
+unwrap (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+t : unwrap None 4 = 4 := refl
+u : unwrap (Some 1) 4 = 1 := refl

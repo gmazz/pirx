@@ -1,0 +1,4 @@
+-- accept: a field of a record value is the value
+A2 := record { a: i64, b: bool }
+t : {a := 1, b := true}.a = 1 := refl
+u : {a := 1, b := true}.b = true := refl

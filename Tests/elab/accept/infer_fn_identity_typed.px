@@ -1,0 +1,4 @@
+-- accept: fn gets its parameter type from the context
+a : i64 -> i64 := fn x: x
+app (f: i64 -> i64) := f 1
+b := app (fn x: x)

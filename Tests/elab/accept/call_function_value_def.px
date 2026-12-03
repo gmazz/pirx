@@ -1,0 +1,4 @@
+-- accept: a function name alone is a function value
+add2 (a: i64, b: i64) := prim.add_i64 a b
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+t : apply2 add2 1 2 = 3 := refl

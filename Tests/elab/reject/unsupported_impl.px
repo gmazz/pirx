@@ -1,0 +1,5 @@
+-- reject: an impl is not supported yet
+trait Zero a:
+  zero : a
+impl Zero i64:
+  zero := 0

@@ -1,0 +1,4 @@
+-- accept: an auto-bound type name is an implicit parameter
+id (x: a) : a := x
+t : id 3 = 3 := refl
+u : id true = true := refl

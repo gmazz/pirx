@@ -1,0 +1,2 @@
+-- reject: sub_nat does not go below 0
+a : prim.sub_nat 2 5 = 3 := refl

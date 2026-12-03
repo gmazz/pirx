@@ -1,0 +1,5 @@
+-- reject: an untyped constant never has a distinct type
+Meters := distinct f32
+
+x := 2.5
+bad : Meters := x

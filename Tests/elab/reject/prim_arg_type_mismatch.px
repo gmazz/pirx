@@ -1,0 +1,2 @@
+-- reject: a bool where an integer is expected
+a := prim.add_i64 1 true

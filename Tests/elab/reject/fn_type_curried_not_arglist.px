@@ -1,0 +1,2 @@
+-- reject: a curried function where an argument-list one is expected
+f (g: i64 -> i64 -> i64) : (i64, i64) -> i64 := g

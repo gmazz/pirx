@@ -1,0 +1,2 @@
+-- accept: the same type spelled the same (pair tuple_nesting_differs)
+ok (p: (i64, (i64, i64))) : (i64, (i64, i64)) := p

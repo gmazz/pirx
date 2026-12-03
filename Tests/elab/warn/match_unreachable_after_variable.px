@@ -1,0 +1,6 @@
+-- warn: an arm after a variable pattern
+type Color := Red | Green
+f (c: Color) : i64 :=
+  match c:
+    other => 1
+    Red => 2

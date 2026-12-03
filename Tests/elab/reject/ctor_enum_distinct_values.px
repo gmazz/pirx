@@ -1,0 +1,3 @@
+-- reject: two constants are different
+type Color := Red | Green | Blue
+bad : Red = Green := refl

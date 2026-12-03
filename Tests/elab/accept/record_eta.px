@@ -1,0 +1,4 @@
+-- accept: a record is equal to its fields rebuilt
+Atom := record { pos: f32, charge: f32 := 0 }
+
+eta (p: Atom) : {pos := p.pos, charge := p.charge} = p := refl

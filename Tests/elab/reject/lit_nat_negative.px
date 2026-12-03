@@ -1,0 +1,2 @@
+-- reject: -1 is not a nat (pair lit_nat)
+a : nat := -1

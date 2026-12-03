@@ -1,0 +1,3 @@
+-- accept: unit value with the unit type
+u : () := ()
+f (x: i64) : () := ()

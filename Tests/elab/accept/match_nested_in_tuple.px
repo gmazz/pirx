@@ -1,0 +1,7 @@
+-- accept: constructor patterns inside a tuple
+f (p: (Option i64, bool)) : i64 :=
+  match p:
+    (Some x, _) => x
+    (None, true) => 1
+    (None, false) => 2
+t : f (None, false) = 2 := refl

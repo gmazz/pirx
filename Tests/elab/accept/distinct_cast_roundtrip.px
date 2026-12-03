@@ -1,0 +1,5 @@
+-- accept: cast in and out of a distinct type
+Meters := distinct f32
+
+len : Meters := cast Meters 2.5
+t7 : cast f32 len = 2.5 := refl

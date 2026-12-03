@@ -1,0 +1,4 @@
+-- reject: cast to a distinct type from the wrong base type
+Meters := distinct f32
+
+bad (x: i64) : Meters := cast Meters x

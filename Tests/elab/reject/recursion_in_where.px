@@ -1,0 +1,2 @@
+-- reject: recursion through a where-bound name that uses the outer definition
+f (x: i64) : i64 := g where g := f x

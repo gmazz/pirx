@@ -1,0 +1,4 @@
+-- accept: naming a defaulted parameter
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+t : pick c:=false x:=1 = 7 := refl

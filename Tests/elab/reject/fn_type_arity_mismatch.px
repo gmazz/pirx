@@ -1,0 +1,2 @@
+-- reject: a two-parameter function where a one-parameter one is expected
+a : i64 -> i64 := fn (x: i64, y: i64): x

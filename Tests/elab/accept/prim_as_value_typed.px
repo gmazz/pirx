@@ -1,0 +1,3 @@
+-- accept: a prim function as a value has its function type
+a : (i64, i64) -> i64 := prim.add_i64
+b : (u8, u8) -> bool := prim.lt_u8

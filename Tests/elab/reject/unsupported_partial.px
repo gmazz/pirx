@@ -1,0 +1,2 @@
+-- reject: partial is not supported yet
+partial f (x: i64) : i64 := x

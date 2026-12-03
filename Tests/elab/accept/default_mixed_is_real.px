@@ -1,0 +1,4 @@
+-- accept: int and float literal in one undetermined type give Real
+use_real (x: Real) := x
+d (u: bool) := if u then 1 else 2.5
+ok := use_real (d true)

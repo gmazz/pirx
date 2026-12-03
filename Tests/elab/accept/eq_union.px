@@ -1,0 +1,4 @@
+-- accept: equal constructor applications
+a : Some 3 = Some 3 := refl
+n : Option i64 := None
+b : n = n := refl

@@ -1,0 +1,4 @@
+-- accept: where binding equals its value
+f (x: i64) : i64 := prim.add_i64 y y
+  where y := prim.add_i64 x 1
+t : f 1 = 4 := refl

@@ -1,0 +1,5 @@
+-- accept: user-defined parameterized union
+type Box a := MkBox a | NoBox
+a : Box i64 := MkBox 3
+b : Box bool := NoBox
+t : MkBox 3 = MkBox 3 := refl

@@ -1,0 +1,6 @@
+-- warn: a wildcard after all constructors
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+    _ => 1

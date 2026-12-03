@@ -1,0 +1,2 @@
+-- reject: -1 is not a u8 (pair lit_u8_bounds)
+a : u8 := -1

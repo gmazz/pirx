@@ -1,0 +1,6 @@
+-- accept: 1.5, 1.50 and 15e-1 are one number at f32
+c1 : f32 := 1.5
+c2 : f32 := 1.50
+c3 : f32 := 15e-1
+t1 : c1 = c2 := refl
+t2 : c1 = c3 := refl

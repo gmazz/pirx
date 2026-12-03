@@ -1,0 +1,2 @@
+-- accept: both sides f32 (pair eq_sides_f32_f64)
+t (x: f32, y: f32) : x = x := refl

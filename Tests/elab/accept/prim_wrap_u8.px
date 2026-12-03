@@ -1,0 +1,5 @@
+-- accept: u8 wraps
+a : prim.sub_u8 0 1 = 255 := refl
+b : prim.add_u8 255 1 = 0 := refl
+c : prim.mul_u8 16 16 = 0 := refl
+d : prim.add_u8 200 100 = 44 := refl

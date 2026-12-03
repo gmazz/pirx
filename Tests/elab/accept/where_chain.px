@@ -1,0 +1,5 @@
+-- accept: each where is visible in the later ones
+f (x: i64) : i64 := prim.add_i64 c 1
+  where a := prim.add_i64 x 1
+  where c := prim.mul_i64 a 2
+t : f 1 = 5 := refl

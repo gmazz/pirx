@@ -1,0 +1,3 @@
+-- accept: inferred result type
+f (x: i64) := prim.mul_i64 x x
+t : f 4 = 16 := refl

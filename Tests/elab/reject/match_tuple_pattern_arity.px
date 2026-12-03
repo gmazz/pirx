@@ -1,0 +1,4 @@
+-- reject: a three-component pattern against a pair
+bad (p: (bool, i64)) : i64 :=
+  match p:
+    (a, b, c) => 1

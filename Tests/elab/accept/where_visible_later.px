@@ -1,0 +1,4 @@
+-- accept: a later where sees an earlier one (pair where_not_visible_earlier)
+f (x: i64) : i64 := a
+  where b := x
+  where a := b

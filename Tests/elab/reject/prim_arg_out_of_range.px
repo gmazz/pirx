@@ -1,0 +1,2 @@
+-- reject: 256 is not a u8
+a : prim.add_u8 256 1 = 1 := refl

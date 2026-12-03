@@ -1,0 +1,3 @@
+-- accept: a function of a tuple argument via an alias
+type P := (i64, i64)
+f (g: P -> i64) := g (1, 2)

@@ -1,0 +1,2 @@
+-- reject: Real is its own type
+bad (x: f64) : Real := x

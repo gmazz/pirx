@@ -1,0 +1,3 @@
+-- reject: 256 passed to a u8 parameter (pair lit_in_call_context)
+f (x: u8, y: f32) := y
+a := f 256 1

@@ -1,0 +1,2 @@
+-- reject: lt_u8 255 0 is false, not true
+a : prim.lt_u8 255 0 = true := refl

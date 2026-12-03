@@ -1,0 +1,6 @@
+-- reject: the Rect case is missing
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+bad (s: Shape) : f32 :=
+  match s:
+    Circle r => r

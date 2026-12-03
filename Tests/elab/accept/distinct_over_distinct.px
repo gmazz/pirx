@@ -1,0 +1,5 @@
+-- accept: cast through a distinct made from a distinct
+Meters := distinct f32
+
+Mm := distinct Meters
+f (m: Mm) : Meters := cast Meters m

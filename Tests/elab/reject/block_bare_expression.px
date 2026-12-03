@@ -1,0 +1,4 @@
+-- reject: a bare expression that is not last
+f (x: i64) : i64 :=
+  prim.add_i64 x 1
+  x

@@ -1,0 +1,2 @@
+-- reject: one side f32, the other f64
+t (x: f32, y: f64) : x = y := refl

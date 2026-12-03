@@ -1,0 +1,4 @@
+-- reject: do is not supported yet
+f (x: i64) := do
+  y := x
+  y

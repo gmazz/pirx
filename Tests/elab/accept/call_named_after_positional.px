@@ -1,0 +1,5 @@
+-- accept: positional first, then named
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+
+t : pick true 1 y:=2 = 1 := refl
+u : pick false 1 y:=2 = 2 := refl

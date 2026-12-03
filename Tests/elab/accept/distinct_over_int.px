@@ -1,0 +1,4 @@
+-- accept: distinct over i64, cast from a literal
+Id := distinct i64
+a : Id := cast Id 3
+t : cast i64 a = 3 := refl

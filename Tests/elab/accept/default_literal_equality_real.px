@@ -1,0 +1,2 @@
+-- accept: float literals in = default to Real
+t : 1.5 = 1.5 := refl

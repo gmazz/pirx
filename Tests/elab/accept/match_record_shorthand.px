@@ -1,0 +1,5 @@
+-- accept: fields not named are ignored, bare names bind fields
+Atom := record { pos: f32, charge: f32 }
+f (a: Atom) : f32 :=
+  match a:
+    {pos} => pos

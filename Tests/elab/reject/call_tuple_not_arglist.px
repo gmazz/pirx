@@ -1,0 +1,2 @@
+-- reject: a parenthesized list is an argument list, so (1, 2) is one argument
+f (g: (i64, i64) -> i64) := g (1, 2)

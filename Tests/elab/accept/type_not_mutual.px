@@ -1,0 +1,3 @@
+-- accept: two types where only one uses the other (pair type_mutual)
+type A1 := MkA (b: B1) | NoA
+type B1 := MkB | NoB

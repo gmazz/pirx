@@ -1,0 +1,4 @@
+-- reject: the default Real is not f64 (pair default_float_is_real)
+use_f64 (x: f64) := x
+d (u: bool) := if u then 1.5 else 2.5
+bad := use_f64 (d true)

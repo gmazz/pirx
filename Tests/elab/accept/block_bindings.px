@@ -1,0 +1,5 @@
+-- accept: block bindings equal their values
+f (x: i64) : i64 :=
+  y := prim.add_i64 x 1
+  prim.add_i64 y y
+t : f 1 = 4 := refl

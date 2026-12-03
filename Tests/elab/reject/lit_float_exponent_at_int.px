@@ -1,0 +1,2 @@
+-- reject: a number with an exponent is a float literal
+a : i64 := 1e3

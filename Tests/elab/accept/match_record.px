@@ -1,0 +1,5 @@
+-- accept: a record pattern
+Atom := record { pos: f32, charge: f32 }
+f (a: Atom) : f32 :=
+  match a:
+    {pos := p, charge := c} => prim.add_f32 p c

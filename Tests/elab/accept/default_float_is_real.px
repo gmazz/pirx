@@ -1,0 +1,4 @@
+-- accept: an unconstrained float literal is Real
+use_real (x: Real) := x
+d (u: bool) := if u then 1.5 else 2.5
+ok := use_real (d true)

@@ -1,0 +1,2 @@
+-- accept: literals in branches take the expected type
+x : u8 := if true then 1 else 2

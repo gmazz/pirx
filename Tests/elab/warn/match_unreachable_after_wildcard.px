@@ -1,0 +1,5 @@
+-- warn: an arm after a wildcard is never reached
+f (b: bool) : i64 :=
+  match b:
+    _ => 1
+    true => 2

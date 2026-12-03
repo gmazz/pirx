@@ -1,0 +1,3 @@
+-- reject: a used at two different types in one call
+same (x: a, y: a) : a := x
+bad := same 1 true

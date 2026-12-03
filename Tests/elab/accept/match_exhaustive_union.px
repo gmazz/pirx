@@ -1,0 +1,7 @@
+-- accept: all cases (pair match_not_exhaustive_union)
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+
+ok (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+    Rect w h => w

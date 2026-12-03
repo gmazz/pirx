@@ -1,0 +1,2 @@
+-- reject: u8 addition wraps, it is not exact
+a : prim.add_u8 255 1 = 255 := refl

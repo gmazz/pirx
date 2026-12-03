@@ -1,0 +1,4 @@
+-- accept: cast is the way into a distinct type (pair lit_float_at_distinct)
+Meters := distinct f32
+
+m : Meters := cast Meters 2.5

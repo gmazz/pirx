@@ -1,0 +1,3 @@
+-- accept: a type may use itself in its alternatives
+type Tree := Leaf | Node (l: Tree, r: Tree)
+t : Tree := Node Leaf Leaf

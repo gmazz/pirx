@@ -1,0 +1,4 @@
+-- accept: the value type lists all explicit parameters
+g (a: i64, b: i64 := 1) := prim.add_i64 a b
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+t : apply2 g 3 4 = 7 := refl

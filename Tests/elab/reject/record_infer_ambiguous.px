@@ -1,0 +1,4 @@
+-- reject: two records fit the field names
+A := record { pos: f32 }
+B := record { pos: f32 }
+bad := {pos := 1.5}

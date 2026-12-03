@@ -1,0 +1,4 @@
+-- reject: the value is checked against the stated type
+f (x: i64) : i64 :=
+  y : bool := prim.add_i64 x 1
+  x

@@ -1,0 +1,3 @@
+-- reject: an extern is not supported yet
+extern lib.f (a: i64) : i64
+  symbol "f"

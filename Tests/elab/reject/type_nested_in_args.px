@@ -1,0 +1,2 @@
+-- reject: a type used inside another type's arguments in its own declaration
+type Tree := Leaf | Node (kids: Option Tree)

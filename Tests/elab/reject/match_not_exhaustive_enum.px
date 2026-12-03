@@ -1,0 +1,6 @@
+-- reject: one enum value is missing
+type Color := Red | Green | Blue
+bad (c: Color) : i64 :=
+  match c:
+    Red => 1
+    Green => 2

@@ -1,0 +1,2 @@
+-- reject: parameter type never determined
+bad := fn x: 3

@@ -1,0 +1,4 @@
+-- reject: arithmetic on a distinct type
+Meters := distinct f32
+
+bad (m: Meters) := prim.add_f32 m m

@@ -1,0 +1,5 @@
+-- accept: the record type found from the field names
+Atom := record { pos: f32, charge: f32 := 0 }
+
+a0 := {pos := 1.5}
+t : a0.charge = 0 := refl

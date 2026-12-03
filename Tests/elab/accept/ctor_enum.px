@@ -1,0 +1,4 @@
+-- accept: enum constructors are constants
+type Color := Red | Green | Blue
+a : Color := Green
+t : Green = Green := refl

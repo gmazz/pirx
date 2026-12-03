@@ -1,0 +1,2 @@
+-- accept: default of the right type (pair def_default_wrong_type)
+f (x: i64, y: bool := true) := x

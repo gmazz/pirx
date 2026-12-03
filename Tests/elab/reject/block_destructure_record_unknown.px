@@ -1,0 +1,5 @@
+-- reject: brace pattern naming a field the record lacks
+Atom := record { pos: f32, charge: f32 }
+f (a: Atom) : f32 :=
+  {mass := m} := a
+  m

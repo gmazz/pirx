@@ -1,0 +1,2 @@
+-- accept: equal string literals
+a : "abc" = "abc" := refl

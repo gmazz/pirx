@@ -1,0 +1,5 @@
+-- reject: after shadowing the old type is gone
+f (x: i64) : i64 :=
+  y := 1
+  y := true
+  prim.add_i64 y 1

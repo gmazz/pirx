@@ -1,0 +1,4 @@
+-- reject: var inside a block is an error
+f (x: i64) : i64 :=
+  var z: i64
+  x

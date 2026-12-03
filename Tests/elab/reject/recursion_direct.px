@@ -1,0 +1,2 @@
+-- reject: a definition that uses itself
+f (x: i64) : i64 := f x

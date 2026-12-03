@@ -1,0 +1,3 @@
+-- accept: a brace parameter of type Type, inferred
+idt {t: Type} (x: t) : t := x
+u : idt 3 = 3 := refl

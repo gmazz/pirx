@@ -1,0 +1,5 @@
+-- accept: destructuring a tuple value gives its components
+f (a: i64, b: bool) : i64 :=
+  (x, _) := (a, b)
+  x
+g (a: i64, b: bool) : f a b = a := refl

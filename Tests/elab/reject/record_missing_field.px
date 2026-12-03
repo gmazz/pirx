@@ -1,0 +1,4 @@
+-- reject: a field without a default must be given
+Atom := record { pos: f32, charge: f32 := 0 }
+
+bad : Atom := {charge := 1}

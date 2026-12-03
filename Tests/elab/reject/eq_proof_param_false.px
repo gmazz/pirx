@@ -1,0 +1,3 @@
+-- reject: refl cannot prove a false hypothesis (pair eq_proof_param)
+need (h: 1 = 2) : i64 := 3
+bad := need refl

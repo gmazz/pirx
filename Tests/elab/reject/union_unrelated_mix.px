@@ -1,0 +1,5 @@
+-- reject: passing the other union
+type A2 := X1 | X2
+type B2 := Y1 | Y2
+f (a: A2) := a
+bad := f Y1
