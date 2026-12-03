@@ -1,0 +1,13 @@
+-- error: Or.rec takes no level argument
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Or () ((a Prop) (b Prop)) Prop
+  (Or.inl (pi (ha a) (Or a b)))
+  (Or.inr (pi (hb b) (Or a b))))
+(nf () (@ Or.rec 1))

@@ -1,0 +1,2 @@
+(axiom Eq (u) (pi (A (sort u)) (-> A (-> A Prop))))
+(quot)

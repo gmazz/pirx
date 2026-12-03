@@ -1,0 +1,13 @@
+-- error: no K-like reduction for Unit (not in Prop): recursor on a variable is stuck
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Unit () () Type
+  (Unit.unit Unit))
+(axiom u () Unit)
+(check-eq () ((@ Unit.rec 1) (fn (t Unit) A) a u) a)

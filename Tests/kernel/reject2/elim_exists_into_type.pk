@@ -1,0 +1,12 @@
+-- error: Exists has a non-proof field not fixed by the indices: its motive must end in Prop
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Exists (u) ((A (sort u)) (p (-> A Prop))) Prop
+  (Exists.intro (pi (w A) (pi (h (p w)) ((@ Exists u) A p)))))
+(def badEx () (-> ((@ Exists 1) A (fn (x A) P)) A) (fn (h ((@ Exists 1) A (fn (x A) P))) ((@ Exists.rec 1) A (fn (x A) P) (fn (t ((@ Exists 1) A (fn (x A) P))) A) (fn (w A) (fn (hw P) w)) h)))

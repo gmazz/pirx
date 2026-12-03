@@ -1,0 +1,23 @@
+-- an arithmetic constant applied to a non-literal stays as it is
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(axiom n () Nat)
+(check-neq () (Nat.add n 2) (Nat.succ (Nat.succ n)))
+(check-neq () (Nat.add n 0) n)
+(check-neq () (Nat.add 2 n) (Nat.add n 2))
+(check-neq () (Nat.add 2 n) 2)
+(check-eq () (Nat.add n 2) (Nat.add n 2))
+(check-eq () (Nat.add n 2) ((fn (x Nat) (Nat.add n x)) 2))

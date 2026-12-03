@@ -1,0 +1,1 @@
+(inductive T (u) () (sort (imax 1 u)) (T.mk (@ T u)))

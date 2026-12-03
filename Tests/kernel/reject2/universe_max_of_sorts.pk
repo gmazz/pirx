@@ -1,0 +1,10 @@
+-- error: result level (max u v) is 0 only when both are 0: PProd-like type is rejected
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive PProd0 (u v) ((A (sort u)) (B (sort v))) (sort (max u v)) (PProd0.mk (pi (a A) (pi (b B) ((@ PProd0 u v) A B)))))

@@ -1,0 +1,4 @@
+(inductive W (u v) ((X (sort u)) (Y (sort v))) (sort (max 1 (max u v))) (W.mk (-> X (-> Y ((@ W u v) X Y)))))
+(inductive PP (u v) ((X (sort u)) (Y (sort v))) (sort (max (max 1 u) v)) (PP.mk (-> X (-> Y ((@ PP u v) X Y)))))
+(inductive I (u) () (sort (imax 1 (succ u))) (I.mk (-> (sort u) (@ I u))))
+(check-type (u v) (@ W.rec 0 u v) (pi (X (sort u)) (pi (Y (sort v)) (pi (m (-> ((@ W u v) X Y) Prop)) (-> (pi (x X) (pi (y Y) (m ((@ W.mk u v) X Y x y)))) (pi (t ((@ W u v) X Y)) (m t)))))))

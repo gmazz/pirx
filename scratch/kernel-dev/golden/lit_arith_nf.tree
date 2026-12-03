@@ -1,0 +1,4 @@
+5
+Bool.false
+(fn (x0 Nat) (Nat.add x0 3))
+10

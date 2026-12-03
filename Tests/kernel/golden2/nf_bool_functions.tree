@@ -1,0 +1,5 @@
+Bool.false
+Bool.true
+bv
+((@ Bool.rec 1) (fn (x0 Bool) Bool) Bool.true Bool.false bv)
+((@ Bool.rec 1) (fn (x0 Bool) A) a b bv)

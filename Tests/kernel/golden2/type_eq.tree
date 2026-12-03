@@ -1,0 +1,3 @@
+(pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 x0) (sort 0))))
+(pi (x0 (sort 1)) (pi (x1 x0) ((@ Eq 1) x0 x1 x1)))
+(pi (x0 (sort u)) (pi (x1 x0) (pi (x2 (pi (x2 x0) (pi (x3 ((@ Eq u) x0 x1 x2)) (sort w)))) (pi (x3 (x2 x1 ((@ Eq.refl u) x0 x1))) (pi (x4 x0) (pi (x5 ((@ Eq u) x0 x1 x4)) (x2 x4 x5)))))))

@@ -1,0 +1,18 @@
+-- constants generated for Nat: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(check-type () Nat Type)
+(check-type () Nat.zero Nat)
+(check-type () Nat.succ (pi (n Nat) Nat))
+(check-type (w) (@ Nat.rec w) (pi (motive (-> Nat (sort w))) (-> (motive Nat.zero) (-> (pi (n Nat) (-> (motive n) (motive (Nat.succ n)))) (pi (t Nat) (motive t))))))
+(check-type () (Nat.succ (Nat.succ Nat.zero)) Nat)
+(check-type () (Nat.succ 3) Nat)

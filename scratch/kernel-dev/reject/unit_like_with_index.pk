@@ -1,0 +1,4 @@
+(axiom A () Type)
+(axiom a () A)
+(inductive I1 () () (-> A Type) (I1.mk (I1 a)))
+(check-eq () (fn (x (I1 a)) (fn (y (I1 a)) x)) (fn (x (I1 a)) (fn (y (I1 a)) y)))

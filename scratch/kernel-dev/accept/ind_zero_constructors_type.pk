@@ -1,0 +1,4 @@
+(inductive Empty () () Type)
+(axiom A () Type)
+(def elim () (-> Empty A) (fn (e Empty) ((@ Empty.rec 1) (fn (z Empty) A) e)))
+(check-type () elim (-> Empty A))

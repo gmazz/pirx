@@ -8,4 +8,5 @@ import Pirx.Kernel.Env
 import Pirx.Kernel.Reduce
 import Pirx.Kernel.DefEq
 import Pirx.Kernel.Infer
+import Pirx.Kernel.Inductive
 import Pirx.Kernel.Text

@@ -1,0 +1,15 @@
+-- constants generated for Unit: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Unit () () Type
+  (Unit.unit Unit))
+(check-type () Unit Type)
+(check-type () Unit.unit Unit)
+(check-type (w) (@ Unit.rec w) (pi (motive (-> Unit (sort w))) (-> (motive Unit.unit) (pi (t Unit) (motive t)))))
+(check-type () Unit.unit Unit)

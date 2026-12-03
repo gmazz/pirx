@@ -1,0 +1,13 @@
+-- error: the declared type occurs in an index term of a constructor result
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive I () () (-> Type Type) (I.mk (I (I Nat))))

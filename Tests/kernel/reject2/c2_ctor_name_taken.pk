@@ -1,0 +1,11 @@
+-- error: check 2: a constructor's name is already declared
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(axiom T.mk () Type)
+(inductive T () () Type (T.mk T))

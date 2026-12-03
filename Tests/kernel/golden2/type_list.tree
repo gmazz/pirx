@@ -1,0 +1,4 @@
+(pi (x0 (sort 1)) (sort 1))
+(pi (x0 (sort 1)) ((@ List 0) x0))
+(pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 ((@ List 0) x0)) ((@ List 0) x0))))
+(pi (x0 (sort (succ u))) (pi (x1 (pi (x1 ((@ List u) x0)) (sort w))) (pi (x2 (x1 ((@ List.nil u) x0))) (pi (x3 (pi (x3 x0) (pi (x4 ((@ List u) x0)) (pi (x5 (x1 x4)) (x1 ((@ List.cons u) x0 x3 x4)))))) (pi (x4 ((@ List u) x0)) (x1 x4))))))

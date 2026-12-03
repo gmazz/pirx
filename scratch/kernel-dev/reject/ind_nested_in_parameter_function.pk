@@ -1,0 +1,1 @@
+(inductive Bad () ((F (-> Type Type))) Type (Bad.mk (-> (F (Bad F)) (Bad F))))

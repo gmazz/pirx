@@ -1,0 +1,10 @@
+-- error: constructor result applies the type to a constant instead of its parameter
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive L2 () ((X Type)) Type (L2.mk (L2 A)))

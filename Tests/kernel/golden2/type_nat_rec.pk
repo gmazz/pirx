@@ -1,0 +1,6 @@
+-- the exact type of Nat.rec, at level 1 and at a parameter
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(type () (@ Nat.rec 1))
+(type (w) (@ Nat.rec w))

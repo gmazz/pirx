@@ -1,0 +1,3 @@
+-- parameters are shared by the text format; this checks a field cannot pose as a parameter
+(axiom A () Type)
+(inductive T () ((X Type)) (sort 2) (T.mk (pi (Y Type) (T Y))))

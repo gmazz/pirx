@@ -1,0 +1,15 @@
+-- constants generated for Exists: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Exists (u) ((A (sort u)) (p (-> A Prop))) Prop
+  (Exists.intro (pi (w A) (pi (h (p w)) ((@ Exists u) A p)))))
+(check-type (u) (@ Exists u) (pi (A (sort u)) (pi (p (-> A Prop)) Prop)))
+(check-type (u) (@ Exists.intro u) (pi (A (sort u)) (pi (p (-> A Prop)) (pi (w A) (pi (h (p w)) ((@ Exists u) A p))))))
+(check-type (u) (@ Exists.rec u) (pi (A (sort u)) (pi (p (-> A Prop)) (pi (motive (-> ((@ Exists u) A p) Prop)) (-> (pi (w A) (pi (h (p w)) (motive ((@ Exists.intro u) A p w h)))) (pi (t ((@ Exists u) A p)) (motive t)))))))
+(check-type () ((@ Exists.intro 1) A (fn (x A) P) a p) ((@ Exists 1) A (fn (x A) P)))

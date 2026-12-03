@@ -1,0 +1,2 @@
+(inductive Q () () Prop (Q.mk (-> (pi (X Type) (-> X X)) Q)))
+(type () Q.rec)

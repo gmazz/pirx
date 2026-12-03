@@ -2,8 +2,9 @@
 Definitional equality (docs/kernel.md section 4), following Lean 4's
 `type_checker::is_def_eq_core`: a quick structural check, weak head normal
 forms without δ, proof irrelevance, lazy δ (the definition with the greater
-height unfolds first), then congruence and η. Results that hold are cached.
-Part of the trusted kernel.
+height unfolds first, with literal offsets and arithmetic tried at each step),
+then congruence, η, record η and unit-like types. Results that hold are
+cached. Part of the trusted kernel.
 -/
 import Pirx.Kernel.Reduce
 
@@ -126,6 +127,17 @@ def lazyDeltaStep (m : Methods) (t s : Expr) : TC DeltaStatus := do
   | .false => return .differ
   | .undef => return .continue t s
 
+/-- Literals against `Nat.zero` and `Nat.succ` (Lean's `is_def_eq_offset`):
+both zero, or both successors with equal predecessors. Nothing is expanded:
+`1000000 ≡ Nat.succ 999999` compares `999999` with `999999`. -/
+def isDefEqOffset (m : Methods) (t s : Expr) : TC LBool := do
+  let env ← env
+  if !env.natUnary then return .undef
+  if natValue? env t == some 0 && natValue? env s == some 0 then return .true
+  match natPred? env t, natPred? env s with
+  | some a, some b => return .ofBool (← m.isDefEq a b)
+  | _, _ => return .undef
+
 /-- Lazy δ until both sides are stuck (`.undef` with the stuck forms) or the
 answer is known. -/
 def lazyDeltaReduction (m : Methods) (t s : Expr) : TC (LBool × Expr × Expr) := do
@@ -133,6 +145,14 @@ def lazyDeltaReduction (m : Methods) (t s : Expr) : TC (LBool × Expr × Expr) :
   let mut s := s
   for _ in [0:(← limits).maxSteps + 1] do
     tick
+    match ← isDefEqOffset m t s with
+    | .true => return (.true, t, s)
+    | .false => return (.false, t, s)
+    | .undef => pure ()
+    if let some t' ← reduceNat m t then
+      return (.ofBool (← m.isDefEq t' s), t, s)
+    if let some s' ← reduceNat m s then
+      return (.ofBool (← m.isDefEq t s'), t, s)
     match ← lazyDeltaStep m t s with
     | .equal => return (.true, t, s)
     | .differ => return (.false, t, s)
@@ -151,6 +171,104 @@ def tryEtaExpansionCore (m : Methods) (t s : Expr) : TC Bool := do
 def tryEtaExpansion (m : Methods) (t s : Expr) : TC Bool := do
   if ← tryEtaExpansionCore m t s then return true
   tryEtaExpansionCore m s t
+
+/-! ### Record η and unit-like types -/
+
+/-- The constructor at the head of `e`, applied to all its parameters and
+fields. -/
+def ctorApp? (env : Environment) (e : Expr) : Option ConstructorVal :=
+  match e.getAppFn with
+  | .const n _ =>
+    match env.findCtor? n with
+    | some cv => if e.getAppNumArgs == cv.numParams + cv.numFields then some cv else none
+    | none => none
+  | _ => none
+
+/-- The fields of `t : I ps`, for a record-like `I` outside `Prop` with
+constructor `cv`, read with the recursor: field `j` is
+`I.rec.{M_j, ls} ps (fn (y (I ps)) T_j[f_i := field i of y]) (fn fs f_j) t`,
+where `T_j : Sort M_j` is the type of field `j`. Projections are built
+without unfolding anything, so they cannot loop. -/
+def recordFields (m : Methods) (iv : InductiveVal) (cv : ConstructorVal) (ls : List Level)
+    (ps : Array Expr) (t : Expr) : TC (Option (Array Expr)) := do
+  if cv.levelParams.length != ls.length then return none
+  guardLevels ls
+  -- the constructor type after the parameters: `pi fs, I ps`
+  let mut tel := cv.type.instantiateLevelParams cv.levelParams ls
+  chargeFor tel
+  for p in ps do
+    match tel with
+    | .pi _ _ b => tel ← instantiate1 b p
+    | _ => return none
+  let telFields := tel
+  -- pass 1: field locals, their sorts, and the minor premises `fn fs f_j`
+  let mut fls : Array Expr := #[]
+  let mut lvls : Array Level := #[]
+  for _ in [0:cv.numFields] do
+    match tel with
+    | .pi n d b =>
+      let d ← instantiateRev d fls
+      match ← m.whnf (← m.inferType d true) with
+      | .sort l => lvls := lvls.push l
+      | _ => return none
+      fls := fls.push (← mkLocal n d)
+      tel := b
+    | _ => return none
+  let mut minors : Array Expr := #[]
+  for j in [0:fls.size] do
+    minors := minors.push (← mkBinding false fls fls[j]!)
+  -- pass 2: motives, built over a local `y` and the projections of `y`
+  let y ← mkLocal "y" (Expr.mkAppN (.const iv.name ls) ps)
+  let recName := iv.name ++ ".rec"
+  let mut qy : Array Expr := #[]
+  let mut res : Array Expr := #[]
+  tel := telFields
+  for j in [0:cv.numFields] do
+    match tel with
+    | .pi _ d b =>
+      let motive ← mkBinding false #[y] (← instantiateRev d qy)
+      let proj (x : Expr) : Expr :=
+        Expr.mkAppN (.const recName (lvls[j]! :: ls)) (ps ++ #[motive, minors[j]!, x])
+      qy := qy.push (proj y)
+      res := res.push (← guardTerm (proj t))
+      tel := b
+    | _ => return none
+  return some res
+
+/-- Record η with `s` a constructor application: `C ps a_1 ... a_k ≡ t` when
+`t` has the same record type and each `a_i ≡` field `i` of `t`. Only for
+record-like types (one constructor, no indices, no recursive field) outside
+`Prop`; in `Prop` proof irrelevance already decides. -/
+def tryEtaStructCore (m : Methods) (t s : Expr) : TC Bool := do
+  let env ← env
+  let some cv := ctorApp? env s | return false
+  if (ctorApp? env t).isSome then return false  -- congruence already decided
+  let some iv := env.findInduct? cv.induct | return false
+  if !iv.isRecordLike || iv.inProp then return false
+  if !(← m.isDefEq (← m.inferType t true) (← m.inferType s true)) then return false
+  let args := s.getAppArgs
+  let ls := constLevels s.getAppFn
+  let some fs ← recordFields m iv cv ls (args.extract 0 cv.numParams) t | return false
+  for i in [0:cv.numFields] do
+    if !(← m.isDefEq fs[i]! args[cv.numParams + i]!) then return false
+  return true
+
+def tryEtaStruct (m : Methods) (t s : Expr) : TC Bool := do
+  if ← tryEtaStructCore m t s then return true
+  tryEtaStructCore m s t
+
+/-- Any two terms of the same record-like type whose constructor has no
+fields are equal. -/
+def isDefEqUnitLike (m : Methods) (t s : Expr) : TC Bool := do
+  let tType ← m.whnf (← m.inferType t true)
+  let .const I _ := tType.getAppFn | return false
+  let env ← env
+  let some iv := env.findInduct? I | return false
+  if !iv.isRecordLike then return false
+  let [c] := iv.ctors | return false
+  let some cv := env.findCtor? c | return false
+  if cv.numFields != 0 then return false
+  m.isDefEq tType (← m.inferType s true)
 
 /-- `t ≡ s` for two well-typed terms. Recursive calls go through `m`. -/
 def isDefEqCore (m : Methods) (t s : Expr) : TC Bool := do
@@ -181,7 +299,8 @@ def isDefEqCore (m : Methods) (t s : Expr) : TC Bool := do
   | _, _ => pure ()
   if ← isDefEqApp m tn sn then return true
   if ← tryEtaExpansion m tn sn then return true
-  -- round 2: record η, unit-like types, string literal expansion
+  if ← tryEtaStruct m tn sn then return true
+  if ← isDefEqUnitLike m tn sn then return true
   return false
 
 /-- The `isDefEq` of one recursion depth: run the algorithm and remember

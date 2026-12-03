@@ -1,0 +1,12 @@
+-- zero constructors with a parameter and a level parameter
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Void1 (u) ((X (Type u))) (Type u))
+(check-type (u) (@ Void1 u) (pi (X (Type u)) (Type u)))
+(check-type (w u) (@ Void1.rec w u) (pi (X (Type u)) (pi (motive (-> ((@ Void1 u) X) (sort w))) (pi (t ((@ Void1 u) X)) (motive t)))))

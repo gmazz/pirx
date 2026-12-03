@@ -1,0 +1,4 @@
+(axiom A () Type)
+(def K () (-> Type (-> Type Type)) (fn (X Type) (fn (Y Type) Y)))
+(inductive T () () Type (T.leaf T) (T.mk (-> (K (-> T A) A) T)))
+(type (v) (@ T.rec v))

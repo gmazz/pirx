@@ -1,0 +1,4 @@
+(axiom Nat () Type)
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add 2 2) 4)
+(check-neq () (Nat.add 2 2) 5)

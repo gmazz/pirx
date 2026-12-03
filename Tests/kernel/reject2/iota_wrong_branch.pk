@@ -1,0 +1,14 @@
+-- error: not true is false
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(def not () (-> Bool Bool) (fn (x Bool) ((@ Bool.rec 1) (fn (y Bool) Bool) Bool.true Bool.false x)))
+(check-eq () (not Bool.true) Bool.true)

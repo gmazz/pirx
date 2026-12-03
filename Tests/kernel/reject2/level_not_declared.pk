@@ -1,0 +1,10 @@
+-- error: a level name that is not a parameter of the declaration
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T () () (sort u) (T.mk T))

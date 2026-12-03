@@ -1,0 +1,1 @@
+(inductive T (u) ((X (sort (succ u)))) (sort (succ u)) (T.nil ((@ T u) X)) (T.c (-> ((@ T u) X) (-> ((@ T u) (sort u)) ((@ T u) X)))))

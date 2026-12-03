@@ -1,0 +1,18 @@
+-- Nat.beq with result type Nat does not compute
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(def Nat.beq () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (k Nat) 7)))
+(check-eq () (Nat.beq 3 3) 7)
+(check-neq () (Nat.beq 3 3) 1)

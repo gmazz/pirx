@@ -1,0 +1,5 @@
+(axiom A () Type)
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(type () ((@ id 1) A))
+(type () (fn (x A) x))
+(type (u) (sort u))

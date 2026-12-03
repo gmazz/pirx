@@ -1,0 +1,10 @@
+-- error: check 3: the recursor is not available inside the declaration
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T () () Type (T.mk (pi (x (T.rec T)) T)))

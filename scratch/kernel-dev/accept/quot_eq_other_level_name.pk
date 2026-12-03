@@ -1,0 +1,2 @@
+(inductive Eq (w) ((A (sort w)) (a A)) (-> A Prop) (Eq.refl ((@ Eq w) A a a)))
+(quot)

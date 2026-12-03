@@ -1,0 +1,15 @@
+-- constants generated for True: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive True () () Prop
+  (True.intro True))
+(check-type () True Prop)
+(check-type () True.intro True)
+(check-type (w) (@ True.rec w) (pi (motive (-> True (sort w))) (-> (motive True.intro) (pi (t True) (motive t)))))
+(check-type () True.intro True)

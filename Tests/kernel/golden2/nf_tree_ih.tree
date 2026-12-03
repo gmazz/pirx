@@ -1,0 +1,1 @@
+(nd g (fn (x0 Nat) ((@ Tree.rec 1) (fn (x1 Tree) Bt) lf nd (g x0))))

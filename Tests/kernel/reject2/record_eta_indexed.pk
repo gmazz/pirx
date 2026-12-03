@@ -1,0 +1,17 @@
+-- error: no record eta for a type with an index
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Idx () () (-> Nat Type)
+  (Idx.mk (Idx Nat.zero)))
+(axiom i1 () (Idx Nat.zero))
+(axiom i2 () (Idx Nat.zero))
+(check-eq () i1 i2)

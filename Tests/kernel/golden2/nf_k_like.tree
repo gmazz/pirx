@@ -1,0 +1,2 @@
+b
+((@ Eq.rec 1 1) A a (fn (x0 A) (fn (x1 ((@ Eq 1) A a x0)) A)) c b h3)

@@ -1,0 +1,18 @@
+-- a literal index is equal to its unary form in a type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Vec (u) ((T (Type u))) (-> Nat (Type u))
+  (Vec.nil ((@ Vec u) T Nat.zero))
+  (Vec.cons (pi (n Nat) (pi (h T) (pi (tl ((@ Vec u) T n)) ((@ Vec u) T (Nat.succ n)))))))
+(check-type () ((@ Vec.nil 0) A) ((@ Vec 0) A 0))
+(check-type () ((@ Vec.cons 0) A 0 a ((@ Vec.nil 0) A)) ((@ Vec 0) A 1))
+(check-type () ((@ Vec.cons 0) A 1 b ((@ Vec.cons 0) A 0 a ((@ Vec.nil 0) A))) ((@ Vec 0) A (Nat.succ (Nat.succ Nat.zero))))

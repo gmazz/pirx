@@ -1,0 +1,18 @@
+-- error: no record eta for a type with a recursive field
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Stream () () Type
+  (Stream.mk (pi (x Nat) (pi (s Stream) Stream))))
+(axiom st () Stream)
+(def hd () (-> Stream Nat) (fn (t Stream) ((@ Stream.rec 1) (fn (x Stream) Nat) (fn (x Nat) (fn (s Stream) (fn (ih Nat) x))) t)))
+(def tl () (-> Stream Stream) (fn (t Stream) ((@ Stream.rec 1) (fn (x Stream) Stream) (fn (x Nat) (fn (s Stream) (fn (ih Stream) s))) t)))
+(check-eq () (Stream.mk (hd st) (tl st)) st)

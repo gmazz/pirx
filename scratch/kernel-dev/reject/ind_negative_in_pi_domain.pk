@@ -1,0 +1,2 @@
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> (pi (f (-> Bad A)) Bad) Bad)))

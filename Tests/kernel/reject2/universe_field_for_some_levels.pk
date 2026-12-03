@@ -1,0 +1,10 @@
+-- error: a field whose sort exceeds the type's only when v is large
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive F (u v) ((A (sort v))) (Type u) (F.mk (pi (a A) ((@ F u v) A))))

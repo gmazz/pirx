@@ -1,0 +1,2 @@
+(pi (x0 (pi (x0 Nat) (sort 1))) (pi (x1 (x0 Nat.zero)) (pi (x2 (pi (x2 Nat) (pi (x3 (x0 x2)) (x0 (Nat.succ x2))))) (pi (x3 Nat) (x0 x3)))))
+(pi (x0 (pi (x0 Nat) (sort w))) (pi (x1 (x0 Nat.zero)) (pi (x2 (pi (x2 Nat) (pi (x3 (x0 x2)) (x0 (Nat.succ x2))))) (pi (x3 Nat) (x0 x3)))))

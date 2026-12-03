@@ -1,0 +1,1 @@
+(inductive Box (u) ((X (sort u))) Type (Box.mk (-> X ((@ Box u) X))))

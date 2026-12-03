@@ -1,0 +1,2 @@
+(def D () (sort 2) Type)
+(inductive T () () Type (T.mk (-> D T)))

@@ -1,0 +1,14 @@
+-- error: Nat.pow 1 16777217 does not compute, so it is not 1
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.pow 1 16777217) 1)

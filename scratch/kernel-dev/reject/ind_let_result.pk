@@ -1,0 +1,3 @@
+(axiom A () Type)
+(axiom a () A)
+(inductive T () () Type (T.mk (let (x A a) T)))

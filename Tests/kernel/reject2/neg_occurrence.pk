@@ -1,0 +1,11 @@
+-- error: negative occurrence: the type is the domain of a field's domain
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive False () () Prop)
+(inductive Bad () () Type (Bad.mk (-> (-> Bad False) Bad)))

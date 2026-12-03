@@ -1,0 +1,10 @@
+-- error: the type occurs in the index of a recursive field
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive W () () (-> Type Type) (W.mk (-> (W (W A)) (W A))))

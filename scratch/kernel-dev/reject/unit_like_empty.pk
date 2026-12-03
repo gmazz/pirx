@@ -1,0 +1,2 @@
+(inductive Empty () () Type)
+(check-eq () (fn (x Empty) (fn (y Empty) x)) (fn (x Empty) (fn (y Empty) y)))

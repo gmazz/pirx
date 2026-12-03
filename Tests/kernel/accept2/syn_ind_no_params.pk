@@ -1,0 +1,15 @@
+-- the simplest declaration: no level parameters, no parameters, one constant constructor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Foo () () Type
+  (Foo.mk Foo))
+(check-type () Foo Type)
+(check-type () Foo.mk Foo)
+(check-type (w) (@ Foo.rec w) (pi (motive (-> Foo (sort w))) (-> (motive Foo.mk) (pi (t Foo) (motive t)))))
+(check-type () Foo.mk Foo)

@@ -1,0 +1,11 @@
+-- error: (quot) needs Eq with one parameter pair and one index
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Eq (u) ((A (sort u))) (-> A (-> A Prop)) (Eq.refl (pi (a A) ((@ Eq u) A a a))))
+(quot)

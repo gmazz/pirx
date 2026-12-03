@@ -1,0 +1,2 @@
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> (let (X Type Bad) (-> X A)) Bad)))

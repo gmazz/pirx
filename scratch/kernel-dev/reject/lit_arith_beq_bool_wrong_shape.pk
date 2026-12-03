@@ -1,0 +1,4 @@
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.true Bool) (Bool.false Bool))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.beq 2 2) Bool.true)

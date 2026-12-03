@@ -1,0 +1,1 @@
+(inductive T () ((X Type) (Y Type)) Type (T.mk (T Y X)))

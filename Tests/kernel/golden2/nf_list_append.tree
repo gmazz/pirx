@@ -1,0 +1,2 @@
+((@ List.cons 0) A a ((@ List.cons 0) A b ((@ List.nil 0) A)))
+((@ List.nil 0) A)

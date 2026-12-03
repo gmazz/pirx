@@ -1,0 +1,1 @@
+(inductive T () () (-> T Type))

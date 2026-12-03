@@ -1,0 +1,6 @@
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(def i () (-> A A) (fn (x A) x))
+(check-eq () (fn (h ((@ Eq 1) A a (i a))) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b (i a) h)) (fn (h ((@ Eq 1) A a a)) b))

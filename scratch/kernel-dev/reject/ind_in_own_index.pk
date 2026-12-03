@@ -1,0 +1,2 @@
+(axiom A () Type)
+(inductive T () () (-> Type Type) (T.mk (T (T A))))

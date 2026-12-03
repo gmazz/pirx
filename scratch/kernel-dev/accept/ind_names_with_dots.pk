@@ -1,0 +1,2 @@
+(inductive Foo.Bar () () Type (Foo.Bar.mk Foo.Bar))
+(type (v) (@ Foo.Bar.rec v))

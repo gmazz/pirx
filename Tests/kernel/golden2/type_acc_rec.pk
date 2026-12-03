@@ -1,0 +1,4 @@
+-- the recursor of Acc: recursive field under a pi, hypothesis over two binders
+(inductive Acc (u) ((A (sort u)) (r (-> A (-> A Prop)))) (-> A Prop)
+  (Acc.intro (pi (x A) (pi (h (pi (y A) (-> (r y x) ((@ Acc u) A r y)))) ((@ Acc u) A r x)))))
+(type (w u) (@ Acc.rec w u))

@@ -26,10 +26,20 @@ def ensurePi (m : Methods) (t f : Expr) : TC Expr := do
   throw (.funExpected f t)
 
 /-- The type of a literal: the constant `Nat` or `String` of the environment,
-which must take no level arguments. -/
+which must take no level arguments. It must be an axiom or an opaque constant
+(an abstract type), or, for `Nat`, the inductive type of `Nat.zero` and
+`Nat.succ`: a definition or another inductive type could be empty (`False`),
+and a literal would then prove anything. -/
 def literalType (n : Name) : TC Expr := do
-  match (← env).find? n with
-  | some c => if c.levelParams.isEmpty then return .const n [] else throw (.literalType n)
+  let env ← env
+  match env.find? n with
+  | some c =>
+    if !c.levelParams.isEmpty then throw (.literalType n)
+    let ok := match c with
+      | .axiomInfo _ | .opaqueInfo _ => true
+      | .inductInfo _ => n == "Nat" && env.natUnary
+      | _ => false
+    if ok then return .const n [] else throw (.literalType n)
   | none => throw (.literalType n)
 
 def inferConst (n : Name) (ls : List Level) (inferOnly : Bool) : TC Expr := do
@@ -220,24 +230,36 @@ def definitionHeight (env : Environment) (value : Expr) : Nat :=
     | some (.defnInfo v) => Nat.max h v.hints.height
     | _ => h) 0 + 1
 
-/-- Check a declaration and add it to the environment. -/
-def addDecl (env : Environment) (d : Declaration) (limits : Limits := {}) :
-    Except KernelException Environment := do
-  let cv := d.toConstantVal
-  let lift {α : Type} (x : Except KernelError α) : Except KernelException α :=
-    x.mapError fun e => { err := e }
-  if env.contains cv.name then lift (throw (.alreadyDeclared cv.name))
-  match cv.levelParams.findSome? (fun p =>
-      if (cv.levelParams.filter (· == p)).length > 1 then some p else none) with
-  | some p => lift (throw (.duplicateLevelParam p))
+/-- Run a check on its own (an error keeps no local context). -/
+def liftKernel {α : Type} (x : Except KernelError α) : Except KernelException α :=
+  x.mapError fun e => { err := e }
+
+/-- The name is new and the level parameters are distinct. -/
+def checkNewName (env : Environment) (name : Name) (levelParams : List Name) :
+    Except KernelException Unit := do
+  if env.contains name then liftKernel (throw (.alreadyDeclared name))
+  match levelParams.findSome? (fun p =>
+      if (levelParams.filter (· == p)).length > 1 then some p else none) with
+  | some p => liftKernel (throw (.duplicateLevelParam p))
   | none => pure ()
-  lift (guardInput limits cv.type)
-  lift (checkClosed cv.name cv.type cv.levelParams)
+
+/-- A term handed to the kernel: within the size limits, closed, and using
+only the given level parameters. -/
+def checkInput (limits : Limits) (name : Name) (e : Expr) (levelParams : List Name) :
+    Except KernelException Unit := liftKernel do
+  guardInput limits e
+  checkClosed name e levelParams
+
+/-- Check an axiom, definition, theorem or opaque constant and add it to the
+environment (`Inductive.lean` handles the other declarations). -/
+def addConstantDecl (env : Environment) (cv : ConstantVal) (d : Declaration) (limits : Limits := {}) :
+    Except KernelException Environment := do
+  checkNewName env cv.name cv.levelParams
+  checkInput limits cv.name cv.type cv.levelParams
   let checkType : Methods → TC Level := fun m => do
     ensureSort m (← m.inferType cv.type false) cv.type
   let checkValue (value : Expr) : Except KernelException Unit := do
-    lift (guardInput limits value)
-    lift (checkClosed cv.name value cv.levelParams)
+    checkInput limits cv.name value cv.levelParams
     TC.run env cv.levelParams (limits := limits) fun m => do
       let _ ← checkType m
       let vType ← m.inferType value false
@@ -258,6 +280,7 @@ def addDecl (env : Environment) (d : Declaration) (limits : Limits := {}) :
   | .opaqueDecl v =>
     checkValue v.value
     return env.insert (.opaqueInfo v)
+  | _ => liftKernel (throw (.other "internal error: not a constant declaration"))
 
 /-! ### Entry points for closed terms -/
 
@@ -296,5 +319,14 @@ def normalizeClosed (env : Environment) (levelParams : List Name) (e : Expr) (li
     let _ ← guardTerm e
     let _ ← m.inferType e false
     normalize m (limits.maxDepth + 1) e
+
+/-- The normal form of the type of a closed term, which is first checked to be
+well typed. -/
+def normalizeTypeClosed (env : Environment) (levelParams : List Name) (e : Expr) (limits : Limits := {}) :
+    Except KernelException Expr :=
+  TC.run env levelParams (limits := limits) fun m => do
+    let _ ← guardTerm e
+    let t ← m.inferType e false
+    normalize m (limits.maxDepth + 1) t
 
 end Pirx.Kernel

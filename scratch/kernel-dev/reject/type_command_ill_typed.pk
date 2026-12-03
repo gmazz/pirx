@@ -1,0 +1,3 @@
+(axiom A () Type)
+(axiom a () A)
+(type () (a a))

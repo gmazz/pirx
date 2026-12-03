@@ -1,0 +1,7 @@
+-- types of Nat, its constructors
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(type () Nat)
+(type () Nat.zero)
+(type () Nat.succ)

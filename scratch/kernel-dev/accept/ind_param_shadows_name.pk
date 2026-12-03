@@ -1,0 +1,5 @@
+(axiom A () Type)
+(inductive Wrap () ((X Type)) Type (Wrap.mk (-> X (Wrap X))))
+(check-type () (Wrap.mk A) (-> A (Wrap A)))
+
+-- ===================== round 2: literals =====================

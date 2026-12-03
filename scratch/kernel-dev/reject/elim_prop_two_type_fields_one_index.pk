@@ -1,0 +1,3 @@
+(axiom A () Type)
+(inductive Q () () (-> A Prop) (Q.mk (pi (x A) (pi (y A) (Q x)))))
+(type (v) (@ Q.rec v))

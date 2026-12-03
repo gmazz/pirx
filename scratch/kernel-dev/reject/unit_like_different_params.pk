@@ -1,0 +1,5 @@
+(axiom A () Type)
+(axiom B () Type)
+(inductive PUnit () ((X Type)) Type (PUnit.mk (PUnit X)))
+(check-eq () (fn (x (PUnit A)) (fn (y (PUnit B)) x)) (fn (x (PUnit A)) (fn (y (PUnit B)) y)))
+(check-eq () (PUnit.mk A) (PUnit.mk B))

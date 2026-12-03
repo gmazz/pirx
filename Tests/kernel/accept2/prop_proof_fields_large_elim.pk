@@ -1,0 +1,18 @@
+-- fields that are proofs (including a pi into Prop) allow large elimination
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive PF () ((X Prop)) Prop
+  (PF.mk (pi (h X) (pi (g (pi (n Nat) Q)) (PF X)))))
+(check-type () PF (pi (X Prop) Prop))
+(check-type () PF.mk (pi (X Prop) (pi (h X) (pi (g (pi (n Nat) Q)) (PF X)))))
+(check-type (w) (@ PF.rec w) (pi (X Prop) (pi (motive (-> (PF X) (sort w))) (-> (pi (h X) (pi (g (pi (n Nat) Q)) (motive (PF.mk X h g)))) (pi (t (PF X)) (motive t))))))
+(check-type (w) (@ PF.rec w) (pi (X Prop) (pi (motive (-> (PF X) (sort w))) (-> (pi (h X) (pi (g (pi (n Nat) Q)) (motive (PF.mk X h g)))) (pi (t (PF X)) (motive t))))))

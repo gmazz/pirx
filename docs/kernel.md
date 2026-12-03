@@ -125,9 +125,10 @@ contains these rules:
 | literals | `n` equals its unary form built from `Nat.zero` and `Nat.succ`; `Nat.add`, `sub`, `mul`, `div`, `mod`, `pow`, `gcd`, `beq`, `ble`, `land`, `lor`, `xor`, `shiftLeft`, `shiftRight` applied to literals compute directly; `"s"` equals its unfolding into a list of characters |
 | levels | `Sort u ≡ Sort v` when `u` and `v` are equal as levels |
 
-Recursors also reduce on a literal major premise (`n+1` is `Nat.succ n`) and,
-for a record-η type, on any major premise (it is first expanded to its
-constructor form). The recursor of a one-constructor type in `Prop` that has
+Recursors also reduce on a literal major premise (`n+1` is `Nat.succ n`).
+Unlike Lean, a recursor applied to a variable of a record-η type stays stuck:
+without primitive projections that rule would unfold forever (see
+`docs/kernel-format.md`, round 2). The recursor of a one-constructor type in `Prop` that has
 indices, such as equality, reduces when the major premise's type shows the
 indices agree ("K-like" reduction), as in Lean.
 

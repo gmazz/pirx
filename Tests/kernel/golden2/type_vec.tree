@@ -1,0 +1,3 @@
+(pi (x0 (sort 1)) (pi (x1 Nat) (sort 1)))
+(pi (x0 (sort 1)) (pi (x1 Nat) (pi (x2 x0) (pi (x3 ((@ Vec 0) x0 x1)) ((@ Vec 0) x0 (Nat.succ x1))))))
+(pi (x0 (sort (succ u))) (pi (x1 (pi (x1 Nat) (pi (x2 ((@ Vec u) x0 x1)) (sort w)))) (pi (x2 (x1 Nat.zero ((@ Vec.nil u) x0))) (pi (x3 (pi (x3 Nat) (pi (x4 x0) (pi (x5 ((@ Vec u) x0 x3)) (pi (x6 (x1 x3 x5)) (x1 (Nat.succ x3) ((@ Vec.cons u) x0 x3 x4 x5))))))) (pi (x4 Nat) (pi (x5 ((@ Vec u) x0 x4)) (x1 x4 x5)))))))

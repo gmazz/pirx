@@ -1,0 +1,16 @@
+-- a level parameter that appears nowhere in the declaration's types
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive U0 (u) () Type
+  (U0.mk (@ U0 u)))
+(check-type (u) (@ U0 u) Type)
+(check-type (u) (@ U0.mk u) (@ U0 u))
+(check-type (w u) (@ U0.rec w u) (pi (motive (-> (@ U0 u) (sort w))) (-> (motive (@ U0.mk u)) (pi (t (@ U0 u)) (motive t)))))
+(check-type () (@ U0 3) Type)
+(check-type () (@ U0.mk 3) (@ U0 3))

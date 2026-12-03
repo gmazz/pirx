@@ -1,0 +1,15 @@
+-- constants generated for Acc: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Acc (u) ((A (sort u)) (r (-> A (-> A Prop)))) (-> A Prop)
+  (Acc.intro (pi (x A) (pi (h (pi (y A) (-> (r y x) ((@ Acc u) A r y)))) ((@ Acc u) A r x)))))
+(check-type (u) (@ Acc u) (pi (A (sort u)) (pi (r (-> A (-> A Prop))) (-> A Prop))))
+(check-type (u) (@ Acc.intro u) (pi (A (sort u)) (pi (r (-> A (-> A Prop))) (pi (x A) (pi (h (pi (y A) (-> (r y x) ((@ Acc u) A r y)))) ((@ Acc u) A r x))))))
+(check-type (w u) (@ Acc.rec w u) (pi (A (sort u)) (pi (r (-> A (-> A Prop))) (pi (motive (pi (x A) (-> ((@ Acc u) A r x) (sort w)))) (-> (pi (x A) (pi (h (pi (y A) (-> (r y x) ((@ Acc u) A r y)))) (-> (pi (y A) (pi (hy (r y x)) (motive y (h y hy)))) (motive x ((@ Acc.intro u) A r x h))))) (pi (x A) (pi (t ((@ Acc u) A r x)) (motive x t))))))))
+

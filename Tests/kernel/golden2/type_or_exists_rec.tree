@@ -1,0 +1,2 @@
+(pi (x0 (sort 0)) (pi (x1 (sort 0)) (pi (x2 (pi (x2 (Or x0 x1)) (sort 0))) (pi (x3 (pi (x3 x0) (x2 (Or.inl x0 x1 x3)))) (pi (x4 (pi (x4 x1) (x2 (Or.inr x0 x1 x4)))) (pi (x5 (Or x0 x1)) (x2 x5)))))))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (sort 0))) (pi (x2 (pi (x2 ((@ Exists u) x0 x1)) (sort 0))) (pi (x3 (pi (x3 x0) (pi (x4 (x1 x3)) (x2 ((@ Exists.intro u) x0 x1 x3 x4))))) (pi (x4 ((@ Exists u) x0 x1)) (x2 x4))))))

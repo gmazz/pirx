@@ -1,0 +1,2 @@
+(axiom c () Type)
+(inductive T () () Type (c T))

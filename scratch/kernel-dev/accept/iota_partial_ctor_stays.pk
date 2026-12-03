@@ -1,0 +1,5 @@
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Pair () () Type (Pair.mk (-> Nat (-> Nat Pair))))
+(def first () (-> Pair Nat) (fn (p Pair) ((@ Pair.rec 1) (fn (z Pair) Nat) (fn (x Nat) (fn (y Nat) x)) p)))
+(check-eq () (first (Pair.mk 3 4)) 3)
+(check-eq () (fn (p Pair) (Pair.mk (first p) ((@ Pair.rec 1) (fn (z Pair) Nat) (fn (x Nat) (fn (y Nat) y)) p))) (fn (p Pair) p))

@@ -1,0 +1,6 @@
+(axiom A () Type)
+(axiom a () A)
+(axiom B () Type)
+(axiom b () B)
+(inductive Is () () (-> A Prop) (Is.mk (pi (x A) (Is x))))
+(check-eq () (fn (h (Is a)) ((@ Is.rec 1) (fn (z A) (fn (e (Is z)) B)) (fn (x A) b) a h)) (fn (h (Is a)) b))

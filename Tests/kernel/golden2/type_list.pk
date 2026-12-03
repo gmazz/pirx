@@ -1,0 +1,8 @@
+-- types of List, its constructors and its recursor (extra level first)
+(inductive List (u) ((T (Type u))) (Type u)
+  (List.nil ((@ List u) T))
+  (List.cons (pi (h T) (pi (tl ((@ List u) T)) ((@ List u) T)))))
+(type () (@ List 0))
+(type () (@ List.nil 0))
+(type () (@ List.cons 0))
+(type (w u) (@ List.rec w u))

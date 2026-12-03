@@ -1,0 +1,2 @@
+(axiom A () Type)
+(inductive T () ((X Type)) Type (T.nil (T X)) (T.c (-> (T A) (T X))))

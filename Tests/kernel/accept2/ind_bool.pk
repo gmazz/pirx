@@ -1,0 +1,18 @@
+-- constants generated for Bool: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(check-type () Bool Type)
+(check-type () Bool.false Bool)
+(check-type () Bool.true Bool)
+(check-type (w) (@ Bool.rec w) (pi (motive (-> Bool (sort w))) (-> (motive Bool.false) (-> (motive Bool.true) (pi (t Bool) (motive t))))))
+(check-type () Bool.true Bool)
+(check-type () (-> Bool Bool) Type)

@@ -1,0 +1,13 @@
+-- constants generated for False: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive False () () Prop)
+(check-type () False Prop)
+(check-type (w) (@ False.rec w) (pi (motive (-> False (sort w))) (pi (t False) (motive t))))
+

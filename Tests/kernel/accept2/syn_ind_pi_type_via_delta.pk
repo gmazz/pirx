@@ -1,0 +1,16 @@
+-- TYPE is a pi whose codomain reduces to a sort
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(def S () (sort 2) Type)
+(inductive T2 () () (-> Nat S)
+  (T2.mk (T2 Nat.zero)))
+(check-type () (T2 Nat.zero) Type)

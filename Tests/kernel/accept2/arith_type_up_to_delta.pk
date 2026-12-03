@@ -1,0 +1,17 @@
+-- the constant's type only has to be definitionally equal to the one shown
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(def NN () Type Nat)
+(axiom Nat.add () (-> NN (-> NN NN)))
+(axiom Nat.mul () (pi (m Nat) (pi (k Nat) Nat)))
+(check-eq () (Nat.add 2 3) 5)
+(check-eq () (Nat.mul 4 5) 20)

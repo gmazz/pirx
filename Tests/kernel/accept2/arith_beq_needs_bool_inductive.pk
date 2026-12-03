@@ -1,0 +1,18 @@
+-- Nat.beq does not compute when Bool is an axiom; Nat.add still does
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom Bool () Type)
+(axiom bt () Bool)
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-neq () (Nat.beq 3 3) bt)
+(check-eq () (Nat.add 2 3) 5)

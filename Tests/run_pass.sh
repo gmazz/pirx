@@ -22,7 +22,7 @@ if [ ! -x "$PIRX" ]; then
   exit 2
 fi
 
-for src in "$ROOT"/golden/*."$EXT"; do
+for src in "$ROOT"/golden*/*."$EXT"; do
   [ -e "$src" ] || continue
   want="${src%.*}.tree"
   got=$("$PIRX" "$PASS" "$src" 2>&1)
@@ -37,7 +37,7 @@ for src in "$ROOT"/golden/*."$EXT"; do
   fi
 done
 
-for src in "$ROOT"/accept/*."$EXT"; do
+for src in "$ROOT"/accept*/*."$EXT"; do
   [ -e "$src" ] || continue
   if out=$("$PIRX" "$PASS" "$src" 2>&1) && ! printf '%s\n' "$out" | grep -q ': warning: '; then
     pass=$((pass + 1))
@@ -48,7 +48,7 @@ for src in "$ROOT"/accept/*."$EXT"; do
   fi
 done
 
-for src in "$ROOT"/reject/*."$EXT"; do
+for src in "$ROOT"/reject*/*."$EXT"; do
   [ -e "$src" ] || continue
   "$PIRX" "$PASS" "$src" >/dev/null 2>&1
   if [ $? -eq 1 ]; then

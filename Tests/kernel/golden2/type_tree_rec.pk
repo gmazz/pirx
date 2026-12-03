@@ -1,0 +1,8 @@
+-- the recursor of a type with a function-typed recursive field
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Tree () () Type
+  (Tree.leaf Tree)
+  (Tree.node (pi (f (-> Nat Tree)) Tree)))
+(type (w) (@ Tree.rec w))

@@ -776,3 +776,661 @@ A
 (check-eq () (F p) (G p))
 === reject check_level_imax_param_le_one
 (check-level-le (u) (imax 1 u) 0)
+
+-- ===================== round 2: inductive types =====================
+=== prelude core
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(inductive False () () Prop)
+(inductive True () () Prop (True.intro True))
+(inductive And () ((a Prop) (b Prop)) Prop (And.intro (-> a (-> b (And a b)))))
+(inductive Or () ((a Prop) (b Prop)) Prop (Or.inl (-> a (Or a b))) (Or.inr (-> b (Or a b))))
+(inductive Exists (u) ((A (sort u)) (p (-> A Prop))) Prop (Exists.intro (pi (w A) (-> (p w) ((@ Exists u) A p)))))
+(inductive List (u) ((T (sort (succ u)))) (sort (succ u)) (List.nil ((@ List u) T)) (List.cons (-> T (-> ((@ List u) T) ((@ List u) T)))))
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom bb () B)
+(def add () (-> Nat (-> Nat Nat)) (fn (n Nat) (fn (m Nat) ((@ Nat.rec 1) (fn (x Nat) Nat) n (fn (k Nat) (fn (ih Nat) (Nat.succ ih))) m))))
+(def pred () (-> Nat Nat) (fn (n Nat) ((@ Nat.rec 1) (fn (x Nat) Nat) Nat.zero (fn (k Nat) (fn (ih Nat) k)) n)))
+=== prelude prod
+(inductive Prod (u v) ((X (sort (succ u))) (Y (sort (succ v)))) (sort (succ (max u v))) (Prod.mk (-> X (-> Y ((@ Prod u v) X Y)))))
+(def P2 () Type ((@ Prod 0 0) A B))
+(def fst () (-> P2 A) (fn (p P2) ((@ Prod.rec 1 0 0) A B (fn (z P2) A) (fn (x A) (fn (y B) x)) p)))
+(def snd () (-> P2 B) (fn (p P2) ((@ Prod.rec 1 0 0) A B (fn (z P2) B) (fn (x A) (fn (y B) y)) p)))
+
+=== golden ind_recursor_types
+@prelude core
+(type (v) (@ Nat.rec v))
+(type (v) (@ Bool.rec v))
+(type (v u) (@ List.rec v u))
+(type (v u) (@ Eq.rec v u))
+(type (v) (@ False.rec v))
+(type () Or.rec)
+(type (v) (@ And.rec v))
+(type (u) (@ Exists.rec u))
+(type (u) (@ List.cons u))
+(type () Or)
+--- out
+(pi (x0 (pi (x0 Nat) (sort v))) (pi (x1 (x0 Nat.zero)) (pi (x2 (pi (x2 Nat) (pi (x3 (x0 x2)) (x0 (Nat.succ x2))))) (pi (x3 Nat) (x0 x3)))))
+(pi (x0 (pi (x0 Bool) (sort v))) (pi (x1 (x0 Bool.false)) (pi (x2 (x0 Bool.true)) (pi (x3 Bool) (x0 x3)))))
+(pi (x0 (sort (succ u))) (pi (x1 (pi (x1 ((@ List u) x0)) (sort v))) (pi (x2 (x1 ((@ List.nil u) x0))) (pi (x3 (pi (x3 x0) (pi (x4 ((@ List u) x0)) (pi (x5 (x1 x4)) (x1 ((@ List.cons u) x0 x3 x4)))))) (pi (x4 ((@ List u) x0)) (x1 x4))))))
+(pi (x0 (sort u)) (pi (x1 x0) (pi (x2 (pi (x2 x0) (pi (x3 ((@ Eq u) x0 x1 x2)) (sort v)))) (pi (x3 (x2 x1 ((@ Eq.refl u) x0 x1))) (pi (x4 x0) (pi (x5 ((@ Eq u) x0 x1 x4)) (x2 x4 x5)))))))
+(pi (x0 (pi (x0 False) (sort v))) (pi (x1 False) (x0 x1)))
+(pi (x0 (sort 0)) (pi (x1 (sort 0)) (pi (x2 (pi (x2 (Or x0 x1)) (sort 0))) (pi (x3 (pi (x3 x0) (x2 (Or.inl x0 x1 x3)))) (pi (x4 (pi (x4 x1) (x2 (Or.inr x0 x1 x4)))) (pi (x5 (Or x0 x1)) (x2 x5)))))))
+(pi (x0 (sort 0)) (pi (x1 (sort 0)) (pi (x2 (pi (x2 (And x0 x1)) (sort v))) (pi (x3 (pi (x3 x0) (pi (x4 x1) (x2 (And.intro x0 x1 x3 x4))))) (pi (x4 (And x0 x1)) (x2 x4))))))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (sort 0))) (pi (x2 (pi (x2 ((@ Exists u) x0 x1)) (sort 0))) (pi (x3 (pi (x3 x0) (pi (x4 (x1 x3)) (x2 ((@ Exists.intro u) x0 x1 x3 x4))))) (pi (x4 ((@ Exists u) x0 x1)) (x2 x4))))))
+(pi (x0 (sort (succ u))) (pi (x1 x0) (pi (x2 ((@ List u) x0)) ((@ List u) x0))))
+(pi (x0 (sort 0)) (pi (x1 (sort 0)) (sort 0)))
+=== golden ind_indexed_and_branching
+@prelude core
+(inductive Vec (u) ((X (sort (succ u)))) (-> Nat (sort (succ u))) (Vec.nil ((@ Vec u) X Nat.zero)) (Vec.cons (pi (n Nat) (-> X (-> ((@ Vec u) X n) ((@ Vec u) X (Nat.succ n)))))))
+(type (v u) (@ Vec.rec v u))
+(inductive Tree () () Type (Tree.leaf Tree) (Tree.node (-> (-> Nat Tree) Tree)))
+(type (v) (@ Tree.rec v))
+(def Id () (-> Type Type) (fn (X Type) X))
+(inductive T () () Type (T.leaf T) (T.node (-> (Id T) (-> (pi (n Nat) (Id T)) T))))
+(type (v) (@ T.rec v))
+(inductive Acc (u) ((X (sort u)) (r (-> X (-> X Prop)))) (-> X Prop) (Acc.intro (pi (x X) (-> (pi (y X) (-> (r y x) ((@ Acc u) X r y))) ((@ Acc u) X r x)))))
+(type (v u) (@ Acc.rec v u))
+--- out
+(pi (x0 (sort (succ u))) (pi (x1 (pi (x1 Nat) (pi (x2 ((@ Vec u) x0 x1)) (sort v)))) (pi (x2 (x1 Nat.zero ((@ Vec.nil u) x0))) (pi (x3 (pi (x3 Nat) (pi (x4 x0) (pi (x5 ((@ Vec u) x0 x3)) (pi (x6 (x1 x3 x5)) (x1 (Nat.succ x3) ((@ Vec.cons u) x0 x3 x4 x5))))))) (pi (x4 Nat) (pi (x5 ((@ Vec u) x0 x4)) (x1 x4 x5)))))))
+(pi (x0 (pi (x0 Tree) (sort v))) (pi (x1 (x0 Tree.leaf)) (pi (x2 (pi (x2 (pi (x2 Nat) Tree)) (pi (x3 (pi (x3 Nat) (x0 (x2 x3)))) (x0 (Tree.node x2))))) (pi (x3 Tree) (x0 x3)))))
+(pi (x0 (pi (x0 T) (sort v))) (pi (x1 (x0 T.leaf)) (pi (x2 (pi (x2 T) (pi (x3 (pi (x3 Nat) T)) (pi (x4 (x0 x2)) (pi (x5 (pi (x5 Nat) (x0 (x3 x5)))) (x0 (T.node x2 x3))))))) (pi (x3 T) (x0 x3)))))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (pi (x2 x0) (sort 0)))) (pi (x2 (pi (x2 x0) (pi (x3 ((@ Acc u) x0 x1 x2)) (sort v)))) (pi (x3 (pi (x3 x0) (pi (x4 (pi (x4 x0) (pi (x5 (x1 x4 x3)) ((@ Acc u) x0 x1 x4)))) (pi (x5 (pi (x5 x0) (pi (x6 (x1 x5 x3)) (x2 x5 (x4 x5 x6))))) (x2 x3 ((@ Acc.intro u) x0 x1 x3 x4)))))) (pi (x4 x0) (pi (x5 ((@ Acc u) x0 x1 x4)) (x2 x4 x5)))))))
+=== golden ind_iota_nf
+@prelude core
+(nf () (add 2 3))
+(nf () (pred 1000000))
+(nf () (fn (x Nat) (add x 2)))
+(nf () (fn (x Nat) (add 2 x)))
+(nf () ((@ Nat.rec 1) (fn (z Nat) (-> A A)) (fn (x A) x) (fn (k Nat) (fn (ih (-> A A)) ih)) 3 a))
+(nf () (Nat.succ 41))
+(nf () (Nat.succ (add 1 1)))
+--- out
+5
+999999
+(fn (x0 Nat) (Nat.succ (Nat.succ x0)))
+(fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Nat) 2 (fn (x1 Nat) (fn (x2 Nat) (Nat.succ x2))) x0))
+a
+42
+3
+=== accept ind_basic_family
+@prelude core
+(inductive Empty () () Type)
+(inductive Unit () () Type (Unit.unit Unit))
+(inductive Sigma (u v) ((X (sort (succ u))) (Y (-> X (sort (succ v))))) (sort (succ (max u v))) (Sigma.mk (pi (x X) (-> (Y x) ((@ Sigma u v) X Y)))))
+(inductive Box (u) ((X (sort u))) (sort (max 1 u)) (Box.mk (-> X ((@ Box u) X))))
+(inductive Nonempty (u) ((X (sort u))) Prop (Nonempty.intro (-> X ((@ Nonempty u) X))))
+(inductive W (u v) ((X (sort u)) (Y (sort v))) (sort (max 1 (max u v))) (W.mk (-> X (-> Y ((@ W u v) X Y)))))
+(inductive U (u) () (sort (succ (succ u))) (U.mk (-> (sort u) (@ U u))))
+(inductive Dep () ((n Nat) (v (-> Nat Type))) Type (Dep.mk (-> (v n) (Dep n v))))
+(check-type () Nat.zero Nat)
+(check-type () (Nat.succ Nat.zero) Nat)
+(check-type () ((@ List.cons 0) A a ((@ List.nil 0) A)) ((@ List 0) A))
+(check-type () ((@ Box 0) True) Type)
+(check-type () ((@ Box 2) Type) (sort 2))
+(check-type () ((@ Nonempty 2) Type) Prop)
+(check-type () (@ U 0) (sort 2))
+=== accept ind_iota
+@prelude core
+(check-eq () (add 2 3) 5)
+(check-eq () (add 200 300) 500)
+(check-eq () (pred 0) 0)
+(check-eq () (pred (Nat.succ (Nat.succ Nat.zero))) 1)
+(check-eq () ((@ Bool.rec 1) (fn (z Bool) A) a b Bool.true) b)
+(check-eq () ((@ Bool.rec 1) (fn (z Bool) A) a b Bool.false) a)
+(def length (u) (pi (T (sort (succ u))) (-> ((@ List u) T) Nat)) (fn (T (sort (succ u))) (fn (l ((@ List u) T)) ((@ List.rec 1 u) T (fn (x ((@ List u) T)) Nat) Nat.zero (fn (h T) (fn (t ((@ List u) T)) (fn (ih Nat) (Nat.succ ih)))) l))))
+(check-eq () ((@ length 0) A ((@ List.cons 0) A a ((@ List.cons 0) A b ((@ List.nil 0) A)))) 2)
+(check-neq () ((@ length 0) A ((@ List.cons 0) A a ((@ List.nil 0) A))) 2)
+(check-eq () ((@ Nat.rec 1) (fn (z Nat) (-> A A)) (fn (x A) x) (fn (k Nat) (fn (ih (-> A A)) ih)) 3 a) a)
+(inductive Vec (u) ((X (sort (succ u)))) (-> Nat (sort (succ u))) (Vec.nil ((@ Vec u) X Nat.zero)) (Vec.cons (pi (n Nat) (-> X (-> ((@ Vec u) X n) ((@ Vec u) X (Nat.succ n)))))))
+(def vlen () (pi (n Nat) (-> ((@ Vec 0) A n) Nat)) (fn (n Nat) (fn (v ((@ Vec 0) A n)) ((@ Vec.rec 1 0) A (fn (k Nat) (fn (z ((@ Vec 0) A k)) Nat)) Nat.zero (fn (k Nat) (fn (x A) (fn (xs ((@ Vec 0) A k)) (fn (ih Nat) (Nat.succ ih))))) n v))))
+(check-eq () (vlen 2 ((@ Vec.cons 0) A 1 a ((@ Vec.cons 0) A 0 b ((@ Vec.nil 0) A)))) 2)
+(inductive Tree () () Type (Tree.leaf Tree) (Tree.node (-> (-> Nat Tree) Tree)))
+(def left () (-> Tree Nat) (fn (t Tree) ((@ Tree.rec 1) (fn (z Tree) Nat) 0 (fn (f (-> Nat Tree)) (fn (ih (-> Nat Nat)) (Nat.succ (ih 0)))) t)))
+(check-eq () (left (Tree.node (fn (n Nat) (Tree.node (fn (m Nat) Tree.leaf))))) 2)
+=== accept ind_iota_under_binders
+@prelude core
+(check-eq () (fn (x Nat) (add x 1)) (fn (x Nat) (Nat.succ x)))
+(check-eq () (fn (x Nat) (pred (Nat.succ x))) (fn (x Nat) x))
+(check-neq () (fn (x Nat) (add 1 x)) (fn (x Nat) (Nat.succ x)))
+=== accept ind_positive_through_definition
+@prelude core
+(def Id () (-> Type Type) (fn (X Type) X))
+(def Const () (-> Type (-> Type Type)) (fn (X Type) (fn (Y Type) Y)))
+(inductive T () () Type (T.leaf T) (T.node (-> (Id T) T)) (T.weird (-> (Const (-> T A) A) T)))
+(def size () (-> T Nat) (fn (t T) ((@ T.rec 1) (fn (z T) Nat) 0 (fn (s T) (fn (ih Nat) (Nat.succ ih))) (fn (x A) 0) t)))
+(check-eq () (size (T.node (T.node T.leaf))) 2)
+=== accept ind_large_elimination
+@prelude core
+(def absurd () (pi (X Type) (-> False X)) (fn (X Type) (fn (h False) ((@ False.rec 1) (fn (z False) X) h))))
+(def cast () (pi (X Type) (pi (Y Type) (-> ((@ Eq 2) Type X Y) (-> X Y)))) (fn (X Type) (fn (Y Type) (fn (h ((@ Eq 2) Type X Y)) (fn (x X) ((@ Eq.rec 1 2) Type X (fn (Z Type) (fn (e ((@ Eq 2) Type X Z)) Z)) x Y h))))))
+(def andFst () (pi (p Prop) (pi (q Prop) (-> (And p q) p))) (fn (p Prop) (fn (q Prop) (fn (h (And p q)) ((@ And.rec 0) p q (fn (z (And p q)) p) (fn (x p) (fn (y q) x)) h)))))
+(def andToType () (pi (p Prop) (pi (q Prop) (-> (And p q) A))) (fn (p Prop) (fn (q Prop) (fn (h (And p q)) ((@ And.rec 1) p q (fn (z (And p q)) A) (fn (x p) (fn (y q) a)) h)))))
+(inductive Is (u) ((X (sort u))) (-> X Prop) (Is.mk (pi (x X) ((@ Is u) X x))))
+(type (v u) (@ Is.rec v u))
+(inductive Acc (u) ((X (sort u)) (r (-> X (-> X Prop)))) (-> X Prop) (Acc.intro (pi (x X) (-> (pi (y X) (-> (r y x) ((@ Acc u) X r y))) ((@ Acc u) X r x)))))
+(type (v u) (@ Acc.rec v u))
+(check-eq () (cast A A ((@ Eq.refl 2) Type A) a) a)
+=== accept ind_k_like
+@prelude core
+(check-eq () (fn (h ((@ Eq 1) A a a)) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b a h)) (fn (h ((@ Eq 1) A a a)) b))
+(check-eq () (fn (h True) ((@ True.rec 1) (fn (z True) A) a h)) (fn (h True) a))
+(def f () (-> A A) (fn (x A) x))
+(check-eq () (fn (h ((@ Eq 1) A (f a) a)) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b (f a) h)) (fn (h ((@ Eq 1) A a a)) b))
+=== accept ind_k_needs_matching_indices
+@prelude core
+(check-neq () (fn (c A) (fn (h ((@ Eq 1) A a c)) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b c h))) (fn (c A) (fn (h ((@ Eq 1) A a c)) b)))
+=== accept ind_record_eta
+@prelude core
+@prelude prod
+(check-eq () (fn (p P2) ((@ Prod.mk 0 0) A B (fst p) (snd p))) (fn (p P2) p))
+(check-eq () (fn (p P2) p) (fn (p P2) ((@ Prod.mk 0 0) A B (fst p) (snd p))))
+(check-neq () (fn (p P2) ((@ Prod.mk 0 0) A B a (snd p))) (fn (p P2) p))
+(check-eq () (fn (x A) (fn (y B) (fst ((@ Prod.mk 0 0) A B x y)))) (fn (x A) (fn (y B) x)))
+(inductive Sigma (u v) ((X (sort (succ u))) (Y (-> X (sort (succ v))))) (sort (succ (max u v))) (Sigma.mk (pi (x X) (-> (Y x) ((@ Sigma u v) X Y)))))
+(axiom F () (-> A Type))
+(def S () Type ((@ Sigma 0 0) A F))
+(def p1 () (-> S A) (fn (s S) ((@ Sigma.rec 1 0 0) A F (fn (z S) A) (fn (x A) (fn (y (F x)) x)) s)))
+(def p2 () (pi (s S) (F (p1 s))) (fn (s S) ((@ Sigma.rec 1 0 0) A F (fn (t S) (F (p1 t))) (fn (x A) (fn (y (F x)) y)) s)))
+(check-eq () (fn (s S) ((@ Sigma.mk 0 0) A F (p1 s) (p2 s))) (fn (s S) s))
+(inductive Box (u) ((X (sort u))) (sort (max 1 u)) (Box.mk (-> X ((@ Box u) X))))
+(axiom P () Prop)
+(def unbox () (-> ((@ Box 0) P) P) (fn (x ((@ Box 0) P)) ((@ Box.rec 0 0) P (fn (z ((@ Box 0) P)) P) (fn (p P) p) x)))
+(check-eq () (fn (x ((@ Box 0) P)) ((@ Box.mk 0) P (unbox x))) (fn (x ((@ Box 0) P)) x))
+=== accept ind_record_eta_nested
+@prelude core
+@prelude prod
+(def PP () Type ((@ Prod 0 0) P2 B))
+(def ffst () (-> PP P2) (fn (q PP) ((@ Prod.rec 1 0 0) P2 B (fn (z PP) P2) (fn (x P2) (fn (y B) x)) q)))
+(def fsnd () (-> PP B) (fn (q PP) ((@ Prod.rec 1 0 0) P2 B (fn (z PP) B) (fn (x P2) (fn (y B) y)) q)))
+(check-eq () (fn (q PP) ((@ Prod.mk 0 0) P2 B ((@ Prod.mk 0 0) A B (fst (ffst q)) (snd (ffst q))) (fsnd q))) (fn (q PP) q))
+=== accept ind_unit_like
+@prelude core
+(inductive Unit () () Type (Unit.unit Unit))
+(check-eq () (fn (x Unit) (fn (y Unit) x)) (fn (x Unit) (fn (y Unit) y)))
+(check-eq () (fn (x Unit) x) (fn (x Unit) Unit.unit))
+(inductive PUnit (u) ((X (sort u))) Type (PUnit.mk ((@ PUnit u) X)))
+(check-eq () (fn (x ((@ PUnit 1) A)) (fn (y ((@ PUnit 1) A)) x)) (fn (x ((@ PUnit 1) A)) (fn (y ((@ PUnit 1) A)) y)))
+(check-neq () (fn (x ((@ PUnit 1) A)) (fn (y ((@ PUnit 1) B)) x)) (fn (x ((@ PUnit 1) A)) (fn (y ((@ PUnit 1) B)) y)))
+=== accept ind_zero_constructors_type
+(inductive Empty () () Type)
+(axiom A () Type)
+(def elim () (-> Empty A) (fn (e Empty) ((@ Empty.rec 1) (fn (z Empty) A) e)))
+(check-type () elim (-> Empty A))
+=== accept ind_names_with_dots
+(inductive Foo.Bar () () Type (Foo.Bar.mk Foo.Bar))
+(type (v) (@ Foo.Bar.rec v))
+=== accept ind_param_shadows_name
+(axiom A () Type)
+(inductive Wrap () ((X Type)) Type (Wrap.mk (-> X (Wrap X))))
+(check-type () (Wrap.mk A) (-> A (Wrap A)))
+
+-- ===================== round 2: literals =====================
+=== accept lit_unary
+@prelude core
+(check-eq () 0 Nat.zero)
+(check-eq () Nat.zero 0)
+(check-eq () 3 (Nat.succ (Nat.succ (Nat.succ Nat.zero))))
+(check-eq () 1000000 1000000)
+(check-eq () 1000000 (Nat.succ 999999))
+(check-eq () (Nat.succ 999999) 1000000)
+(check-eq () (Nat.succ (Nat.succ 999998)) 1000000)
+(check-neq () 1000000 (Nat.succ 1000000))
+(check-neq () 0 (Nat.succ 0))
+(check-neq () 1 Nat.zero)
+(check-eq () (pred 1000000) 999999)
+(check-eq () (pred 100000000000000000000000000000) 99999999999999999999999999999)
+(check-type () (Nat.succ 5) Nat)
+(check-eq () (fn (x Nat) (add x 3)) (fn (x Nat) (Nat.succ (Nat.succ (Nat.succ x)))))
+=== accept lit_arith_axioms
+@prelude core
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(axiom Nat.sub () (-> Nat (-> Nat Nat)))
+(axiom Nat.mul () (-> Nat (-> Nat Nat)))
+(axiom Nat.div () (-> Nat (-> Nat Nat)))
+(axiom Nat.mod () (-> Nat (-> Nat Nat)))
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(axiom Nat.gcd () (-> Nat (-> Nat Nat)))
+(axiom Nat.land () (-> Nat (-> Nat Nat)))
+(axiom Nat.lor () (-> Nat (-> Nat Nat)))
+(axiom Nat.xor () (-> Nat (-> Nat Nat)))
+(axiom Nat.shiftLeft () (-> Nat (-> Nat Nat)))
+(axiom Nat.shiftRight () (-> Nat (-> Nat Nat)))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(axiom Nat.ble () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.add 123456789123456789 987654321987654321) 1111111111111111110)
+(check-eq () (Nat.sub 3 5) 0)
+(check-eq () (Nat.sub 5 3) 2)
+(check-eq () (Nat.mul 12345678901234567890 98765432109876543210) 1219326311370217952237463801111263526900)
+(check-eq () (Nat.div 7 2) 3)
+(check-eq () (Nat.div 7 0) 0)
+(check-eq () (Nat.mod 7 3) 1)
+(check-eq () (Nat.mod 7 0) 7)
+(check-eq () (Nat.pow 2 100) 1267650600228229401496703205376)
+(check-eq () (Nat.pow 0 0) 1)
+(check-eq () (Nat.gcd 12 18) 6)
+(check-eq () (Nat.gcd 0 5) 5)
+(check-eq () (Nat.land 12 10) 8)
+(check-eq () (Nat.lor 12 10) 14)
+(check-eq () (Nat.xor 12 10) 6)
+(check-eq () (Nat.shiftLeft 1 100) 1267650600228229401496703205376)
+(check-eq () (Nat.shiftRight 1024 3) 128)
+(check-eq () (Nat.shiftRight 1024 100000000000000000000) 0)
+(check-eq () (Nat.shiftLeft 0 100000000000000000000) 0)
+(check-eq () (Nat.beq 3 3) Bool.true)
+(check-eq () (Nat.beq 3 4) Bool.false)
+(check-eq () (Nat.ble 3 4) Bool.true)
+(check-eq () (Nat.ble 4 3) Bool.false)
+(check-eq () (Nat.add (Nat.mul 2 3) (pred 5)) 10)
+(check-eq () (Nat.add Nat.zero (Nat.succ 4)) 5)
+(check-eq () (pred (Nat.mul 1000000 1000000)) 999999999999)
+(check-neq () (fn (x Nat) (Nat.add x 1)) (fn (x Nat) (Nat.succ x)))
+(check-neq () (Nat.pow 2 16777217) (Nat.mul 2 (Nat.pow 2 16777216)))
+(check-eq () (Nat.beq (Nat.pow 2 16777216) (Nat.pow 2 16777216)) Bool.true)
+=== accept lit_arith_definitions
+@prelude core
+(def Nat.add () (-> Nat (-> Nat Nat)) add)
+(check-eq () (Nat.add 123456789123456789 987654321987654321) 1111111111111111110)
+(check-eq () (fn (x Nat) (Nat.add x 2)) (fn (x Nat) (Nat.succ (Nat.succ x))))
+(def NN () Type (-> Nat (-> Nat Nat)))
+(theorem dummy () (-> True True) (fn (t True) t))
+(opaque Nat.mul () NN (fn (x Nat) (fn (y Nat) x)))
+(check-eq () (Nat.mul 6 7) 42)
+=== accept lit_arith_axiom_nat
+(axiom Nat () Type)
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add 2 2) 4)
+(check-neq () (Nat.add 2 2) 5)
+=== golden lit_arith_nf
+@prelude core
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(nf () (Nat.add 2 3))
+(nf () (Nat.beq 2 3))
+(nf () (fn (x Nat) (Nat.add x 3)))
+(nf () (Nat.add (pred 10) 1))
+--- out
+5
+Bool.false
+(fn (x0 Nat) (Nat.add x0 3))
+10
+
+-- ===================== round 2: quotients =====================
+=== accept quot_basic
+@prelude core
+(quot)
+(axiom R () (-> A (-> A Prop)))
+(axiom f () (-> A B))
+(axiom hf () (pi (x A) (pi (y A) (-> (R x y) ((@ Eq 1) B (f x) (f y))))))
+(check-type () ((@ Quot.mk 1) A R a) ((@ Quot 1) A R))
+(check-eq () ((@ Quot.lift 1 1) A R B f hf ((@ Quot.mk 1) A R a)) (f a))
+(def mk () (-> A ((@ Quot 1) A R)) (fn (x A) ((@ Quot.mk 1) A R x)))
+(check-eq () ((@ Quot.lift 1 1) A R B f hf (mk b)) (f b))
+(check-neq () (fn (q ((@ Quot 1) A R)) ((@ Quot.lift 1 1) A R B f hf q)) (fn (q ((@ Quot 1) A R)) bb))
+(axiom Quot.sound (u) (pi (X (sort u)) (pi (r (-> X (-> X Prop))) (pi (x X) (pi (y X) (-> (r x y) ((@ Eq u) ((@ Quot u) X r) ((@ Quot.mk u) X r x) ((@ Quot.mk u) X r y))))))))
+(axiom P () (-> ((@ Quot 1) A R) Prop))
+(axiom hP () (pi (x A) (P (mk x))))
+(check-type () (fn (q ((@ Quot 1) A R)) ((@ Quot.ind 1) A R P hP q)) (pi (q ((@ Quot 1) A R)) (P q)))
+=== golden quot_types
+@prelude core
+(quot)
+(type (u) (@ Quot u))
+(type (u) (@ Quot.mk u))
+(type (u v) (@ Quot.lift u v))
+(type (u) (@ Quot.ind u))
+--- out
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (pi (x2 x0) (sort 0)))) (sort u)))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (pi (x2 x0) (sort 0)))) (pi (x2 x0) ((@ Quot u) x0 x1))))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (pi (x2 x0) (sort 0)))) (pi (x2 (sort v)) (pi (x3 (pi (x3 x0) x2)) (pi (x4 (pi (x4 x0) (pi (x5 x0) (pi (x6 (x1 x4 x5)) ((@ Eq v) x2 (x3 x4) (x3 x5)))))) (pi (x5 ((@ Quot u) x0 x1)) x2))))))
+(pi (x0 (sort u)) (pi (x1 (pi (x1 x0) (pi (x2 x0) (sort 0)))) (pi (x2 (pi (x2 ((@ Quot u) x0 x1)) (sort 0))) (pi (x3 (pi (x3 x0) (x2 ((@ Quot.mk u) x0 x1 x3)))) (pi (x4 ((@ Quot u) x0 x1)) (x2 x4))))))
+=== accept quot_eq_other_level_name
+(inductive Eq (w) ((A (sort w)) (a A)) (-> A Prop) (Eq.refl ((@ Eq w) A a a)))
+(quot)
+=== golden type_command
+(axiom A () Type)
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(type () ((@ id 1) A))
+(type () (fn (x A) x))
+(type (u) (sort u))
+--- out
+(pi (x0 A) A)
+(pi (x0 A) A)
+(sort (succ u))
+
+-- ===================== round 2: rejected declarations =====================
+=== reject ind_negative
+@prelude core
+(inductive Bad () () Type (Bad.mk (-> (-> Bad False) Bad)))
+=== reject ind_non_strictly_positive
+@prelude core
+(inductive Bad () () Type (Bad.mk (-> (-> (-> Bad A) A) Bad)))
+=== reject ind_nested_list
+@prelude core
+(inductive Bad () () Type (Bad.mk (-> ((@ List 0) Bad) Bad)))
+=== reject ind_negative_behind_definition
+@prelude core
+(def Neg () (-> Type Type) (fn (X Type) (-> X A)))
+(inductive Bad () () Type (Bad.mk (-> (Neg Bad) Bad)))
+=== reject ind_nested_behind_definition
+@prelude core
+(def L () (-> Type Type) (fn (X Type) ((@ List 0) X)))
+(inductive Bad () () Type (Bad.mk (-> (L Bad) Bad)))
+=== reject ind_nested_in_parameter_function
+(inductive Bad () ((F (-> Type Type))) Type (Bad.mk (-> (F (Bad F)) (Bad F))))
+=== reject ind_occurrence_in_recursive_index
+(axiom A () Type)
+(inductive Bad () () (-> Type Type) (Bad.mk (-> (Bad (Bad A)) (Bad A))))
+=== reject ind_negative_in_pi_domain
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> (pi (f (-> Bad A)) Bad) Bad)))
+=== reject ind_universe_type_field
+(inductive Big () () Type (Big.mk (-> Type Big)))
+=== reject ind_universe_param_too_large
+(inductive Big (u) () (sort (succ u)) (Big.mk (-> (sort (succ u)) (@ Big u))))
+=== reject ind_universe_field_in_param_sort
+(inductive Box (u) ((X (sort u))) Type (Box.mk (-> X ((@ Box u) X))))
+=== reject ind_universe_max_too_small
+(inductive Big (u) () (sort (max 1 u)) (Big.mk (-> (sort u) (@ Big u))))
+=== reject ind_universe_maybe_prop
+(inductive T (u) () (sort u) (T.mk (@ T u)))
+=== reject ind_universe_maybe_prop_imax
+(inductive T (u) () (sort (imax 1 u)) (T.mk (@ T u)))
+=== reject ind_result_other_type
+(axiom A () Type)
+(inductive T () () Type (T.mk A))
+=== reject ind_result_param_changed
+(axiom A () Type)
+(inductive T () ((X Type)) Type (T.mk (T A)))
+=== reject ind_result_params_reordered
+(inductive T () ((X Type) (Y Type)) Type (T.mk (T Y X)))
+=== reject ind_result_param_missing
+(inductive T () ((X Type)) Type (T.mk T))
+=== reject ind_result_level_changed
+(inductive T (u) ((X (sort (succ u)))) Type (T.mk ((@ T (succ u)) X)))
+=== reject ind_recursive_field_param_changed
+(axiom A () Type)
+(inductive T () ((X Type)) Type (T.nil (T X)) (T.c (-> (T A) (T X))))
+=== reject ind_wrong_number_of_indices
+(axiom A () Type)
+(axiom a () A)
+(inductive T () () (-> A Type) (T.mk (T a a)))
+=== reject ind_too_few_indices
+(axiom A () Type)
+(inductive T () () (-> A Type) (T.mk T))
+=== reject ind_in_own_index
+(axiom A () Type)
+(inductive T () () (-> Type Type) (T.mk (T (T A))))
+=== reject ind_type_not_sort
+(axiom A () Type)
+(inductive T () () (-> Type A))
+=== reject ind_in_own_type
+(inductive T () () (-> T Type))
+=== reject ind_ctor_refers_to_ctor
+@prelude core
+(inductive T () () Type (T.a T) (T.b (-> ((@ Eq 1) T T.a T.a) T)))
+=== reject ind_ctor_ill_typed
+(axiom A () Type)
+(axiom a () A)
+(inductive T () () Type (T.mk (-> (a a) T)))
+=== reject ind_dup_ctor_is_type
+(inductive T () () Type (T T))
+=== reject ind_dup_ctors
+(inductive T () () Type (T.a T) (T.a T))
+=== reject ind_dup_ctor_is_rec
+(inductive T () () Type (T.rec T))
+=== reject ind_rec_already_declared
+(axiom T.rec () Type)
+(inductive T () () Type)
+=== reject ind_ctor_already_declared
+(axiom c () Type)
+(inductive T () () Type (c T))
+=== reject ind_type_already_declared
+(axiom T () Type)
+(inductive T () () Type)
+=== reject ind_dup_level_param
+(inductive T (u u) () Type)
+=== reject ind_unknown_level
+(inductive T () () (sort u))
+=== reject ind_malformed_ctor
+(inductive T () () Type (T.mk))
+=== reject ind_malformed_params
+(inductive T () (X Type) Type)
+=== reject ind_let_result
+(axiom A () Type)
+(axiom a () A)
+(inductive T () () Type (T.mk (let (x A a) T)))
+=== reject elim_or_into_type_level
+@prelude core
+(def bad () (-> (Or True True) A) (fn (h (Or True True)) ((@ Or.rec 1) True True (fn (z (Or True True)) A) (fn (x True) a) (fn (x True) b) h)))
+=== reject elim_or_into_type_motive
+@prelude core
+(def bad () (-> (Or True True) A) (fn (h (Or True True)) (Or.rec True True (fn (z (Or True True)) A) (fn (x True) a) (fn (x True) b) h)))
+=== reject elim_exists_into_type_level
+@prelude core
+(axiom q () (-> A Prop))
+(def choose () (-> ((@ Exists 1) A q) A) (fn (h ((@ Exists 1) A q)) ((@ Exists.rec 1 1) A q (fn (z ((@ Exists 1) A q)) A) (fn (w A) (fn (hw (q w)) w)) h)))
+=== reject elim_exists_into_type_motive
+@prelude core
+(axiom q () (-> A Prop))
+(def choose () (-> ((@ Exists 1) A q) A) (fn (h ((@ Exists 1) A q)) ((@ Exists.rec 1) A q (fn (z ((@ Exists 1) A q)) A) (fn (w A) (fn (hw (q w)) w)) h)))
+=== reject elim_prop_field_inside_index_term
+@prelude core
+(inductive IsS () () (-> Nat Prop) (IsS.mk (pi (n Nat) (IsS (Nat.succ n)))))
+(type (v) (@ IsS.rec v))
+=== reject elim_prop_field_in_recursive_index_only
+(axiom A () Type)
+(inductive Q () () (-> A Prop) (Q.mk (pi (x A) (pi (y A) (-> (Q x) (Q y))))))
+(type (v) (@ Q.rec v))
+=== reject elim_prop_two_type_fields_one_index
+(axiom A () Type)
+(inductive Q () () (-> A Prop) (Q.mk (pi (x A) (pi (y A) (Q x)))))
+(type (v) (@ Q.rec v))
+=== reject k_type_outside_prop
+@prelude core
+(inductive TEq (u) ((X (sort u)) (x X)) (-> X Type) (TEq.refl ((@ TEq u) X x x)))
+(check-eq () (fn (h ((@ TEq 1) A a a)) ((@ TEq.rec 1 1) A a (fn (z A) (fn (e ((@ TEq 1) A a z)) A)) b a h)) (fn (h ((@ TEq 1) A a a)) b))
+=== reject k_type_with_fields
+@prelude core
+(inductive PB () ((Q Prop)) Prop (PB.mk (-> Q (PB Q))))
+(axiom P () Prop)
+(check-eq () (fn (h (PB P)) ((@ PB.rec 1) P (fn (z (PB P)) A) (fn (x P) a) h)) (fn (h (PB P)) a))
+=== reject k_indices_differ
+@prelude core
+(check-eq () (fn (c A) (fn (h ((@ Eq 1) A a c)) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b c h))) (fn (c A) (fn (h ((@ Eq 1) A a c)) b)))
+=== reject k_type_with_index_field
+(axiom A () Type)
+(axiom a () A)
+(axiom B () Type)
+(axiom b () B)
+(inductive Is () () (-> A Prop) (Is.mk (pi (x A) (Is x))))
+(check-eq () (fn (h (Is a)) ((@ Is.rec 1) (fn (z A) (fn (e (Is z)) B)) (fn (x A) b) a h)) (fn (h (Is a)) b))
+=== reject eta_record_with_index
+@prelude core
+(inductive R () () (-> Bool Type) (R.mk (-> A (R Bool.true))))
+(def get () (-> (R Bool.true) A) (fn (r (R Bool.true)) ((@ R.rec 1) (fn (i Bool) (fn (z (R i)) A)) (fn (x A) x) Bool.true r)))
+(check-eq () (fn (r (R Bool.true)) (R.mk (get r))) (fn (r (R Bool.true)) r))
+=== reject eta_record_two_ctors
+@prelude core
+(inductive Two () () Type (Two.a (-> A Two)) (Two.b (-> A Two)))
+(def get () (-> Two A) (fn (t Two) ((@ Two.rec 1) (fn (z Two) A) (fn (x A) x) (fn (x A) x) t)))
+(check-eq () (fn (t Two) (Two.a (get t))) (fn (t Two) t))
+=== reject eta_record_recursive_field
+@prelude core
+(inductive RT () () Type (RT.mk (-> A (-> RT RT))))
+(def g1 () (-> RT A) (fn (t RT) ((@ RT.rec 1) (fn (z RT) A) (fn (x A) (fn (r RT) (fn (ih A) x))) t)))
+(def g2 () (-> RT RT) (fn (t RT) ((@ RT.rec 1) (fn (z RT) RT) (fn (x A) (fn (r RT) (fn (ih RT) r))) t)))
+(check-eq () (fn (t RT) (RT.mk (g1 t) (g2 t))) (fn (t RT) t))
+=== reject eta_record_wrong_field_order
+@prelude core
+(inductive Prod (u v) ((X (sort (succ u))) (Y (sort (succ v)))) (sort (succ (max u v))) (Prod.mk (-> X (-> Y ((@ Prod u v) X Y)))))
+(def fst () (-> ((@ Prod 0 0) A A) A) (fn (p ((@ Prod 0 0) A A)) ((@ Prod.rec 1 0 0) A A (fn (z ((@ Prod 0 0) A A)) A) (fn (x A) (fn (y A) x)) p)))
+(def snd () (-> ((@ Prod 0 0) A A) A) (fn (p ((@ Prod 0 0) A A)) ((@ Prod.rec 1 0 0) A A (fn (z ((@ Prod 0 0) A A)) A) (fn (x A) (fn (y A) y)) p)))
+(check-eq () (fn (p ((@ Prod 0 0) A A)) ((@ Prod.mk 0 0) A A (snd p) (fst p))) (fn (p ((@ Prod 0 0) A A)) p))
+=== reject eta_no_recursor_reduction_on_variable
+@prelude core
+@prelude prod
+(check-eq () (fn (p P2) ((@ Prod.rec 1 0 0) A B (fn (z P2) A) (fn (x A) (fn (y B) a)) p)) (fn (p P2) a))
+=== reject unit_like_two_ctors
+@prelude core
+(check-eq () (fn (x Bool) (fn (y Bool) x)) (fn (x Bool) (fn (y Bool) y)))
+=== reject unit_like_with_index
+(axiom A () Type)
+(axiom a () A)
+(inductive I1 () () (-> A Type) (I1.mk (I1 a)))
+(check-eq () (fn (x (I1 a)) (fn (y (I1 a)) x)) (fn (x (I1 a)) (fn (y (I1 a)) y)))
+=== reject unit_like_empty
+(inductive Empty () () Type)
+(check-eq () (fn (x Empty) (fn (y Empty) x)) (fn (x Empty) (fn (y Empty) y)))
+=== reject unit_like_different_params
+(axiom A () Type)
+(axiom B () Type)
+(inductive PUnit () ((X Type)) Type (PUnit.mk (PUnit X)))
+(check-eq () (fn (x (PUnit A)) (fn (y (PUnit B)) x)) (fn (x (PUnit A)) (fn (y (PUnit B)) y)))
+(check-eq () (PUnit.mk A) (PUnit.mk B))
+=== reject quot_twice
+@prelude core
+(quot)
+(quot)
+=== reject quot_without_eq
+(quot)
+=== reject quot_eq_axiom
+(axiom Eq (u) (pi (A (sort u)) (-> A (-> A Prop))))
+(quot)
+=== reject quot_eq_in_type
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Type) (Eq.refl ((@ Eq u) A a a)))
+(quot)
+=== reject quot_eq_one_param
+(inductive Eq (u) ((A (sort u))) (-> A (-> A Prop)) (Eq.refl (pi (a A) ((@ Eq u) A a a))))
+(quot)
+=== reject quot_eq_extra_ctor
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)) (Eq.refl2 ((@ Eq u) A a a)))
+(quot)
+=== reject quot_eq_ctor_name
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.rfl ((@ Eq u) A a a)))
+(quot)
+=== reject quot_eq_two_levels
+(inductive Eq (u v) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u v) A a a)))
+(quot)
+=== reject quot_name_taken
+@prelude core
+(axiom Quot.mk () Type)
+(quot)
+=== reject quot_args
+@prelude core
+(quot Eq)
+=== reject quot_ind_does_not_reduce_to_data
+@prelude core
+(quot)
+(axiom R () (-> A (-> A Prop)))
+(axiom f () (-> A B))
+(axiom hf () (pi (x A) (pi (y A) (-> (R x y) ((@ Eq 1) B (f x) (f y))))))
+(check-eq () (fn (q ((@ Quot 1) A R)) ((@ Quot.lift 1 1) A R B f hf q)) (fn (q ((@ Quot 1) A R)) (f a)))
+=== reject lit_arith_wrong_result_type
+@prelude core
+(axiom Nat.add () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.add 2 3) 5)
+=== reject lit_arith_wrong_arity
+@prelude core
+(axiom Nat.add () (-> Nat (-> Nat (-> Nat Nat))))
+(check-eq () (Nat.add 2 3) 5)
+=== reject lit_arith_beq_returns_nat
+@prelude core
+(axiom Nat.beq () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.beq 2 2) Bool.true)
+=== reject lit_arith_beq_bool_wrong_shape
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.true Bool) (Bool.false Bool))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.beq 2 2) Bool.true)
+=== reject lit_arith_on_constructor
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive NatOps () () Type (Nat.add (-> Nat (-> Nat NatOps))))
+(check-eq () (Nat.add 2 2) (Nat.add 1 3))
+=== reject lit_arith_shift_too_large
+@prelude core
+(axiom Nat.shiftLeft () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.shiftLeft 1 100000000000) 0)
+=== reject lit_arith_pow_too_large
+@prelude core
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.pow (Nat.pow 2 16777216) 16777216) 0)
+=== reject lit_nat_empty_inductive
+(inductive False () () Prop)
+(inductive Nat () () Type)
+(theorem bad () False ((@ Nat.rec 0) (fn (n Nat) False) 0))
+=== reject lit_nat_definition
+(inductive False () () Prop)
+(def Nat () Prop False)
+(theorem bad () False 0)
+=== reject lit_nat_wrong_shape_succ_first
+(inductive Nat () () Type (Nat.succ (-> Nat Nat)) (Nat.zero Nat))
+(check-type () 0 Nat)
+=== reject lit_nat_only_succ
+(inductive False () () Prop)
+(inductive Nat () () Type (Nat.succ (-> Nat Nat)))
+(theorem bad () False ((@ Nat.rec 0) (fn (n Nat) False) (fn (k Nat) (fn (ih False) ih)) 0))
+=== reject lit_string_definition
+(inductive False () () Prop)
+(def String () Prop False)
+(theorem bad () False "x")
+=== reject lit_nat_extra_ctor_no_unary
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)) (Nat.other Nat))
+(check-eq () 0 Nat.zero)
+=== reject lit_rec_not_on_non_nat
+@prelude core
+(inductive N2 () () Type (N2.zero N2) (N2.succ (-> N2 N2)))
+(check-type () ((@ N2.rec 1) (fn (z N2) Nat) 0 (fn (k N2) (fn (ih Nat) ih)) 3) Nat)
+=== reject type_command_ill_typed
+(axiom A () Type)
+(axiom a () A)
+(type () (a a))
+=== reject ind_negative_behind_let
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> (let (X Type Bad) (-> X A)) Bad)))
+=== reject ind_negative_behind_beta
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> ((fn (X Type) (-> X A)) Bad) Bad)))
+=== reject ind_universe_field_through_definition
+(def D () (sort 2) Type)
+(inductive T () () Type (T.mk (-> D T)))
+=== reject ind_universe_no_impredicative_type
+(inductive T () () Type (T.mk (-> (pi (X Type) (-> X X)) T)))
+=== reject elim_prop_with_type_field
+(inductive Q () () Prop (Q.mk (-> Type Q)))
+(type (v) (@ Q.rec v))
+=== reject ind_recursive_field_other_param_value
+(inductive T (u) ((X (sort (succ u)))) (sort (succ u)) (T.nil ((@ T u) X)) (T.c (-> ((@ T u) X) (-> ((@ T u) (sort u)) ((@ T u) X)))))
+=== reject ind_ctor_param_type_differs_in_kernel
+-- parameters are shared by the text format; this checks a field cannot pose as a parameter
+(axiom A () Type)
+(inductive T () ((X Type)) (sort 2) (T.mk (pi (Y Type) (T Y))))
+=== accept ind_harmless_occurrence_removed_by_reduction
+(axiom A () Type)
+(def K () (-> Type (-> Type Type)) (fn (X Type) (fn (Y Type) Y)))
+(inductive T () () Type (T.leaf T) (T.mk (-> (K (-> T A) A) T)))
+(type (v) (@ T.rec v))
+=== accept ind_prop_impredicative_fields
+(inductive Q () () Prop (Q.mk (-> (pi (X Type) (-> X X)) Q)))
+(type () Q.rec)
+=== accept ind_universe_level_params
+(inductive W (u v) ((X (sort u)) (Y (sort v))) (sort (max 1 (max u v))) (W.mk (-> X (-> Y ((@ W u v) X Y)))))
+(inductive PP (u v) ((X (sort u)) (Y (sort v))) (sort (max (max 1 u) v)) (PP.mk (-> X (-> Y ((@ PP u v) X Y)))))
+(inductive I (u) () (sort (imax 1 (succ u))) (I.mk (-> (sort u) (@ I u))))
+(check-type (u v) (@ W.rec 0 u v) (pi (X (sort u)) (pi (Y (sort v)) (pi (m (-> ((@ W u v) X Y) Prop)) (-> (pi (x X) (pi (y Y) (m ((@ W.mk u v) X Y x y)))) (pi (t ((@ W u v) X Y)) (m t)))))))
+=== accept ind_k_with_definitional_index
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(def i () (-> A A) (fn (x A) x))
+(check-eq () (fn (h ((@ Eq 1) A a (i a))) ((@ Eq.rec 1 1) A a (fn (z A) (fn (e ((@ Eq 1) A a z)) A)) b (i a) h)) (fn (h ((@ Eq 1) A a a)) b))
+=== accept iota_partial_ctor_stays
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Pair () () Type (Pair.mk (-> Nat (-> Nat Pair))))
+(def first () (-> Pair Nat) (fn (p Pair) ((@ Pair.rec 1) (fn (z Pair) Nat) (fn (x Nat) (fn (y Nat) x)) p)))
+(check-eq () (first (Pair.mk 3 4)) 3)
+(check-eq () (fn (p Pair) (Pair.mk (first p) ((@ Pair.rec 1) (fn (z Pair) Nat) (fn (x Nat) (fn (y Nat) y)) p))) (fn (p Pair) p))

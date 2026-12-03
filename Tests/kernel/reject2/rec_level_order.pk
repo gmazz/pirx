@@ -1,0 +1,13 @@
+-- error: the recursor's motive level comes first: (@ List.rec u w) is not the type claimed
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive List (u) ((T (Type u))) (Type u)
+  (List.nil ((@ List u) T))
+  (List.cons (pi (h T) (pi (tl ((@ List u) T)) ((@ List u) T)))))
+(check-type (u w) (@ List.rec u w) (pi (T (Type u)) (pi (motive (-> ((@ List u) T) (sort w))) (-> (motive ((@ List.nil u) T)) (-> (pi (h T) (pi (tl ((@ List u) T)) (-> (motive tl) (motive ((@ List.cons u) T h tl))))) (pi (t ((@ List u) T)) (motive t)))))))

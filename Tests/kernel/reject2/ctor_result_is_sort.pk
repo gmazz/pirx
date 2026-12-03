@@ -1,0 +1,10 @@
+-- error: constructor type does not end in the declared type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T () () Type (T.mk Type))

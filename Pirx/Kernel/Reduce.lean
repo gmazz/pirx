@@ -1,6 +1,7 @@
 /-
-The checker monad and reduction: weak head normal form (β, ζ, δ) and the full
-normal form used by `nf`. Part of the trusted kernel.
+The checker monad and reduction: weak head normal form (β, ζ, δ, ι with
+K-like reduction and literal major premises, `Quot.lift`, literal arithmetic)
+and the full normal form used by `nf`. Part of the trusted kernel.
 
 Termination without `partial`: the mutually recursive operations (`whnf`,
 `inferType`, `isDefEq`) are reached through a `Methods` record. The record of
@@ -164,6 +165,13 @@ def isDefEqLevels : List Level → List Level → TC Bool
 /-- `l` is `0` for every value of the parameters. -/
 def isZeroLevel (l : Level) : TC Bool := isDefEqLevel l .zero
 
+/-- `a ≤ b` for every value of the parameters. -/
+def isLevelLeq (a b : Level) : TC Bool := do
+  tick (Level.compareCost a b)
+  match Level.leq? a b with
+  | some r => return r
+  | none => throw .levelTooComplex
+
 end TC
 
 open TC
@@ -176,10 +184,159 @@ def consumeLambdas : Expr → Nat → Expr × Nat
   | .lam _ _ b, max + 1 => let (body, k) := consumeLambdas b max; (body, k + 1)
   | e, _ => (e, 0)
 
+/-! ### Literals -/
+
+def natZero : Expr := .const "Nat.zero" []
+def natSucc : Expr := .const "Nat.succ" []
+
+/-- The value of a literal, or of `Nat.zero` when literals are unary. -/
+def natValue? (env : Environment) : Expr → Option Nat
+  | .natLit n => some n
+  | .const "Nat.zero" [] => if env.natUnary then some 0 else none
+  | _ => none
+
+/-- The constructor form of a literal; the predecessor stays a literal, so
+nothing is expanded eagerly. -/
+def natLitToCtor : Nat → Expr
+  | 0 => natZero
+  | n + 1 => .app natSucc (.natLit n)
+
+/-- `n` as the predecessor of a successor: a literal above 0 or
+`Nat.succ x` (only when literals are unary). -/
+def natPred? (env : Environment) : Expr → Option Expr
+  | .natLit (n + 1) => if env.natUnary then some (.natLit n) else none
+  | .app (.const "Nat.succ" []) x => if env.natUnary then some x else none
+  | _ => none
+
+/-- No literal arithmetic may produce a number of more bits than this (the
+result would be refused as too large rather than computed). -/
+def maxNatBits : Nat := 1 <<< 26
+
+/-- `Nat.pow` with a larger exponent does not compute. -/
+def maxPowExponent : Nat := 16_777_216
+
+def boolLit (b : Bool) : Expr := .const (if b then "Bool.true" else "Bool.false") []
+
+def numBits (n : Nat) : Nat := n.log2 + 1
+
+/-- Compute `op x y`; `none` when it does not compute (`Nat.pow` with a too
+large exponent). Results above `maxNatBits` are an error, not a hang. -/
+def computeNatOp (op : NatOp) (x y : Nat) : TC (Option Expr) := do
+  let bx := numBits x
+  let by_ := numBits y
+  let est : Nat := match op with
+    | .add => Nat.max bx by_ + 1
+    | .mul => bx + by_
+    | .pow => if x ≤ 1 then 1 else bx * y
+    | .shiftLeft => if x == 0 then 1 else bx + y
+    | _ => Nat.max bx by_
+  if op == .pow && y > maxPowExponent then return none
+  if est > maxNatBits then throw .termTooLarge
+  tick (1 + est / 64)
+  let r : Expr := match op with
+    | .add => .natLit (x + y)
+    | .sub => .natLit (x - y)
+    | .mul => .natLit (x * y)
+    | .div => .natLit (x / y)  -- `x / 0 = 0`
+    | .mod => .natLit (x % y)  -- `x % 0 = x`
+    | .pow => .natLit (x ^ y)
+    | .gcd => .natLit (Nat.gcd x y)
+    | .land => .natLit (x &&& y)
+    | .lor => .natLit (x ||| y)
+    | .xor => .natLit (x ^^^ y)
+    | .shiftLeft => .natLit (if x == 0 then 0 else x <<< y)
+    | .shiftRight => .natLit (x >>> y)
+    | .beq => boolLit (x == y)
+    | .ble => boolLit (decide (x ≤ y))
+  return some r
+
+/-- Literal arithmetic: `Nat.succ n` and the registered operations applied to
+two arguments whose weak head normal forms are literals. -/
+def reduceNat (m : Methods) (e : Expr) : TC (Option Expr) := do
+  match e with
+  | .app (.const "Nat.succ" []) a =>
+    let env ← env
+    if !env.natUnary then return none
+    match natValue? env (← m.whnf a) with
+    | some n => tick; return some (.natLit (n + 1))
+    | none => return none
+  | .app (.app (.const f []) a) b =>
+    let env ← env
+    let some op := env.natOp? f | return none
+    let some x := natValue? env (← m.whnf a) | return none
+    let some y := natValue? env (← m.whnf b) | return none
+    computeNatOp op x y
+  | _ => return none
+
+/-! ### ι and quotient reduction -/
+
+/-- K-like reduction: for a recursor of a `Prop` type with one constructor
+without fields, a major premise whose type is `≡` to the type of the
+constructor applied to the parameters becomes that constructor. -/
+def toCtorWhenK (m : Methods) (rv : RecursorVal) (major : Expr) : TC Expr := do
+  let ty ← m.whnf (← m.inferType major true)
+  let .const I ls := ty.getAppFn | return major
+  if I != rv.induct then return major
+  let some iv := (← env).findInduct? I | return major
+  let [c] := iv.ctors | return major
+  let tyArgs := ty.getAppArgs
+  if tyArgs.size != iv.numParams + iv.numIndices then return major
+  let newCtor := Expr.mkAppRange (.const c ls) 0 iv.numParams tyArgs
+  let newTy ← m.inferType newCtor true
+  if ← m.isDefEq ty newTy then return newCtor else return major
+
+/-- ι: `rec ps motive minors is (C ps' fs) extra ≡ minor_C fs ihs extra`. The
+major premise is reduced to weak head normal form first; a literal is read as
+`Nat.zero` or `Nat.succ n`. -/
+def reduceRec (m : Methods) (rv : RecursorVal) (ls : List Level) (e : Expr) : TC (Option Expr) := do
+  let args := e.getAppArgs
+  let majorIdx := rv.majorIdx
+  if args.size ≤ majorIdx then return none
+  if ls.length != rv.levelParams.length then return none
+  let mut major := args[majorIdx]!
+  if rv.k then major ← toCtorWhenK m rv major
+  major ← m.whnf major
+  if let .natLit n := major then
+    if (← env).natUnary && rv.induct == "Nat" then major := natLitToCtor n
+    else return none
+  let .const cn _ := major.getAppFn | return none
+  let some rule := rv.rules.find? (·.ctor == cn) | return none
+  let majorArgs := major.getAppArgs
+  if majorArgs.size != rv.numParams + rule.numFields then return none
+  guardLevels ls
+  let rhs := rule.rhs.instantiateLevelParams rv.levelParams ls
+  chargeFor rhs
+  let rhs := rhs.mkAppRange 0 (rv.numParams + 1 + rv.numMinors) args
+  let rhs := rhs.mkAppRange rv.numParams majorArgs.size majorArgs
+  let rhs := rhs.mkAppRange (majorIdx + 1) args.size args
+  return some (← guardTerm rhs)
+
+/-- `Quot.lift A r B f h (Quot.mk A r a) extra ≡ f a extra`. -/
+def reduceQuotLift (m : Methods) (e : Expr) : TC (Option Expr) := do
+  let args := e.getAppArgs
+  if args.size ≤ 5 then return none
+  let mk ← m.whnf args[5]!
+  let .const mkName _ := mk.getAppFn | return none
+  let some (.quotInfo qv) := (← env).find? mkName | return none
+  if qv.kind != .ctor then return none
+  match mk with
+  | .app mkFn a =>
+    if mkFn.getAppNumArgs != 2 then return none
+    return some (← guardTerm ((Expr.app args[3]! a).mkAppRange 6 args.size args))
+  | _ => return none
+
+/-- The reduction of an application whose head is the constant `n`, when it
+is a recursor or `Quot.lift`. -/
+def reduceConstApp (m : Methods) (n : Name) (ls : List Level) (e : Expr) : TC (Option Expr) := do
+  match (← env).find? n with
+  | some (.recInfo rv) => reduceRec m rv ls e
+  | some (.quotInfo qv) => if qv.kind == .lift then reduceQuotLift m e else return none
+  | _ => return none
+
 /-- Weak head normal form without δ: β, ζ (also of let-bound local
-variables). Round 2 adds recursor (ι) and quotient reduction at the marked
-place, which is why it receives the recursive operations `_m`. -/
-def whnfCore (_m : Methods) (e : Expr) : TC Expr := do
+variables), ι (with K-like reduction and literal major premises) and
+`Quot.lift`. The major premise of ι is reduced with full `whnf` through `m`. -/
+def whnfCore (m : Methods) (e : Expr) : TC Expr := do
   let mut e := e
   for _ in [0:(← limits).maxSteps + 1] do
     tick
@@ -204,9 +361,11 @@ def whnfCore (_m : Methods) (e : Expr) : TC Expr := do
         match (← getLocal id).value? with
         | some v => e ← guardTerm (v.mkAppN e.getAppArgs)
         | none => return e
-      | _ =>
-        -- round 2: recursor (ι, K-like, record η) and `Quot.lift` / `Quot.ind`
-        return e
+      | .const n ls =>
+        match ← reduceConstApp m n ls e with
+        | some r => e := r
+        | none => return e
+      | _ => return e
     | _ => return e
   throw .outOfSteps
 
@@ -233,8 +392,8 @@ def isDelta (e : Expr) : TC (Option ConstantInfo) := do
     | none => return none
   | _ => return none
 
-/-- Weak head normal form: β, ζ, δ. Round 2 adds literal arithmetic before
-δ, as Lean does. -/
+/-- Weak head normal form: `whnfCore`, then literal arithmetic, then δ (in
+Lean's order). -/
 def whnfImpl (m : Methods) (e : Expr) : TC Expr := do
   match e with
   | .sort .. | .pi .. | .lam .. | .natLit .. | .strLit .. => return e
@@ -243,6 +402,9 @@ def whnfImpl (m : Methods) (e : Expr) : TC Expr := do
   let mut t := e
   for _ in [0:(← limits).maxSteps + 1] do
     t ← whnfCore m t
+    if let some v ← reduceNat m t then
+      modify fun s => { s with whnfCache := s.whnfCache.insert e v }
+      return v
     match ← unfoldDefinition? t with
     | some t' => t := t'
     | none =>
@@ -252,7 +414,8 @@ def whnfImpl (m : Methods) (e : Expr) : TC Expr := do
 
 /-! ### Normal form (for `nf`) -/
 
-/-- β, ζ and δ everywhere, under binders and inside types; η is not applied.
+/-- Weak head reduction everywhere, under binders and inside types; η is not
+applied.
 `fuel` bounds the nesting (terms are at most `maxDepth` deep). -/
 def normalize (m : Methods) : Nat → Expr → TC Expr
   | 0, _ => throw .termTooDeep

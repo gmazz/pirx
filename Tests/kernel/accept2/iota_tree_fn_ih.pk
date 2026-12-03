@@ -1,0 +1,24 @@
+-- the induction hypothesis of a function-typed recursive field is a function
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(def not () (-> Bool Bool) (fn (x Bool) ((@ Bool.rec 1) (fn (y Bool) Bool) Bool.true Bool.false x)))
+(inductive Tree () () Type
+  (Tree.leaf Tree)
+  (Tree.node (pi (f (-> Nat Tree)) Tree)))
+(def ok () (-> Tree Bool) (fn (t Tree) ((@ Tree.rec 1) (fn (x Tree) Bool) Bool.true (fn (f (-> Nat Tree)) (fn (ih (-> Nat Bool)) (not (ih 0)))) t)))
+(check-eq () (ok Tree.leaf) Bool.true)
+(check-eq () (ok (Tree.node (fn (k Nat) Tree.leaf))) Bool.false)
+(check-eq () (ok (Tree.node (fn (k Nat) (Tree.node (fn (j Nat) Tree.leaf))))) Bool.true)
+(check-eq () (ok (Tree.node (fn (k Nat) (Tree.node (fn (j Nat) (Tree.node (fn (i Nat) Tree.leaf))))))) Bool.false)

@@ -1,0 +1,1 @@
+(inductive Big (u) () (sort (succ u)) (Big.mk (-> (sort (succ u)) (@ Big u))))

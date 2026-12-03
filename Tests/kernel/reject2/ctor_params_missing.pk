@@ -1,0 +1,10 @@
+-- error: constructor result is the type without its parameter
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive P3 () ((X Type)) Type (P3.mk (-> X P3)))

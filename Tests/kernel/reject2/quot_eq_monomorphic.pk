@@ -1,0 +1,11 @@
+-- error: (quot) needs Eq to have a level parameter
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Eq () ((A Type) (a A)) (-> A Prop) (Eq.refl (Eq A a a)))
+(quot)

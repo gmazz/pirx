@@ -1,0 +1,14 @@
+-- an opaque constant of the right type computes on literals
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(opaque Nat.add () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (k Nat) 0)))
+(check-eq () (Nat.add 2 3) 5)

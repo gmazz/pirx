@@ -1,0 +1,1 @@
+(pi (x0 (pi (x0 Tree) (sort w))) (pi (x1 (x0 Tree.leaf)) (pi (x2 (pi (x2 (pi (x2 Nat) Tree)) (pi (x3 (pi (x3 Nat) (x0 (x2 x3)))) (x0 (Tree.node x2))))) (pi (x3 Tree) (x0 x3)))))

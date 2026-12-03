@@ -48,8 +48,11 @@ prints one tree per top-level form.
 2. [x] Kernel terms (rules in `docs/kernel.md`, decisions 1 to 6 approved 2026-12-02; text format in `docs/kernel-format.md`): the 7 forms plus literals, de Bruijn or locally nameless,
    substitution, universe levels. Blocked on the "kernel rules" open question for
    anything beyond the term data type.
-3. [ ] Kernel checker (round 1 done: levels, terms, declarations, inference, equality without inductives; `pirx kernel`, 176 cases in Tests/kernel; round 2: inductives, recursors, record eta, literal arithmetic, quotients): typing and definitional equality following Lean 4
-   (needs the rules written out in the spec first).
+3. [x] Kernel checker (`docs/kernel.md`, `docs/kernel-format.md`, `pirx kernel`):
+   round 1 levels, terms, declarations, inference, equality; round 2 inductive
+   types, recursors, record eta, Nat literals and arithmetic, quotients.
+   368 cases in Tests/kernel. Not done: mutual and nested inductives, string
+   literal unfolding (both wait for `core`).
 4. [x] Name resolution and scopes (contract `docs/resolve.md`, `pirx resolve`): modules, `use`, `var`, `pub`, block scopes
    (`with` opens one, `when` does not).
 5. [x] Desugar pass (contract `docs/desugar.md`): holes become functions,

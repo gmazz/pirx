@@ -1,0 +1,13 @@
+-- error: Or has two constructors: its motive must end in Prop, not Type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Or () ((a Prop) (b Prop)) Prop
+  (Or.inl (pi (ha a) (Or a b)))
+  (Or.inr (pi (hb b) (Or a b))))
+(def badOr () (-> (Or P Q) A) (fn (h (Or P Q)) (Or.rec P Q (fn (t (Or P Q)) A) (fn (hp P) a) (fn (hq Q) b) h)))

@@ -1,0 +1,18 @@
+-- error: an axiom Nat.add does not compute on a non-literal argument
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom n () Nat)
+(axiom m () Nat)
+(axiom z0 () Nat)
+(axiom s () (-> Nat (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add n 2) (Nat.succ (Nat.succ n)))

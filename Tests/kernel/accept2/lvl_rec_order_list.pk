@@ -1,0 +1,17 @@
+-- List.rec: the motive's level comes first, then the type's level
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive List (u) ((T (Type u))) (Type u)
+  (List.nil ((@ List u) T))
+  (List.cons (pi (h T) (pi (tl ((@ List u) T)) ((@ List u) T)))))
+(check-type () ((@ List.rec 1 0) A) (pi (motive (-> ((@ List 0) A) Type)) (-> (motive ((@ List.nil 0) A)) (-> (pi (h A) (pi (tl ((@ List 0) A)) (-> (motive tl) (motive ((@ List.cons 0) A h tl))))) (pi (t ((@ List 0) A)) (motive t))))))
+(check-type () ((@ List.rec 2 0) A) (pi (motive (-> ((@ List 0) A) (Type 1))) (-> (motive ((@ List.nil 0) A)) (-> (pi (h A) (pi (tl ((@ List 0) A)) (-> (motive tl) (motive ((@ List.cons 0) A h tl))))) (pi (t ((@ List 0) A)) (motive t))))))

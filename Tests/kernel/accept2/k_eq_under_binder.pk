@@ -1,0 +1,13 @@
+-- K-like reduction under a binder for the proof
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def M () (pi (c A) (-> ((@ Eq 1) A a c) Type)) (fn (c A) (fn (e ((@ Eq 1) A a c)) A)))
+(check-eq () (fn (h ((@ Eq 1) A a a)) ((@ Eq.rec 1 1) A a M b a h)) (fn (h ((@ Eq 1) A a a)) b))

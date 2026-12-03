@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Split cases.txt into accept/, reject/ and golden/ (.pk, and .tree for golden).
-Blocks start with `=== KIND NAME`; a golden block's expected output follows a line `--- out`."""
+Blocks start with `=== KIND NAME`; a golden block's expected output follows a line `--- out`.
+A block `=== prelude NAME` is not a case: a line `@prelude NAME` in a later block
+is replaced by its text."""
 import os, sys, shutil
 here = os.path.dirname(os.path.abspath(__file__))
 for d in ("accept", "reject", "golden"):
@@ -16,10 +18,15 @@ for line in open(os.path.join(here, "cases.txt")):
     elif cur is not None:
         cur[2].append(line)
 names = set()
+preludes = {}
 for kind, name, lines in blocks:
     assert (kind, name) not in names, name
     names.add((kind, name))
+    lines = [preludes[l.split()[1]] if l.startswith("@prelude ") else l for l in lines]
     text = "".join(lines)
+    if kind == "prelude":
+        preludes[name] = text
+        continue
     if kind == "golden":
         src, out = text.split("--- out\n")
         outl = out.split("\n")
@@ -38,4 +45,4 @@ open(os.path.join(here, "accept", "gen_deep_binders_3000.pk"), "w").write(H + "(
 open(os.path.join(here, "reject", "gen_nesting_20000.pk"), "w").write(H + f"(check-type () {deep(20000)} A)\n")
 open(os.path.join(here, "reject", "gen_parens_100000.pk"), "w").write("(" * 100000 + ")" * 100000 + "\n")
 open(os.path.join(here, "reject", "gen_spine_20000.pk"), "w").write(H + "(axiom g () " + "(-> A " * 20000 + "A" + ")" * 20000 + ")\n")
-print(len(blocks), "cases + 5 generated")
+print(len(blocks) - len(preludes), "cases + 5 generated")

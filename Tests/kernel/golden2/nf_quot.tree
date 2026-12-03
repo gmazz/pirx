@@ -1,0 +1,3 @@
+(f a)
+((@ Quot.lift 1 1) A r B f hf qv)
+((@ Quot.ind 1) A r Bp hmk ((@ Quot.mk 1) A r a))

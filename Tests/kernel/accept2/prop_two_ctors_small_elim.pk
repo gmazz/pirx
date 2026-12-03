@@ -1,0 +1,17 @@
+-- a Prop with two field-less constructors eliminates only into Prop
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive B2 () () Prop
+  (B2.a B2)
+  (B2.b B2))
+(check-type () B2 Prop)
+(check-type () B2.a B2)
+(check-type () B2.b B2)
+(check-type () B2.rec (pi (motive (-> B2 (sort 0))) (-> (motive B2.a) (-> (motive B2.b) (pi (t B2) (motive t))))))
+(check-type () B2.rec (pi (motive (-> B2 Prop)) (-> (motive B2.a) (-> (motive B2.b) (pi (t B2) (motive t))))))

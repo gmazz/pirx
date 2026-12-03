@@ -1,0 +1,17 @@
+-- Nat.pow computes for exponent 16777216 and stays as it is for 16777217
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.pow 1 16777216) 1)
+(check-eq () (Nat.pow 0 16777216) 0)
+(check-neq () (Nat.pow 1 16777217) 1)
+(check-eq () (Nat.pow 1 16777217) (Nat.pow 1 16777217))
