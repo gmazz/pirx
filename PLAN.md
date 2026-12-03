@@ -51,7 +51,7 @@ prints one tree per top-level form.
 3. [x] Kernel checker (`docs/kernel.md`, `docs/kernel-format.md`, `pirx kernel`):
    round 1 levels, terms, declarations, inference, equality; round 2 inductive
    types, recursors, record eta, Nat literals and arithmetic, quotients.
-   368 cases in Tests/kernel. Not done: mutual and nested inductives, string
+   367 cases in Tests/kernel. Not done: mutual and nested inductives, string
    literal unfolding (both wait for `core`).
 4. [x] Name resolution and scopes (contract `docs/resolve.md`, `pirx resolve`): modules, `use`, `var`, `pub`, block scopes
    (`with` opens one, `when` does not).
