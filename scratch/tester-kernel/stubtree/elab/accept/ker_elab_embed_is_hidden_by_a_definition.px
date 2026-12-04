@@ -1,0 +1,6 @@
+use kstub as kernel
+-- a definition named embed hides the form: here it takes a nat and any argument works
+embed (n: nat) : nat := n * 2
+x : nat := embed 21
+y : embed 4 = 8 := refl
+main := x

@@ -1,0 +1,23 @@
+-- application is left associated; number and string literals
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "(add 1 2)" (App (App (cn "add") (NatLit 1)) (NatLit 2)))
+  (Cons (sm "(f a)" (App (cn "f") (cn "a")))
+  (Cons (sm "((@ id 1) Nat 3)" (App (App (Const "id" (Cons one Nil)) nat_t) (NatLit 3)))
+  (Cons (sm "7" (NatLit 7))
+  (Cons (sm "0" (NatLit 0))
+  (Cons (sm "\"hi\"" (StrLit "hi"))
+  (Cons (sm "\"a\\nb\"" (StrLit "a\nb")) Nil)))))))

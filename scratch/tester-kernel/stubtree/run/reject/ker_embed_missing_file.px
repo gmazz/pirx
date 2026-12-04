@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed of a file that does not exist
+main := prim.len_str ("stub")

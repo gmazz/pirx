@@ -1,0 +1,7 @@
+use kstub as kernel
+-- the text of an embedded file is loaded as a kernel text
+use kstub
+main : nat :=
+  match load ("stub") empty:
+    Ok e => lists.length (names_ e)
+    Err m => 999

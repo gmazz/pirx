@@ -1,0 +1,26 @@
+-- a polymorphic identity with no level parameters: (T : Type) -> T -> T
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+idt_t : Term := Pi (Sort one) (Pi (Var 0) (Var 1))
+idt_v : Term := Lam (Sort one) (Lam (Var 0) (Var 0))
+main : str := go (add_def "idt" idt_t idt_v nenv) (fn e: strings.join "," (Cons (nf e Nil (App (App (cn "idt") nat_t) (NatLit 5))) (Cons (nf e Nil (cn "idt")) Nil)))

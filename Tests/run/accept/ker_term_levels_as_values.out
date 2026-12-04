@@ -1,0 +1,1 @@
+(Cons LZero (Cons (LSucc LZero) (Cons (LParam "u") Nil)), Some (LMax LZero LZero), 3)

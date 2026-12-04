@@ -1,0 +1,5 @@
+-- levels in a constant's arguments print like levels in a sort
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Const "f" (Cons (LSucc (LParam "u")) Nil))) (Cons (show (Const "g" (Cons (LSucc (LSucc LZero)) (Cons (LParam "v") Nil)))) Nil))

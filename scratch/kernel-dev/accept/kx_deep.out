@@ -1,0 +1,22 @@
+check 100000: Err
+infer 100000: Err
+add_def 100000: Err
+show 100000 length: 1100008
+same 100000: true
+same 100000 vs 99999: false
+hash 100000: true
+parse show 100000: Err
+check 9000: Ok
+normalize 9000: 9000
+parse show 9000 same: true
+lambdas 100000 show length: 1788896
+lambdas 100000 infer: Err
+level 100000 check: Err
+level 100000 show: (sort 100000)
+level 100000 in a constant: Err
+level 100000 same: true
+level 1998 check: Ok
+level 1999 check (its type is beyond the level limit): Err
+level with a parameter, 3000 deep, show length: 21008
+context of 100000 variables: Nat
+context of 100000 variables, beyond: Err

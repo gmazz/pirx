@@ -1,0 +1,12 @@
+-- applications print flat
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () ((h a) b))
+(nf () (h a))
+(nf () ((fn (x (-> A A)) x) f a))

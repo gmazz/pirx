@@ -1,0 +1,2 @@
+-- embed with a path that starts with ..
+main := prim.len_str (embed "../reject/kerdata/a.txt")

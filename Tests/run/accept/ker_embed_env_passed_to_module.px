@@ -1,0 +1,5 @@
+-- an Env value is passed to a function of another module
+use kerlib.roundtrip
+use core.kernel
+ok_env : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (holds ok_env (Const "Nat" Nil) (NatLit 3), holds ok_env (Const "Nat" Nil) (StrLit "x"), holds empty (Sort LZero) (Sort LZero))

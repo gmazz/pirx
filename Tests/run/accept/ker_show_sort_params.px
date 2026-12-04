@@ -1,0 +1,5 @@
+-- show of Sort with level parameters: a name, (succ u), (max u v), (imax u v)
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Sort (LParam "u"))) (Cons (show (Sort (LSucc (LParam "u")))) (Cons (show (Sort (LMax (LParam "u") (LParam "v")))) (Cons (show (Sort (LIMax (LParam "u") (LParam "v")))) Nil))))

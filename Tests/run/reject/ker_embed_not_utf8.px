@@ -1,0 +1,2 @@
+-- embed of a file that is not UTF-8
+main := prim.len_str (embed "kerdata/bin.dat")

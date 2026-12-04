@@ -1,0 +1,30 @@
+add_zero: checked
+add_succ: checked
+zero_add: checked
+succ_add: checked
+add_comm: checked
+add_assoc: checked
+succ_inj: checked
+add_right_cancel: checked
+zero_mul: checked
+mul_one: checked
+one_mul: checked
+mul_add: checked
+mul_assoc: checked
+succ_mul: checked
+mul_comm: checked
+append_nil: checked
+append_assoc: checked
+length_append: checked
+add_comm_by_refl: refused by load, refused by check
+false_equation: refused by load, refused by check
+hypothesis_misused: refused by load, refused by check
+missing_lemma: refused by load, refused by check
+proof_in_type: refused by load, check accepts it, but its type is not a proposition
+rev_rev_by_refl: refused by load, refused by check
+self_reference: refused by load, refused by parse
+type_in_type: refused by load, refused by check
+wrong_direction: refused by load, refused by check
+wrong_function_in_step: refused by load, refused by check
+wrong_motive: refused by load, refused by check
+zero_add_by_refl: refused by load, refused by check

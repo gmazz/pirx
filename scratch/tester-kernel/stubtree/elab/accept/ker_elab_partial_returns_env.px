@@ -1,0 +1,7 @@
+use kstub as kernel
+-- a partial function whose result is an Env: Env has a value (the empty environment)
+use kstub
+partial f (n: nat) : Env := empty
+partial g (e: Env, n: nat) : Env := if n == 0 then e else g e (n - 1)
+partial h (n: nat) : kernel.Env := kernel.empty
+main := 1

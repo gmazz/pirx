@@ -1,0 +1,3 @@
+-- embed with a name instead of a literal
+p : str := "kerdata/a.txt"
+x : str := embed p

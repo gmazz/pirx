@@ -65,6 +65,20 @@ def moduleFile (rootDir : Option System.FilePath) (m : String) : System.FilePath
   | some d => if d.toString.isEmpty then rel else d / rel
   | none => rel
 
+/-- `core.kernel` has a function `names` (docs/core-kernel.md), but the reader
+reserves the head `names` for a group of binders, so the desugar pass leaves
+`names (env: Env) : T := prim.builtin` as a binding. In a `core` module that
+built-in is turned into the definition it stands for. -/
+def builtinNamesDef (t : Tree) : Tree :=
+  match t with
+  | .list p [pb@(.sym _ "pub"), .list q [.sym _ ":=", .list _ [.sym _ ":", .list _ (n@(.sym _ "names") :: ps), r], body]] =>
+    match body with
+    | .list _ [.sym _ ".", .sym _ "prim", .sym _ "builtin"] =>
+      .list p [pb, .list q [.sym q "def", n, .list q (.sym q "params" :: ps), .list q [.sym q "result", r],
+        .list q [.sym q "requires"], body]]
+    | _ => t
+  | t => t
+
 /-- Read and desugar a module's source. -/
 def parseModule (path file src : String) (isCore : Bool) : Except LoadError Module := do
   let trees ← match Pirx.read src file with
@@ -73,6 +87,7 @@ def parseModule (path file src : String) (isCore : Bool) : Except LoadError Modu
   let trees ← match Pirx.desugar trees with
     | .ok ts => pure ts
     | .error e => throw { file, pos := e.pos, msg := e.msg }
+  let trees := if isCore then trees.map builtinNamesDef else trees
   return { path, file, trees, isCore, exports := Pirx.exports trees }
 
 /-- The `use` rows of a desugared module: path, form, position. Malformed rows
@@ -104,6 +119,45 @@ where
       | .sym _ x => acc.insert x
       | .list _ items => items.foldl (fun a i => go n i a) acc
       | _ => acc
+
+/-- The paths of the `embed "PATH"` forms of the trees (a module's own
+`embed` makes them ordinary calls; reading the file anyway does no harm). -/
+def embedPaths (trees : Array Tree) : Array String :=
+  trees.foldl (fun acc t => go 100000 t acc) #[]
+where
+  go : Nat → Tree → Array String → Array String
+    | 0, _, acc => acc
+    | n + 1, t, acc => match t with
+      | .list _ [.sym _ "embed", .str _ path] => if acc.contains path then acc else acc.push path
+      | .list _ items => items.foldl (fun a i => go n i a) acc
+      | _ => acc
+
+/-- Read the files of a module's `embed` forms (docs/core-kernel.md,
+"`embed`"): each path is relative to the directory of the module's file, not
+absolute and without `..`; the file must be UTF-8 text. Failures become the
+message the elaborator reports at the form. -/
+def readEmbeds (file : String) (trees : Array Tree) : IO (Std.HashMap String (Except String String)) := do
+  let mut out : Std.HashMap String (Except String String) := {}
+  let dir := (System.FilePath.mk file).parent
+  for path in embedPaths trees do
+    let r ← do
+      if path.isEmpty then pure (.error "`embed`: the path is empty")
+      else if path.startsWith "/" || (System.FilePath.mk path).isAbsolute then
+        pure (.error s!"`embed`: the path `{path}` is absolute; it must be relative to the directory of the module's file")
+      else if (path.splitOn "..").length > 1 then
+        pure (.error s!"`embed`: the path `{path}` may not contain `..`")
+      else
+        let full : System.FilePath := match dir with
+          | some d => if d.toString.isEmpty then path else d / path
+          | none => path
+        match ← (IO.FS.readBinFile full).toBaseIO with
+        | .error e => pure (.error s!"`embed`: cannot read the file `{path}` ({e})")
+        | .ok bytes =>
+          match String.fromUTF8? bytes with
+          | some text => pure (.ok text)
+          | none => pure (.error s!"`embed`: the file `{path}` is not UTF-8 text")
+    out := out.insert path r
+  return out
 
 /-- Make sure module `m` is read; `file`, `pos`: the `use` row that names it. -/
 def ensureRead (m : String) (file : String) (pos : Pos) : LM Module := do
@@ -197,7 +251,10 @@ def visit : Nat → String → List String → LM Unit
       irows := irows.push ({ path := c, form, core := true }, i)
     let isRoot := m == s.rootPath && !md.isCore
     let kprefix := if isRoot then "m." else s!"{m}:"
-    match Pirx.elabStep s.st s.base m kprefix resolved irows with
+    -- the files of its `embed` forms, read now (when the module is elaborated)
+    let embeds ← if md.isCore then pure {} else (readEmbeds md.file resolved : IO _)
+    let s ← get
+    match Pirx.elabStep { s.st with embeds } s.base m kprefix resolved irows with
     | .error e => fail md.file e.pos e.msg (internal := e.internal || md.isCore)
     | .ok (st, iface) =>
       modify fun s => { s with st, ifaces := s.ifaces.insert m iface,

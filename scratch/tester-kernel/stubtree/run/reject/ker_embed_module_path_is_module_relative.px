@@ -1,0 +1,4 @@
+use kstub as kernel
+-- the path is relative to the module's own file: this module has no kerdata next to it
+use kerlib.relroot
+main := relroot_len

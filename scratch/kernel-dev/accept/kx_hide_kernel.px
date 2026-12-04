@@ -1,0 +1,6 @@
+-- a module's own `kernel` hides the implicit `use core.kernel as kernel`;
+-- `use core.kernel as k` and the full path `core.kernel.NAME` still reach it
+use core.kernel as k
+
+kernel (x: nat) : nat := x + 1
+main := (kernel 2, k.show (k.App (k.Var 0) (k.Sort k.LZero)), core.kernel.show (core.kernel.Var 7))

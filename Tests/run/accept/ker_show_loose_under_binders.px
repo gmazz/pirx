@@ -1,0 +1,9 @@
+-- a variable that points past the binders of the term prints as #N counted from the outside
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Lam (cn "A") (Var 1)))
+  (Cons (show (Lam (cn "A") (Var 3)))
+  (Cons (show (Lam (cn "A") (Lam (cn "A") (Var 5))))
+  (Cons (show (Lam (Var 0) (Var 0))) 
+  (Cons (show (Lam (Var 2) (Var 0))) Nil)))))

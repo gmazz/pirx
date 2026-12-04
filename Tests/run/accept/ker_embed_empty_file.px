@@ -1,0 +1,2 @@
+-- the text of an empty file is the empty string
+main := (prim.len_str (embed "kerdata/empty.txt"), prim.eq_str (embed "kerdata/empty.txt") "")

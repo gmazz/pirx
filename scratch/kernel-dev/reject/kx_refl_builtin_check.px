@@ -1,0 +1,2 @@
+-- nor kernel.check
+t : kernel.is_def_eq Nil (kernel.Var 0) (kernel.Var 0) kernel.empty = Ok true := refl

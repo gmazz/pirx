@@ -1,0 +1,7 @@
+use kstub as kernel
+-- use core.kernel as k: the names_ under k, and the implicit kernel row still works
+use kstub as k
+f (e: k.Env) : List str := k.names_ e
+g (e: k.Env) : List str := kernel.names_ e
+h (t: k.Term) : str := k.show (k.App t t)
+main := 1

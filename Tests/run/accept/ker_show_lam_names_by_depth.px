@@ -1,0 +1,8 @@
+-- binders are named x0, x1, ... by depth, and a variable prints the name of its binder
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Lam (cn "A") (Var 0)))
+  (Cons (show (Lam (cn "A") (Lam (cn "A") (Var 1))))
+  (Cons (show (Lam (cn "A") (Lam (cn "A") (Var 0))))
+  (Cons (show (Lam (cn "A") (Lam (cn "A") (Lam (cn "A") (App (App (Var 2) (Var 1)) (Var 0)))))) Nil))))

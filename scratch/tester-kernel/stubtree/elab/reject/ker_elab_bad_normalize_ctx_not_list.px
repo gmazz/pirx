@@ -1,0 +1,4 @@
+use kstub as kernel
+-- normalize takes a list of terms as context
+use kstub
+x := normalize (Var 0) (Var 0) empty

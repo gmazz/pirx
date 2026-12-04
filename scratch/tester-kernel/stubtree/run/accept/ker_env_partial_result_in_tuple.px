@@ -1,0 +1,15 @@
+use kstub as kernel
+-- a partial function returning an Env paired with a number
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+partial build (n: nat, e: Env) : (Env, nat) :=
+  if n == 0 then (e, 0)
+  else build (n - 1) (results.or_else e (add_axiom (strings.concat (Cons "t" (Cons (prim.show_nat n) Nil))) (Sort LZero) e))
+main :=
+  match build 5 nenv:
+    (e, k) => (cnt e, k)

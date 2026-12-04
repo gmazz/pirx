@@ -1,0 +1,2 @@
+-- the file is read as bytes: a carriage return is not translated
+main := prim.len_str (embed "kerdata/crlf.txt")

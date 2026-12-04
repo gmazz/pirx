@@ -1,0 +1,6 @@
+use kstub as kernel
+-- names_ that are reserved words or not names_ at all
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+ok (t: str) : bool := results.is_ok (load t base)
+main := (ok "(def fn () Nat 1)", ok "(def pi () Nat 1)", ok "(def Type () Nat 1)", ok "(def 1x () Nat 1)", ok "(def x.y () Nat 1)", ok "(def x_1' () Nat 1)")

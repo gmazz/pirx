@@ -1,0 +1,14 @@
+-- error: Nat.sub with result type A is not the arithmetic constant: it does not compute
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(def Nat.sub () (-> Nat (-> Nat A)) (fn (m Nat) (fn (k Nat) a)))
+(check-eq () (Nat.sub 5 3) 2)

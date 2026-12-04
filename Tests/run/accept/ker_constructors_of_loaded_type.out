@@ -1,0 +1,1 @@
+(Cons "Color.red" (Cons "Color.green" (Cons "Color.blue" Nil)), Cons "Color" (Cons "Color.red" (Cons "Color.green" (Cons "Color.blue" (Cons "Color.rec" Nil)))), "constructor")

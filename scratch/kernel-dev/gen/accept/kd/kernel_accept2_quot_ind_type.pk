@@ -1,0 +1,13 @@
+-- Quot.ind has the type given in the contract, with a Prop-valued predicate
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(check-type (u) (@ Quot.ind u) (pi (A (sort u)) (pi (r (-> A (-> A Prop))) (pi (B (-> ((@ Quot u) A r) Prop)) (pi (mk (pi (a A) (B ((@ Quot.mk u) A r a)))) (pi (q ((@ Quot u) A r)) (B q)))))))

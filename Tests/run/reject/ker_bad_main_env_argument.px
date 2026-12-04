@@ -1,0 +1,3 @@
+-- main with a parameter is an error
+use core.kernel
+main (e: Env) : nat := lists.length (names e)

@@ -1,0 +1,2 @@
+-- helper: a kernel environment built from a text next to the module
+pub base : kernel.Env := results.or_else kernel.empty (kernel.load (embed "base.pk") kernel.empty)

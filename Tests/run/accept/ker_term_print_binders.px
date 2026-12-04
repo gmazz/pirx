@@ -1,0 +1,5 @@
+-- Lam, Pi and Let print their three or two fields
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (Lam (Sort LZero) (Var 0), Pi (Const "A" Nil) (Pi (Var 0) (Var 1)), Let (Const "A" Nil) (NatLit 0) (Var 0))

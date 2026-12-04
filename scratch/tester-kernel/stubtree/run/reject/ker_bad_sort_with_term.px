@@ -1,0 +1,4 @@
+use kstub as kernel
+-- Sort takes a Level, not a Term
+use kstub
+main := Sort (Var 0)

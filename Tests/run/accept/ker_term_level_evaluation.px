@@ -1,0 +1,20 @@
+-- evaluate closed levels to numbers by recursion on Level, then substitute a parameter
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+ev (l: Level) : nat :=
+  match l:
+    LZero => 0
+    LSucc m => ev m + 1
+    LMax a b => if ev a < ev b then ev b else ev a
+    LIMax a b => if ev b == 0 then 0 else (if ev a < ev b then ev b else ev a)
+    LParam _ => 0
+subst_level (name: str, v: Level, l: Level) : Level :=
+  match l:
+    LZero => LZero
+    LSucc m => LSucc (subst_level name v m)
+    LMax a b => LMax (subst_level name v a) (subst_level name v b)
+    LIMax a b => LIMax (subst_level name v a) (subst_level name v b)
+    LParam s => if prim.eq_str s name then v else LParam s
+l : Level := LMax (LSucc (LParam "u")) (LIMax (LParam "u") (LParam "v"))
+main := (ev LZero, ev (LSucc (LSucc LZero)), ev (LMax (LSucc LZero) (LSucc (LSucc LZero))), ev (LIMax (LSucc LZero) LZero), ev (subst_level "u" (LSucc (LSucc LZero)) (subst_level "v" LZero l)), subst_level "u" LZero (LIMax (LParam "u") (LParam "w")))

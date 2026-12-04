@@ -1,0 +1,8 @@
+-- terms as fields of a record and of tuples, read back
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+Goal := record { ty: Term, val: Term := NatLit 0 }
+g : Goal := {ty := cn "Nat"}
+h : Goal := {ty := Sort LZero, val := Var 3}
+main := (g, h.val, (g.ty, h.ty), show g.ty)

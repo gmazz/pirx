@@ -1,0 +1,2 @@
+-- the same file used twice gives equal strings
+main := prim.eq_str (embed "kerdata/a.txt") (embed "kerdata/a.txt")

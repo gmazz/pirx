@@ -1,0 +1,3 @@
+-- helper: takes an environment and a term from outside
+use core.kernel
+pub holds (e: Env, t: Term, v: Term) : bool := results.is_ok (check t v e)

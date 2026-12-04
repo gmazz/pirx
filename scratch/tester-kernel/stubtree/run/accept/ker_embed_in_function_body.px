@@ -1,0 +1,4 @@
+use kstub as kernel
+-- embed inside the body of a function with a parameter
+size_plus (n: nat) : nat := prim.len_str ("stub") + n
+main := (size_plus 0, size_plus 10)

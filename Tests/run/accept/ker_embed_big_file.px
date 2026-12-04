@@ -1,0 +1,2 @@
+-- a 20000 byte file
+main := prim.len_str (embed "kerdata/big.txt")

@@ -1,0 +1,33 @@
+use kstub as kernel
+-- ctx: T : Type, x : T, y : T where each type is written after the earlier variables
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (t: Term, a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) t) a
+env0 : Env := results.or_else empty (load ("stub") empty)
+nf (ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t env0))
+deq (ctx: List Term, a: Term, b: Term) : str :=
+  match is_def_eq ctx a b env0:
+    Ok true => "true"
+    Ok false => "false"
+    Err _ => "err"
+infers_as (ctx: List Term, t: Term, ty: Term) : str :=
+  match infer ctx t env0:
+    Ok i => deq ctx i ty
+    Err _ => "err"
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+
+nat2 : Term := Sort two
+natnat : Term := Pi nat_t nat_t
+ctx : List Term := Cons (Var 1) (Cons (Var 0) (Cons (Sort one) Nil))
+idt (t: Term) : Term := App (App (Const "id" (Cons one Nil)) (Var 2)) t
+main := lines (Cons (deq ctx (Var 0) (Var 0))
+  (Cons (deq ctx (Var 0) (Var 1))
+  (Cons (deq ctx (idt (Var 0)) (Var 0))
+  (Cons (deq ctx (idt (Var 0)) (Var 1)) Nil))))

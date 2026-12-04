@@ -1,0 +1,30 @@
+-- universe levels are compared up to level equality
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (t: Term, a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) t) a
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nf (ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t env0))
+deq (ctx: List Term, a: Term, b: Term) : str :=
+  match is_def_eq ctx a b env0:
+    Ok true => "true"
+    Ok false => "false"
+    Err _ => "err"
+infers_as (ctx: List Term, t: Term, ty: Term) : str :=
+  match infer ctx t env0:
+    Ok i => deq ctx i ty
+    Err _ => "err"
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (deq Nil (Sort (LMax LZero one)) (Sort one))
+  (Cons (deq Nil (Sort (LMax one two)) (Sort two))
+  (Cons (deq Nil (Sort (LIMax one LZero)) (Sort LZero))
+  (Cons (deq Nil (Sort (LIMax LZero one)) (Sort one))
+  (Cons (deq Nil (Sort (LSucc (LMax LZero LZero))) (Sort one))
+  (Cons (deq Nil (Sort one) (Sort two))
+  (Cons (deq Nil (Const "id" (Cons (LMax LZero one) Nil)) (Const "id" (Cons one Nil))) Nil)))))))

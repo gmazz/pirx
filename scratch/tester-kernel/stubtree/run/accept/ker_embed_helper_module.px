@@ -1,0 +1,4 @@
+use kstub as kernel
+-- a helper module in a subdirectory embeds a file next to itself
+use kerlib.shelfmod
+main := (text_len, prim.len_str text, prim.eq_str text ("stub"))

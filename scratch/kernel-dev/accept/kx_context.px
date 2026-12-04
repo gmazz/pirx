@@ -1,0 +1,51 @@
+-- Terms under a context of several variables whose types depend on each
+-- other: `Var 0` has the type at the head of the list; the type at position
+-- `i` uses the variables after it (its `Var 0` is position `i + 1`).
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+one : Level := LSucc LZero
+eq_nat (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+add (a: Term, b: Term) : Term := App (App (Const "add" Nil) a) b
+zero : Term := Const "Nat.zero" Nil
+
+-- h : x = y, y : Nat, x : Nat   (positions 0, 1, 2)
+ctx3 : List Term := Cons (eq_nat (Var 1) (Var 0)) (Cons nat_t (Cons nat_t Nil))
+-- a : A, A : Type
+ctx2 : List Term := Cons (Var 0) (Cons (Sort one) Nil)
+
+sh (r: Result str Term) : str :=
+  match r:
+    Ok t => show t
+    Err m => "Err"
+sb (r: Result str bool) : str :=
+  match r:
+    Ok b => prim.show_bool b
+    Err m => "Err"
+
+main : str := strings.join "\n" (lists.map (fn (x: str): x) (
+  Cons (sh (infer ctx3 (Var 0) e0))
+  (Cons (sh (infer ctx3 (Var 1) e0))
+  (Cons (sh (infer ctx3 (Var 2) e0))
+  (Cons (sh (infer ctx3 (Lam nat_t (Var 1)) e0))
+  (Cons (sh (infer ctx3 (Pi (eq_nat (Var 1) (Var 2)) (Sort LZero)) e0))
+  (Cons (sh (infer ctx3 (Pi (eq_nat (Var 0) (Var 3)) (Sort LZero)) e0))
+  (Cons (sb (is_def_eq ctx3 (Var 1) (Var 2) e0))
+  (Cons (sb (is_def_eq ctx3 (add (Var 1) zero) (Var 1) e0))
+  (Cons (sb (is_def_eq ctx3 (add zero (Var 1)) (Var 1) e0))
+  (Cons (sb (is_def_eq ctx3 (Var 0) (App (App (Const "Eq.refl" (Cons one Nil)) nat_t) (Var 1)) e0))
+  (Cons (sh (normalize ctx3 (App (Lam nat_t (add (Var 0) (NatLit 1))) (Var 2)) e0))
+  (Cons (sh (whnf ctx3 (Let nat_t (Var 2) (add (Var 0) (NatLit 2))) e0))
+  (Cons (sh (normalize ctx3 (Let nat_t (Var 2) (add (Var 0) (NatLit 2))) e0))
+  (Cons (sh (infer ctx3 (Let nat_t (Var 2) (eq_nat (Var 0) (Var 3))) e0))
+  (Cons (sh (infer ctx2 (Var 0) e0))
+  (Cons (sh (infer ctx2 (Lam (Var 1) (Var 0)) e0))
+  (Cons (sh (normalize ctx2 (App (App (Const "id" (Cons one Nil)) (Var 1)) (Var 0)) e0))
+  (Cons (sh (infer (Cons (NatLit 3) Nil) (Var 0) e0))
+  (Cons (sh (infer (Cons (App (Const "P" Nil) (Var 0)) Nil) (Var 0) e0))
+  (Cons (sh (infer ctx3 (Var 3) e0))
+  (Cons (sh (infer (Cons nat_t (Cons (Var 0) Nil)) (Var 0) e0))
+  (Cons (sb (is_def_eq ctx3 (Var 1) (Var 9) e0))
+  (Cons (sh (infer Nil (Var 0) e0))
+  Nil))))))))))))))))))))))))

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- the result is an ordinary string: it equals the literal with the same bytes
+t : "stub" = "alpha" := refl
+main := 1

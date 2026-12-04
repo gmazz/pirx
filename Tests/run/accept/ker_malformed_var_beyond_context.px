@@ -1,0 +1,15 @@
+-- a Var that points past the context is an Err in every function
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+er (r: Result str a) : str :=
+  match r:
+    Ok _ => "ok"
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+all_fns (ctx: List Term, t: Term, e: Env) : str :=
+  strings.join " " (Cons (er (infer ctx t e)) (Cons (er (whnf ctx t e)) (Cons (er (normalize ctx t e)) (Cons (er (is_def_eq ctx t t e)) Nil))))
+main := lines (Cons (all_fns Nil (Var 0) env0) (Cons (all_fns (Cons nat_t Nil) (Var 1) env0) (Cons (all_fns (Cons nat_t (Cons nat_t Nil)) (Var 2) env0) (Cons (all_fns Nil (Lam nat_t (Var 1)) env0) (Cons (all_fns (Cons nat_t Nil) (Lam nat_t (Var 2)) env0) (Cons (all_fns (Cons nat_t Nil) (Lam nat_t (Var 1)) env0) Nil))))))

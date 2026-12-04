@@ -1,0 +1,22 @@
+use kstub as kernel
+-- the worked example written with the qualified names_ only, no use row
+one : kernel.Level := kernel.LSucc kernel.LZero
+nat_t : kernel.Term := kernel.Const "Nat" Nil
+num (n: nat) : kernel.Term :=
+  match n:
+    0 => kernel.Const "Nat.zero" Nil
+    k + 1 => kernel.App (kernel.Const "Nat.succ" Nil) (num k)
+plus (a: kernel.Term, b: kernel.Term) : kernel.Term := kernel.App (kernel.App (kernel.Const "add" Nil) a) b
+eq_nat (a: kernel.Term, b: kernel.Term) : kernel.Term := kernel.App (kernel.App (kernel.App (kernel.Const "Eq" (Cons one Nil)) nat_t) a) b
+refl_nat (a: kernel.Term) : kernel.Term := kernel.App (kernel.App (kernel.Const "Eq.refl" (Cons one Nil)) nat_t) a
+
+report (e: kernel.Env) : str :=
+  strings.join "," (Cons (prim.show_bool (results.is_ok (kernel.check (eq_nat (plus (num 1) (num 1)) (num 2)) (refl_nat (num 2)) e)))
+    (Cons (prim.show_bool (results.is_ok (kernel.check (eq_nat (plus (num 1) (num 1)) (num 3)) (refl_nat (num 3)) e)))
+    (Cons (kernel.show (kernel.Lam nat_t (kernel.Lam nat_t (plus (kernel.Var 1) (kernel.Var 0)))))
+    (Cons (strings.join " " (kernel.names_ e)) Nil))))
+
+main : str :=
+  match kernel.load ("stub") kernel.empty:
+    Ok e => report e
+    Err msg => msg

@@ -1,0 +1,18 @@
+use kstub as kernel
+-- string literals with escapes and non-ASCII text
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "\"héllo\"" (StrLit "héllo")) (Cons (sm "\"t\\tab\"" (StrLit "t\tab")) (Cons (sm "\"q\\\"uote\"" (StrLit "q\"uote")) (Cons (sm "\"\"" (StrLit "")) Nil))))

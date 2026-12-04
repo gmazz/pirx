@@ -1,0 +1,2 @@
+-- embed with no argument
+main : str := embed

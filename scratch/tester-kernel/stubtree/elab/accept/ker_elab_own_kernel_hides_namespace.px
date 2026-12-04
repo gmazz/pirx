@@ -1,0 +1,6 @@
+use kstub as kernel
+-- a module's own definition named kernel hides the namespace
+kernel : nat := 3
+x : nat := kernel + 1
+t : x = 4 := refl
+main := x

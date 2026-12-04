@@ -1,0 +1,1 @@
+(Lam (Sort LZero) (Var 0), Pi (Const "A" Nil) (Pi (Var 0) (Var 1)), Let (Const "A" Nil) (NatLit 0) (Var 0))

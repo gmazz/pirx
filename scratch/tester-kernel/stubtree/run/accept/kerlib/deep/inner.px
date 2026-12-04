@@ -1,0 +1,3 @@
+use kstub as kernel
+-- helper: embeds a file in a subdirectory of its own directory
+pub inner : str := "stub"

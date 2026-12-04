@@ -1,0 +1,3 @@
+-- shelf with quotients
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(quot)

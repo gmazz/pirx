@@ -1,0 +1,3 @@
+-- load needs a string
+use core.kernel
+x := load 5 empty

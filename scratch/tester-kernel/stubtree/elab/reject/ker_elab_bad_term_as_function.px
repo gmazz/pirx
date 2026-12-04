@@ -1,0 +1,4 @@
+use kstub as kernel
+-- Term is a type, not a function
+use kstub
+x := Term 3

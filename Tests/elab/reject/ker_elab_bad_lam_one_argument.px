@@ -1,0 +1,3 @@
+-- Lam takes the binder type and the body
+use core.kernel
+x := Lam (Var 0)

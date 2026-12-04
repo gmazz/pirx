@@ -1,0 +1,5 @@
+load: Ok
+absurd0: (fn (x0 (sort 0)) (fn (x1 False) ((@ False.rec 0) (fn (x2 False) x0) x1)))
+absurd1: (fn (x0 (sort 1)) (fn (x1 False) ((@ False.rec 1) (fn (x2 False) x0) x1)))
+absurd2: (fn (x0 (sort 2)) (fn (x1 False) ((@ False.rec 2) (fn (x2 False) x0) x1)))
+roundtrip: ok

@@ -1,0 +1,5 @@
+use kstub as kernel
+-- a partial loop that adds axioms to an environment forever
+use kstub
+partial grow (n: nat, e: Env) : Env := grow (n + 1) (results.or_else e (add_axiom (strings.concat (Cons "a" (Cons (prim.show_nat n) Nil))) (Sort LZero) e))
+main := lists.length (names_ (grow 0 empty))

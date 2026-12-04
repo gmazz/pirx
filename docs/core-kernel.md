@@ -64,9 +64,9 @@ message is the kernel's own text (not fixed; tests look only at `Ok` or
 | --- | --- |
 | `empty : Env` | no declarations |
 | `load (text: str, env: Env) : Result str Env` | run every command of a kernel text (`docs/kernel-format.md`) on top of `env`: declarations are added, checks are checked, `nf` prints nothing. The first error stops it: `Err "LINE:COL: MESSAGE"`. |
-| `add_def (name: str, type: Term, value: Term, env: Env) : Result str Env` | check that the closed `value` has the closed type `type`, then add it as a definition with no level parameters. An existing or malformed name is an `Err`. |
-| `add_axiom (name: str, type: Term, env: Env) : Result str Env` | check that `type` is a type, then add an axiom |
-| `check (type: Term, value: Term, env: Env) : Result str ()` | `Ok ()` exactly when `type` is a well-typed type and `value` is well typed with that type (up to the kernel's equality). Both closed. Nothing is added. |
+| `add_def (name: str, ty: Term, value: Term, env: Env) : Result str Env` | check that the closed `value` has the closed type `ty`, then add it as a definition with no level parameters. An existing or malformed name is an `Err`. |
+| `add_axiom (name: str, ty: Term, env: Env) : Result str Env` | check that `ty` is a type, then add an axiom |
+| `check (ty: Term, value: Term, env: Env) : Result str ()` | `Ok ()` exactly when `ty` is a well-typed type and `value` is well typed with that type (up to the kernel's equality). Both closed. Nothing is added. |
 | `infer (ctx: List Term, t: Term, env: Env) : Result str Term` | check `t` and return a type of it |
 | `whnf (ctx: List Term, t: Term, env: Env) : Result str Term` | check `t` and reduce it until its head is fixed (weak head normal form) |
 | `normalize (ctx: List Term, t: Term, env: Env) : Result str Term` | check `t` and return its normal form, as the `nf` command computes it |
@@ -186,3 +186,40 @@ K2. The gate functions are built in and have no computation rule in a
 K3. `embed` reads a file at compile time, relative to the module's file,
     never outside its directory.
 K4. `limit` attaches the work limit to the environment.
+
+## Clarifications added after the first round
+
+- **`ty`.** `type` is a keyword, so the parameter is named `ty`.
+- **`check` does not ask for a proposition.** It accepts any well-typed value
+  of any type, so `check Nat zero` is `Ok ()`. A caller that wants a proof
+  checks that the type of `ty` is `Sort LZero` (with `infer`), or uses
+  `load` with a `theorem` command, which the kernel refuses for a type that
+  is not a proposition.
+- **`limit`** is the budget of each kernel operation: one call of `check`,
+  `infer`, `whnf`, `normalize`, `is_def_eq`, `add_def`, `add_axiom`, and
+  each command of a `load`. It does not add up across calls.
+- **Contexts.** Every type in `ctx` must itself be a well-typed type in the
+  rest of the context; otherwise the call is an `Err`.
+- **`is_def_eq`** on two well-typed terms of different types is `Ok false`.
+- **`type_of` and `value_of`** return the declaration as it was given, not a
+  normal form.
+- **Names.** `add_def` and `add_axiom` accept the names of the text format
+  (`docs/kernel-format.md`); a reserved word such as `fn` is malformed.
+- **`show`** prints any term, also ones `nf` never prints: a `Let` as
+  `(let (x0 A v) b)`, an application with a function at its head as
+  `((fn (x0 A) b) a)`. Levels are simplified as `nf` does.
+- **`parse (show t)`** is `same` as `t` for closed terms, with two
+  exceptions that follow from the format: a level that `show` simplified
+  (`(max 0 1)` reads back as `1`), and a constant whose name looks like a
+  printed binder (`x0`).
+- **Depth.** A term or level nested deeper than the kernel's limits (10,000
+  for terms, 2,000 for levels) is an `Err`; `show`, `same` and `hash` work at
+  any depth.
+- **`embed`.** `..` anywhere in the path is an error; so are an empty path
+  and a directory. The file is read whenever the form appears, also in a
+  definition that is never used. A `core` module cannot use `embed`.
+- **`names` in the sources.** The reader keeps the head `names` for groups of
+  parameters, so a Pirx definition cannot be called `names`; the loader makes
+  the one in `core.kernel` by hand. Calls of `kernel.names` are ordinary.
+- Measured on the development machine: 100,000 calls of `check` on small
+  terms take 0.5 seconds.

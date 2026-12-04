@@ -1,0 +1,13 @@
+use kstub as kernel
+-- the type of environments can be given another name
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+World := Env
+w0 : World := nenv
+grow (w: World) : World := results.or_else w (add_axiom "extra" (Sort LZero) w)
+main := (cnt w0, cnt (grow w0), cnt (grow w0) == cnt w0)

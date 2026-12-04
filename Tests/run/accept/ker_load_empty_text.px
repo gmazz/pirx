@@ -1,0 +1,4 @@
+-- load of the empty text succeeds and adds nothing
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (results.is_ok (load "" empty), results.or_else 99 (results.map (fn e: lists.length (kernel.names e)) (load "" empty)))

@@ -1,0 +1,6 @@
+-- the text of an embedded file is loaded as a kernel text
+use core.kernel
+main : nat :=
+  match load (embed "kerdata/nat.pk") empty:
+    Ok e => lists.length (names e)
+    Err m => 999

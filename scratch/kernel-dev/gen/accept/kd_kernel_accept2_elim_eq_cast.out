@@ -1,0 +1,3 @@
+load: Ok
+cast: (fn (x0 (sort 1)) (fn (x1 (sort 1)) (fn (x2 ((@ Eq 2) (sort 1) x0 x1)) ((@ Eq.rec 1 2) (sort 1) x0 (fn (x3 (sort 1)) (fn (x4 ((@ Eq 2) (sort 1) x0 x3)) (pi (x5 x0) x3))) (fn (x3 x0) x3) x1 x2))))
+roundtrip: ok

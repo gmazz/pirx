@@ -1,0 +1,6 @@
+load: Ok
+Hd: (fn (x0 Nat) ((@ Nat.rec 2) (fn (x1 Nat) (sort 1)) Unit (fn (x1 Nat) (fn (x2 (sort 1)) A)) x0))
+vhd: (fn (x0 Nat) (fn (x1 ((@ Vec 0) A (Nat.succ x0))) ((@ Vec.rec 1 0) A (fn (x2 Nat) (fn (x3 ((@ Vec 0) A x2)) ((@ Nat.rec 2) (fn (x4 Nat) (sort 1)) Unit (fn (x4 Nat) (fn (x5 (sort 1)) A)) x2))) Unit.unit (fn (x2 Nat) (fn (x3 A) (fn (x4 ((@ Vec 0) A x2)) (fn (x5 ((@ Nat.rec 2) (fn (x5 Nat) (sort 1)) Unit (fn (x5 Nat) (fn (x6 (sort 1)) A)) x2)) x3)))) (Nat.succ x0) x1)))
+v1: ((@ Vec.cons 0) A Nat.zero a ((@ Vec.nil 0) A))
+v2: ((@ Vec.cons 0) A 1 b ((@ Vec.cons 0) A Nat.zero a ((@ Vec.nil 0) A)))
+roundtrip: ok

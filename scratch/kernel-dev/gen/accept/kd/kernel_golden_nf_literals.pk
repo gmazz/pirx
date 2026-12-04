@@ -1,0 +1,9 @@
+-- literals stay as they are
+(axiom Nat () Type)
+(axiom String () Type)
+(axiom S () (-> Nat Nat))
+(nf () 7)
+(nf () "hello")
+(nf () (S 3))
+(nf () (S (S 0)))
+(nf () ((fn (n Nat) (S n)) 4))

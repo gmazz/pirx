@@ -1,0 +1,5 @@
+use kstub as kernel
+-- declaring a name that the environment already has is an error
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_err (load "(def add () Nat 3)" base), results.is_err (load "(axiom Nat () Type)" base), results.is_err (load "(def fresh () Nat 3)" base))

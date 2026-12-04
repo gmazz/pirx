@@ -1,0 +1,2 @@
+-- not public in core.kernel
+x := kernel.nope 1

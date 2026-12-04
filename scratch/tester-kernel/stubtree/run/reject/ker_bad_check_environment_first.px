@@ -1,0 +1,4 @@
+use kstub as kernel
+-- the environment comes last, not first
+use kstub
+main := check empty (Sort LZero) (Sort LZero)

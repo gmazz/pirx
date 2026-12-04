@@ -6,6 +6,7 @@ The interpreter, round 1 (M1 step 13). Contract: docs/run.md.
 `Pirx/Run/Code.lean`: the untyped code and run-time values.
 `Pirx/Run/Float.lean`: decimal to binary and back, exactly.
 `Pirx/Run/Prim.lean`: the native operations.
+`Pirx/Run/Kernel.lean`: the built-in functions of `core.kernel`.
 `Pirx/Run/Translate.lean`: erasure of the checked kernel declarations.
 `Pirx/Run/Machine.lean`: the evaluation machine.
 `Pirx/Run/Print.lean`: printing by type.

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- load needs a string
+use kstub
+main := load 5 empty

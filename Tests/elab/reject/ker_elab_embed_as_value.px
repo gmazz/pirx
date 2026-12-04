@@ -1,0 +1,2 @@
+-- embed is not a function: no value on its own
+x := lists.map embed Nil

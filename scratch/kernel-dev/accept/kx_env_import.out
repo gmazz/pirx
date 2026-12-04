@@ -1,0 +1,1 @@
+({env := <env>, n := 1}, 1, Pi (Sort LZero) (Var 0))

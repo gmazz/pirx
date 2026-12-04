@@ -1,0 +1,25 @@
+use kstub as kernel
+-- d0 = 1 and d(i+1) = d i + d i, each added with add_def; d11 is 2048
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+sen : Env := results.or_else empty (load ("stub") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+dname (k: nat) : str := strings.concat (Cons "d" (Cons (prim.show_nat k) Nil))
+step (k: nat, e: Env) : Env := results.or_else e (add_def (dname (k + 1)) nat_t (plus (cn (dname k)) (cn (dname k))) e)
+build (n: nat) : Env :=
+  match n:
+    0 => results.or_else env0 (add_def "d0" nat_t (NatLit 1) env0)
+    k + 1 => step k (build k)
+e : Env := build 11
+main := (results.or_else "ERR" (results.map show (normalize Nil (cn "d11") e)), results.or_else "ERR" (results.map show (normalize Nil (cn "d5") e)), lists.length (names_ e) - lists.length (names_ env0))

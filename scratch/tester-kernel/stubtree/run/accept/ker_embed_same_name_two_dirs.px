@@ -1,0 +1,5 @@
+use kstub as kernel
+-- two modules "stub": each gets the file next to itself
+use kerlib.ma as ma
+use kerlib.sub2.mb as mb
+main := (ma.val, mb.val, prim.len_str ma.val, prim.len_str mb.val)

@@ -1,0 +1,24 @@
+use kstub as kernel
+-- a recursor that eliminates into every universe has one more level parameter than its type
+use kstub
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+n (s: str) : nat := lists.length (kernel.level_params s env0)
+main := (n "Nat.rec", n "Bool.rec", n "Unit.rec", n "False.rec", n "Eq.rec", n "List.rec", n "Nat", n "List")

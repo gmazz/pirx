@@ -1,0 +1,6 @@
+-- a string literal needs a constant String; a number literal needs Nat
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(def s1 () String \"a\")"
+withstr : str := "(axiom String () Type)\n(def s1 () String \"a\")"
+main := (results.is_ok (load t base), results.is_ok (load withstr base), results.is_err (load "(def n1 () Nat 5)" empty), results.is_ok (load "(def n1 () Nat 5)" base))

@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed gives the text of the file, printed as plain text
+main : str := "stub"

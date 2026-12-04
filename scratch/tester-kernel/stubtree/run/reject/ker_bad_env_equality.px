@@ -1,0 +1,4 @@
+use kstub as kernel
+-- an Env cannot be compared with ==
+use kstub
+main := empty == empty

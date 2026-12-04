@@ -1,0 +1,18 @@
+-- constants generated for Or: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Or () ((a Prop) (b Prop)) Prop
+  (Or.inl (pi (ha a) (Or a b)))
+  (Or.inr (pi (hb b) (Or a b))))
+(check-type () Or (pi (a Prop) (pi (b Prop) Prop)))
+(check-type () Or.inl (pi (a Prop) (pi (b Prop) (pi (ha a) (Or a b)))))
+(check-type () Or.inr (pi (a Prop) (pi (b Prop) (pi (hb b) (Or a b)))))
+(check-type () Or.rec (pi (a Prop) (pi (b Prop) (pi (motive (-> (Or a b) Prop)) (-> (pi (ha a) (motive (Or.inl a b ha))) (-> (pi (hb b) (motive (Or.inr a b hb))) (pi (t (Or a b)) (motive t))))))))
+(check-type () ((Or.inl P Q) p) (Or P Q))
+(check-type () (Or.inr P Q q) (Or P Q))

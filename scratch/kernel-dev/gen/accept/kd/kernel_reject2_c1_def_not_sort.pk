@@ -1,0 +1,14 @@
+-- error: check 1: TYPE is a definition that reduces to Nat, not to a sort
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(def NT () Type Nat)
+(inductive T () () NT (T.mk T))

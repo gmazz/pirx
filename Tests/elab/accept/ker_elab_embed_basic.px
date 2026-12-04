@@ -1,0 +1,6 @@
+-- embed has type str and is usable like any string
+s : str := embed "kerdata/a.txt"
+n : nat := prim.len_str (embed "kerdata/a.txt")
+t : s = s := refl
+u : embed "kerdata/a.txt" = embed "kerdata/a.txt" := refl
+main := (s, n)

@@ -1,0 +1,13 @@
+-- a block with Env bindings and a final Env, the type of main stated
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+f (n: nat) : Env :=
+  e1 := results.or_else empty (load "(axiom q () Prop)" empty)
+  e2 := results.or_else e1 (add_axiom "r" (Sort LZero) e1)
+  e2
+main : Env := f 0

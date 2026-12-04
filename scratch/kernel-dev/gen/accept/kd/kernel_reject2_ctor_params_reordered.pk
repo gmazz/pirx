@@ -1,0 +1,10 @@
+-- error: constructor result applies the type to its parameters in the wrong order
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive P2 () ((X Type) (Y Type)) Type (P2.mk (P2 Y X)))

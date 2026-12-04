@@ -1,0 +1,31 @@
+-- add 40 definitions c0 .. c39 with value 3k, then read every one back
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+cname (k: nat) : str := strings.concat (Cons "c" (Cons (prim.show_nat k) Nil))
+grow (n: nat, e: Env) : Env :=
+  match n:
+    0 => e
+    k + 1 => grow k (results.or_else e (add_def (cname k) nat_t (NatLit (k * 3)) e))
+big : Env := grow 40 env0
+back (k: nat) : bool :=
+  match value_of (cname k) big:
+    Some v => results.or_else false (is_def_eq Nil v (NatLit (k * 3)) big)
+    None => false
+is_def (k: nat) : bool :=
+  match kind (cname k) big:
+    Some Def => true
+    _ => false
+main := (lists.length (names big) - lists.length (names env0), lists.all back (lists.range 0 40), lists.all is_def (lists.range 0 40), lists.length (lists.filter back (lists.range 0 60)), lists.take 2 (lists.drop 34 (names big)))

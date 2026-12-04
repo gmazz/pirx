@@ -1,0 +1,9 @@
+inductive
+constructor
+recursor
+def
+axiom
+theorem
+opaque
+quot
+none

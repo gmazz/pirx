@@ -1,0 +1,2 @@
+-- embed of a file that does not exist
+main := prim.len_str (embed "kerdata/no_such_file.txt")

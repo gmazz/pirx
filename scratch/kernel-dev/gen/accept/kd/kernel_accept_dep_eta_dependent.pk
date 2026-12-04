@@ -1,0 +1,13 @@
+-- eta for a dependent function
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(axiom B () (-> A Type))
+(axiom g () (pi (x A) (B x)))
+(check-eq () (fn (x A) (g x)) g)
+(check-eq () g (fn (y A) (g y)))

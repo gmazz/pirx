@@ -1,0 +1,6 @@
+use kstub as kernel
+-- level checks that hold and that fail
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+ok (t: str) : bool := results.is_ok (load t base)
+main := (ok "(check-level-eq (u) (imax u 0) 0)", ok "(check-level-eq (u) u (succ u))", ok "(check-level-le () 2 1)", ok "(check-level-le () 1 2)", ok "(check-level-nle () 2 1)", ok "(check-level-neq (u) u u)")

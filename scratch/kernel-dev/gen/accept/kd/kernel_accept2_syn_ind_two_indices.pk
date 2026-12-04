@@ -1,0 +1,17 @@
+-- a family with two indices: motive takes both
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Mat () () (-> Nat (-> Nat Type))
+  (Mat.mk (pi (n Nat) (pi (m Nat) (Mat n m)))))
+(check-type (w) (@ Mat.rec w) (pi (motive (pi (i0 Nat) (pi (i1 Nat) (-> (Mat i0 i1) (sort w))))) (-> (pi (n Nat) (pi (m Nat) (motive n m (Mat.mk n m)))) (pi (i0 Nat) (pi (i1 Nat) (pi (t (Mat i0 i1)) (motive i0 i1 t)))))))
+(check-type () Mat (-> Nat (-> Nat Type)))
+(check-type () (Mat.mk 2 3) (Mat 2 3))

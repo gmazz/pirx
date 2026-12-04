@@ -1,0 +1,2 @@
+-- error: malformed input (succ without argument)
+(check-level-eq () (succ) 0)

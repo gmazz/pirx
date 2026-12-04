@@ -1,0 +1,2 @@
+-- `names` without `use core.kernel`
+x := names kernel.empty

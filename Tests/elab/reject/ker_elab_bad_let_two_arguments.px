@@ -1,0 +1,3 @@
+-- Let takes a type, a value and a body
+use core.kernel
+x := Let (Var 0) (Var 1)

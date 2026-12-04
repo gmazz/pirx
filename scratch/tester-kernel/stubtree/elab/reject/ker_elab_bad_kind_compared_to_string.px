@@ -1,0 +1,4 @@
+use kstub as kernel
+-- kind gives an Option Kind, not a string
+use kstub
+x := kind "x" empty == "axiom"

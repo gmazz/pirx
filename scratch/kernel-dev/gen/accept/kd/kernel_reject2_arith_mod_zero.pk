@@ -1,0 +1,14 @@
+-- error: modulo zero gives the dividend, not 0
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom Nat.mod () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.mod 5 0) 0)

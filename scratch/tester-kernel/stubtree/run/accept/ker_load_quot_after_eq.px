@@ -1,0 +1,5 @@
+use kstub as kernel
+-- (quot) needs an Eq of the right shape: the nat shelf has one, the empty environment does not
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_ok (load "(quot)" base), results.is_err (load "(quot)" empty), results.is_err (load "(quot)\n(quot)" base))

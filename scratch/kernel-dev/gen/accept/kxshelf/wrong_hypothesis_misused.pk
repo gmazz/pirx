@@ -1,0 +1,2 @@
+(theorem bad () (pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat a b) ((@ Eq 1) Nat b a))))
+  (fn (a Nat) (fn (b Nat) (fn (h ((@ Eq 1) Nat a b)) h))))

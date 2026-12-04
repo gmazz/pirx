@@ -1,0 +1,2 @@
+-- a directory is not a file
+x : str := embed "kxr"

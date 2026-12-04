@@ -1,0 +1,6 @@
+-- universes
+(check-neq () Prop Type)
+(check-neq () Type (Type 1))
+(check-neq (u v) (sort u) (sort v))
+(check-neq (u) (sort u) (sort (succ u)))
+(check-neq () (sort 1) (sort 2))

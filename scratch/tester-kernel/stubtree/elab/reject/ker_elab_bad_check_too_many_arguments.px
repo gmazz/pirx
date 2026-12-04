@@ -1,0 +1,4 @@
+use kstub as kernel
+-- check with an extra argument
+use kstub
+x := check (Sort LZero) (Sort LZero) empty empty

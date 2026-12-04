@@ -1,0 +1,9 @@
+use kstub as kernel
+-- constructors reached through kernel.NAME work in patterns and expressions
+f (t: kernel.Term) : nat :=
+  match t:
+    kernel.Var n => n
+    kernel.App a _ => f a
+    _ => 0
+t1 : f (kernel.App (kernel.Var 5) (kernel.Var 6)) = 5 := refl
+main := f (kernel.Var 2)

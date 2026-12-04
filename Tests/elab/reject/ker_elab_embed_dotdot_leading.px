@@ -1,0 +1,2 @@
+-- embed with a path that leaves the directory
+x : str := embed "../reject/kerdata/a.txt"

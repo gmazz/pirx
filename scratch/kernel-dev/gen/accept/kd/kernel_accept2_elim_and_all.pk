@@ -1,0 +1,18 @@
+-- And eliminates into Type and Type 1 as well as Prop
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive And () ((a Prop) (b Prop)) Prop
+  (And.intro (pi (ha a) (pi (hb b) (And a b)))))
+(def andData () (-> (And P Q) A) (fn (h (And P Q)) ((@ And.rec 1) P Q (fn (t (And P Q)) A) (fn (hp P) (fn (hq Q) a)) h)))
+(def andTy () (-> (And P Q) Type) (fn (h (And P Q)) ((@ And.rec 2) P Q (fn (t (And P Q)) Type) (fn (hp P) (fn (hq Q) A)) h)))
+(def andProp () (-> (And P Q) P) (fn (h (And P Q)) ((@ And.rec 0) P Q (fn (t (And P Q)) P) (fn (hp P) (fn (hq Q) hp)) h)))
+(axiom hh () (And P Q))
+(check-eq () (andData (And.intro P Q p q)) a)
+(check-eq () (andTy (And.intro P Q p q)) A)
+(check-type () (andProp hh) P)

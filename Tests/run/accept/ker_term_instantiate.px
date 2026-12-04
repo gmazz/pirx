@@ -1,0 +1,28 @@
+-- substituting a term for the outermost variable of a body
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+shift (d: nat, c: nat, t: Term) : Term :=
+  match t:
+    Var n => if n < c then Var n else Var (n + d)
+    Sort l => Sort l
+    Const s ls => Const s ls
+    App f a => App (shift d c f) (shift d c a)
+    Lam a b => Lam (shift d c a) (shift d (c + 1) b)
+    Pi a b => Pi (shift d c a) (shift d (c + 1) b)
+    Let a v b => Let (shift d c a) (shift d c v) (shift d (c + 1) b)
+    NatLit n => NatLit n
+    StrLit s => StrLit s
+inst (k: nat, s: Term, t: Term) : Term :=
+  match t:
+    Var n => if n == k then shift k 0 s else if k < n then Var (n - 1) else Var n
+    Sort l => Sort l
+    Const c ls => Const c ls
+    App f a => App (inst k s f) (inst k s a)
+    Lam a b => Lam (inst k s a) (inst (k + 1) s b)
+    Pi a b => Pi (inst k s a) (inst (k + 1) s b)
+    Let a v b => Let (inst k s a) (inst k s v) (inst (k + 1) s b)
+    NatLit n => NatLit n
+    StrLit x => StrLit x
+body : Term := App (App (cn "f") (Var 0)) (Var 0)
+main := lines (Cons (show (inst 0 (cn "a") body)) (Cons (show (inst 0 (App (cn "g") (Var 0)) body)) (Cons (show (inst 0 (cn "a") (Lam (cn "A") (App (Var 0) (Var 1))))) Nil)))

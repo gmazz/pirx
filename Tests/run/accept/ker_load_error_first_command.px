@@ -1,0 +1,5 @@
+-- an error in the first command: Err, and nothing was added to the old environment
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(def bad () Nat nothing)\n(def ok1 () Nat 1)\n(def ok2 () Nat 2)"
+main := (results.is_err (load t base), lists.length (kernel.names base), kernel.kind "ok1" base, kernel.kind "bad" base)

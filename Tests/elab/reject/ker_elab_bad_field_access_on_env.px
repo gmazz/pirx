@@ -1,0 +1,3 @@
+-- an Env has no fields
+use core.kernel
+x := empty.names

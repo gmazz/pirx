@@ -1,0 +1,2 @@
+-- bytes of the file that need escapes when printed inside a value
+main := (embed "kerdata/esc.txt", 1)

@@ -1,0 +1,11 @@
+use kstub as kernel
+-- a second load can use the constants of the first
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main :=
+  match load "(def two () Nat 2)" base:
+    Err _ => "first failed"
+    Ok e1 =>
+      match load "(def four () Nat (add two two))\n(check-eq () four 4)" e1:
+        Err _ => "second failed"
+        Ok e2 => strings.join " " (lists.drop 8 (kernel.names_ e2))

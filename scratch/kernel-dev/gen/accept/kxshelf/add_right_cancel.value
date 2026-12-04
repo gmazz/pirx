@@ -1,0 +1,7 @@
+(fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) (-> ((@ Eq 1) Nat (add a k) (add b k)) ((@ Eq 1) Nat a b)))
+      (fn (h ((@ Eq 1) Nat a b)) h)
+      (fn (k Nat) (fn (ih (-> ((@ Eq 1) Nat (add a k) (add b k)) ((@ Eq 1) Nat a b)))
+        (fn (h ((@ Eq 1) Nat (Nat.succ (add a k)) (Nat.succ (add b k))))
+          (ih (succ_inj (add a k) (add b k) h)))))
+      c))))

@@ -1,0 +1,13 @@
+use kstub as kernel
+-- a match on Kind that leaves out Quot
+use kstub
+f (k: Kind) : nat :=
+  match k:
+    Axiom => 0
+    Def => 1
+    Theorem => 2
+    Opaque => 3
+    Inductive => 4
+    Constructor => 5
+    Recursor => 6
+main := f Def

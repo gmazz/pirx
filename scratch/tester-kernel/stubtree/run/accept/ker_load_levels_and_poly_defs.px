@@ -1,0 +1,9 @@
+use kstub as kernel
+-- a definition with level parameters: its level_params and kind
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(def idp (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))\n(check-eq () ((@ idp 1) Nat 2) 2)"
+main :=
+  match load t base:
+    Ok e => (kernel.level_params "idp" e, kernel.kind "idp" e, kernel.level_params "add" e)
+    Err _ => (Nil, None, Nil)

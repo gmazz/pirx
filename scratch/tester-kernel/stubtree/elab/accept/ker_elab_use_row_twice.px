@@ -1,0 +1,7 @@
+use kstub as kernel
+-- a plain use and an aliased use of the same module together
+use kstub
+use kstub as kk
+f (t: Term) : kk.Term := t
+g (e: Env) : kk.Env := e
+main := 1

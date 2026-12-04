@@ -1,0 +1,5 @@
+-- an import named kernel hides the implicit row: kernel.check is now the helper's
+use kerlib.mine as kernel
+t1 : kernel.check 1 = 2 := refl
+t2 : kernel.empty = 7 := refl
+main := kernel.check 4

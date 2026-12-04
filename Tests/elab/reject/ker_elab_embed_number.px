@@ -1,0 +1,2 @@
+-- embed with a number
+x : str := embed 7

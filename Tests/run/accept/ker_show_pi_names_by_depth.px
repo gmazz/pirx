@@ -1,0 +1,8 @@
+-- function types print as pi, also when the result does not use the argument
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Pi (cn "A") (cn "B")))
+  (Cons (show (Pi (cn "A") (Pi (cn "B") (cn "C"))))
+  (Cons (show (Pi (Sort (LSucc LZero)) (Pi (Var 0) (Var 1))))
+  (Cons (show (Pi (cn "A") (Pi (Var 0) (Pi (Var 1) (Var 2))))) Nil))))

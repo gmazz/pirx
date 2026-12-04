@@ -1,0 +1,14 @@
+-- Or eliminates into Prop: commutativity
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Or () ((a Prop) (b Prop)) Prop
+  (Or.inl (pi (ha a) (Or a b)))
+  (Or.inr (pi (hb b) (Or a b))))
+(theorem or_swap () (-> (Or P Q) (Or Q P)) (fn (h (Or P Q)) (Or.rec P Q (fn (t (Or P Q)) (Or Q P)) (fn (hp P) (Or.inr Q P hp)) (fn (hq Q) (Or.inl Q P hq)) h)))
+(check-type () or_swap (-> (Or P Q) (Or Q P)))

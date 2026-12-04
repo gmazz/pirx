@@ -1,0 +1,5 @@
+-- a module that hands out kernel values; its importer need not mention `kernel`
+pub Box := record { env: kernel.Env, n: nat }
+pub mk : Box := {env := results.or_else kernel.empty (kernel.load "(axiom A () Type)" kernel.empty), n := 1}
+pub count (b: Box) : nat := lists.length (kernel.names b.env)
+pub term : kernel.Term := kernel.Pi (kernel.Sort kernel.LZero) (kernel.Var 0)

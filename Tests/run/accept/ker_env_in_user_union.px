@@ -1,0 +1,19 @@
+-- a user union with Env fields: a history of environments
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+type History := Start Env | Next History Env
+depth (h: History) : nat :=
+  match h:
+    Start _ => 1
+    Next prev _ => 1 + depth prev
+latest (h: History) : Env :=
+  match h:
+    Start e => e
+    Next _ e => e
+h : History := Next (Next (Start empty) nenv) env0
+main := (depth h, cnt (latest h))

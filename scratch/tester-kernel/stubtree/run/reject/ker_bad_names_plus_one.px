@@ -1,0 +1,4 @@
+use kstub as kernel
+-- names_ gives a list, which has no +
+use kstub
+main := names_ empty + 1

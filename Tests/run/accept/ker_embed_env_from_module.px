@@ -1,0 +1,3 @@
+-- a module builds an environment from its own embedded file; the root uses it
+use kerlib.envmod
+main := (kernel.names base, kernel.kind "add" base)

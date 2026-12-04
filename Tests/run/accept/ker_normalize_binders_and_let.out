@@ -1,0 +1,4 @@
+(fn (x0 Nat) x0)
+4
+(fn (x0 Nat) Nat)
+(pi (x0 Nat) Nat)

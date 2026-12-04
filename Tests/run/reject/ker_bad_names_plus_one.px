@@ -1,0 +1,3 @@
+-- names gives a list, which has no +
+use core.kernel
+main := names empty + 1

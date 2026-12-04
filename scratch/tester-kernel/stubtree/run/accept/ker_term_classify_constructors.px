@@ -1,0 +1,17 @@
+use kstub as kernel
+-- a function that matches every constructor of Term
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+tag (t: Term) : str :=
+  match t:
+    Var _ => "var"
+    Sort _ => "sort"
+    Const _ _ => "const"
+    App _ _ => "app"
+    Lam _ _ => "lam"
+    Pi _ _ => "pi"
+    Let _ _ _ => "let"
+    NatLit _ => "nat"
+    StrLit _ => "str"
+main := lists.map tag (Cons (Var 0) (Cons (Sort LZero) (Cons (cn "f") (Cons (App (Var 0) (Var 0)) (Cons (Lam (Var 0) (Var 0)) (Cons (Pi (Var 0) (Var 0)) (Cons (Let (Var 0) (Var 0) (Var 0)) (Cons (NatLit 1) (Cons (StrLit "s") Nil)))))))))

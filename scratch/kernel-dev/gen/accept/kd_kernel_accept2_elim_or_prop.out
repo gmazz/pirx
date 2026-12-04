@@ -1,0 +1,3 @@
+load: Ok
+or_swap: (fn (x0 (Or P Q)) (Or.rec P Q (fn (x1 (Or P Q)) (Or Q P)) (fn (x1 P) (Or.inr Q P x1)) (fn (x1 Q) (Or.inl Q P x1)) x0))
+roundtrip: ok

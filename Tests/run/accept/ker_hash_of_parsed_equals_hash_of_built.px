@@ -1,0 +1,12 @@
+-- a parsed term is the same as the one built by hand, so the hashes agree
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+built : Term := Lam nat_t (App (App (cn "add") (Var 0)) (NatLit 2))
+main :=
+  match parse "(fn (x Nat) (add x 2))" env0:
+    Ok t => (same t built, hash t == hash built)
+    Err _ => (false, false)

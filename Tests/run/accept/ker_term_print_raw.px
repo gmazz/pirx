@@ -1,0 +1,5 @@
+-- Term values print like any union: constructor names and fields, with parentheses
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (Var 0, Sort LZero, Const "f" Nil, App (Var 0) (Var 1), NatLit 5, StrLit "a\"b\n")

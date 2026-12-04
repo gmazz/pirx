@@ -1,0 +1,8 @@
+use kstub as kernel
+-- a wildcard covers the other constructors
+use kstub
+is_app (t: Term) : bool :=
+  match t:
+    App _ _ => true
+    _ => false
+main := 1

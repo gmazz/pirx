@@ -1,0 +1,3 @@
+-- helper: embeds a kernel text that sits next to this module
+pub text : str := embed "shelf.pk"
+pub text_len : nat := prim.len_str (embed "shelf.pk")

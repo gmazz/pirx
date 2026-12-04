@@ -1,0 +1,3 @@
+-- kernel has no function named prove
+use core.kernel
+main := kernel.prove (Var 0) empty

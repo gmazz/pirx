@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed with a number
+x : str := embed 7

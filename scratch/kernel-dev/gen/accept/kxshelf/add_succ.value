@@ -1,0 +1,1 @@
+(fn (m Nat) (fn (n Nat) ((@ Eq.refl 1) Nat (Nat.succ (add m n)))))

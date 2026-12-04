@@ -1,0 +1,4 @@
+-- a name that is neither declared nor bound
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (results.is_err (load "(def x1 () Nat nope)" base), results.is_err (load "(def x1 () nope 1)" base))

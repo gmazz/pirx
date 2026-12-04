@@ -1,0 +1,10 @@
+-- the same functions reached as kernel.NAME with no use row, and the types as kernel.Env, kernel.Term
+f1 (e: kernel.Env) : List str := kernel.names e
+f2 (t: kernel.Term, e: kernel.Env) : Result str kernel.Term := kernel.normalize Nil t e
+f3 (l: kernel.Level) : kernel.Term := kernel.Sort l
+f4 (k: kernel.Kind) : bool :=
+  match k:
+    kernel.Def => true
+    _ => false
+f5 : kernel.Env := kernel.empty
+main := 1

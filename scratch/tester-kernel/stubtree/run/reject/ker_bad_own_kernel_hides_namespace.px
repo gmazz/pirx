@@ -1,0 +1,5 @@
+use kstub as kernel
+-- a module's own kernel hides the namespace, so kernel.check is a field of a number
+use kstub
+kernel : nat := 3
+main := kernel.check (Sort LZero) (Sort LZero) empty

@@ -1,0 +1,2 @@
+-- the parameter of check is not named `type` (a keyword)
+x := kernel.check type:=(kernel.Var 0) (kernel.Var 0) kernel.empty

@@ -1,0 +1,5 @@
+use kstub as kernel
+-- a text with only comments and blank lines is fine
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_ok (load "-- just a comment\n\n   \n-- another\n" base), results.or_else 99 (results.map (fn e: lists.length (kernel.names_ e)) (load "-- c\n" base)))

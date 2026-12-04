@@ -1,0 +1,14 @@
+-- Cost: 100,000 calls of `check` on small terms (docs/core-kernel.md: must
+-- finish within the test runner's time limit).
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+small (k: nat) : Term := App (App (Const "add" Nil) (NatLit k)) (App (Const "Nat.succ" Nil) (NatLit 1))
+
+run_checks (n: nat, e: Env, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => run_checks k e (if results.is_ok (check nat_t (small k) e) then acc + 1 else acc)
+
+main : nat := run_checks 100000 e0 0

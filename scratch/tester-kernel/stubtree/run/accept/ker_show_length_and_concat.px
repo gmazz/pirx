@@ -1,0 +1,7 @@
+use kstub as kernel
+-- show returns an ordinary string: measure it and join it
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+t : Term := App (cn "f") (App (cn "g") (Var 0))
+main := (prim.len_str (show t), strings.concat (Cons (show t) (Cons "!" Nil)), prim.eq_str (show t) "(f (g #0))")

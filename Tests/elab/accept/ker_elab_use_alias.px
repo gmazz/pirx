@@ -1,0 +1,6 @@
+-- use core.kernel as k: the names under k, and the implicit kernel row still works
+use core.kernel as k
+f (e: k.Env) : List str := k.names e
+g (e: k.Env) : List str := kernel.names e
+h (t: k.Term) : str := k.show (k.App t t)
+main := 1

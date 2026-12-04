@@ -1,0 +1,22 @@
+-- constructors of an inductive type, in the order of the declaration
+use core.kernel
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot.pk") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+main := (kernel.constructors "Nat" env0, kernel.constructors "Bool" env0, kernel.constructors "Eq" env0, kernel.constructors "List" env0, kernel.constructors "Unit" env0)

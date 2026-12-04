@@ -1,0 +1,4 @@
+-- refl does not see through kernel.check, even for a result that is obviously Ok at run time
+use core.kernel
+t : results.is_ok (check (Sort (LSucc LZero)) (Sort LZero) empty) = true := refl
+main := 1

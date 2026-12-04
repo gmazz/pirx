@@ -1,0 +1,13 @@
+-- applications of axioms
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-neq () (f a) (f b))
+(check-neq () (h a b) (h b a))
+(check-neq () (f a) a)
+(check-neq () (f a) (f (f a)))

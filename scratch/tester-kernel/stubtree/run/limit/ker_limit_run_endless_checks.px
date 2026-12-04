@@ -1,0 +1,7 @@
+use kstub as kernel
+-- a search that never finds an end: every number checks, so it goes on for ever
+use kstub
+nat_t : Term := Const "Nat" Nil
+e : Env := results.or_else empty (load ("stub") empty)
+partial search (n: nat) : nat := if results.is_ok (check nat_t (NatLit n) e) then search (n + 1) else n
+main := search 0

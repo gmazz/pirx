@@ -1,0 +1,4 @@
+use kstub as kernel
+-- Let takes a type, a value and a body
+use kstub
+x := Let (Var 0) (Var 1)

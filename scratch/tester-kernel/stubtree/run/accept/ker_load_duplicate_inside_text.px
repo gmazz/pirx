@@ -1,0 +1,5 @@
+use kstub as kernel
+-- the same name twice in one text
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := results.is_err (load "(def x1 () Nat 1)\n(def x1 () Nat 2)" base)

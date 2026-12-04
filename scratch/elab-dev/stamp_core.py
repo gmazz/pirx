@@ -11,7 +11,7 @@ so that CoreModules.lean changes and is rebuilt. Run from the project root.
 """
 import hashlib, re, sys
 
-MODULES = ["lists", "maps", "options", "results", "strings"]
+MODULES = ["lists", "maps", "options", "results", "strings", "kernel"]
 LEAN = "Pirx/Elab/CoreModules.lean"
 
 h = hashlib.sha256()

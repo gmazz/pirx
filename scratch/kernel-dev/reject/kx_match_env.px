@@ -1,0 +1,5 @@
+-- an Env has no constructors to match
+f (e: kernel.Env) : nat :=
+  match e:
+    Nil => 0
+    _ => 1

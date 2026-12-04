@@ -1,0 +1,6 @@
+-- a kernel text with 200 definitions loads from an embedded file
+use core.kernel
+main : (nat, Option Kind, str) :=
+  match load (embed "kerdata/many.pk") empty:
+    Ok e => (lists.length (names e), kind "c199" e, strings.join " " (lists.take 3 (lists.drop 8 (names e))))
+    Err m => (0, None, m)

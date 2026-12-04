@@ -1,0 +1,3 @@
+((@ Nat.rec 1) (fn (x0 Nat) Nat) #0 (fn (x0 Nat) (fn (x1 Nat) (Nat.succ x1))) #1)
+((@ Nat.rec 1) (fn (x0 Nat) Nat) #1 (fn (x0 Nat) (fn (x1 Nat) (Nat.succ x1))) #0)
+#1

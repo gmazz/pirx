@@ -1,0 +1,10 @@
+-- an own type named Term hides the imported one; the imported one is still kernel.Term
+use core.kernel
+type Term := Leaf | Node Term Term
+size (t: Term) : nat :=
+  match t:
+    Leaf => 1
+    Node a b => size a + size b
+f (t: kernel.Term) : str := kernel.show t
+t1 : size (Node Leaf (Node Leaf Leaf)) = 3 := refl
+main := (size (Node Leaf Leaf), f (kernel.Var 0))

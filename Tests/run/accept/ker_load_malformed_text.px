@@ -1,0 +1,5 @@
+-- unbalanced parentheses, unknown commands and stray atoms
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+ok (t: str) : bool := results.is_ok (load t base)
+main := (ok "(def x1 () Nat 1", ok "(def x1 () Nat 1))", ok "(unknown)", ok "foo", ok "(def x1 () Nat 1)", ok "(def)", ok "()")

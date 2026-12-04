@@ -1,0 +1,5 @@
+load: Ok
+nilA: ((@ List.nil 0) A)
+consA: ((@ List.cons 0) A)
+length: (fn (x0 ((@ List 0) A)) ((@ List.rec 1 0) A (fn (x1 ((@ List 0) A)) Nat) Nat.zero (fn (x1 A) (fn (x2 ((@ List 0) A)) (fn (x3 Nat) (Nat.succ x3)))) x0))
+roundtrip: ok

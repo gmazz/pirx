@@ -1,0 +1,23 @@
+((@ Eq 1) Nat #2 #1)
+Nat
+Nat
+(pi (x0 Nat) ((@ Eq 1) Nat #2 #1))
+(sort 1)
+Err
+false
+true
+false
+false
+(Nat.succ #2)
+(Nat.succ ((@ Nat.rec 1) (fn (x0 Nat) Nat) #2 (fn (x0 Nat) (fn (x1 Nat) (Nat.succ x1))) 1))
+(Nat.succ (Nat.succ #2))
+(sort 0)
+#1
+(pi (x0 #1) #1)
+#0
+Err
+Err
+Err
+Err
+Err
+Err

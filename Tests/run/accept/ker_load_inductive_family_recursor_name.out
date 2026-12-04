@@ -1,0 +1,1 @@
+(Cons "Tree" (Cons "Tree.leaf" (Cons "Tree.node" (Cons "Tree.rec" Nil))), Cons "Tree.leaf" (Cons "Tree.node" Nil))

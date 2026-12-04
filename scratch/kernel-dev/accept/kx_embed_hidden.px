@@ -1,0 +1,3 @@
+-- a module's own definition named `embed` hides the form
+embed (s: str) : str := prim.append_str s "!"
+main := embed "no such file"

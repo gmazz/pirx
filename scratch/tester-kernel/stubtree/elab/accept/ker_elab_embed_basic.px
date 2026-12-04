@@ -1,0 +1,7 @@
+use kstub as kernel
+-- embed has type str and is usable like any string
+s : str := "stub"
+n : nat := prim.len_str ("stub")
+t : s = s := refl
+u : "stub" = "stub" := refl
+main := (s, n)

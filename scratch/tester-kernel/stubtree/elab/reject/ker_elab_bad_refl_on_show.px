@@ -1,0 +1,5 @@
+use kstub as kernel
+-- refl does not see through kernel.show
+use kstub
+t : show (Var 0) = "#0" := refl
+main := 1

@@ -1,0 +1,10 @@
+use kstub as kernel
+-- helper: a module that exports functions over kernel terms
+use kstub
+pub size (t: Term) : nat :=
+  match t:
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    Pi a b => 1 + size a + size b
+    _ => 1
+pub holds (t: Term, v: Term, e: Env) : bool := results.is_ok (check t v e)

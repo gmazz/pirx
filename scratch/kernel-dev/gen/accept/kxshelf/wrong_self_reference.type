@@ -1,0 +1,1 @@
+((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero))

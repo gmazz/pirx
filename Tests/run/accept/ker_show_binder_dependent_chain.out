@@ -1,0 +1,1 @@
+(pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 (pi (x2 x0) (sort 1))) (x2 x1))))

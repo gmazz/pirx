@@ -1,0 +1,25 @@
+(fn (a Nat) (fn (b Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul (Nat.succ a) k) (add (mul a k) k)))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul (Nat.succ a) k) (add (mul a k) k)))
+        (cong Nat Nat Nat.succ
+          (add (mul (Nat.succ a) k) a)
+          (add (add (mul a k) a) k)
+          (trans Nat
+            (add (mul (Nat.succ a) k) a)
+            (add (add (mul a k) k) a)
+            (add (add (mul a k) a) k)
+            (cong Nat Nat (fn (x Nat) (add x a)) (mul (Nat.succ a) k) (add (mul a k) k) ih)
+            (trans Nat
+              (add (add (mul a k) k) a)
+              (add (mul a k) (add k a))
+              (add (add (mul a k) a) k)
+              (add_assoc (mul a k) k a)
+              (trans Nat
+                (add (mul a k) (add k a))
+                (add (mul a k) (add a k))
+                (add (add (mul a k) a) k)
+                (cong Nat Nat (fn (x Nat) (add (mul a k) x)) (add k a) (add a k) (add_comm k a))
+                (sym Nat (add (add (mul a k) a) k) (add (mul a k) (add a k))
+                  (add_assoc (mul a k) a k))))))))
+      b)))

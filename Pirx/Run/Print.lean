@@ -26,6 +26,8 @@ inductive Layout where
   | fn
   | type
   | proof
+  /-- `kernel.Env` (docs/core-kernel.md). -/
+  | env
   | tuple (fieldTys : Array Expr)
   | record (names : Array String) (fieldTys : Array Expr) (newtype : Bool)
   | distinct (base : Expr)
@@ -73,6 +75,7 @@ def layoutOf (m : Methods) (inds : Std.HashMap String Elab.IndDecl) (ty : Expr) 
       | "F64" | "Real" => return .f64
       | "String" => return .str
       | "Unit" => return .unit
+      | "Kernel.Env" => return .env
       | _ =>
         if let some w := intTypeBits? k then
           return .int (.fixed w (k.startsWith "I"))
@@ -149,6 +152,7 @@ partial def printValue (m : Methods) (inds : Std.HashMap String Elab.IndDecl) (v
       | .fn, _ => out := out ++ "<fn>"
       | .type, _ => out := out ++ "<type>"
       | .proof, _ => out := out ++ "<proof>"
+      | .env, _ => out := out ++ "<env>"
       | .tuple tys, .ctor _ fs =>
         let mut items : Array PTask := #[.text "("]
         for i in [0:tys.size] do

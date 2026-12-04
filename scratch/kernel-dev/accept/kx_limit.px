@@ -1,0 +1,43 @@
+-- `limit`: a small work limit turns an expensive check into `Err`, a cheap
+-- one still passes, and the limit carries over to environments made from the
+-- limited one (`add_def`, `add_axiom`, `load`); a later `limit` replaces it.
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+one : Level := LSucc LZero
+zero : Term := Const "Nat.zero" Nil
+add (a: Term, b: Term) : Term := App (App (Const "add" Nil) a) b
+eq_nat (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+refl_nat (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+
+-- `add` recurses on its second argument through `Nat.rec`: 3000 unfoldings
+expensive (e: Env) : Result str () := check (eq_nat (add (NatLit 3000) (NatLit 3000)) (NatLit 6000)) (refl_nat (NatLit 6000)) e
+cheap (e: Env) : Result str () := check nat_t zero e
+
+ok (r: Result str a) : str := if results.is_ok r then "Ok" else "Err"
+line (name: str, r: str) : str := prim.append_str name (prim.append_str ": " r)
+both (e: Env) : str := prim.append_str (ok (expensive e)) (prim.append_str " " (ok (cheap e)))
+via (r: Result str Env) : str := results.or_else "add failed" (results.map both r)
+
+small : Env := limit 2000 e0
+heavy_text : str := "(check-eq () (add 3000 3000) 6000)"
+
+main : str := strings.join "\n" (lists.map (fn (x: str): x) (
+  Cons (line "no limit" (both e0))
+  (Cons (line "limit 2000" (both small))
+  (Cons (line "limit 2000, then add_def" (via (add_def "z" nat_t zero small)))
+  (Cons (line "limit 2000, then add_axiom" (via (add_axiom "w" nat_t small)))
+  (Cons (line "limit 2000, then load" (via (load "(axiom q () Nat)" small)))
+  (Cons (line "limit 2000, load of an expensive check" (ok (load heavy_text small)))
+  (Cons (line "no limit, load of an expensive check" (ok (load heavy_text e0)))
+  (Cons (line "limit 2000, add_def of a value that needs no reduction" (ok (add_def "big" nat_t (add (NatLit 3000) (NatLit 3000)) small)))
+  (Cons (line "limit 2000, add_def of an expensive proof" (ok (add_def "pf" (eq_nat (add (NatLit 3000) (NatLit 3000)) (NatLit 6000)) (refl_nat (NatLit 6000)) small)))
+  (Cons (line "no limit, add_def of an expensive proof" (ok (add_def "pf" (eq_nat (add (NatLit 3000) (NatLit 3000)) (NatLit 6000)) (refl_nat (NatLit 6000)) e0)))
+  (Cons (line "limit 2000, infer (no reduction needed)" (ok (infer Nil (refl_nat (add (NatLit 3000) (NatLit 3000))) small)))
+  (Cons (line "limit 2000, normalize" (ok (normalize Nil (add (NatLit 3000) (NatLit 3000)) small)))
+  (Cons (line "limit 2000, normalize cheap" (ok (normalize Nil (add (NatLit 3) (NatLit 3)) small)))
+  (Cons (line "limit 10000000 after limit 2000" (both (limit 10000000 small)))
+  (Cons (line "limit 0" (both (limit 0 e0)))
+  (Cons (line "limit keeps the declarations" (strings.join " " (lists.take 3 (names small))))
+  Nil)))))))))))))))))

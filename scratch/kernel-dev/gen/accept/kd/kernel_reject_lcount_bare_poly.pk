@@ -1,0 +1,3 @@
+-- error: wrong number of level arguments (bare name of a constant with a level parameter)
+(axiom ax (u) (sort u))
+(check-type () ax (sort 1))

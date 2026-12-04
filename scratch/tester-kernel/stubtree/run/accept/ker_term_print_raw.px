@@ -1,0 +1,6 @@
+use kstub as kernel
+-- Term values print like any union: constructor names_ and fields, with parentheses
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (Var 0, Sort LZero, Const "f" Nil, App (Var 0) (Var 1), NatLit 5, StrLit "a\"b\n")

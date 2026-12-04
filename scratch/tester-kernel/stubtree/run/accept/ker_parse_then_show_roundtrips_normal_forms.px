@@ -1,0 +1,22 @@
+use kstub as kernel
+-- printing a parsed normal form gives back the text
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+rt (text: str) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (prim.eq_str (show t) text)
+    Err _ => "err"
+main := lines (Cons (rt "Nat") (Cons (rt "(fn (x0 Nat) (Nat.succ x0))") (Cons (rt "(pi (x0 (sort 1)) (pi (x1 x0) x0))") (Cons (rt "((@ id 1) Nat 3)") (Cons (rt "(fn (x0 (pi (x0 Nat) Nat)) (fn (x1 Nat) (x0 (x0 x1))))") (Cons (rt "\"a b\"") (Cons (rt "12345") Nil))))))) 

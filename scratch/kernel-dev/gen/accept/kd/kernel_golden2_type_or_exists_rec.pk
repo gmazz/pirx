@@ -1,0 +1,8 @@
+-- recursors of Or and Exists have no extra level
+(inductive Or () ((a Prop) (b Prop)) Prop
+  (Or.inl (pi (ha a) (Or a b)))
+  (Or.inr (pi (hb b) (Or a b))))
+(inductive Exists (u) ((A (sort u)) (p (-> A Prop))) Prop
+  (Exists.intro (pi (w A) (pi (h (p w)) ((@ Exists u) A p)))))
+(type () Or.rec)
+(type (u) (@ Exists.rec u))

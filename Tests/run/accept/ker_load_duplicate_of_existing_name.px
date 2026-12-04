@@ -1,0 +1,4 @@
+-- declaring a name that the environment already has is an error
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (results.is_err (load "(def add () Nat 3)" base), results.is_err (load "(axiom Nat () Type)" base), results.is_err (load "(def fresh () Nat 3)" base))

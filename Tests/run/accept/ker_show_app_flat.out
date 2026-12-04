@@ -1,0 +1,4 @@
+(f a)
+(f a b c)
+(f (g a))
+(f (g a) (h b))

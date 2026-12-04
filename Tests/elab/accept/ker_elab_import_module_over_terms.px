@@ -1,0 +1,7 @@
+-- a helper module with functions over kernel terms: computing by refl through it, and calling its kernel use
+use core.kernel
+use kerlib.termlib
+t1 : size (App (Var 0) (Var 1)) = 3 := refl
+t2 : size (Pi (Sort LZero) (Var 0)) = 3 := refl
+f (e: kernel.Env) : bool := holds (Sort LZero) (Sort LZero) e
+main := f kernel.empty

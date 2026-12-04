@@ -58,10 +58,10 @@ def all : List String := types ++ constructors ++ traits ++ namespaces ++ values
 
 /-- The `core` modules written in Pirx (`Pirx/Core/NAME.px`, docs/core.md). -/
 def coreModules : List String :=
-  ["core.lists", "core.maps", "core.options", "core.results", "core.strings"]
+  ["core.lists", "core.maps", "core.options", "core.results", "core.strings", "core.kernel"]
 
 /-- The rows every module that is not itself a `core` module starts with
-(docs/elab.md, round 4, "`core`"): the module, the names imported
+(docs/elab.md, rounds 4 and 5): the module, the names imported
 unqualified (`use M (a, b)`), or the namespace (`use M as f`). They form the
 `core` layer of name resolution, below the module's own names and its
 imports. -/
@@ -72,7 +72,8 @@ def implicitRows : List (String × Option (List String) × Option String) := [
   ("core.maps", none, some "maps"),
   ("core.options", none, some "options"),
   ("core.results", none, some "results"),
-  ("core.strings", none, some "strings")]
+  ("core.strings", none, some "strings"),
+  ("core.kernel", none, some "kernel")]
 
 /-- The names by which a module reaches `core` module `m` through the
 implicit rows. -/

@@ -1,0 +1,6 @@
+use kstub as kernel
+-- a dependent chain of binders: later types name earlier binders
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := show (Pi (Sort (LSucc LZero)) (Pi (Var 0) (Pi (Pi (Var 1) (Sort (LSucc LZero))) (App (Var 0) (Var 1)))))

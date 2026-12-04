@@ -1,0 +1,13 @@
+-- level parameters that the type does not use still count
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(axiom c2 (u v) A)
+(check-type () (@ c2 0 1) A)
+(check-neq () (@ c2 0 1) (@ c2 1 0))
+(check-eq () (@ c2 0 1) (@ c2 0 (succ 0)))

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- kernel has no function named prove
+use kstub
+main := kernel.prove (Var 0) empty

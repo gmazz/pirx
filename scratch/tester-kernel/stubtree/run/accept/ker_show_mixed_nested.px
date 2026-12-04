@@ -1,0 +1,7 @@
+use kstub as kernel
+-- a larger term: church numeral two
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+two : Term := Lam (Sort (LSucc LZero)) (Lam (Pi (Var 0) (Var 1)) (Lam (Var 1) (App (Var 1) (App (Var 1) (Var 0)))))
+main : str := show two

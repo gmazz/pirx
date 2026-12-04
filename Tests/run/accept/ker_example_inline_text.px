@@ -1,0 +1,7 @@
+-- the worked example shelf given as a string literal instead of a file
+use core.kernel
+text : str := "(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat))) (inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a))) (def add () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))"
+main : str :=
+  match load text empty:
+    Ok e => strings.join " " (names e)
+    Err m => "load failed"

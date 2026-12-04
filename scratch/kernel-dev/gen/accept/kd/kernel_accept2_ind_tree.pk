@@ -1,0 +1,20 @@
+-- constants generated for Tree: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Tree () () Type
+  (Tree.leaf Tree)
+  (Tree.node (pi (f (-> Nat Tree)) Tree)))
+(check-type () Tree Type)
+(check-type () Tree.leaf Tree)
+(check-type () Tree.node (pi (f (-> Nat Tree)) Tree))
+(check-type (w) (@ Tree.rec w) (pi (motive (-> Tree (sort w))) (-> (motive Tree.leaf) (-> (pi (f (-> Nat Tree)) (-> (pi (n Nat) (motive (f n))) (motive (Tree.node f)))) (pi (t Tree) (motive t))))))
+(check-type () (Tree.node (fn (n Nat) Tree.leaf)) Tree)

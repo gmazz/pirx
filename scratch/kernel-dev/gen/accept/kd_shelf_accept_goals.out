@@ -1,0 +1,11 @@
+load: Ok
+add: (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 1) (fn (x2 Nat) Nat) x0 (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1)))
+mul: (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 1) (fn (x2 Nat) Nat) Nat.zero (fn (x2 Nat) (fn (x3 Nat) ((@ Nat.rec 1) (fn (x4 Nat) Nat) x3 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x0))) x1)))
+pred: (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Nat) Nat.zero (fn (x1 Nat) (fn (x2 Nat) x1)) x0))
+cong: (fn (x0 (sort 1)) (fn (x1 (sort 1)) (fn (x2 (pi (x2 x0) x1)) (fn (x3 x0) (fn (x4 x0) (fn (x5 ((@ Eq 1) x0 x3 x4)) ((@ Eq.rec 0 1) x0 x3 (fn (x6 x0) (fn (x7 ((@ Eq 1) x0 x3 x6)) ((@ Eq 1) x1 (x2 x3) (x2 x6)))) ((@ Eq.refl 1) x1 (x2 x3)) x4 x5)))))))
+sym: (fn (x0 (sort 1)) (fn (x1 x0) (fn (x2 x0) (fn (x3 ((@ Eq 1) x0 x1 x2)) ((@ Eq.rec 0 1) x0 x1 (fn (x4 x0) (fn (x5 ((@ Eq 1) x0 x1 x4)) ((@ Eq 1) x0 x4 x1))) ((@ Eq.refl 1) x0 x1) x2 x3)))))
+trans: (fn (x0 (sort 1)) (fn (x1 x0) (fn (x2 x0) (fn (x3 x0) (fn (x4 ((@ Eq 1) x0 x1 x2)) (fn (x5 ((@ Eq 1) x0 x2 x3)) ((@ Eq.rec 0 1) x0 x2 (fn (x6 x0) (fn (x7 ((@ Eq 1) x0 x2 x6)) ((@ Eq 1) x0 x1 x6))) x4 x3 x5)))))))
+append: (fn (x0 (sort 1)) (fn (x1 (List x0)) (fn (x2 (List x0)) ((@ List.rec 1) x0 (fn (x3 (List x0)) (List x0)) x2 (fn (x3 x0) (fn (x4 (List x0)) (fn (x5 (List x0)) (List.cons x0 x3 x5)))) x1))))
+length: (fn (x0 (sort 1)) (fn (x1 (List x0)) ((@ List.rec 1) x0 (fn (x2 (List x0)) Nat) Nat.zero (fn (x2 x0) (fn (x3 (List x0)) (fn (x4 Nat) (Nat.succ x4)))) x1)))
+rev: (fn (x0 (sort 1)) (fn (x1 (List x0)) ((@ List.rec 1) x0 (fn (x2 (List x0)) (List x0)) (List.nil x0) (fn (x2 x0) (fn (x3 (List x0)) (fn (x4 (List x0)) ((@ List.rec 1) x0 (fn (x5 (List x0)) (List x0)) (List.cons x0 x2 (List.nil x0)) (fn (x5 x0) (fn (x6 (List x0)) (fn (x7 (List x0)) (List.cons x0 x5 x7)))) x4)))) x1)))
+roundtrip: ok

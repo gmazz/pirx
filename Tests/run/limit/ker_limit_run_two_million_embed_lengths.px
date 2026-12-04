@@ -1,0 +1,6 @@
+-- two million rounds over an embedded string
+rounds (n: nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => rounds k (acc + prim.len_str (embed "kerdata/nat.pk") % 3)
+main := rounds 2000000 0

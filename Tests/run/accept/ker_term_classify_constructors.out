@@ -1,0 +1,1 @@
+Cons "var" (Cons "sort" (Cons "const" (Cons "app" (Cons "lam" (Cons "pi" (Cons "let" (Cons "nat" (Cons "str" Nil))))))))

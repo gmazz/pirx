@@ -1,0 +1,4 @@
+-- a module that does not mention kernel or embed is unaffected
+f (x: nat) : nat := x + 1
+t : f 2 = 3 := refl
+main := lists.length (Cons (f 1) Nil)

@@ -1,0 +1,2 @@
+-- helper: embeds a file that sits next to this module
+pub inner : str := embed "inner.txt"

@@ -1,0 +1,15 @@
+-- error: no record eta for a type with two constructors
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(axiom b1 () Bool)
+(axiom b2 () Bool)
+(check-eq () b1 b2)

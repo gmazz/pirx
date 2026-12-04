@@ -1,0 +1,4 @@
+-- a partial loop that carries an Env never stops
+use core.kernel
+partial spin (n: nat, e: Env) : nat := spin (n + 1) e
+main := spin 0 empty

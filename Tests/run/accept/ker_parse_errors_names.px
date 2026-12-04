@@ -1,0 +1,17 @@
+-- unknown names, names that need level arguments, reserved words
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (ps "nope") (Cons (ps "(add nope 1)") (Cons (ps "id") (Cons (ps "const2") (Cons (ps "fn") (Cons (ps "pi") (Cons (ps "(fn (fn Nat) fn)") (Cons (ps "(let (x Nat x) x)") (Cons (ps "ok_here_not") Nil)))))))))

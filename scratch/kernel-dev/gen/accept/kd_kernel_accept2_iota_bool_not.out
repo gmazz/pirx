@@ -1,0 +1,4 @@
+load: Ok
+not: (fn (x0 Bool) ((@ Bool.rec 1) (fn (x1 Bool) Bool) Bool.true Bool.false x0))
+band: (fn (x0 Bool) (fn (x1 Bool) ((@ Bool.rec 1) (fn (x2 Bool) Bool) Bool.false x1 x0)))
+roundtrip: ok

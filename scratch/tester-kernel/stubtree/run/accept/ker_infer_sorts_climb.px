@@ -1,0 +1,36 @@
+use kstub as kernel
+-- the type of Sort n is Sort (n + 1): build the levels by recursion
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (t: Term, a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) t) a
+env0 : Env := results.or_else empty (load ("stub") empty)
+nf (ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t env0))
+deq (ctx: List Term, a: Term, b: Term) : str :=
+  match is_def_eq ctx a b env0:
+    Ok true => "true"
+    Ok false => "false"
+    Err _ => "err"
+infers_as (ctx: List Term, t: Term, ty: Term) : str :=
+  match infer ctx t env0:
+    Ok i => deq ctx i ty
+    Err _ => "err"
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+
+nat2 : Term := Sort two
+natnat : Term := Pi nat_t nat_t
+lvl (n: nat) : Level :=
+  match n:
+    0 => LZero
+    k + 1 => LSucc (lvl k)
+ok (n: nat) : bool :=
+  match infer Nil (Sort (lvl n)) env0:
+    Ok ty => results.or_else false (is_def_eq Nil ty (Sort (lvl (n + 1))) env0)
+    Err _ => false
+main := lists.map ok (lists.range 0 6)

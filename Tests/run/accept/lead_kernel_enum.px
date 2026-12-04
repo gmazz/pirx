@@ -1,0 +1,16 @@
+-- lead probe: enumerate 312 small terms over one variable and count those the kernel finds equal to a target
+use core.kernel
+nat_t : Term := Const "Nat" Nil
+z : Term := Const "Nat.zero" Nil
+s (t: Term) : Term := App (Const "Nat.succ" Nil) t
+bin (f: str, a: Term, b: Term) : Term := App (App (Const f Nil) a) b
+atoms : List Term := Cons (Var 0) (Cons z Nil)
+pairs (xs: List Term, f: str) : List Term := lists.concat (lists.map (fn a: lists.map (fn b: bin f a b) xs) xs)
+grow (xs: List Term) : List Term := lists.concat (Cons xs (Cons (lists.map s xs) (Cons (pairs xs "add") (Cons (pairs xs "mul") Nil))))
+cands : List Term := grow (grow atoms)
+count (target: Term, e: Env) : nat :=
+  lists.length (lists.filter (fn c: results.or_else false (is_def_eq (Cons nat_t Nil) c target e)) cands)
+main :=
+  match load (embed "leadk/seed.pk") empty:
+    Ok e => (lists.length cands, count (bin "add" (Var 0) (Var 0)) e, count (s (Var 0)) e, count (bin "mul" (Var 0) (Var 0)) e, count z e)
+    Err m => (0, 0, 0, 0, 0)

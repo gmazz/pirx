@@ -1,0 +1,4 @@
+use kstub as kernel
+-- NatLit takes a nat
+use kstub
+main := NatLit "5"

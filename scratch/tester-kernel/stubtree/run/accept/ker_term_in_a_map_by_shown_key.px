@@ -1,0 +1,9 @@
+use kstub as kernel
+-- terms stored in a map, keyed by their shown text
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+m0 : Map str Term := maps.empty
+add_t (t: Term, m: Map str Term) : Map str Term := maps.insert (_ < _) (show t) t m
+m : Map str Term := add_t (cn "b") (add_t (Var 0) (add_t (Lam (cn "A") (Var 0)) (add_t (cn "b") m0)))
+main := (maps.size m, maps.keys m, maps.get (_ < _) "#0" m, maps.get (_ < _) "zzz" m)

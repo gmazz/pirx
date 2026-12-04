@@ -1,0 +1,10 @@
+-- inequalities that fail for some value, so check-level-nle succeeds
+(check-level-nle (u) (succ u) u)
+(check-level-nle (u v) (max u v) u)
+(check-level-nle (u v) u v)
+(check-level-nle (u) u 0)
+(check-level-nle () 3 2)
+(check-level-nle (u) (succ u) (max u 1))
+(check-level-nle (u v) (max u v) (imax u v))
+(check-level-nle (u) (max u 1) u)
+(check-level-nle (u) 1 u)

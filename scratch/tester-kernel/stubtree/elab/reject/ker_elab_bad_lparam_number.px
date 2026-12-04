@@ -1,0 +1,4 @@
+use kstub as kernel
+-- LParam takes a string
+use kstub
+x := LParam 3

@@ -1,0 +1,21 @@
+-- every candidate value against every candidate type: a matrix of 0 and 1
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+vals : List Term := Cons (NatLit 3) (Cons (cn "Bool.true") (Cons (cn "Nat") (Cons (cn "Nat.succ") (Cons (Sort LZero) (Cons (Sort one) Nil)))))
+tys : List Term := Cons (cn "Nat") (Cons (cn "Bool") (Cons (Sort one) (Cons (Pi (cn "Nat") (cn "Nat")) (Cons (Sort (LSucc one)) Nil))))
+cell (t: Term, v: Term) : str := if results.is_ok (check t v env0) then "1" else "0"
+rowof (v: Term) : str := strings.concat (lists.map (fn t: cell t v) tys)
+main := lines (lists.map rowof vals)

@@ -1,0 +1,29 @@
+-- names after a mix of load, add_def and add_axiom: the order of the calls
+use core.kernel
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot.pk") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+r1 : Result str Env := load "(inductive Two () () Type (Two.a Two) (Two.b Two))" env0
+r2 : Result str Env := results.and_then (fn e: add_def "d1" (cn "Nat") (NatLit 4) e) r1
+r3 : Result str Env := results.and_then (fn e: add_axiom "ax1" (Sort LZero) e) r2
+r : Result str Env := results.and_then (fn e: load "(def l1 () Nat 1)" e) r3
+main : str :=
+  match r:
+    Ok e => strings.join " " (lists.drop 34 (kernel.names e))
+    Err m => "ERR"

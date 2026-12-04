@@ -1,0 +1,9 @@
+(fn (A Type) (fn (xs (List A)) (fn (ys (List A)) (fn (zs (List A))
+    ((@ List.rec 0) A
+      (fn (l (List A)) ((@ Eq 1) (List A) (append A (append A l ys) zs) (append A l (append A ys zs))))
+      ((@ Eq.refl 1) (List A) (append A ys zs))
+      (fn (x A) (fn (t (List A))
+        (fn (ih ((@ Eq 1) (List A) (append A (append A t ys) zs) (append A t (append A ys zs))))
+          (cong (List A) (List A) (List.cons A x)
+            (append A (append A t ys) zs) (append A t (append A ys zs)) ih))))
+      xs)))))

@@ -1,0 +1,3 @@
+(let (x0 A a) x0)
+(let (x0 A a) (f x0))
+(fn (x0 A) (let (x1 x0 x0) x1))

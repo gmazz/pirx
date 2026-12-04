@@ -1,0 +1,6 @@
+use kstub as kernel
+-- an error in a middle command: Err, and the declarations before it are not in the old environment
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(def ok1 () Nat 1)\n(def bad () Nat Prop)\n(def ok2 () Nat 2)"
+main := (results.is_err (load t base), lists.length (kernel.names_ base), kernel.kind "ok1" base, kernel.kind "ok2" base)

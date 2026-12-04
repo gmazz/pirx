@@ -445,6 +445,10 @@ structure St where
   coreRecords : Array String := #[]
   /-- Names that decide whether a one-alternative `type` is an alias. -/
   aliasTypeNames : Std.HashSet String := {}
+  /-- `embed "PATH"` (docs/core-kernel.md): the files of the current module's
+  `embed` forms, read by the loader before the module is elaborated, by the
+  path as written; an error message for a path that cannot be embedded. -/
+  embeds : Std.HashMap String (Except String String) := {}
   deriving Inhabited
 
 abbrev M := StateT St (Except ElabError)

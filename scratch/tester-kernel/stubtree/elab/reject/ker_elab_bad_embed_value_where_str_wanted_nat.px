@@ -1,0 +1,4 @@
+use kstub as kernel
+-- embed gives a str, which is not a nat
+use kstub
+main : nat := prim.len_str ("stub") + "stub"

@@ -1,0 +1,2 @@
+(pi (A Type) (pi (xs (List A))
+    ((@ Eq 1) (List A) (append A xs (List.nil A)) xs)))

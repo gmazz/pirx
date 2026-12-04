@@ -1,0 +1,2 @@
+-- helper: embeds same.txt next to it, a different file than in kerlib
+pub val : str := embed "same.txt"

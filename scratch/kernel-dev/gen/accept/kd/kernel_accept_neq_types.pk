@@ -1,0 +1,13 @@
+-- different types, including a proposition against an implication
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-neq () A P)
+(check-neq () (-> A A) (-> A P))
+(check-neq () (-> A A) (-> P P))
+(check-neq () P (-> P P))

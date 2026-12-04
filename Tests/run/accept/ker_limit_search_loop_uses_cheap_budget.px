@@ -1,0 +1,16 @@
+-- a search loop under a budget: candidate numbers n, keep those with n + n = 40 when each test may only do little work
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+e : Env := limit 100000 env0
+good (n: nat) : bool := results.or_else false (is_def_eq Nil (plus (NatLit n) (NatLit n)) (NatLit 40) e)
+main := lists.filter good (lists.range 0 30)

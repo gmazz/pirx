@@ -1,0 +1,10 @@
+use kstub as kernel
+-- the hash of a number of different terms is a nat below 2^64
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load ("stub") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+ts : List Term := Cons (Var 0) (Cons (Sort LZero) (Cons (NatLit 18446744073709551615) (Cons (StrLit "") (Cons (Lam nat_t (Pi nat_t (Var 1))) (Cons (Let nat_t (NatLit 1) (Var 0)) (Cons (Const "id" (Cons one Nil)) Nil))))))
+main := lists.all (fn t: hash t < 18446744073709551616) ts

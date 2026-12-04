@@ -1,0 +1,4 @@
+use kstub as kernel
+-- helper: a module with functions named like the kernel's
+pub check (x: nat) : nat := x + 1
+pub empty : nat := 7

@@ -1,0 +1,2 @@
+-- embed of a directory
+x : str := embed "kerdata"

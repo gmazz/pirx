@@ -1,0 +1,14 @@
+-- Exists eliminates into Prop
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Exists (u) ((A (sort u)) (p (-> A Prop))) Prop
+  (Exists.intro (pi (w A) (pi (h (p w)) ((@ Exists u) A p)))))
+(axiom pr () (-> A Prop))
+(theorem ex_elim () (-> ((@ Exists 1) A pr) (-> (pi (x A) (-> (pr x) Q)) Q)) (fn (e ((@ Exists 1) A pr)) (fn (g (pi (x A) (-> (pr x) Q))) ((@ Exists.rec 1) A pr (fn (t ((@ Exists 1) A pr)) Q) (fn (x A) (fn (hx (pr x)) (g x hx))) e))))
+(check-type () ex_elim (-> ((@ Exists 1) A pr) (-> (pi (x A) (-> (pr x) Q)) Q)))

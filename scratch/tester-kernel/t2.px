@@ -1,0 +1,2 @@
+names (e: nat) : nat := e
+main := names 1

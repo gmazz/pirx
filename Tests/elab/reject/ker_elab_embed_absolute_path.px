@@ -1,0 +1,2 @@
+-- embed with an absolute path
+x : str := embed "/etc/hosts"

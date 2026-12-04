@@ -1,0 +1,5 @@
+-- show needs no environment: any name prints
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := show (App (cn "no_such_constant") (NatLit 3))

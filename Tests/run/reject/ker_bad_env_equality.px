@@ -1,0 +1,3 @@
+-- an Env cannot be compared with ==
+use core.kernel
+main := empty == empty

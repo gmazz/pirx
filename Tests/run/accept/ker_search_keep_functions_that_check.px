@@ -1,0 +1,25 @@
+-- candidate functions Nat -> Nat: keep those that check
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+nn : Term := Pi nat_t nat_t
+cands : List (str, Term) := (Cons ("succ", cn "Nat.succ") (Cons ("add1", App (cn "add") (NatLit 1)) (Cons ("id", Lam nat_t (Var 0)) (Cons ("zero", cn "Nat.zero") (Cons ("const0", Lam nat_t (cn "Nat.zero")) (Cons ("open", Lam nat_t (Var 1)) (Cons ("notnat", Lam (cn "Bool") (Var 0)) (Cons ("badapp", App (cn "Nat.succ") (cn "Bool.true")) (Cons ("two", cn "two") (Cons ("dbl", Lam nat_t (plus (Var 0) (Var 0))) Nil))))))))))
+keep (p: (str, Term)) : bool :=
+  match p:
+    (_, t) => results.is_ok (check nn t env0)
+label (p: (str, Term)) : str :=
+  match p:
+    (l, _) => l
+main := lists.map label (lists.filter keep cands)

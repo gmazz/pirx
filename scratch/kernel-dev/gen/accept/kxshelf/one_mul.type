@@ -1,0 +1,1 @@
+(pi (n Nat) ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) n) n))

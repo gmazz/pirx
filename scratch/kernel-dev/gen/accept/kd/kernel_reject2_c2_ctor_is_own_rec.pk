@@ -1,0 +1,10 @@
+-- error: check 2: a constructor is named like the recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T () () Type (T.rec T))

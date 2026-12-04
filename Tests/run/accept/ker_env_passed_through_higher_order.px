@@ -1,0 +1,11 @@
+-- an Env threaded through a fold over a list of names
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+add_one (e: Env, n: str) : Env := results.or_else e (add_axiom n (Sort LZero) e)
+e2 : Env := lists.fold add_one empty (Cons "x" (Cons "y" (Cons "z" (Cons "x" Nil))))
+main := (names e2, names empty)

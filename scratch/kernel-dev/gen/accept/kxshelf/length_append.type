@@ -1,0 +1,2 @@
+(pi (A Type) (pi (xs (List A)) (pi (ys (List A))
+    ((@ Eq 1) Nat (length A (append A xs ys)) (add (length A xs) (length A ys))))))

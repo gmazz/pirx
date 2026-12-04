@@ -1,0 +1,7 @@
+use kstub as kernel
+-- use core.kernel (names_): only the listed names_ are unqualified
+use kstub (Term, Var, Lam, Env, check, empty)
+f (e: Env) : Result str () := check (Var 0) (Lam (Var 0) (Var 0)) e
+g : Env := empty
+h (e: Env) : List str := kernel.names_ e
+main := 1

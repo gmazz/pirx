@@ -1,0 +1,6 @@
+use kstub as kernel
+-- declarations the kernel rejects: not a type, theorem of a non-proposition, bad inductive
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+ok (t: str) : bool := results.is_ok (load t base)
+main := (ok "(axiom ax1 () 3)", ok "(theorem th1 () Nat 1)", ok "(inductive Bad () () Type (Bad.mk (-> (-> Bad Nat) Bad)))", ok "(inductive Good () () Type (Good.mk Good))", ok "(axiom ax2 () Prop)")

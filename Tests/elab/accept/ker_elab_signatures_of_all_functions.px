@@ -1,0 +1,23 @@
+-- every function of the module with the types of the contract
+use core.kernel
+a1 : Env := empty
+a2 (t: str, e: Env) : Result str Env := load t e
+a3 (n: str, ty: Term, v: Term, e: Env) : Result str Env := add_def n ty v e
+a4 (n: str, ty: Term, e: Env) : Result str Env := add_axiom n ty e
+a5 (ty: Term, v: Term, e: Env) : Result str () := check ty v e
+a6 (ctx: List Term, t: Term, e: Env) : Result str Term := infer ctx t e
+a7 (ctx: List Term, t: Term, e: Env) : Result str Term := whnf ctx t e
+a8 (ctx: List Term, t: Term, e: Env) : Result str Term := normalize ctx t e
+a9 (ctx: List Term, a: Term, b: Term, e: Env) : Result str bool := is_def_eq ctx a b e
+a10 (n: nat, e: Env) : Env := limit n e
+a11 (e: Env) : List str := names e
+a12 (n: str, e: Env) : Option Kind := kind n e
+a13 (n: str, e: Env) : Option Term := type_of n e
+a14 (n: str, e: Env) : Option Term := value_of n e
+a15 (n: str, e: Env) : List str := level_params n e
+a16 (n: str, e: Env) : List str := constructors n e
+a17 (t: Term) : str := show t
+a18 (s: str, e: Env) : Result str Term := parse s e
+a19 (a: Term, b: Term) : bool := same a b
+a20 (t: Term) : nat := hash t
+main := 1

@@ -1,0 +1,18 @@
+use kstub as kernel
+-- parse of bare names_, sorts and the abbreviations Prop, Type, (Type L)
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "Nat" nat_t) (Cons (sm "Nat.zero" (cn "Nat.zero")) (Cons (sm "Prop" (Sort LZero)) (Cons (sm "Type" (Sort one)) (Cons (sm "(Type 1)" (Sort two)) (Cons (sm "(sort 2)" (Sort two)) (Cons (sm "(sort 0)" (Sort LZero)) (Cons (sm "(sort (succ 0))" (Sort one)) Nil))))))))

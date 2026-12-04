@@ -1,0 +1,8 @@
+-- names of core.kernel next to the module's own: unqualified after `use
+-- core.kernel`, qualified through the implicit row, and a module's own
+-- definition wins
+use core.kernel
+
+show (n: nat) : str := prim.show_nat n
+t : Term := Pi (Sort LZero) (Var 0)
+main := (show 3, kernel.show t, names empty, kernel.names (results.or_else empty (load "(axiom A () Type)" empty)))

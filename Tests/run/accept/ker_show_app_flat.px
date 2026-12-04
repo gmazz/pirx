@@ -1,0 +1,6 @@
+-- applications print flat on the left and nested on the right
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+f : Term := cn "f"
+main : str := lines (Cons (show (App f (cn "a"))) (Cons (show (App (App (App f (cn "a")) (cn "b")) (cn "c"))) (Cons (show (App f (App (cn "g") (cn "a")))) (Cons (show (App (App f (App (cn "g") (cn "a"))) (App (cn "h") (cn "b")))) Nil))))

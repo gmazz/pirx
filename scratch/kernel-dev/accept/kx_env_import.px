@@ -1,0 +1,5 @@
+-- kernel values from an imported module, in a record and on their own; this
+-- module does not mention `kernel`, so its own core layer has no `kernel`
+use kxmod.envlib
+
+main := (mk, count mk, term)

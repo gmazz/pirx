@@ -1,0 +1,16 @@
+no limit: Ok Ok
+limit 2000: Err Ok
+limit 2000, then add_def: Err Ok
+limit 2000, then add_axiom: Err Ok
+limit 2000, then load: Err Ok
+limit 2000, load of an expensive check: Err
+no limit, load of an expensive check: Ok
+limit 2000, add_def of a value that needs no reduction: Ok
+limit 2000, add_def of an expensive proof: Err
+no limit, add_def of an expensive proof: Ok
+limit 2000, infer (no reduction needed): Ok
+limit 2000, normalize: Err
+limit 2000, normalize cheap: Ok
+limit 10000000 after limit 2000: Ok Ok
+limit 0: Err Err
+limit keeps the declarations: Nat Nat.zero Nat.succ

@@ -1,0 +1,3 @@
+use kstub as kernel
+-- helper: a kernel environment built from a text next to the module
+pub base : kernel.Env := results.or_else kernel.empty (kernel.load ("stub") kernel.empty)

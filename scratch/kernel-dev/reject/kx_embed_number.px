@@ -1,0 +1,2 @@
+-- a number is not a path
+x : str := embed 3

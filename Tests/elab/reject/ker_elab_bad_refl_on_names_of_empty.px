@@ -1,0 +1,4 @@
+-- refl does not see through kernel.names
+use core.kernel
+t : names empty = Nil := refl
+main := 1

@@ -1,0 +1,5 @@
+use kstub as kernel
+-- check-type with the wrong type fails
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_ok (load "(check-type () Nat Type)" base), results.is_ok (load "(check-type () Nat Prop)" base), results.is_ok (load "(check-type () 3 Nat)" base), results.is_ok (load "(check-type () 3 Type)" base))

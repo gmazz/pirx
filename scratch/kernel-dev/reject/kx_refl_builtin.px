@@ -1,0 +1,2 @@
+-- the built-ins have no computation rule: refl does not see through them
+t : kernel.same (kernel.Var 0) (kernel.Var 0) = true := refl

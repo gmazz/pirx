@@ -1,0 +1,1 @@
+(Some (Var 0), Some (NatLit 3), Ok (Sort LZero), Err "x", Cons (Var 1) (Cons (Var 2) Nil))

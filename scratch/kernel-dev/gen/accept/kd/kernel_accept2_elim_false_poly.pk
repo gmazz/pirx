@@ -1,0 +1,12 @@
+-- False.rec at a universe parameter: absurd is universe polymorphic
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive False () () Prop)
+(def absurd (w) (pi (T (sort w)) (-> False T)) (fn (T (sort w)) (fn (f False) ((@ False.rec w) (fn (x False) T) f))))
+(check-type () ((@ absurd 1) A) (-> False A))

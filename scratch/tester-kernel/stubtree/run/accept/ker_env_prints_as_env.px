@@ -1,0 +1,10 @@
+use kstub as kernel
+-- an Env prints as <env>
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+main : Env := empty

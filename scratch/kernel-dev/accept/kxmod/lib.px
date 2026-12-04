@@ -1,0 +1,6 @@
+-- a module that embeds a file next to itself
+use kxmod.deep.inner
+
+pub lib_text : str := embed "data.txt"
+pub inner_text : str := text
+pub kernel (x: nat) : nat := x * 10

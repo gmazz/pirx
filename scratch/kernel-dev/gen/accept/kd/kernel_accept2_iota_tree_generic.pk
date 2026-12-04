@@ -1,0 +1,21 @@
+-- generic iota for a recursive field under a pi: the hypothesis is a lambda over the recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Tree () () Type
+  (Tree.leaf Tree)
+  (Tree.node (pi (f (-> Nat Tree)) Tree)))
+(axiom Bt () Type)
+(axiom lf () Bt)
+(axiom nd () (pi (f (-> Nat Tree)) (-> (-> Nat Bt) Bt)))
+(axiom g () (-> Nat Tree))
+(check-eq () ((@ Tree.rec 1) (fn (x Tree) Bt) lf nd (Tree.node g)) (nd g (fn (k Nat) ((@ Tree.rec 1) (fn (x Tree) Bt) lf nd (g k)))))
+(check-eq () ((@ Tree.rec 1) (fn (x Tree) Bt) lf nd Tree.leaf) lf)

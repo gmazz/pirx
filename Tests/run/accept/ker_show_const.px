@@ -1,0 +1,5 @@
+-- show of constants: a bare name, or (@ NAME levels...)
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (cn "f")) (Cons (show (Const "id" (Cons (LSucc LZero) Nil))) (Cons (show (Const "c" (Cons (LParam "u") (Cons LZero (Cons (LSucc (LParam "v")) Nil))))) (Cons (show (cn "Nat.succ")) Nil))))

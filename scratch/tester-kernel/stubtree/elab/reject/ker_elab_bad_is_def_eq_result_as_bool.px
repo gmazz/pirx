@@ -1,0 +1,4 @@
+use kstub as kernel
+-- is_def_eq gives a Result, which cannot be the condition of an if
+use kstub
+x := if is_def_eq Nil (Var 0) (Var 0) empty then 1 else 2

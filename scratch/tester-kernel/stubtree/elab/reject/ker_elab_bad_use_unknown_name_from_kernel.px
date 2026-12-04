@@ -1,0 +1,4 @@
+use kstub as kernel
+-- use core.kernel with a name the module does not have
+use kstub (nope)
+x := 1

@@ -1,0 +1,5 @@
+-- show of string literals: in quotes, with the escapes of the text format
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (StrLit "")) (Cons (show (StrLit "hi")) (Cons (show (StrLit "a\"b\\c\nd\te")) (Cons (show (StrLit "héllo")) Nil))))

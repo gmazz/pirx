@@ -1,0 +1,31 @@
+-- Every constructor of Term, Level and Kind going into the kernel and coming
+-- back out, printed as values (not through `show`).
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+one : Level := LSucc LZero
+idc (l: Level) : Term := Const "id" (Cons l Nil)
+-- `Let` and literals coming out of the kernel
+e1 : Env := results.or_else empty (load "(def withlet () Nat (let (y Nat 2) (add y y))) (def greeting () String \"hi\")" e0)
+
+-- each Term constructor as input of `infer` and `normalize`
+main := (
+  infer (Cons nat_t Nil) (Var 0) e0,
+  infer Nil (Sort (LMax one (LIMax one LZero))) e0,
+  infer Nil (idc (LSucc one)) e0,
+  normalize Nil (App (App (idc one) nat_t) (NatLit 4)) e0,
+  infer Nil (Lam nat_t (Var 0)) e0,
+  infer Nil (Pi nat_t (Sort LZero)) e0,
+  normalize Nil (Let nat_t (NatLit 2) (App (App (Const "add" Nil) (Var 0)) (Var 0))) e0,
+  infer Nil (NatLit 12345678901234567890) e0,
+  infer Nil (StrLit "a\"b\n") e0,
+  (type_of "id" e0, type_of "Eq.refl" e0, value_of "id" e0),
+  (kind "Nat" e0, kind "Nat.zero" e0, kind "Nat.rec" e0, kind "id" e0, kind "refl0" e0,
+   kind "secret" e0, kind "P" e0, kind "Quot.lift" e0, kind "nope" e0),
+  (level_params "Quot.lift" e0, level_params "Nat.rec" e0, constructors "Bool" e0, constructors "Eq" e0),
+  (value_of "refl0" e0, value_of "secret" e0, value_of "P" e0, value_of "Nat" e0, value_of "Nat.zero" e0),
+  parse "(sort (imax 1 (max 2 0)))" e0,
+  (value_of "withlet" e1, value_of "greeting" e1, infer Nil (Let (Sort one) nat_t (Lam (Var 0) (Var 0))) e0,
+   whnf Nil (Let nat_t (NatLit 1) (Var 0)) e0, parse "(let (y Nat 2) (fn (z Nat) (add y z)))" e0,
+   parse "(@ Eq.refl 1)" e0, parse "\"s\\\"\"" e1, parse "(pi (x Prop) (-> x x))" e0))

@@ -1,0 +1,25 @@
+use kstub as kernel
+-- open, unknown and level-parameter terms in the type of an axiom
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load ("stub") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+main := (results.is_err (add_axiom "a1" (Pi (Var 0) nat_t) nenv), results.is_err (add_axiom "a2" (cn "nope") nenv), results.is_err (add_axiom "a3" (Sort (LParam "u")) nenv), results.is_err (add_axiom "a4" (Const "Nat" (Cons LZero Nil)) nenv))

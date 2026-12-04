@@ -1,0 +1,19 @@
+-- the same declarations: names, kinds and types are unchanged
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+e : Env := limit 20 env0
+kn (o: Option Kind) : bool :=
+  match o:
+    Some Def => true
+    _ => false
+main := (strings.join " " (kernel.names e) == strings.join " " (kernel.names env0), lists.length (kernel.names e), kn (kernel.kind "add" e), options.is_some (kernel.value_of "three" e), kernel.level_params "id" e, kernel.constructors "Nat" e)

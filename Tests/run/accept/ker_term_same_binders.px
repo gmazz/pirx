@@ -1,0 +1,5 @@
+-- same on binders, lets and pis: each field is compared
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (same (Pi (cn "A") (Var 0)) (Pi (cn "A") (Var 0)), same (Pi (cn "A") (Var 0)) (Lam (cn "A") (Var 0)), same (Let (cn "A") (NatLit 1) (Var 0)) (Let (cn "A") (NatLit 1) (Var 0)), same (Let (cn "A") (NatLit 1) (Var 0)) (Let (cn "A") (NatLit 2) (Var 0)), same (Let (cn "A") (NatLit 1) (Var 0)) (Let (cn "B") (NatLit 1) (Var 0)))

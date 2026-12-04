@@ -1,0 +1,21 @@
+-- collect the names of all constants of a term, sorted, without repeats
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+consts (t: Term) : List str :=
+  match t:
+    Var _ => Nil
+    Sort _ => Nil
+    Const c _ => Cons c Nil
+    App f a => lists.append (consts f) (consts a)
+    Lam a b => lists.append (consts a) (consts b)
+    Pi a b => lists.append (consts a) (consts b)
+    Let a v b => lists.append (consts a) (lists.append (consts v) (consts b))
+    NatLit _ => Nil
+    StrLit _ => Nil
+dedup (xs: List str) : List str :=
+  match xs:
+    Nil => Nil
+    Cons h t => if lists.member (prim.eq_str) h t then dedup t else Cons h (dedup t)
+t : Term := Lam (cn "Nat") (App (App (cn "add") (Var 0)) (App (cn "Nat.succ") (App (App (cn "add") (cn "Nat.zero")) (Var 0))))
+main := (consts t, lists.sort (_ < _) (dedup (consts t)))

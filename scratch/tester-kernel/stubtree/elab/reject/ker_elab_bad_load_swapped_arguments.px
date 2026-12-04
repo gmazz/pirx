@@ -1,0 +1,4 @@
+use kstub as kernel
+-- load takes the text first and the environment last
+use kstub
+x := load empty ""

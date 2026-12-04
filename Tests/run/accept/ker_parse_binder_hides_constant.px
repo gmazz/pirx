@@ -1,0 +1,20 @@
+-- a binder name hides a constant of the same name, and an outer binder
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "(fn (Nat Nat) Nat)" (Lam nat_t (Var 0)))
+  (Cons (sm "(fn (a A) a)" (Lam (cn "A") (Var 0)))
+  (Cons (sm "(fn (x Nat) (fn (x Nat) x))" (Lam nat_t (Lam nat_t (Var 0))))
+  (Cons (sm "(fn (a A) (fn (b A) a))" (Lam (cn "A") (Lam (cn "A") (Var 1)))) Nil))))

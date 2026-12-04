@@ -1,0 +1,1 @@
+(Cons "Quot" (Cons "Quot.mk" (Cons "Quot.lift" (Cons "Quot.ind" (Cons "A" (Cons "r" (Cons "a" (Cons "a2" (Cons "B" (Cons "g" (Cons "h" Nil)))))))))), "quot", "other", 2, Cons "u" Nil)

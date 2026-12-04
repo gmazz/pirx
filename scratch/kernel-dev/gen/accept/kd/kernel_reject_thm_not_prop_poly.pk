@@ -1,0 +1,4 @@
+-- error: theorem type is not a proposition (Sort (succ u), not Prop, for general u)
+(axiom P () Prop)
+(axiom inh (u) (sort u))
+(theorem t (u) (-> P (sort u)) (fn (x P) (@ inh u)))

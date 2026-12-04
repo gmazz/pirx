@@ -1,0 +1,13 @@
+use kstub as kernel
+-- the same call twice gives the same number, also after other calls in between
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load ("stub") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+t : Term := Pi nat_t (App (cn "f") (Var 0))
+h1 : nat := hash t
+other : nat := hash (Sort one) + hash (NatLit 7)
+h2 : nat := hash t
+main := (h1 == h2, h1 == hash t, other == hash (Sort one) + hash (NatLit 7))

@@ -1,0 +1,26 @@
+use kstub as kernel
+-- names_ that cannot be written in the text format
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load ("stub") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+t (n: str) : bool := results.is_err (add_def n nat_t (NatLit 1) nenv)
+main := (t "", t "a b", t "1x", t "(x)", t "fn", t "x\"y")

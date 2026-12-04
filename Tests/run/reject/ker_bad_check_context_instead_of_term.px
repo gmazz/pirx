@@ -1,0 +1,3 @@
+-- check takes a type, a value and an environment: a list is not a term
+use core.kernel
+main := check Nil (Var 0) empty

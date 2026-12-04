@@ -1,0 +1,4 @@
+use kstub as kernel
+-- the constructors of Kind have no fields
+use kstub
+x := Def 3

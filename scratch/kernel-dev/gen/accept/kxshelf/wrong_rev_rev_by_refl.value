@@ -1,0 +1,1 @@
+(fn (A Type) (fn (xs (List A)) ((@ Eq.refl 1) (List A) xs)))

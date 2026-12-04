@@ -1,0 +1,6 @@
+use kstub as kernel
+-- show of a redex does not reduce it: an application whose head is a lambda
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := show (App (Lam (cn "A") (Var 0)) (cn "a"))

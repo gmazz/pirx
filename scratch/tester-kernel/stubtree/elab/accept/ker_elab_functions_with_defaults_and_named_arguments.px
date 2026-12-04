@@ -1,0 +1,8 @@
+use kstub as kernel
+-- named arguments to user functions that take kernel types; kernel functions take positional arguments
+use kstub
+mk (name: str, level: Level := LZero, args: List Level := Nil) : Term := Const name args
+a : Term := mk "f"
+b : Term := mk "g" args:=(Cons LZero Nil)
+c : Term := mk "h" level:=(LSucc LZero) args:=Nil
+main := (a, b, c)

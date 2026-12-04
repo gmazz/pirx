@@ -1,0 +1,5 @@
+use kstub as kernel
+-- the kernel limit of an Env bounds kernel work only: the program itself still runs for ever
+use kstub
+partial spin (e: Env, n: nat) : nat := spin e (n + 1)
+main := spin (limit 5 empty) 0

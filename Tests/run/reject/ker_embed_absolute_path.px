@@ -1,0 +1,2 @@
+-- embed with an absolute path (the file exists)
+main := prim.len_str (embed "/etc/hosts")

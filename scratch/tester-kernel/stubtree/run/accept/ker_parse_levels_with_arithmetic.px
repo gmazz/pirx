@@ -1,0 +1,22 @@
+use kstub as kernel
+-- levels with max and imax are read; they are equal to the numeral for the kernel
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+t (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok x => results.or_else "err" (results.map prim.show_bool (is_def_eq Nil x want env0))
+    Err _ => "err"
+main := lines (Cons (t "(sort (max 1 2))" (Sort two)) (Cons (t "(sort (imax 1 0))" (Sort LZero)) (Cons (t "(sort (max 0 (succ 0)))" (Sort one)) (Cons (t "(sort (imax 0 1))" (Sort one)) Nil))))

@@ -1,0 +1,6 @@
+use kstub as kernel
+-- same on literals: equal values, different values, different forms
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (same (NatLit 0) (NatLit 0), same (NatLit 0) (NatLit 1), same (StrLit "a") (StrLit "a"), same (StrLit "a") (StrLit "b"), same (StrLit "") (StrLit ""), same (NatLit 1) (StrLit "1"))

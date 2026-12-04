@@ -1,0 +1,2 @@
+-- helper: the file exists relative to the root but not relative to this module
+pub relroot_len : nat := prim.len_str (embed "kerdata/a.txt")

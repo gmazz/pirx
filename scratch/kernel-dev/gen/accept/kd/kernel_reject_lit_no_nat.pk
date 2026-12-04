@@ -1,0 +1,2 @@
+-- error: literal needs a constant `Nat`
+(nf () 5)

@@ -1,0 +1,24 @@
+-- unknown constants, level parameters and wrong level counts in the type or the value
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+main := (results.is_err (add_def "u1" nat_t (cn "nope") nenv), results.is_err (add_def "u2" (cn "nope") (NatLit 1) nenv), results.is_err (add_def "u3" (Sort (LParam "u")) nat_t nenv), results.is_err (add_def "u4" nat_t (Const "Nat.zero" (Cons LZero Nil)) nenv), results.is_err (add_def "u5" (Sort (LSucc LZero)) (Const "Nat" (Cons (LParam "u") Nil)) nenv))

@@ -1,0 +1,5 @@
+-- show prints a variable with no binder as #N
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Var 0)) (Cons (show (Var 1)) (Cons (show (Var 7)) (Cons (show (Var 100)) Nil))))

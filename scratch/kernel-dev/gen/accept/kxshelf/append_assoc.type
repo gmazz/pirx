@@ -1,0 +1,2 @@
+(pi (A Type) (pi (xs (List A)) (pi (ys (List A)) (pi (zs (List A))
+    ((@ Eq 1) (List A) (append A (append A xs ys) zs) (append A xs (append A ys zs)))))))

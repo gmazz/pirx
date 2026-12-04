@@ -1,0 +1,5 @@
+use kstub as kernel
+-- refl does not see through kernel.limit
+use kstub
+t : names_ (limit 5 empty) = Nil := refl
+main := 1

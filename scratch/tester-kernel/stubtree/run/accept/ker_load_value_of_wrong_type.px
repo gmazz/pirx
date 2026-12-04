@@ -1,0 +1,5 @@
+use kstub as kernel
+-- value and declared type do not match
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_err (load "(def x1 () Nat Type)" base), results.is_err (load "(def x1 () Type Nat)" base), results.is_ok (load "(def x1 () Type Nat)" base))

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- check without its environment argument (no currying)
+use kstub
+x := check (Sort LZero) (Sort LZero)

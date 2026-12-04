@@ -1,0 +1,2 @@
+-- helper: embeds same.txt next to it
+pub val : str := embed "same.txt"

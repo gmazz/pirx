@@ -1,0 +1,2 @@
+-- prim.builtin is only for core modules
+x : nat := prim.builtin

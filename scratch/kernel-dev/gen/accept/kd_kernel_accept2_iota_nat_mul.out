@@ -1,0 +1,4 @@
+load: Ok
+plus: (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 1) (fn (x2 Nat) Nat) x0 (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1)))
+times: (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 1) (fn (x2 Nat) Nat) 0 (fn (x2 Nat) (fn (x3 Nat) ((@ Nat.rec 1) (fn (x4 Nat) Nat) x3 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x0))) x1)))
+roundtrip: ok

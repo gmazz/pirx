@@ -1,0 +1,4 @@
+use kstub as kernel
+-- main with a parameter is an error
+use kstub
+main (e: Env) : nat := lists.length (names_ e)

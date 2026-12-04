@@ -1,0 +1,4 @@
+load: Ok
+isZero: (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Bool) Bool.true (fn (x1 Nat) (fn (x2 Bool) Bool.false)) x0))
+pred: (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Nat) 0 (fn (x1 Nat) (fn (x2 Nat) x1)) x0))
+roundtrip: ok

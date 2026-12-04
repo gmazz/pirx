@@ -1,0 +1,2 @@
+(pi (a Nat) (pi (b Nat) (pi (c Nat)
+    ((@ Eq 1) Nat (mul (mul a b) c) (mul a (mul b c))))))

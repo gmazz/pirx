@@ -1,0 +1,5 @@
+use kstub as kernel
+-- refl does not see through kernel.same
+use kstub
+t : same (Var 0) (Var 0) = true := refl
+main := 1

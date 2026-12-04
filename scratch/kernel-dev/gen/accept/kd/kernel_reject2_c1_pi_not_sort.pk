@@ -1,0 +1,13 @@
+-- error: check 1: TYPE is a pi that ends in Nat, not in a sort
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive T () () (-> Nat Nat) (T.mk (T Nat.zero)))

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- helper: embeds a kernel text that sits next to this module
+pub text : str := "stub"
+pub text_len : nat := prim.len_str ("stub")

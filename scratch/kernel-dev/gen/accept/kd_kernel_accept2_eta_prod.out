@@ -1,0 +1,5 @@
+load: Ok
+fst: (fn (x0 ((@ Prod 0 0) A A)) ((@ Prod.rec 1 0 0) A A (fn (x1 ((@ Prod 0 0) A A)) A) (fn (x1 A) (fn (x2 A) x1)) x0))
+snd: (fn (x0 ((@ Prod 0 0) A A)) ((@ Prod.rec 1 0 0) A A (fn (x1 ((@ Prod 0 0) A A)) A) (fn (x1 A) (fn (x2 A) x2)) x0))
+mk: ((@ Prod.mk 0 0) A A)
+roundtrip: ok

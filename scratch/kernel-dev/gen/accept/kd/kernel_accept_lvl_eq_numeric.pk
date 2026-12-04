@@ -1,0 +1,11 @@
+-- levels without parameters
+(check-level-eq () 0 0)
+(check-level-eq () (succ 0) 1)
+(check-level-eq () (succ (succ 0)) 2)
+(check-level-eq () (max 2 3) 3)
+(check-level-eq () (max 3 2) 3)
+(check-level-eq () (imax 3 0) 0)
+(check-level-eq () (imax 3 2) 3)
+(check-level-eq () (imax 0 5) 5)
+(check-level-eq () (imax 0 0) 0)
+(check-level-eq () (imax 1 1) 1)

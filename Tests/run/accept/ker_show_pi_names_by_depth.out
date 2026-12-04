@@ -1,0 +1,4 @@
+(pi (x0 A) B)
+(pi (x0 A) (pi (x1 B) C))
+(pi (x0 (sort 1)) (pi (x1 x0) x0))
+(pi (x0 A) (pi (x1 x0) (pi (x2 x0) x0)))

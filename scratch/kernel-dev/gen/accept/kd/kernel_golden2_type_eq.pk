@@ -1,0 +1,6 @@
+-- types of Eq, Eq.refl and Eq.rec
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(type () (@ Eq 1))
+(type () (@ Eq.refl 1))
+(type (w u) (@ Eq.rec w u))

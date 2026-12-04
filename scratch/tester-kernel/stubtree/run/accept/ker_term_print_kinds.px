@@ -1,0 +1,7 @@
+use kstub as kernel
+-- Kind has eight nullary constructors
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+all : List Kind := Cons Axiom (Cons Def (Cons Theorem (Cons Opaque (Cons Inductive (Cons Constructor (Cons Recursor (Cons Quot Nil)))))))
+main := all

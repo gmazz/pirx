@@ -1,0 +1,28 @@
+-- a name that exists is an error, whether it came from load or from add_def
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+r1 : Result str Env := add_def "add" nat_t (NatLit 1) nenv
+r2 : Result str Env := add_def "Nat.zero" nat_t (NatLit 1) nenv
+r3 : Result str Env := add_def "fresh" nat_t (NatLit 1) nenv
+r4 : Result str Env := results.and_then (fn e: add_def "fresh" nat_t (NatLit 2) e) r3
+main := (results.is_err r1, results.is_err r2, results.is_ok r3, results.is_err r4)

@@ -1,0 +1,5 @@
+use kstub as kernel
+-- the names_ after loading a shelf: an inductive type, its constructors, its recursor
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := strings.join " " (kernel.names_ base)

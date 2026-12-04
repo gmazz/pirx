@@ -1,0 +1,4 @@
+-- a helper module embeds a file next to itself; the root also embeds one relative to the root
+use kerlib.emb
+t : prim.len_str (embed "kerdata/a.txt") = prim.len_str (embed "kerdata/a.txt") := refl
+main := (prim.len_str inner, prim.len_str (embed "kerdata/a.txt"))

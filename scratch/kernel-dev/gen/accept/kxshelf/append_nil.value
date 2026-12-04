@@ -1,0 +1,6 @@
+(fn (A Type) (fn (xs (List A))
+    ((@ List.rec 0) A (fn (l (List A)) ((@ Eq 1) (List A) (append A l (List.nil A)) l))
+      ((@ Eq.refl 1) (List A) (List.nil A))
+      (fn (x A) (fn (t (List A)) (fn (ih ((@ Eq 1) (List A) (append A t (List.nil A)) t))
+        (cong (List A) (List A) (List.cons A x) (append A t (List.nil A)) t ih))))
+      xs)))

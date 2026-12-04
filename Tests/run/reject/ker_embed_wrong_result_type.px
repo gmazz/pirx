@@ -1,0 +1,2 @@
+-- embed has type str, so it cannot be a nat
+main : nat := embed "kerdata/a.txt"

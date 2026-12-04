@@ -1,0 +1,4 @@
+use kstub as kernel
+-- an Env has no fields
+use kstub
+main := empty.names_

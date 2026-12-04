@@ -1,0 +1,2 @@
+-- helper: embeds a missing file
+pub text : str := embed "missing_here.txt"

@@ -1,0 +1,3 @@
+-- LParam takes a string
+use core.kernel
+main := LParam 3

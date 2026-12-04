@@ -1,0 +1,86 @@
+empty names: 0
+load ok: Ok
+load empty text: Ok
+load parse error: Err
+load unknown command: Err
+load kernel error: Err
+load redeclared: Err
+load error text: 2:15: unknown name `B`
+load nf failure: Err
+add_def ok: Ok
+add_def existing: Err
+add_def malformed name: Err
+add_def reserved name: Err
+add_def empty name: Err
+add_def name with space: Err
+add_def ill typed: Err
+add_def open value: Err
+add_def level param: Err
+add_def unknown constant: Err
+add_def wrong level count: Err
+add_def self reference: Err
+add_axiom open type: Err
+add_axiom ok: Ok
+add_axiom not a type: Err
+add_axiom existing: Err
+names after add: Quot.mk Quot.lift Quot.ind two ax
+kind of added: Some
+check ok: Ok
+check wrong type: Err
+check type not a type: Err
+check ill typed value: Err
+check open: Err
+check level param: Err
+check in empty env: Err
+check Prop : Type: Ok
+check Type : Type: Err
+check literal without Nat: Err
+infer ok: Ok
+infer fails: Err
+whnf ok: Ok
+whnf fails: Err
+normalize ok: Ok
+normalize fails: Err
+is_def_eq true: true
+is_def_eq false: false
+is_def_eq different types: false
+is_def_eq ill typed: Err
+kind unknown: None
+type_of: Some
+type_of unknown: None
+value_of def: Some
+value_of theorem: Some
+value_of opaque: Some
+value_of axiom: None
+value_of inductive: None
+value_of constructor: None
+value_of recursor: None
+value_of quot: None
+value_of unknown: None
+level_params: u
+level_params none: 0
+level_params unknown: 0
+constructors: Nat.zero Nat.succ
+constructors empty type: 0
+constructors of a def: 0
+constructors unknown: 0
+names: Nat Nat.zero Nat.succ Nat.rec Bool Bool.false Bool.true Bool.rec Eq Eq.refl Eq.rec String P id add refl0 secret Quot Quot.mk Quot.lift Quot.ind
+parse ok: Ok
+parse unknown name: Err
+parse two terms: Err
+parse nothing: Err
+parse unbalanced: Err
+parse level parameter: Err
+parse level count: Err
+parse literal without Nat: Err
+parse a command: Err
+parse reserved: Err
+parse ill typed is fine: Ok
+show: (pi (x0 Nat) (pi (x1 x0) (let (x2 Nat x0) (x2 "q\"\\\n\t"))))
+show free: (#3 (fn (x0 Nat) (x0 #0)))
+show levels: ((@ f u 0) (sort 2))
+same: true
+same differs: false
+hash equal: true
+hash differs: false
+hash below 2^64: true

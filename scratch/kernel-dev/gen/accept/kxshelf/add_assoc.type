@@ -1,0 +1,2 @@
+(pi (a Nat) (pi (b Nat) (pi (c Nat)
+    ((@ Eq 1) Nat (add (add a b) c) (add a (add b c))))))

@@ -1,0 +1,2 @@
+-- embed with .. in the middle of a path that stays inside the directory
+main := prim.len_str (embed "kerdata/../kerdata/a.txt")

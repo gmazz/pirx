@@ -1,0 +1,10 @@
+-- types of the indexed family Vec
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Vec (u) ((T (Type u))) (-> Nat (Type u))
+  (Vec.nil ((@ Vec u) T Nat.zero))
+  (Vec.cons (pi (n Nat) (pi (h T) (pi (tl ((@ Vec u) T n)) ((@ Vec u) T (Nat.succ n)))))))
+(type () (@ Vec 0))
+(type () (@ Vec.cons 0))
+(type (w u) (@ Vec.rec w u))

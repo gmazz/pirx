@@ -1,0 +1,4 @@
+-- refl does not see through kernel.same
+use core.kernel
+t : same (Var 0) (Var 0) = true := refl
+main := 1

@@ -1,0 +1,4 @@
+-- value and declared type do not match
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (results.is_err (load "(def x1 () Nat Type)" base), results.is_err (load "(def x1 () Type Nat)" base), results.is_ok (load "(def x1 () Type Nat)" base))

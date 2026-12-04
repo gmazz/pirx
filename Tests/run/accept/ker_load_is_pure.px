@@ -1,0 +1,9 @@
+-- the same load twice gives the same result
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(def two () Nat 2)\n(axiom ax () Prop)"
+f (e: Env) : str := strings.join " " (lists.drop 8 (kernel.names e))
+main :=
+  match (load t base, load t base):
+    (Ok e1, Ok e2) => (f e1, f e2, f e1 == f e2)
+    _ => ("", "", false)

@@ -1,0 +1,11 @@
+-- error: (quot) needs Eq to be an inductive type, not an axiom
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(axiom Eq (u) (pi (A (sort u)) (-> A (-> A Prop))))
+(quot)

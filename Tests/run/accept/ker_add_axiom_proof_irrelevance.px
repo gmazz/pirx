@@ -1,0 +1,26 @@
+-- two axioms of one proposition are equal for the kernel; two axioms of a type are not
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+r : Result str Env := results.and_then (fn e: add_axiom "q" (cn "P") e) (results.and_then (fn e: add_axiom "p" (cn "P") e) (add_axiom "P" (Sort LZero) nenv))
+r2 : Result str Env := results.and_then (fn e: add_axiom "b" (cn "A") e) (results.and_then (fn e: add_axiom "a" (cn "A") e) (add_axiom "A" (Sort one) nenv))
+main := (go r (fn e: prim.show_bool (results.or_else false (is_def_eq Nil (cn "p") (cn "q") e))), go r2 (fn e: prim.show_bool (results.or_else true (is_def_eq Nil (cn "a") (cn "b") e))))

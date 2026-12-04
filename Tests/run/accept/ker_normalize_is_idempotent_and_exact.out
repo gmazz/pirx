@@ -1,0 +1,1 @@
+(Ok "(Nat.succ (Nat.succ (Nat.succ #0)))", Ok "(Nat.succ (Nat.succ (Nat.succ #0)))", true, true)

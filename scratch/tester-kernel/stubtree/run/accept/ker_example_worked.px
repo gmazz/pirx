@@ -1,0 +1,29 @@
+use kstub as kernel
+-- the worked example of the contract, with its exact output
+use kstub
+one : Level := LSucc LZero
+nat_t : Term := Const "Nat" Nil
+num (n: nat) : Term :=
+  match n:
+    0 => Const "Nat.zero" Nil
+    k + 1 => App (Const "Nat.succ" Nil) (num k)
+plus (a: Term, b: Term) : Term := App (App (Const "add" Nil) a) b
+eq_nat (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+refl_nat (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+
+env : Result str Env := load ("stub") empty
+
+good (e: Env) : bool := results.is_ok (check (eq_nat (plus (num 1) (num 1)) (num 2)) (refl_nat (num 2)) e)
+bad (e: Env) : bool := results.is_ok (check (eq_nat (plus (num 1) (num 1)) (num 3)) (refl_nat (num 3)) e)
+
+report (e: Env) : str :=
+  strings.join "\n" (Cons (prim.show_bool (good e)) (Cons (prim.show_bool (bad e))
+    (Cons (results.or_else "?" (results.map show (normalize Nil (plus (num 1) (num 1)) e)))
+    (Cons (results.or_else "?" (results.map show (normalize (Cons nat_t Nil) (plus (Var 0) (num 1)) e)))
+    (Cons (show (Lam nat_t (Lam nat_t (plus (Var 1) (Var 0)))))
+    (Cons (strings.join " " (names_ e)) Nil))))))
+
+main : str :=
+  match env:
+    Ok e => report e
+    Err msg => msg

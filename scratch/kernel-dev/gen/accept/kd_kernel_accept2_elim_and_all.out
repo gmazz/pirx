@@ -1,0 +1,5 @@
+load: Ok
+andData: (fn (x0 (And P Q)) ((@ And.rec 1) P Q (fn (x1 (And P Q)) A) (fn (x1 P) (fn (x2 Q) a)) x0))
+andTy: (fn (x0 (And P Q)) ((@ And.rec 2) P Q (fn (x1 (And P Q)) (sort 1)) (fn (x1 P) (fn (x2 Q) A)) x0))
+andProp: (fn (x0 (And P Q)) ((@ And.rec 0) P Q (fn (x1 (And P Q)) P) (fn (x1 P) (fn (x2 Q) x1)) x0))
+roundtrip: ok

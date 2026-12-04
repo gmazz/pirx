@@ -1,0 +1,2 @@
+-- not a literal either
+x : str := embed (prim.append_str "kxr/" "ok.txt")

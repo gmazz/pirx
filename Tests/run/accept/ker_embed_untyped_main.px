@@ -1,0 +1,2 @@
+-- main without a stated type whose body is embed prints as plain text
+main := embed "kerdata/a.txt"

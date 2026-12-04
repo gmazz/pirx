@@ -1,0 +1,4 @@
+use kstub as kernel
+-- Const takes a name and a list of levels
+use kstub
+x := Const "f"

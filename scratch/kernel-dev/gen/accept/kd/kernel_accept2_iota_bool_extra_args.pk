@@ -1,0 +1,15 @@
+-- arguments after the major premise are applied to the result of iota
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(check-eq () ((@ Bool.rec 1) (fn (x Bool) (-> A A)) (fn (y A) a) (fn (y A) y) Bool.true b) b)
+(check-eq () ((@ Bool.rec 1) (fn (x Bool) (-> A A)) (fn (y A) a) (fn (y A) y) Bool.false b) a)
+(check-type () ((@ Bool.rec 1) (fn (x Bool) (-> A A)) (fn (y A) a) (fn (y A) y) Bool.false) (-> A A))

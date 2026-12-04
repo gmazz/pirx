@@ -1,0 +1,16 @@
+-- a record with an Env and a counter: add a constant, keep the rest
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+Session := record { env: Env, steps: nat := 0 }
+step (s: Session, name: str) : Session :=
+  match add_axiom name (Sort LZero) s.env:
+    Ok e => {env := e, steps := s.steps + 1}
+    Err _ => s
+s0 : Session := {env := nenv}
+s3 : Session := step (step (step (step s0 "p1") "p2") "p1") "p3"
+main := (s3.steps, cnt s3.env, lists.drop 8 (names s3.env))

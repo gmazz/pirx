@@ -1,0 +1,3 @@
+-- type_of gives an Option Term: it cannot be used as a Term
+use core.kernel
+x := show (type_of "x" empty)

@@ -1,0 +1,2 @@
+-- core.kernel imports List; it does not export it
+x : kernel.List nat := Nil

@@ -1,0 +1,4 @@
+load: Ok
+o: a
+o2: (fn (x0 A) x0)
+roundtrip: ok

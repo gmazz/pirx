@@ -1,0 +1,8 @@
+-- loading on a non-empty environment appends the new names, in order
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(def a1 () Nat 1)\n(axiom ax () Prop)\n(def a2 () Nat 2)"
+main :=
+  match load t base:
+    Ok e => lists.drop 8 (kernel.names e)
+    Err _ => Nil

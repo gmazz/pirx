@@ -1,0 +1,9 @@
+-- embed in a where binding, an fn and a match arm
+f (x: nat) : nat := x + k
+  where k := prim.len_str (embed "kerdata/a.txt")
+g : nat -> nat := fn n: n + prim.len_str (embed "kerdata/a.txt")
+h (b: bool) : str :=
+  match b:
+    true => embed "kerdata/a.txt"
+    false => ""
+main := (f 1, g 2, h true)

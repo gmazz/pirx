@@ -1,0 +1,4 @@
+-- refl does not see through kernel.hash: two calls on one term are equal, but not equal to a number
+use core.kernel
+t : hash (Var 0) = 0 := refl
+main := 1

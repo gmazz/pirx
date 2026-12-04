@@ -1,0 +1,27 @@
+-- add_axiom adds an axiom: kind Axiom, no value, the name last
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+main :=
+  match add_axiom "ax" (Sort LZero) nenv:
+    Err _ => (None, None, "", false)
+    Ok e => (kernel.kind "ax" e, kernel.value_of "ax" e, lists.fold (fn _ x: x) "" (kernel.names e), options.is_some (kernel.type_of "ax" e))

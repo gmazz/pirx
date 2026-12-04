@@ -1,0 +1,6 @@
+-- Nat.rec at a level expression with a parameter
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(check-type (u) (@ Nat.rec (succ u)) (pi (motive (-> Nat (sort (succ u)))) (-> (motive Nat.zero) (-> (pi (n Nat) (-> (motive n) (motive (Nat.succ n)))) (pi (t Nat) (motive t))))))
+(check-type (u) (@ Nat.rec (max u 1)) (pi (motive (-> Nat (sort (max 1 u)))) (-> (motive Nat.zero) (-> (pi (n Nat) (-> (motive n) (motive (Nat.succ n)))) (pi (t Nat) (motive t))))))

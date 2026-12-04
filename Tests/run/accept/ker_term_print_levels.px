@@ -1,0 +1,5 @@
+-- Level values print like any union
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (Sort (LSucc (LMax (LParam "u") (LIMax LZero (LSucc LZero)))), Const "f" (Cons (LParam "u") (Cons LZero Nil)), Sort (LParam "v"))

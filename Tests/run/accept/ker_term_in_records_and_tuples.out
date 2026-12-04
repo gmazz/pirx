@@ -1,0 +1,1 @@
+({ty := Const "Nat" Nil, val := NatLit 0}, Var 3, (Const "Nat" Nil, Sort LZero), "Nat")

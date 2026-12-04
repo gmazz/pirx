@@ -1,0 +1,2 @@
+-- the embedded string inside an option and a tuple prints in quotes
+main := (Some (embed "kerdata/a.txt"), embed "kerdata/empty.txt")

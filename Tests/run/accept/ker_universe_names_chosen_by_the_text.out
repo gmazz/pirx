@@ -1,0 +1,1 @@
+(Cons "alpha" (Cons "beta" Nil), Some "(pi (x0 (sort alpha)) (pi (x1 (sort beta)) (pi (x2 x0) (pi (x3 x1) x0))))")

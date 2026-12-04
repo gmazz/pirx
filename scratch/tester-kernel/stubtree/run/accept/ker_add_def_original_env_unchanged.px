@@ -1,0 +1,28 @@
+use kstub as kernel
+-- the old environment does not change when a definition is added
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load ("stub") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+main :=
+  match add_def "two" nat_t (NatLit 2) nenv:
+    Err _ => (0, 0, None, None)
+    Ok e => (lists.length (kernel.names_ nenv), lists.length (kernel.names_ e), kernel.kind "two" nenv, kernel.kind "two" e)

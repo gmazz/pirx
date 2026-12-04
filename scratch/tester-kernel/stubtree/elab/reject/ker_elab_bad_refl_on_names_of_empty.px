@@ -1,0 +1,5 @@
+use kstub as kernel
+-- refl does not see through kernel.names_
+use kstub
+t : names_ empty = Nil := refl
+main := 1

@@ -1,0 +1,3 @@
+-- the environment comes last, not first
+use core.kernel
+x := check empty (Sort LZero) (Sort LZero)

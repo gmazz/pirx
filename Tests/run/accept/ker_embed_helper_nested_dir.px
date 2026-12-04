@@ -1,0 +1,3 @@
+-- a module two directories deep embeds a file from a subdirectory of its directory
+use kerlib.deep.inner
+main := inner

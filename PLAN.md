@@ -72,7 +72,7 @@ prints one tree per top-level form.
    until traits exist; untyped constants built by arithmetic.
    Round 4 done: imports between modules (loaded once, from the root file's
    directory; `pub` names only), `core` reached through implicit `use` rows,
-   holes in a type position. 2403 cases in Tests/elab. Not done: `^`,
+   holes in a type position. 2486 cases in Tests/elab. Not done: `^`,
    recursion more than one step deep or on a measure, definitions that call
    each other, proofs by induction (a branch does not learn its case),
    string patterns, rebinding.
@@ -90,7 +90,7 @@ prints one tree per top-level form.
     `Tests/run_interp.sh`). Round 1 done: `pirx run FILE` evaluates `main`
     on the checked kernel terms (types and proofs erased, native numbers and
     strings, an explicit stack) and prints its value, across modules.
-    1054 cases in Tests/run.
+    1390 cases in Tests/run.
     Not done: effects (`IO`, `do`), the REPL, faster fixed-width integers.
 14. [~] `core` in Pirx (contract `docs/core.md`, sources `Pirx/Core/*.px`,
     embedded in the compiler). Part 1 done: `lists`, `maps` (a balanced
@@ -184,7 +184,11 @@ Steps:
       operators on the built-in number types (M1 step 6, round 3);
    c. [x] a minimal `core`: lists, `Option`, `Result`, a map (M1 step 14,
       part 1), with imports between modules (M1 step 6, round 4);
-   d. kernel terms as Pirx data, and the gate as a built-in function.
+   d. [x] kernel terms as Pirx data, and the gate as built-in functions
+      (`core.kernel`, contract `docs/core-kernel.md`): `Term`, `Level`,
+      `Env`; `load`, `check`, `add_def`, `infer`, `whnf`, `normalize`,
+      `is_def_eq`, `show`, `parse` and more; `embed` brings a file in as
+      text. The whole shelf benchmark runs through it from a Pirx program.
    Traits (M1 step 7) are not needed for this and move after it.
 4. [ ] The system in Pirx, stage 1, on trees: term type, shelf, size-ordered
    search with holes, repair of a failed `refl` by shelf lemmas, run logs.
@@ -244,3 +248,7 @@ for a ruling are listed at the end of `docs/reader.md` and in
   implemented, each against an independent corpus. Corpora: read 180,
   desugar 53, resolve 154, kernel 367, elab 2403, shelf 14, export 392,
   run 1054.
+- 2026-12-04: `core.kernel` (kernel terms as data, the gate as built-ins)
+  and `embed` implemented against an independent corpus; the trusted kernel
+  files are unchanged. Corpora: read 180, desugar 53, resolve 154,
+  kernel 367, elab 2486, shelf 14, export 392, run 1390.

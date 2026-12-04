@@ -1,0 +1,12 @@
+use kstub as kernel
+-- 30000 calls each of is_def_eq and normalize on small terms
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+rounds (n: nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => rounds k (if results.or_else false (is_def_eq Nil (plus (NatLit k) (NatLit 1)) (NatLit (k + 1)) env0) and results.is_ok (normalize Nil (plus (NatLit k) (NatLit 2)) env0) then acc + 1 else acc)
+main := rounds 30000 0

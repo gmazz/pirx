@@ -1,0 +1,10 @@
+-- error: a function-type field with a codomain in a larger universe
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive U4 () () Type (U4.mk (-> (-> A Type) U4)))

@@ -1,0 +1,5 @@
+use kstub as kernel
+-- loads in a loop that never ends
+use kstub
+partial go (e: Env, n: nat) : nat := go (results.or_else e (load "(axiom z () Prop)" e)) (n + 1)
+main := go empty 0

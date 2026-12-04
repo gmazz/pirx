@@ -1,0 +1,5 @@
+use kstub as kernel
+-- load of the empty text succeeds and adds nothing
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_ok (load "" empty), results.or_else 99 (results.map (fn e: lists.length (kernel.names_ e)) (load "" empty)))

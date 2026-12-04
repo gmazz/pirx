@@ -1,0 +1,11 @@
+use kstub as kernel
+-- build the Church numeral n as a term by recursion, and print it
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+body (n: nat) : Term :=
+  match n:
+    0 => Var 0
+    k + 1 => App (Var 1) (body k)
+church (n: nat) : Term := Lam (cn "A") (Lam (Pi (Var 0) (Var 1)) (Lam (Var 1) (body n)))
+main := lines (Cons (show (church 0)) (Cons (show (church 1)) (Cons (show (church 3)) Nil)))

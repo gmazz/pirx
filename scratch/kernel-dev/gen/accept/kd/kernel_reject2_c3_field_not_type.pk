@@ -1,0 +1,10 @@
+-- error: check 3: a field type is a term, not a type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T () () Type (T.mk (-> a T)))

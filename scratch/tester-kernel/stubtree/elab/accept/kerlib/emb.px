@@ -1,0 +1,3 @@
+use kstub as kernel
+-- helper: embeds a file that sits next to this module
+pub inner : str := "stub"

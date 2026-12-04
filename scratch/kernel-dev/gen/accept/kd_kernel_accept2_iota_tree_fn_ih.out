@@ -1,0 +1,4 @@
+load: Ok
+not: (fn (x0 Bool) ((@ Bool.rec 1) (fn (x1 Bool) Bool) Bool.true Bool.false x0))
+ok: (fn (x0 Tree) ((@ Tree.rec 1) (fn (x1 Tree) Bool) Bool.true (fn (x1 (pi (x1 Nat) Tree)) (fn (x2 (pi (x2 Nat) Bool)) ((@ Bool.rec 1) (fn (x3 Bool) Bool) Bool.true Bool.false (x2 0)))) x0))
+roundtrip: ok

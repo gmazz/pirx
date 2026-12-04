@@ -1,0 +1,33 @@
+use kstub as kernel
+-- the sort of a Pi is the imax of the sorts of its parts: Prop is impredicative
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+nf (t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t env0))
+yn (b: bool) : str := prim.show_bool b
+lines (xs: List str) : str := strings.join "\n" xs
+inst_level (v: Level, l: Level) : Level :=
+  match l:
+    LParam _ => v
+    LSucc m => LSucc (inst_level v m)
+    LMax a b => LMax (inst_level v a) (inst_level v b)
+    LIMax a b => LIMax (inst_level v a) (inst_level v b)
+    LZero => LZero
+inst (v: Level, t: Term) : Term :=
+  match t:
+    Var n => Var n
+    Sort l => Sort (inst_level v l)
+    Const c ls => Const c (lists.map (fn l: inst_level v l) ls)
+    App f a => App (inst v f) (inst v a)
+    Lam a b => Lam (inst v a) (inst v b)
+    Pi a b => Pi (inst v a) (inst v b)
+    Let a x b => Let (inst v a) (inst v x) (inst v b)
+    NatLit n => NatLit n
+    StrLit s => StrLit s
+lvl_of (t: Term) : Level := LZero
+fits (s: Level, t: Term) : bool := results.is_ok (check (Sort s) t env0)
+big : Term := Pi (Sort one) (Var 0)
+main := (fits two big, fits one big, fits LZero (Pi (Sort one) (cn "P")), fits LZero (Pi nat_t (cn "P")), fits one (Pi nat_t nat_t), fits LZero (Pi nat_t nat_t), fits two (Pi (Sort one) (Sort one)))

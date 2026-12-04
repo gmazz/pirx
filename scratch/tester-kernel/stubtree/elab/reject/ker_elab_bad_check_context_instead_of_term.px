@@ -1,0 +1,4 @@
+use kstub as kernel
+-- check takes a type, a value and an environment: a list is not a term
+use kstub
+x := check Nil (Var 0) empty

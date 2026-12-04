@@ -1,0 +1,4 @@
+-- the names after loading a shelf: an inductive type, its constructors, its recursor
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := strings.join " " (kernel.names base)

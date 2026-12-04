@@ -10,6 +10,7 @@ with `erased` in place of a type or proof, so field positions match the
 kernel's.
 -/
 import Std.Data.HashMap
+import Pirx.Kernel.Env
 
 namespace Pirx.Run
 
@@ -23,6 +24,40 @@ inductive FKind where
   | f32
   | f64
   deriving BEq, Inhabited, Repr
+
+/-- The built-in functions of `core.kernel` (docs/core-kernel.md), by the
+name of their definition in `Pirx/Core/kernel.px`. -/
+inductive KFn where
+  | empty | load | addDef | addAxiom | check | infer | whnf | normalize | isDefEq | limit
+  | names | kind | typeOf | valueOf | levelParams | constructors | show | parse | same | hash
+  deriving BEq, Inhabited, Repr
+
+def KFn.ofName? : String → Option KFn
+  | "empty" => some .empty | "load" => some .load | "add_def" => some .addDef
+  | "add_axiom" => some .addAxiom | "check" => some .check | "infer" => some .infer
+  | "whnf" => some .whnf | "normalize" => some .normalize | "is_def_eq" => some .isDefEq
+  | "limit" => some .limit | "names" => some .names | "kind" => some .kind
+  | "type_of" => some .typeOf | "value_of" => some .valueOf | "level_params" => some .levelParams
+  | "constructors" => some .constructors | "show" => some .show | "parse" => some .parse
+  | "same" => some .same | "hash" => some .hash
+  | _ => none
+
+/-- The number of arguments (all relevant). -/
+def KFn.arity : KFn → Nat
+  | .empty => 0
+  | .names | .show | .hash => 1
+  | .load | .limit | .kind | .typeOf | .valueOf | .levelParams | .constructors | .parse | .same => 2
+  | .addAxiom | .check | .infer | .whnf | .normalize => 3
+  | .addDef | .isDefEq => 4
+
+/-- A value of `kernel.Env`: the kernel environment, the names of its
+constants in the order they were added, and the work limit (`kernel.limit`)
+that every kernel call on it, and on environments made from it, runs with. -/
+structure KEnv where
+  env : Pirx.Kernel.Environment := .empty
+  names : Array String := #[]
+  steps : Option Nat := none
+  deriving Inhabited
 
 /-- Native operations (docs/run.md: `nat`, the integer types, floats, `str`
 and every `prim` function have a native meaning). -/
@@ -43,6 +78,8 @@ inductive PrimOp where
   -- helpers of the integer types in core (residues mod 2^bits)
   | intOfNat (bits : Nat) | intToNat | intKey (bits : Nat) | intIsNeg (bits : Nat)
   | intAbs (bits : Nat) | intOfNeg (bits : Nat) | intOfSigned (bits : Nat)
+  /-- A function of `core.kernel`. -/
+  | kernel (f : KFn)
   deriving Inhabited, Repr
 
 /-- How a recursor application finds its constructor. -/
@@ -113,6 +150,8 @@ inductive Value where
   /-- An induction hypothesis: the recursor applied to a field, computed each
   time it is read (a call in the source). -/
   | susp (info : CaseInfo) (minors : Array Code) (env : List Value) (major : Value)
+  /-- A `kernel.Env`. -/
+  | kenv (e : KEnv)
   deriving Inhabited
 
 def Value.ofBool (b : Bool) : Value := .ctor (if b then 1 else 0) #[]
@@ -125,6 +164,7 @@ def Value.kindName : Value → String
   | .ctor .. => "a constructor"
   | .clo .. | .pap .. | .primFn .. => "a function"
   | .susp .. => "a suspended call"
+  | .kenv .. => "a kernel environment"
 
 /-- Add `d` to every variable index at least `c`. -/
 partial def Code.shift (d c : Nat) : Code → Code

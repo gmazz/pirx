@@ -1,0 +1,2 @@
+-- embed with an absolute path of a file that does not exist
+main := prim.len_str (embed "/nonexistent_ker/x.txt")

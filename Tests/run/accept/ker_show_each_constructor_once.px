@@ -1,0 +1,6 @@
+-- one term using every constructor of Term and every closed level form
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+t : Term := Lam (Sort LZero) (Pi (Var 0) (App (Const "f" (Cons (LSucc LZero) Nil)) (NatLit 5)))
+main : str := show t

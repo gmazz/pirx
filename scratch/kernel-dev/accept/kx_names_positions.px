@@ -1,0 +1,17 @@
+-- `names` (a head the reader also uses for binder groups) as a call and a
+-- value in every expression position
+
+use core.kernel
+f (e: Env) : List str := names e
+g (e: Env) : List str :=
+  x := 1
+  names e
+h (e: Env, b: bool) : List str := if b then names e else Nil
+k (r: Result str Env) : List str :=
+  match r:
+    Ok e => names e
+    Err m => Nil
+n2 : List str := (names empty)
+p (e: Env) : nat := lists.length (names e)
+fv : Env -> List str := names
+main := (f empty, g empty, h empty true, k (load "(axiom A () Type)" empty), n2, fv empty, lists.map names (Cons empty Nil))

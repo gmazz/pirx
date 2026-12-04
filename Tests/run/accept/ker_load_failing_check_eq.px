@@ -1,0 +1,6 @@
+-- check-eq of different numbers fails; the same text without the check succeeds
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+good : str := "(def two () Nat 2)"
+bad : str := "(def two () Nat 2)\n(check-eq () two 3)"
+main := (results.is_ok (load good base), results.is_ok (load bad base))

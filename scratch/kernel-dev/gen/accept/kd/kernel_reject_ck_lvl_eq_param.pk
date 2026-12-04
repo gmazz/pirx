@@ -1,0 +1,2 @@
+-- error: failed check-level-eq
+(check-level-eq (u v) u v)

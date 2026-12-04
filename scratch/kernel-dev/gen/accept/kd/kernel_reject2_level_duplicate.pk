@@ -1,0 +1,10 @@
+-- error: a level parameter listed twice
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive T (u u) () Type (T.mk (@ T u u)))

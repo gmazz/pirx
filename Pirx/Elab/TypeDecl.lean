@@ -279,6 +279,14 @@ def unsupportedTypeForm (h : String) : Option String :=
   else if h == "record" || h == "distinct" then some s!"`{h}` inside another type"
   else none
 
+/-- A built-in type that only `core` modules name: `prim.KernelEnv`, the
+environments of `core.kernel` (docs/core-kernel.md). -/
+def builtinType? (t : Tree) : M (Option Ty) := do
+  match t with
+  | .list _ [.sym _ ".", .sym _ "prim", .sym _ "KernelEnv"] =>
+    if (← get).kprefix.startsWith "core." then return some (.con "Kernel.Env" []) else return none
+  | _ => return none
+
 mutual
 /-- Declare a module type on first use. -/
 def ensureType : Nat → Pos → String → M TypeInfo
@@ -302,6 +310,7 @@ def declTy : Nat → DeclEnv → Tree → M Ty
   | 0, _, t => internal t.pos "type nested too deeply"
   | fuel + 1, env, t => do
     let t ← qualify [] t
+    if let some ty ← builtinType? t then return ty
     match t with
     | .sym p n =>
       if let some (_, ty) := env.params.find? (·.1 == n) then return ty

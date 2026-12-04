@@ -1,0 +1,8 @@
+-- `embed "PATH"`: the text of a file, relative to the directory of the
+-- module's own file; in a subdirectory; in imported modules, next to their
+-- own files. `prim.len_str` gives the size in bytes.
+use kxmod.lib (lib_text, inner_text)
+
+hello : str := embed "kx/hello.txt"
+main := (hello, prim.len_str hello, embed "kx_embed_next.txt", embed "./kx/empty.txt",
+  prim.len_str (embed "kx/empty.txt"), lib_text, inner_text, prim.eq_str (embed "kx/hello.txt") hello)

@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed has type str, not nat
+x : nat := "stub"

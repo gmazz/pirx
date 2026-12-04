@@ -1,0 +1,5 @@
+use kstub as kernel
+-- a name that is neither declared nor bound
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+main := (results.is_err (load "(def x1 () Nat nope)" base), results.is_err (load "(def x1 () nope 1)" base))

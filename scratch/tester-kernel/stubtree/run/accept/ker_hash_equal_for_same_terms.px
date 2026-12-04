@@ -1,0 +1,11 @@
+use kstub as kernel
+-- terms that are the same have the same hash, built along different paths
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load ("stub") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+t1 : Term := App (App (cn "add") (NatLit 1)) (Lam nat_t (Var 0))
+mk (a: nat) : Term := App (App (cn "add") (NatLit a)) (Lam (cn "Nat") (Var 0))
+main := (hash t1 == hash (mk 1), same t1 (mk 1), hash (Sort one) == hash (Sort (LSucc LZero)), hash (StrLit "ab") == hash (StrLit (strings.concat (Cons "a" (Cons "b" Nil)))), hash (Const "f" (Cons (LParam "u") Nil)) == hash (Const "f" (Cons (LParam "u") Nil)))

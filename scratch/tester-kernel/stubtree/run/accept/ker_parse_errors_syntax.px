@@ -1,0 +1,18 @@
+use kstub as kernel
+-- text that is not one term of the format
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (ps "") (Cons (ps "   ") (Cons (ps "Nat Nat") (Cons (ps "(add 1") (Cons (ps ")") (Cons (ps "()") (Cons (ps "(fn (x) x)") (Cons (ps "(fn x x)") (Cons (ps "-- only a comment") Nil)))))))))

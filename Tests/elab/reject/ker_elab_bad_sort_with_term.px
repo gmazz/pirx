@@ -1,0 +1,3 @@
+-- Sort takes a Level, not a Term
+use core.kernel
+x := Sort (Var 0)

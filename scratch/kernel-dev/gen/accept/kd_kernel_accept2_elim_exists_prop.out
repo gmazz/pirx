@@ -1,0 +1,3 @@
+load: Ok
+ex_elim: (fn (x0 ((@ Exists 1) A pr)) (fn (x1 (pi (x1 A) (pi (x2 (pr x1)) Q))) ((@ Exists.rec 1) A pr (fn (x2 ((@ Exists 1) A pr)) Q) (fn (x2 A) (fn (x3 (pr x2)) (x1 x2 x3))) x0)))
+roundtrip: ok

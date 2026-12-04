@@ -1,0 +1,3 @@
+load: Ok
+accElim: (fn (x0 A) (fn (x1 ((@ Acc 1) A r x0)) ((@ Acc.rec 1 1) A r (fn (x2 A) (fn (x3 ((@ Acc 1) A r x2)) B)) (fn (x2 A) (fn (x3 (pi (x3 A) (pi (x4 (r x3 x2)) ((@ Acc 1) A r x3)))) (fn (x4 (pi (x4 A) (pi (x5 (r x4 x2)) B))) bb))) x0 x1)))
+roundtrip: ok

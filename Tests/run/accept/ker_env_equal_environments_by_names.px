@@ -1,0 +1,11 @@
+-- two environments built along different paths with the same constants have the same names
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+a : Env := results.or_else empty (add_axiom "y" (Sort LZero) (results.or_else empty (add_axiom "x" (Sort LZero) empty)))
+b : Env := results.or_else empty (load "(axiom x () Prop)\n(axiom y () Prop)" empty)
+main := (strings.join "," (names a) == strings.join "," (names b), names a)

@@ -1,0 +1,14 @@
+use kstub as kernel
+-- a partial function that returns an Env: add n axioms in a loop
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+partial grow (n: nat, e: Env) : Env :=
+  if n == 0 then e
+  else grow (n - 1) (results.or_else e (add_axiom (strings.concat (Cons "ax" (Cons (prim.show_nat n) Nil))) (Sort LZero) e))
+big : Env := grow 50 nenv
+main := (cnt big, lists.take 3 (lists.drop 8 (names_ big)), cnt (grow 0 empty))

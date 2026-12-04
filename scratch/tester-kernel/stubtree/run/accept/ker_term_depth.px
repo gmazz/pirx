@@ -1,0 +1,17 @@
+use kstub as kernel
+-- depth of terms
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+depth (t: Term) : nat :=
+  match t:
+    Var _ => 0
+    Sort _ => 0
+    Const _ _ => 0
+    App f a => 1 + (if depth f < depth a then depth a else depth f)
+    Lam a b => 1 + (if depth a < depth b then depth b else depth a)
+    Pi a b => 1 + (if depth a < depth b then depth b else depth a)
+    Let a v b => 1 + (if depth a < depth v then (if depth v < depth b then depth b else depth v) else (if depth a < depth b then depth b else depth a))
+    NatLit _ => 0
+    StrLit _ => 0
+main := (depth (Var 0), depth (App (App (Var 0) (Var 1)) (Var 2)), depth (Lam (Sort LZero) (Lam (Var 0) (App (Var 1) (Var 0)))), depth (Let (Var 0) (Pi (Var 0) (Var 0)) (Var 0)))

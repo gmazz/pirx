@@ -1,0 +1,6 @@
+-- same compares node by node: it is not equality up to computation or level arithmetic
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+t : Term := App (cn "f") (Var 0)
+main := (same t (App (cn "f") (Var 0)), same t (App (cn "f") (Var 1)), same (Sort LZero) (Sort (LMax LZero LZero)), same (Sort (LSucc LZero)) (Sort (LSucc LZero)), same (NatLit 3) (App (cn "Nat.succ") (NatLit 2)), same (Lam (cn "A") (Var 0)) (Lam (cn "A") (Var 1)))

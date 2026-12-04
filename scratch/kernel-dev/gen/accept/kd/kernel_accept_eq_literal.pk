@@ -1,0 +1,10 @@
+-- identical literals are equal
+(axiom Nat () Type)
+(axiom String () Type)
+(axiom S () (-> Nat Nat))
+(check-eq () 3 3)
+(check-eq () "x" "x")
+(check-eq () (S 3) (S 3))
+(check-eq () (fn (n Nat) 5) (fn (m Nat) 5))
+(check-eq () ((fn (n Nat) n) 9) 9)
+(check-eq () 100000000000000000000 100000000000000000000)

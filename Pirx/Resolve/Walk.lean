@@ -371,6 +371,10 @@ def expr : Nat → Tree → M Tree
     | .list _ [] => return t
     | .list p (hd@(.sym hp h) :: as) =>
       if !structural.contains h then
+        -- `embed "PATH"` (docs/core-kernel.md) is a form unless the name is
+        -- bound (a module's own `embed` hides it); the elaborator checks it
+        if h == "embed" && (← lookup h).isNone then
+          return mkL p (hd :: (← as.mapM (arg f)))
         useSym hp h
         return mkL p (hd :: (← as.mapM (arg f)))
       match h, as with

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- show takes a term, not a Result
+use kstub
+main := show (infer Nil (Var 0) empty)

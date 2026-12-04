@@ -1,0 +1,113 @@
+-- stub of core.kernel for type checking test programs
+pub type Level := LZero | LSucc Level | LMax Level Level | LIMax Level Level | LParam str
+pub type Term := Var nat | Sort Level | Const str (List Level) | App Term Term | Lam Term Term | Pi Term Term | Let Term Term Term | NatLit nat | StrLit str
+pub type Kind := Axiom | Def | Theorem | Opaque | Inductive | Constructor | Recursor | Quot
+pub type Env := E0
+pub empty : Env := E0
+pub partial load (text: str, env: Env) : Result str Env := Err "stub"
+pub partial add_def (name: str, ty: Term, value: Term, env: Env) : Result str Env := Err "stub"
+pub partial add_axiom (name: str, ty: Term, env: Env) : Result str Env := Err "stub"
+pub partial check (ty: Term, value: Term, env: Env) : Result str () := Err "stub"
+pub partial infer (ctx: List Term, t: Term, env: Env) : Result str Term := Err "stub"
+pub partial whnf (ctx: List Term, t: Term, env: Env) : Result str Term := Err "stub"
+pub partial normalize (ctx: List Term, t: Term, env: Env) : Result str Term := Err "stub"
+pub partial is_def_eq (ctx: List Term, a: Term, b: Term, env: Env) : Result str bool := Err "stub"
+pub partial limit (steps: nat, env: Env) : Env := env
+pub partial names_ (env: Env) : List str := Nil
+pub partial kind (name: str, env: Env) : Option Kind := None
+pub type_of (name: str, env: Env) : Option Term := None
+pub partial value_of (name: str, env: Env) : Option Term := None
+pub partial level_params (name: str, env: Env) : List str := Nil
+pub partial constructors (name: str, env: Env) : List str := Nil
+
+pub partial parse (text: str, env: Env) : Result str Term := Err "stub"
+
+pub partial hash (t: Term) : nat := 0
+
+lvl_nat (l: Level) : Option nat :=
+  match l:
+    LZero => Some 0
+    LSucc m => options.map (fn n: n + 1) (lvl_nat m)
+    LMax a b => None
+    LIMax a b => None
+    LParam s => None
+
+lvl_str (l: Level) : str :=
+  match lvl_nat l:
+    Some n => prim.show_nat n
+    None =>
+      match l:
+        LZero => "0"
+        LSucc m => strings.concat (Cons "(succ " (Cons (lvl_str m) (Cons ")" Nil)))
+        LMax a b => strings.concat (Cons "(max " (Cons (lvl_str a) (Cons " " (Cons (lvl_str b) (Cons ")" Nil)))))
+        LIMax a b => strings.concat (Cons "(imax " (Cons (lvl_str a) (Cons " " (Cons (lvl_str b) (Cons ")" Nil)))))
+        LParam s => s
+
+lvls_str (ls: List Level) : str :=
+  match ls:
+    Nil => ""
+    Cons h t => strings.concat (Cons " " (Cons (lvl_str h) (Cons (lvls_str t) Nil)))
+
+esc (s: str) : str := s
+
+spine (t: Term, args: List Term) : (Term, List Term) :=
+  match t:
+    App f a => spine f (Cons a args)
+    Var n => (t, args)
+    Sort l => (t, args)
+    Const s ls => (t, args)
+    Lam a b => (t, args)
+    Pi a b => (t, args)
+    Let a v b => (t, args)
+    NatLit n => (t, args)
+    StrLit s => (t, args)
+
+partial show_at (t: Term, d: nat) : str :=
+  match t:
+    Var n => if n < d then strings.concat (Cons "x" (Cons (prim.show_nat (d - 1 - n)) Nil)) else strings.concat (Cons "#" (Cons (prim.show_nat (n - d)) Nil))
+    Sort l => strings.concat (Cons "(sort " (Cons (lvl_str l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons h t2 => strings.concat (Cons "(@ " (Cons s (Cons (lvls_str ls) (Cons ")" Nil))))
+    App f a =>
+      match spine t Nil:
+        (h, args) => strings.concat (Cons "(" (Cons (show_at h d) (Cons " " (Cons (strings.join " " (lists.map (fn x: show_at x d) args)) (Cons ")" Nil)))))
+    Lam a b => binder "fn" a b d
+    Pi a b => binder "pi" a b d
+    Let a v b => strings.concat (Cons "(let (x" (Cons (prim.show_nat d) (Cons " " (Cons (show_at a d) (Cons " " (Cons (show_at v d) (Cons ") " (Cons (show_at b (d + 1)) (Cons ")" Nil)))))))))
+    NatLit n => prim.show_nat n
+    StrLit s => strings.concat (Cons "\"" (Cons s (Cons "\"" Nil)))
+
+partial binder (k: str, a: Term, b: Term, d: nat) : str :=
+  strings.concat (Cons "(" (Cons k (Cons " (x" (Cons (prim.show_nat d) (Cons " " (Cons (show_at a d) (Cons ") " (Cons (show_at b (d + 1)) (Cons ")" Nil)))))))))
+
+pub show (t: Term) : str := show_at t 0
+
+pub partial same (a: Term, b: Term) : bool :=
+  match (a, b):
+    (Var m, Var n) => m == n
+    (Sort l, Sort k) => lvl_same l k
+    (Const s ls, Const r ks) => s == r and lvls_same ls ks
+    (App f x, App g y) => same f g and same x y
+    (Lam p q, Lam r s) => same p r and same q s
+    (Pi p q, Pi r s) => same p r and same q s
+    (Let p q w, Let r s v) => same p r and same q s and same w v
+    (NatLit m, NatLit n) => m == n
+    (StrLit s, StrLit r) => s == r
+    _ => false
+
+partial lvl_same (a: Level, b: Level) : bool :=
+  match (a, b):
+    (LZero, LZero) => true
+    (LSucc x, LSucc y) => lvl_same x y
+    (LMax x y, LMax z w) => lvl_same x z and lvl_same y w
+    (LIMax x y, LIMax z w) => lvl_same x z and lvl_same y w
+    (LParam s, LParam r) => s == r
+    _ => false
+
+partial lvls_same (a: List Level, b: List Level) : bool :=
+  match (a, b):
+    (Nil, Nil) => true
+    (Cons x xs, Cons y ys) => lvl_same x y and lvls_same xs ys
+    _ => false

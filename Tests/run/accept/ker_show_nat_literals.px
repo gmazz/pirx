@@ -1,0 +1,5 @@
+-- show of number literals, including one above 2^64
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (NatLit 0)) (Cons (show (NatLit 7)) (Cons (show (NatLit 1000000)) (Cons (show (NatLit 18446744073709551616)) Nil))))

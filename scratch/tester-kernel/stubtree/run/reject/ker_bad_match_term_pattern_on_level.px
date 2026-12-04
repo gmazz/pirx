@@ -1,0 +1,8 @@
+use kstub as kernel
+-- a Term pattern on a Level subject
+use kstub
+f (l: Level) : nat :=
+  match l:
+    Var _ => 1
+    _ => 0
+main := f LZero

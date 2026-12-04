@@ -1,0 +1,9 @@
+use kstub as kernel
+-- loading on a non-empty environment appends the new names_, in order
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(def a1 () Nat 1)\n(axiom ax () Prop)\n(def a2 () Nat 2)"
+main :=
+  match load t base:
+    Ok e => lists.drop 8 (kernel.names_ e)
+    Err _ => Nil

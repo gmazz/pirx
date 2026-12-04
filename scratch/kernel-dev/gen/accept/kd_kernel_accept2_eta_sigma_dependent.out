@@ -1,0 +1,6 @@
+load: Ok
+Bf: (fn (x0 A) A)
+SA: ((@ Sigma 0 0) A (fn (x0 A) A))
+sfst: (fn (x0 ((@ Sigma 0 0) A (fn (x0 A) A))) ((@ Sigma.rec 1 0 0) A (fn (x1 A) A) (fn (x1 ((@ Sigma 0 0) A (fn (x1 A) A))) A) (fn (x1 A) (fn (x2 A) x1)) x0))
+ssnd: (fn (x0 ((@ Sigma 0 0) A (fn (x0 A) A))) ((@ Sigma.rec 1 0 0) A (fn (x1 A) A) (fn (x1 ((@ Sigma 0 0) A (fn (x1 A) A))) A) (fn (x1 A) (fn (x2 A) x2)) x0))
+roundtrip: ok

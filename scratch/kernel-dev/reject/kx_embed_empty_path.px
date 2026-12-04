@@ -1,0 +1,2 @@
+-- an empty path
+x : str := embed ""

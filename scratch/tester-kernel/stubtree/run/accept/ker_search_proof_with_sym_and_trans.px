@@ -1,0 +1,26 @@
+use kstub as kernel
+-- the same proofs wrapped in sym and trans
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+sen : Env := results.or_else empty (load ("stub") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+sym_t (a: Term, h: Term) : Term := App (App (App (App (cn "sym") nat_t) a) a) h
+trans_t (a: Term, h1: Term, h2: Term) : Term := App (App (App (App (App (App (cn "trans") nat_t) a) a) a) h1) h2
+cong_t (a: Term, h: Term) : Term := App (App (App (App (App (App (cn "cong") nat_t) nat_t) (cn "Nat.succ")) a) a) h
+proof (k: nat) : Term :=
+  match k:
+    0 => reflt (cn "Nat.zero")
+    j + 1 => trans_t (num (j + 1)) (cong_t (num j) (sym_t (num j) (proof j))) (cong_t (num j) (proof j))
+ok (k: nat) : bool := results.is_ok (check (eqn (num k) (num k)) (proof k) sen)
+main := lists.map ok (lists.range 0 8)

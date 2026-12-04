@@ -1,0 +1,16 @@
+-- `kernel.Env` has a value for `partial` (the empty environment)
+use core.kernel
+
+partial grow (n: nat, e: Env) : Env :=
+  if n == 0 then e
+  else grow (n - 1) (results.or_else e (add_axiom (prim.append_str "a" (prim.show_nat n)) (Sort LZero) e))
+partial first_ok (xs: List str) : Result str Env :=
+  match xs:
+    Nil => Err "none"
+    Cons h t =>
+      match load h empty:
+        Ok e => Ok e
+        Err m => first_ok t
+partial spin (x: nat) : Env := spin x
+
+main := (names (grow 3 empty), results.is_ok (first_ok (Cons "(bad" (Cons "(axiom A () Type)" Nil))))

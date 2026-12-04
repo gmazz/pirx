@@ -1,0 +1,3 @@
+(fn (x0 A) (fn (x1 (pi (x1 x0) x0)) (fn (x2 x0) x2)))
+(fn (x0 A) (fn (x1 (pi (x1 x0) x0)) (fn (x2 x0) (x1 x2))))
+(fn (x0 A) (fn (x1 (pi (x1 x0) x0)) (fn (x2 x0) (x1 (x1 (x1 x2))))))

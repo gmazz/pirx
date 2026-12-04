@@ -1,0 +1,7 @@
+-- string literals have type String
+(axiom String () Type)
+(check-type () "abc" String)
+(def Str () Type String)
+(check-type () "abc" Str)
+(axiom len () (-> String String))
+(check-type () (len "x") String)

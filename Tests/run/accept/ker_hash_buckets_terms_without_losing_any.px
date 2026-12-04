@@ -1,0 +1,10 @@
+-- group terms in a map keyed by hash; terms that are the same land in one bucket, so the count of buckets is at most the number of distinct terms
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+ts : List Term := Cons (Var 0) (Cons (Var 0) (Cons (Var 1) (Cons (NatLit 5) (Cons (Var 1) (Cons (NatLit 5) (Cons (NatLit 5) Nil))))))
+m : Map nat nat := lists.fold (fn acc t: maps.insert (_ < _) (hash t) (options.or_else 0 (maps.get (_ < _) (hash t) acc) + 1) acc) maps.empty ts
+main := (maps.size m < 4, lists.fold (fn a v: a + v) 0 (maps.values m), maps.get (_ < _) (hash (NatLit 5)) m, maps.get (_ < _) (hash (Var 0)) m)

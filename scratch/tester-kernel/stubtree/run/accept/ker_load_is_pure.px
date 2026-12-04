@@ -1,0 +1,10 @@
+use kstub as kernel
+-- the same load twice gives the same result
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(def two () Nat 2)\n(axiom ax () Prop)"
+f (e: Env) : str := strings.join " " (lists.drop 8 (kernel.names_ e))
+main :=
+  match (load t base, load t base):
+    (Ok e1, Ok e2) => (f e1, f e2, f e1 == f e2)
+    _ => ("", "", false)

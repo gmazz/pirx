@@ -1,0 +1,12 @@
+-- error: check 2: the type's name is already declared
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Foo () () Type
+  (Foo.mk Foo))
+(inductive Foo () () Type (Foo.other Foo))

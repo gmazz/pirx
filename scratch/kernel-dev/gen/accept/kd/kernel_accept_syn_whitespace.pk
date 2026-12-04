@@ -1,0 +1,7 @@
+-- tabs, blank lines and unusual layout
+
+(axiom	A	()	Type)
+(axiom a () A)
+
+   (   check-type   ( )   a
+        A   )

@@ -1,0 +1,3 @@
+-- check with an extra argument
+use core.kernel
+x := check (Sort LZero) (Sort LZero) empty empty

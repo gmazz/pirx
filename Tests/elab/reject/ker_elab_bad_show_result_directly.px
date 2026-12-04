@@ -1,0 +1,3 @@
+-- show takes a term, not a Result
+use core.kernel
+x := show (infer Nil (Var 0) empty)

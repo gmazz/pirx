@@ -1,0 +1,1 @@
+(Sort (LSucc (LMax (LParam "u") (LIMax LZero (LSucc LZero)))), Const "f" (Cons (LParam "u") (Cons LZero Nil)), Sort (LParam "v"))

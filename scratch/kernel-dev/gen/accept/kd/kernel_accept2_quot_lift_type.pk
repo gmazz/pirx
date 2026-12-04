@@ -1,0 +1,13 @@
+-- Quot.lift has the stated type and takes levels u then v
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(check-type (u v) (@ Quot.lift u v) (pi (A (sort u)) (pi (r (-> A (-> A Prop))) (pi (B (sort v)) (pi (f (-> A B)) (-> (pi (a A) (pi (b A) (-> (r a b) ((@ Eq v) B (f a) (f b))))) (-> ((@ Quot u) A r) B)))))))

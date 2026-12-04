@@ -1,0 +1,7 @@
+-- a structural loop of five million rounds each calling hash
+use core.kernel
+rounds (n: nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => rounds k (acc + hash (Var k) % 2)
+main := rounds 5000000 0

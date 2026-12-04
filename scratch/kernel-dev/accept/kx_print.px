@@ -1,0 +1,5 @@
+-- `pirx run` prints a `kernel.Env` as `<env>`; terms, levels and kinds as
+-- ordinary unions
+main := (kernel.empty, kernel.App (kernel.Var 3) (kernel.Const "c" (Cons (kernel.LParam "u") Nil)),
+  Some kernel.Axiom, kernel.names kernel.empty, kernel.limit 5 kernel.empty, kernel.StrLit "a\nb",
+  kernel.NatLit 0, kernel.kind "x" kernel.empty)

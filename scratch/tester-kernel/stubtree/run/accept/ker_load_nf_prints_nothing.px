@@ -1,0 +1,6 @@
+use kstub as kernel
+-- nf commands in a text print nothing and change nothing
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(nf () (add 2 3))\n(nf () add)\n(nf () Nat)"
+main := (results.is_ok (load t base), results.or_else 0 (results.map (fn e: lists.length (kernel.names_ e)) (load t base)))

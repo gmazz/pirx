@@ -1,0 +1,13 @@
+-- function types print as pi
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(nf () (-> A A))
+(nf () (pi (T Type) (-> T T)))
+(nf () (-> A (-> A A)))
+(nf () (pi (x A) ((fn (y A) P) x)))

@@ -1,0 +1,9 @@
+use kstub as kernel
+-- a load of an inductive declaration adds the type, constructors and recursor
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(inductive Tree () () Type (Tree.leaf Tree) (Tree.node (-> Tree (-> Tree Tree))))"
+main :=
+  match load t base:
+    Ok e => (lists.drop 8 (kernel.names_ e), kernel.constructors "Tree" e)
+    Err _ => (Nil, Nil)

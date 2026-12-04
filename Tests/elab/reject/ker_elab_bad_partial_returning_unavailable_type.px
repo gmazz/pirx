@@ -1,0 +1,4 @@
+-- the result type of a partial definition needs a value: a function returning a type has none
+use core.kernel
+partial f (n: nat) : Type := nat
+main := 1

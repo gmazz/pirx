@@ -1,0 +1,2 @@
+-- embed with a path that contains ..
+x : str := embed "kerdata/../kerdata/a.txt"

@@ -1,0 +1,6 @@
+use kstub as kernel
+-- same looks at the level arguments of a constant too
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main := (same (Const "f" Nil) (Const "f" Nil), same (Const "f" (Cons LZero Nil)) (Const "f" Nil), same (Const "f" (Cons LZero Nil)) (Const "f" (Cons (LSucc LZero) Nil)), same (Const "f" (Cons (LParam "u") Nil)) (Const "f" (Cons (LParam "u") Nil)), same (Const "f" (Cons (LParam "u") Nil)) (Const "f" (Cons (LParam "v") Nil)))

@@ -1,0 +1,2 @@
+-- embed gives the bytes of the file: 7 for "héllo\n"
+main := prim.len_str (embed "kerdata/hello.txt")

@@ -1,0 +1,5 @@
+-- an error in a middle command: Err, and the declarations before it are not in the old environment
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(def ok1 () Nat 1)\n(def bad () Nat Prop)\n(def ok2 () Nat 2)"
+main := (results.is_err (load t base), lists.length (kernel.names base), kernel.kind "ok1" base, kernel.kind "ok2" base)

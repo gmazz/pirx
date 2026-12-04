@@ -1,0 +1,22 @@
+-- scan the environment: the constants without level parameters whose type is Nat
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+is_nat (o: Option Term) : bool :=
+  match o:
+    Some ty => results.or_else false (is_def_eq Nil ty (cn "Nat") env0)
+    None => false
+has_type_nat (n: str) : bool := lists.is_empty (level_params n env0) and is_nat (type_of n env0)
+main := lists.filter has_type_nat (names env0)

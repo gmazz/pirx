@@ -1,0 +1,2 @@
+-- `..` is not allowed anywhere in the path
+x : str := embed "kxr/../kxr/ok.txt"

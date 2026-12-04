@@ -1,0 +1,4 @@
+use kstub as kernel
+-- limit takes the number first and the environment last
+use kstub
+x := limit empty 5

@@ -1,0 +1,2 @@
+-- embed with a computed path
+x : str := embed (prim.append_str "kerdata/" "a.txt")

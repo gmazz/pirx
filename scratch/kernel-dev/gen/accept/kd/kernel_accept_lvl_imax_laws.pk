@@ -1,0 +1,8 @@
+-- imax laws
+(check-level-eq (u) (imax u 0) 0)
+(check-level-eq (u) (imax 0 u) u)
+(check-level-eq (u) (imax u u) u)
+(check-level-eq (u v) (imax u (succ v)) (max u (succ v)))
+(check-level-eq (u) (imax u 1) (max u 1))
+(check-level-eq (u v w) (imax u (max v w)) (max (imax u v) (imax u w)))
+(check-level-eq (u v w) (imax u (imax v w)) (imax (max u v) w))

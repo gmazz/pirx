@@ -1,0 +1,23 @@
+use kstub as kernel
+-- the first enumerated term of value 3, found with lists.find, shown
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+sen : Env := results.or_else empty (load ("stub") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+gen (d: nat) : List Term :=
+  match d:
+    0 => Cons (cn "Nat.zero") Nil
+    k + 1 => lists.concat (Cons (gen k) (Cons (lists.map suc (gen k)) (Cons (lists.concat (lists.map (fn t: lists.map (fn u: plus t u) (gen k)) (gen k))) Nil)))
+three (t: Term) : bool := results.or_else false (is_def_eq Nil t (NatLit 3) env0)
+main := options.map show (lists.find three (gen 3))

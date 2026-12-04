@@ -1,0 +1,3 @@
+-- check without its environment argument (no currying)
+use core.kernel
+x := check (Sort LZero) (Sort LZero)

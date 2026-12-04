@@ -1,0 +1,8 @@
+load: Ok
+t1: p
+t2: (fn (x0 A) p)
+Q: P
+t3: p
+Q2: (pi (x0 P) P)
+t4: (fn (x0 P) x0)
+roundtrip: ok

@@ -1,0 +1,7 @@
+(sort 1)
+(pi (x0 Nat) Nat)
+(pi (x0 Nat) (pi (x1 Nat) Nat))
+P
+Nat
+(pi (x0 P) P)
+none

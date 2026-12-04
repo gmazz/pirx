@@ -1,0 +1,25 @@
+use kstub as kernel
+-- enumerate every term over zero, succ and add of depth at most 3 and group them by value with is_def_eq
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+sen : Env := results.or_else empty (load ("stub") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+gen (d: nat) : List Term :=
+  match d:
+    0 => Cons (cn "Nat.zero") Nil
+    k + 1 => lists.concat (Cons (gen k) (Cons (lists.map suc (gen k)) (Cons (lists.concat (lists.map (fn t: lists.map (fn u: plus t u) (gen k)) (gen k))) Nil)))
+has_value (v: nat, t: Term) : bool := results.or_else false (is_def_eq Nil t (NatLit v) env0)
+count (v: nat, ts: List Term) : nat := lists.length (lists.filter (fn t: has_value v t) ts)
+ts : List Term := gen 3
+main := (lists.length ts, lists.map (fn v: count v ts) (lists.range 0 5))

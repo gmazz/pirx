@@ -1,0 +1,13 @@
+-- beta
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () ((fn (x A) x) a) a)
+(check-eq () ((fn (x A) (h x x)) b) (h b b))
+(check-eq () (((fn (x A) (fn (y A) (h y x))) a) b) (h b a))
+(check-eq () ((fn (x A) a) b) a)

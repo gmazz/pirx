@@ -1,0 +1,14 @@
+-- K-like reduction for a user-declared Prop with a parameter and one field-less constructor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Tr () ((X Prop)) Prop
+  (Tr.mk (Tr X)))
+(axiom ht () (Tr P))
+(check-type (w) (@ Tr.rec w) (pi (X Prop) (pi (motive (-> (Tr X) (sort w))) (-> (motive (Tr.mk X)) (pi (t (Tr X)) (motive t))))))
+(check-eq () ((@ Tr.rec 1) P (fn (t (Tr P)) A) a ht) a)

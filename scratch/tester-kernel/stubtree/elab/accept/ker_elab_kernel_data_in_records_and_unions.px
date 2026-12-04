@@ -1,0 +1,14 @@
+use kstub as kernel
+-- kernel types as fields of records and unions defined by the module
+use kstub
+Goal := record { ty: Term, name: str := "g", env: Env := empty }
+type Step := Assume Term | Apply Term Term | Done Env
+g : Goal := {ty := Sort LZero}
+steps : List Step := Cons (Assume (Var 0)) (Cons (Apply (Var 0) (Var 1)) (Cons (Done empty) Nil))
+count (s: Step) : nat :=
+  match s:
+    Assume _ => 1
+    Apply _ _ => 2
+    Done _ => 0
+t : g.name = "g" := refl
+main := (lists.length steps, lists.map count steps)

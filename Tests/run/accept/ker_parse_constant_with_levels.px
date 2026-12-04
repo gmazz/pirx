@@ -1,0 +1,17 @@
+-- (@ NAME L ...) is a constant with level arguments
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "(@ id 1)" (Const "id" (Cons one Nil))) (Cons (sm "(@ const2 1 2)" (Const "const2" (Cons one (Cons two Nil)))) (Cons (sm "(@ Nat)" nat_t) (Cons (sm "(@ id 0)" (Const "id" (Cons LZero Nil))) (Cons (sm "(@ Eq.rec 0 1)" (Const "Eq.rec" (Cons LZero (Cons one Nil)))) Nil)))))

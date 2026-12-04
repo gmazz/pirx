@@ -1,0 +1,2 @@
+-- the context is a List Term
+x := kernel.infer (kernel.Var 0) (kernel.Var 0) kernel.empty

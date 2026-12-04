@@ -1,0 +1,13 @@
+-- level-polymorphic identity, from the contract
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () ((@ id 1) A a) A)
+(check-eq () ((@ id 1) A a) a)
+(check-type () (@ id 1) (pi (T Type) (-> T T)))

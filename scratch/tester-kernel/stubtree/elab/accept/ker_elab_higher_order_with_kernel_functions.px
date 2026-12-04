@@ -1,0 +1,10 @@
+use kstub as kernel
+-- kernel functions as values, and functions over terms as arguments
+use kstub
+apply1 (f: Term -> str, t: Term) : str := f t
+twice (f: Term -> Term, t: Term) : Term := f (f t)
+s1 : str := apply1 show (Var 0)
+s2 : str := apply1 (fn t: show (App t t)) (Var 0)
+t1 : Term := twice (fn t: App t t) (Var 0)
+r : Result str str := results.map show (Ok (Var 0))
+main := (s1, s2, t1)

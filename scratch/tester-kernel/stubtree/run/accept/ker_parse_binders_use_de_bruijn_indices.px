@@ -1,0 +1,25 @@
+use kstub as kernel
+-- fn, pi, -> and let turn names_ into indices
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "(fn (x Nat) x)" (Lam nat_t (Var 0)))
+  (Cons (sm "(fn (x Nat) (fn (y Nat) x))" (Lam nat_t (Lam nat_t (Var 1))))
+  (Cons (sm "(fn (x Nat) (fn (y Nat) y))" (Lam nat_t (Lam nat_t (Var 0))))
+  (Cons (sm "(pi (x Nat) (add x x))" (Pi nat_t (App (App (cn "add") (Var 0)) (Var 0))))
+  (Cons (sm "(-> Nat Nat)" (Pi nat_t nat_t))
+  (Cons (sm "(-> Nat (-> Nat Nat))" (Pi nat_t (Pi nat_t nat_t)))
+  (Cons (sm "(let (x Nat 2) (add x x))" (Let nat_t (NatLit 2) (App (App (cn "add") (Var 0)) (Var 0))))
+  (Cons (sm "(pi (T Type) (-> T T))" (Pi (Sort one) (Pi (Var 0) (Var 1)))) Nil))))))))

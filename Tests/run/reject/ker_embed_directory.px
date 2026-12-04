@@ -1,0 +1,2 @@
+-- embed of a directory
+main := prim.len_str (embed "kerdata")

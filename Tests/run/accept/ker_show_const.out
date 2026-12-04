@@ -1,0 +1,4 @@
+f
+(@ id 1)
+(@ c u 0 (succ v))
+Nat.succ

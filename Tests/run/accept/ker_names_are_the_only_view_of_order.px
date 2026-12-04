@@ -1,0 +1,23 @@
+-- names, kind and constructors agree: every constructor listed is a name of kind Constructor
+use core.kernel
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot.pk") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+all_ctors : List str := lists.concat (lists.map (fn n: kernel.constructors n env0) (kernel.names env0))
+main := (lists.length all_ctors, lists.all (fn c: kn (kernel.kind c env0) == "constructor") all_ctors, lists.length (lists.filter (fn n: kn (kernel.kind n env0) == "inductive") (kernel.names env0)))

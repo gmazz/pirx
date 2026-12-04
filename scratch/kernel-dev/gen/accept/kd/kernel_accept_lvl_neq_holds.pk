@@ -1,0 +1,10 @@
+-- levels that are not equal for every value
+(check-level-neq (u v) u v)
+(check-level-neq (u) u (succ u))
+(check-level-neq (u) (succ u) 1)
+(check-level-neq (u) (max u 1) (succ u))
+(check-level-neq (u) (imax 1 u) (max 1 u))
+(check-level-neq (u v) (max u v) u)
+(check-level-neq () 2 3)
+(check-level-neq (u v w) (imax (imax u v) w) (imax u (imax v w)))
+(check-level-neq (u v) (imax u v) (max u v))

@@ -1,0 +1,18 @@
+-- a total match on Term with all nine constructors, one with nested patterns
+use core.kernel
+f (t: Term) : nat :=
+  match t:
+    Var n => n
+    Sort LZero => 1
+    Sort (LSucc _) => 2
+    Sort _ => 3
+    Const _ Nil => 4
+    Const _ (Cons _ _) => 5
+    App (Lam _ _) _ => 6
+    App _ _ => 7
+    Lam _ b => f b
+    Pi a _ => f a
+    Let _ v _ => f v
+    NatLit k => k
+    StrLit _ => 0
+main := 1

@@ -1,0 +1,14 @@
+(fn (A Type) (fn (xs (List A)) (fn (ys (List A))
+    ((@ List.rec 0) A
+      (fn (l (List A)) ((@ Eq 1) Nat (length A (append A l ys)) (add (length A l) (length A ys))))
+      (sym Nat (add Nat.zero (length A ys)) (length A ys) (zero_add (length A ys)))
+      (fn (x A) (fn (t (List A))
+        (fn (ih ((@ Eq 1) Nat (length A (append A t ys)) (add (length A t) (length A ys))))
+          (trans Nat
+            (Nat.succ (length A (append A t ys)))
+            (Nat.succ (add (length A t) (length A ys)))
+            (add (Nat.succ (length A t)) (length A ys))
+            (cong Nat Nat Nat.succ (length A (append A t ys)) (add (length A t) (length A ys)) ih)
+            (sym Nat (add (Nat.succ (length A t)) (length A ys)) (Nat.succ (add (length A t) (length A ys)))
+              (succ_add (length A t) (length A ys)))))))
+      xs))))

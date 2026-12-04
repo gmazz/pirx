@@ -1,0 +1,2 @@
+-- embed used where a proposition about another string is needed
+t : embed "kerdata/a.txt" = "beta" := refl

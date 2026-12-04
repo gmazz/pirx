@@ -1,0 +1,2 @@
+-- embed gives the text of the file, printed as plain text
+main : str := embed "kerdata/hello.txt"

@@ -1,0 +1,11 @@
+-- for every constant of the environment: type_of is Some, and the instance at level 1 for all parameters infers
+use core.kernel
+cn (s: str) : Term := Const s Nil
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot2.pk") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+nfq (t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t qenv))
+has (c: str) : bool := options.is_some (type_of c env0)
+inst_ok (c: str) : bool := results.is_ok (infer Nil (Const c (lists.map (fn _: one) (level_params c env0))) env0)
+main := (lists.length (names env0), lists.all has (names env0), lists.all inst_ok (names env0), lists.length (lists.filter (fn c: not (lists.is_empty (level_params c env0))) (names env0)))

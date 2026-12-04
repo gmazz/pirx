@@ -1,0 +1,3 @@
+-- every level form inside a term
+(check-level-eq (u v) (max u (imax (succ v) 3)) (max u (imax (succ v) 3)))
+(check-type (u v) (sort (max u (imax (succ v) 3))) (sort (succ (max u (imax (succ v) 3)))))

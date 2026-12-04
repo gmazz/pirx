@@ -1,0 +1,58 @@
+-- Deep terms: the conversions do not use the native stack. A term 100,000
+-- deep converts and is refused by the kernel's own depth limit; one 9,000
+-- deep is checked; `show`, `same`, `hash` and `parse` work at any depth.
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+
+succs (n: nat) : Term :=
+  match n:
+    0 => Const "Nat.zero" Nil
+    k + 1 => App (Const "Nat.succ" Nil) (succs k)
+lams (n: nat) : Term :=
+  match n:
+    0 => Var 0
+    k + 1 => Lam nat_t (lams k)
+lsuccs (n: nat, base: Level) : Level :=
+  match n:
+    0 => base
+    k + 1 => LSucc (lsuccs k base)
+nats (n: nat) : List Term :=
+  match n:
+    0 => Nil
+    k + 1 => Cons nat_t (nats k)
+
+ok (r: Result str a) : str := if results.is_ok r then "Ok" else "Err"
+line (name: str, r: str) : str := prim.append_str name (prim.append_str ": " r)
+sh (r: Result str Term) : str := results.or_else "Err" (results.map show r)
+b (x: bool) : str := prim.show_bool x
+n (x: nat) : str := prim.show_nat x
+
+big : Term := succs 100000
+mid : Term := succs 9000
+
+main : str := strings.join "\n" (lists.map (fn (x: str): x) (
+  Cons (line "check 100000" (ok (check nat_t big e0)))
+  (Cons (line "infer 100000" (ok (infer Nil big e0)))
+  (Cons (line "add_def 100000" (ok (add_def "big" nat_t big e0)))
+  (Cons (line "show 100000 length" (n (prim.len_str (show big))))
+  (Cons (line "same 100000" (b (same big (succs 100000))))
+  (Cons (line "same 100000 vs 99999" (b (same big (succs 99999))))
+  (Cons (line "hash 100000" (b (prim.eq_nat (hash big) (hash (succs 100000)))))
+  (Cons (line "parse show 100000" (ok (parse (show big) e0)))
+  (Cons (line "check 9000" (ok (check nat_t mid e0)))
+  (Cons (line "normalize 9000" (sh (normalize Nil mid e0)))
+  (Cons (line "parse show 9000 same" (results.or_else "Err" (results.map (fn (t: Term): b (same t mid)) (parse (show mid) e0))))
+  (Cons (line "lambdas 100000 show length" (n (prim.len_str (show (lams 100000)))))
+  (Cons (line "lambdas 100000 infer" (ok (infer Nil (lams 100000) e0)))
+  (Cons (line "level 100000 check" (ok (check (Sort (lsuccs 100001 LZero)) (Sort (lsuccs 100000 LZero)) e0)))
+  (Cons (line "level 100000 show" (show (Sort (lsuccs 100000 LZero))))
+  (Cons (line "level 100000 in a constant" (ok (infer Nil (Const "id" (Cons (lsuccs 100000 LZero) Nil)) e0)))
+  (Cons (line "level 100000 same" (b (same (Sort (lsuccs 100000 LZero)) (Sort (lsuccs 100000 LZero)))))
+  (Cons (line "level 1998 check" (ok (check (Sort (lsuccs 1999 LZero)) (Sort (lsuccs 1998 LZero)) e0)))
+  (Cons (line "level 1999 check (its type is beyond the level limit)" (ok (check (Sort (lsuccs 2000 LZero)) (Sort (lsuccs 1999 LZero)) e0)))
+  (Cons (line "level with a parameter, 3000 deep, show length" (n (prim.len_str (show (Sort (lsuccs 3000 (LParam "u")))))))
+  (Cons (line "context of 100000 variables" (sh (infer (nats 100000) (Var 99999) e0)))
+  (Cons (line "context of 100000 variables, beyond" (ok (infer (nats 100000) (Var 100000) e0)))
+  Nil)))))))))))))))))))))))

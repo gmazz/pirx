@@ -1,0 +1,4 @@
+-- a text with only comments and blank lines is fine
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main := (results.is_ok (load "-- just a comment\n\n   \n-- another\n" base), results.or_else 99 (results.map (fn e: lists.length (kernel.names e)) (load "-- c\n" base)))

@@ -1,0 +1,1 @@
+(Cons "Nat" (Cons "add" (Cons "Nat.succ" (Cons "add" (Cons "Nat.zero" Nil)))), Cons "Nat" (Cons "Nat.succ" (Cons "Nat.zero" (Cons "add" Nil))))

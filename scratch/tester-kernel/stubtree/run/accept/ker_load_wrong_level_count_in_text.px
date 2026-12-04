@@ -1,0 +1,6 @@
+use kstub as kernel
+-- a constant with the wrong number of level arguments, inside a text
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+pre : str := "(def idp (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))\n"
+main := (results.is_ok (load (strings.concat (Cons pre (Cons "(def v1 () Nat ((@ idp 1) Nat 2))" Nil))) base), results.is_ok (load (strings.concat (Cons pre (Cons "(def v1 () Nat (idp Nat 2))" Nil))) base), results.is_ok (load (strings.concat (Cons pre (Cons "(def v1 () Nat ((@ idp 1 2) Nat 2))" Nil))) base))

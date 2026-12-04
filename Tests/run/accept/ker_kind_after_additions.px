@@ -1,0 +1,26 @@
+-- kinds of constants added by add_def, add_axiom and load
+use core.kernel
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot.pk") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+r : Result str Env := results.and_then (fn e: load "(theorem tt () (-> P P) (fn (h P) h))\n(opaque oo () Nat 5)" e) (results.and_then (fn e: add_axiom "ax" (Sort LZero) e) (add_def "dd" (cn "Nat") (NatLit 1) env0))
+main :=
+  match r:
+    Ok e => (kn (kernel.kind "dd" e), kn (kernel.kind "ax" e), kn (kernel.kind "tt" e), kn (kernel.kind "oo" e))
+    Err _ => ("", "", "", "")

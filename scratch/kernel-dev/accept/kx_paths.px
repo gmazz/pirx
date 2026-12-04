@@ -1,0 +1,116 @@
+-- Each function of core.kernel on its `Ok` / `Some` paths and its failure
+-- paths. Only `Ok` or `Err` is printed for the results that are `Result`s.
+use core.kernel
+
+e0 : Env := results.or_else empty (load (embed "kx/base.pk") empty)
+nat_t : Term := Const "Nat" Nil
+one : Level := LSucc LZero
+zero : Term := Const "Nat.zero" Nil
+succ (t: Term) : Term := App (Const "Nat.succ" Nil) t
+
+ok (r: Result str a) : str := if results.is_ok r then "Ok" else "Err"
+line (name: str, r: str) : str := prim.append_str name (prim.append_str ": " r)
+opt (o: Option a) : str := if options.is_some o then "Some" else "None"
+count (xs: List a) : str := prim.show_nat (lists.length xs)
+errtext (r: Result str Env) : str :=
+  match r:
+    Ok e => "no error"
+    Err m => m
+bstr (r: Result str bool) : str :=
+  match r:
+    Ok b => prim.show_bool b
+    Err m => "Err"
+
+-- an environment built step by step
+e1 : Result str Env := add_def "two" nat_t (succ (succ zero)) e0
+e2 : Result str Env := results.and_then (fn (e: Env): add_axiom "ax" (App (Const "P" Nil) (Var 0)) e) e1
+e3 : Result str Env := results.and_then (fn (e: Env): add_axiom "ax" (App (Const "P" Nil) (NatLit 2)) e) e1
+
+main : str := strings.join "\n" (lists.map (fn (x: str): x) (
+  Cons (line "empty names" (count (names empty)))
+  (Cons (line "load ok" (ok (load "(axiom A () Type) (axiom a () A) (nf () a) (check-type () a A)" empty)))
+  (Cons (line "load empty text" (ok (load "-- nothing\n" empty)))
+  (Cons (line "load parse error" (ok (load "(axiom A () Type" empty)))
+  (Cons (line "load unknown command" (ok (load "(frob)" empty)))
+  (Cons (line "load kernel error" (ok (load "(axiom A () Type) (axiom a () A) (check-type () a Type)" empty)))
+  (Cons (line "load redeclared" (ok (load "(axiom Nat () Type)" e0)))
+  (Cons (line "load error text" (errtext (load "(axiom A () Type)\n  (axiom a () B)" empty)))
+  (Cons (line "load nf failure" (ok (load "(nf () undefined_name)" e0)))
+  (Cons (line "add_def ok" (ok e1))
+  (Cons (line "add_def existing" (ok (add_def "add" nat_t zero e0)))
+  (Cons (line "add_def malformed name" (ok (add_def "1x" nat_t zero e0)))
+  (Cons (line "add_def reserved name" (ok (add_def "fn" nat_t zero e0)))
+  (Cons (line "add_def empty name" (ok (add_def "" nat_t zero e0)))
+  (Cons (line "add_def name with space" (ok (add_def "a b" nat_t zero e0)))
+  (Cons (line "add_def ill typed" (ok (add_def "bad" nat_t (Sort LZero) e0)))
+  (Cons (line "add_def open value" (ok (add_def "bad" nat_t (Var 0) e0)))
+  (Cons (line "add_def level param" (ok (add_def "bad" (Sort (LSucc (LParam "u"))) (Sort (LParam "u")) e0)))
+  (Cons (line "add_def unknown constant" (ok (add_def "bad" nat_t (Const "nope" Nil) e0)))
+  (Cons (line "add_def wrong level count" (ok (add_def "bad" nat_t (Const "Nat" (Cons one Nil)) e0)))
+  (Cons (line "add_def self reference" (ok (add_def "loop" nat_t (Const "loop" Nil) e0)))
+  (Cons (line "add_axiom open type" (ok e2))
+  (Cons (line "add_axiom ok" (ok e3))
+  (Cons (line "add_axiom not a type" (ok (add_axiom "bad" zero e0)))
+  (Cons (line "add_axiom existing" (ok (add_axiom "P" (Sort LZero) e0)))
+  (Cons (line "names after add" (results.or_else "?" (results.map (fn (e: Env): strings.join " " (lists.drop 18 (names e))) e3)))
+  (Cons (line "kind of added" (results.or_else "?" (results.map (fn (e: Env): opt (kind "ax" e)) e3)))
+  (Cons (line "check ok" (ok (check nat_t (succ zero) e0)))
+  (Cons (line "check wrong type" (ok (check nat_t (Sort LZero) e0)))
+  (Cons (line "check type not a type" (ok (check zero zero e0)))
+  (Cons (line "check ill typed value" (ok (check nat_t (App zero zero) e0)))
+  (Cons (line "check open" (ok (check nat_t (Var 0) e0)))
+  (Cons (line "check level param" (ok (check (Sort (LSucc (LParam "u"))) (Sort (LParam "u")) e0)))
+  (Cons (line "check in empty env" (ok (check nat_t zero empty)))
+  (Cons (line "check Prop : Type" (ok (check (Sort one) (Sort LZero) empty)))
+  (Cons (line "check Type : Type" (ok (check (Sort one) (Sort one) empty)))
+  (Cons (line "check literal without Nat" (ok (check (Sort one) (NatLit 1) empty)))
+  (Cons (line "infer ok" (ok (infer Nil zero e0)))
+  (Cons (line "infer fails" (ok (infer Nil (App zero zero) e0)))
+  (Cons (line "whnf ok" (ok (whnf Nil (succ zero) e0)))
+  (Cons (line "whnf fails" (ok (whnf Nil (Var 0) e0)))
+  (Cons (line "normalize ok" (ok (normalize Nil (succ zero) e0)))
+  (Cons (line "normalize fails" (ok (normalize Nil (Const "nope" Nil) e0)))
+  (Cons (line "is_def_eq true" (bstr (is_def_eq Nil (NatLit 2) (succ (succ zero)) e0)))
+  (Cons (line "is_def_eq false" (bstr (is_def_eq Nil (NatLit 2) zero e0)))
+  (Cons (line "is_def_eq different types" (bstr (is_def_eq Nil zero nat_t e0)))
+  (Cons (line "is_def_eq ill typed" (ok (is_def_eq Nil zero (App zero zero) e0)))
+  (Cons (line "kind unknown" (opt (kind "nope" e0)))
+  (Cons (line "type_of" (opt (type_of "add" e0)))
+  (Cons (line "type_of unknown" (opt (type_of "nope" e0)))
+  (Cons (line "value_of def" (opt (value_of "add" e0)))
+  (Cons (line "value_of theorem" (opt (value_of "refl0" e0)))
+  (Cons (line "value_of opaque" (opt (value_of "secret" e0)))
+  (Cons (line "value_of axiom" (opt (value_of "P" e0)))
+  (Cons (line "value_of inductive" (opt (value_of "Nat" e0)))
+  (Cons (line "value_of constructor" (opt (value_of "Nat.succ" e0)))
+  (Cons (line "value_of recursor" (opt (value_of "Nat.rec" e0)))
+  (Cons (line "value_of quot" (opt (value_of "Quot" e0)))
+  (Cons (line "value_of unknown" (opt (value_of "nope" e0)))
+  (Cons (line "level_params" (strings.join " " (level_params "Eq" e0)))
+  (Cons (line "level_params none" (count (level_params "add" e0)))
+  (Cons (line "level_params unknown" (count (level_params "nope" e0)))
+  (Cons (line "constructors" (strings.join " " (constructors "Nat" e0)))
+  (Cons (line "constructors empty type" (count (constructors "Empty" (results.or_else empty (load "(inductive Empty () () Type)" empty)))))
+  (Cons (line "constructors of a def" (count (constructors "add" e0)))
+  (Cons (line "constructors unknown" (count (constructors "nope" e0)))
+  (Cons (line "names" (strings.join " " (names e0)))
+  (Cons (line "parse ok" (ok (parse "(fn (x Nat) (add x 1))" e0)))
+  (Cons (line "parse unknown name" (ok (parse "(add y 1)" e0)))
+  (Cons (line "parse two terms" (ok (parse "Nat Nat" e0)))
+  (Cons (line "parse nothing" (ok (parse "  -- only a comment" e0)))
+  (Cons (line "parse unbalanced" (ok (parse "(fn (x Nat) x" e0)))
+  (Cons (line "parse level parameter" (ok (parse "(sort u)" e0)))
+  (Cons (line "parse level count" (ok (parse "id" e0)))
+  (Cons (line "parse literal without Nat" (ok (parse "5" empty)))
+  (Cons (line "parse a command" (ok (parse "(axiom A () Type)" e0)))
+  (Cons (line "parse reserved" (ok (parse "(fn (fn Nat) fn)" e0)))
+  (Cons (line "parse ill typed is fine" (ok (parse "(Nat.zero Nat.zero)" e0)))
+  (Cons (line "show" (show (Pi nat_t (Pi (Var 0) (Let nat_t (Var 1) (App (Var 0) (StrLit "q\"\\\n\t")))))))
+  (Cons (line "show free" (show (App (Var 3) (Lam nat_t (App (Var 0) (Var 1))))))
+  (Cons (line "show levels" (show (App (Const "f" (Cons (LMax (LParam "u") LZero) (Cons (LIMax (LParam "u") LZero) Nil))) (Sort (LMax one (LSucc one))))))
+  (Cons (line "same" (prim.show_bool (same (Lam nat_t (Var 0)) (Lam nat_t (Var 0)))))
+  (Cons (line "same differs" (prim.show_bool (same (Lam nat_t (Var 0)) (Lam nat_t (Var 1)))))
+  (Cons (line "hash equal" (prim.show_bool (prim.eq_nat (hash (Lam nat_t (Var 0))) (hash (Lam nat_t (Var 0))))))
+  (Cons (line "hash differs" (prim.show_bool (prim.eq_nat (hash (Lam nat_t (Var 0))) (hash (Lam nat_t (Var 1))))))
+  (Cons (line "hash below 2^64" (prim.show_bool (prim.lt_nat (hash (StrLit "x")) 18446744073709551616)))
+  Nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))

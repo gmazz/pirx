@@ -1,0 +1,13 @@
+-- no K-like reduction for And: its constructor has fields
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive And () ((a Prop) (b Prop)) Prop
+  (And.intro (pi (ha a) (pi (hb b) (And a b)))))
+(axiom hh () (And P Q))
+(check-neq () ((@ And.rec 1) P Q (fn (t (And P Q)) A) (fn (hp P) (fn (hq Q) a)) hh) a)

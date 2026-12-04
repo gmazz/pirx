@@ -1,0 +1,2 @@
+-- `..` is not allowed
+x : str := embed "../accept/kx/base.pk"

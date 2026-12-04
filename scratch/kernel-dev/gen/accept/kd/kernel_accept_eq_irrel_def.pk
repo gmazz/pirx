@@ -1,0 +1,13 @@
+-- the proposition is reached by unfolding a definition
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def Q () Prop P)
+(axiom r () Q)
+(check-eq () r p)
+(check-eq () p r)

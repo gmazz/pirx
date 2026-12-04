@@ -1,0 +1,1 @@
+((@ Eq.refl 1) Nat Nat.zero)

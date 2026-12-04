@@ -1,0 +1,16 @@
+-- a context whose types are themselves bad
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+er (r: Result str a) : str :=
+  match r:
+    Ok _ => "ok"
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+all_fns (ctx: List Term, t: Term, e: Env) : str :=
+  strings.join " " (Cons (er (infer ctx t e)) (Cons (er (whnf ctx t e)) (Cons (er (normalize ctx t e)) (Cons (er (is_def_eq ctx t t e)) Nil))))
+t (ctx: List Term) : str := er (infer ctx (NatLit 1) env0)
+main := lines (Cons (t (Cons (Var 0) Nil)) (Cons (t (Cons (cn "nope") Nil)) (Cons (t (Cons (Sort (LParam "u")) Nil)) (Cons (t (Cons nat_t Nil)) (Cons (t (Cons (Var 0) (Cons (Sort one) Nil))) Nil)))))

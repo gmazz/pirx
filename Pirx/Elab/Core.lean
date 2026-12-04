@@ -9,7 +9,7 @@ namespace Pirx.Elab
 
 open Pirx.Kernel (Expr Level Environment)
 
--- core.pk digest: 33020e35f184c007
+-- core.pk digest: 7eabf0fe2463cecf
 -- (written by scratch/elab-dev/gen_core.py: Lake does not track `include_str`,
 -- so regenerating core.pk changes this line and rebuilds this file)
 def coreSource : String := include_str "core.pk"
@@ -109,6 +109,8 @@ def initState : Except String St := do
   for (n, k) in floatTypes do
     st := { st with display := st.display.insert k n }
   st := { st with display := ((st.display.insert "Bool" "bool").insert "Nat" "nat").insert "String" "str" }
+  -- the built-in type of `core.kernel` (docs/core-kernel.md)
+  st := { st with display := st.display.insert "Kernel.Env" "kernel.Env" }
   -- bool and the unit type, for patterns
   let boolD : IndDecl :=
     { kname := "Bool", display := "bool", params := #[], paramNames := #[], kind := .builtin,

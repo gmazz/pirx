@@ -1,0 +1,18 @@
+-- large literals are compared without unary expansion
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(check-eq () 1000000 1000000)
+(check-eq () 1000000 (Nat.succ 999999))
+(check-eq () (Nat.succ 999999) 1000000)
+(check-eq () 100000000000000000000 (Nat.succ 99999999999999999999))
+(check-eq () (Nat.succ (Nat.succ 99999999999999999998)) 100000000000000000000)
+(check-eq () 123456789012345678901234567890 123456789012345678901234567890)

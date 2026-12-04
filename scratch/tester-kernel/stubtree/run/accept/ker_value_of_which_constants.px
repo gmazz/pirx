@@ -1,0 +1,24 @@
+use kstub as kernel
+-- value_of: Some for definitions, theorems and opaque constants; None otherwise
+use kstub
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+h (n: str) : str := prim.show_bool (options.is_some (kernel.value_of n env0))
+main := strings.join " " (lists.map h (Cons "three" (Cons "add" (Cons "id" (Cons "pp" (Cons "two" (Cons "p" (Cons "Nat" (Cons "Nat.zero" (Cons "Nat.rec" (Cons "nope" Nil)))))))))))

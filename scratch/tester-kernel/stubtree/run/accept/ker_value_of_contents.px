@@ -1,0 +1,27 @@
+use kstub as kernel
+-- the value of a definition: printed, and compared by the kernel
+use kstub
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+is3 (o: Option Term) : bool :=
+  match o:
+    Some v => results.or_else false (is_def_eq Nil v (NatLit 3) env0)
+    None => false
+main := (shw (kernel.value_of "three" env0), shw (kernel.value_of "two" env0), shw (kernel.value_of "pp" env0), shw (kernel.value_of "id" env0), is3 (kernel.value_of "three" env0), is3 (kernel.value_of "two" env0))

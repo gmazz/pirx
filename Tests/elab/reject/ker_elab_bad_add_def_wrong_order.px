@@ -1,0 +1,3 @@
+-- add_def takes the name, the type, the value and the environment
+use core.kernel
+x := add_def (Sort LZero) "x" (Sort LZero) empty

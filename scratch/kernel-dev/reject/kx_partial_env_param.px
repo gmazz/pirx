@@ -1,0 +1,2 @@
+-- Type has no value for partial, Env does: here the result is a type
+partial f (e: kernel.Env) : Type := f e

@@ -1,0 +1,18 @@
+-- Bool.rec with a motive returning types (large elimination, sort Type 1)
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+(inductive Unit () () Type
+  (Unit.unit Unit))
+(check-eq () ((@ Bool.rec 2) (fn (x Bool) Type) Unit Bool Bool.true) Bool)
+(check-eq () ((@ Bool.rec 2) (fn (x Bool) Type) Unit Bool Bool.false) Unit)
+(check-type () ((@ Bool.rec 2) (fn (x Bool) Type) Unit Bool Bool.true) Type)
+(check-type () Unit.unit ((@ Bool.rec 2) (fn (x Bool) Type) Unit Bool Bool.false))

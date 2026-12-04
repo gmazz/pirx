@@ -484,6 +484,22 @@ def declareDef (d : DefParts) (kname : String) (fparams : Array Param) (res : Ty
       { name := kname, levelParams := [], type := typeE, value := valueE, hints := .opaque }
     addKernelDecl d.pos (.defnDecl dv) s!"`{d.name}`"
 
+/-- The body `prim.builtin` of a built-in function of a `core` module. -/
+def isBuiltinBody : Tree → Bool
+  | .list _ [.sym _ ".", .sym _ "prim", .sym _ "builtin"] => true
+  | _ => false
+
+/-- Declare a built-in of a `core` module: an axiom (no computation rule in
+proofs) whose type is the signature's. -/
+def declareBuiltin (d : DefParts) (kname : String) (fparams : Array Param) (res : Ty) : M Unit := do
+  let binders := fparams.toList.map fun prm => (prm.name, prm.fvar, prm.ty)
+  let typeE := ExprU.closeBinders (← instExpr (mkPis binders res.toExpr))
+  let (fv, mv) := ExprU.collect typeE {} {}
+  if !fv.isEmpty || !mv.isEmpty then
+    internal d.pos s!"the type of the built-in `{d.name}` is not closed"
+  let av : Pirx.Kernel.AxiomVal := { name := kname, levelParams := [], type := typeE }
+  addKernelDecl d.pos (.axiomDecl av) s!"`{d.name}`"
+
 /-- A value of type `t` with the variables `ps` in scope, when the table of
 docs/elab.md ("`partial`") gives one. `vis`: types being built (a field of
 one of them has no value). -/
@@ -501,6 +517,8 @@ def findWitness : Nat → List (Nat × Ty) → List String → Ty → M (Option 
     | .con "Bool" [] => return some (boolE false)
     | .con "Nat" [] => return some (.natLit 0)
     | .con "String" [] => return some (.strLit "")
+    -- `kernel.Env` (docs/elab.md, round 5): the empty environment
+    | .con "Kernel.Env" [] => return some (.const "Kernel.empty" [])
     | .tuple [] => return some (.const "Unit.unit" [])
     | .tuple items =>
       let mut es : Array Expr := #[]
@@ -552,6 +570,19 @@ def keyDisplay (key : String) : String :=
   | _ => key
 
 /-! ### Expressions -/
+
+/-- `embed "PATH"` (docs/core-kernel.md, "`embed`"): the text of the file, read
+by the loader before the module is elaborated (`St.embeds`). Not a function:
+exactly one string literal. -/
+def elabEmbed (p : Pos) (args : List Tree) : M (Expr × Ty) := do
+  match args with
+  | [.str q path] =>
+    match (← get).embeds[path]? with
+    | some (.ok text) => return (.strLit text, .con "String" [])
+    | some (.error msg) => err q msg
+    | none => err q s!"`embed`: the file `{path}` was not read"
+  | [a] => err a.pos "`embed` takes a string literal: the path of the file"
+  | _ => err p "`embed` takes exactly one string literal: the path of the file"
 
 def isBraceArg : Tree → Bool
   | .list _ (.sym _ "brace" :: _) => true
@@ -637,6 +668,7 @@ def elabOther : Nat → LCtx → Pos → Pos → String → List Tree → Option
   | f + 1, ctx, p, hp, h, rest, exp => do
         if (ctx.find? h).isSome || (← get).globals.contains h then
           elabCall f ctx p (.sym hp h) rest exp
+        else if h == "embed" then elabEmbed p rest
         else if unsupportedHeads.contains h then notYet p s!"`{h}`"
         else if h == "var" then err p "`var` is not allowed here"
         else if h == "def" || h == "let" then err p "a definition is only allowed in a block or a `where`"
@@ -1310,6 +1342,7 @@ def elabType : Nat → LCtx → Tree → M Ty
   | 0, _, t => internal t.pos "type nested too deeply"
   | f + 1, ctx, t => do
     let t ← qualify ctx t
+    if let some ty ← builtinType? t then return ty
     match t with
     | .sym p n =>
       match ctx.find? n with
@@ -1447,6 +1480,17 @@ def elabTopDef : Nat → String → Tree → Bool → Bool → String → M DefS
                smaller := saved.smaller, deferArms := saved.deferArms, armLog := saved.armLog,
                defStack := saved.defStack }
     let (params, ctx, rty) ← elabSignature f d
+    if isBuiltinBody d.body && (← get).kprefix.startsWith "core." then
+      -- a built-in of a `core` module (`core.kernel`): an axiom of its
+      -- signature; the interpreter gives it its meaning by kernel name
+      let some res0 := rty | internal d.pos s!"the built-in `{d.name}` must state its result type"
+      if isPartial then internal d.pos s!"the built-in `{d.name}` cannot be `partial`"
+      finalizeDef
+      let (fparams, res) ← fixSig d params res0
+      declareBuiltin d kname fparams res
+      let sig : Sig := { params := fparams, result := res, head := .const kname [], what := d.name }
+      restore
+      return .defn sig
     if isPartial then
       -- an opaque constant whose value is any value of the type, then the body
       let some res0 := rty | internal d.pos "no result type"

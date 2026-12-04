@@ -1,0 +1,2 @@
+-- a missing file
+x : str := embed "kxr/nope.txt"

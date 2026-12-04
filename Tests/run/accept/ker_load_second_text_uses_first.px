@@ -1,0 +1,10 @@
+-- a second load can use the constants of the first
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+main :=
+  match load "(def two () Nat 2)" base:
+    Err _ => "first failed"
+    Ok e1 =>
+      match load "(def four () Nat (add two two))\n(check-eq () four 4)" e1:
+        Err _ => "second failed"
+        Ok e2 => strings.join " " (lists.drop 8 (kernel.names e2))

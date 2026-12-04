@@ -1,0 +1,2 @@
+-- embed with a number
+main := prim.len_str (embed 5)

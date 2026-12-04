@@ -1,0 +1,3 @@
+-- hash takes a term
+use core.kernel
+x := hash "x"

@@ -300,6 +300,12 @@
 (axiom prim.show_f64 () (-> F64 String))
 (axiom prim.show_Real () (-> Real String))
 
+-- core.kernel (docs/core-kernel.md): the built-in type of kernel environments and the
+-- empty one (the value of `kernel.Env` for `partial`). The functions of core.kernel are
+-- axioms declared when that module is elaborated; values at run time only.
+(axiom Kernel.Env () Type)
+(axiom Kernel.empty () Kernel.Env)
+
 -- Sanity checks of the computation rules promised by docs/elab.md
 (check-eq () (prim.add_i64 (I64.ofNat 2) (I64.ofNat 3)) (I64.ofNat 5))
 (check-eq () (prim.sub_u8 (U8.ofNat 0) (U8.ofNat 1)) (U8.ofNat 255))

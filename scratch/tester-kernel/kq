@@ -1,0 +1,14 @@
+#!/bin/sh
+# usage: kq SHELF  < lines (each line a command, run independently after shelf)
+shelf="$1"
+P=/Users/gio/Projects/pirx/scratch/bin/pirx-stable
+i=0
+while IFS= read -r line; do
+  [ -z "$line" ] && continue
+  i=$((i+1))
+  cat "$shelf" > /tmp/kq_$$.pk
+  printf '\n%s\n' "$line" >> /tmp/kq_$$.pk
+  out=$($P kernel /tmp/kq_$$.pk 2>&1); st=$?
+  printf '%s => [%s] %s\n' "$line" "$st" "$(printf '%s' "$out" | sed 's#/tmp/kq_[0-9]*.pk:##' | tr '\n' '|')"
+done
+rm -f /tmp/kq_$$.pk

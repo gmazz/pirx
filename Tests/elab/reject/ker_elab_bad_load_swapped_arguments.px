@@ -1,0 +1,3 @@
+-- load takes the text first and the environment last
+use core.kernel
+x := load empty ""

@@ -1,0 +1,9 @@
+-- different literals are different
+(axiom Nat () Type)
+(axiom String () Type)
+(axiom S () (-> Nat Nat))
+(check-neq () 1 2)
+(check-neq () 0 1)
+(check-neq () "a" "b")
+(check-neq () (S 0) 1)
+(check-neq () (S 1) (S 2))

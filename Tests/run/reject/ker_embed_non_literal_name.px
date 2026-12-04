@@ -1,0 +1,3 @@
+-- embed with a name instead of a string literal
+path : str := "kerdata/a.txt"
+main := prim.len_str (embed path)

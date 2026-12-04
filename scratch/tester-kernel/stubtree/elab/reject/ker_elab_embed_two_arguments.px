@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed with two arguments
+x : str := "stub" "kerdata/b.txt"

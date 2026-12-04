@@ -1,0 +1,18 @@
+use kstub as kernel
+-- Term and Level are ordinary unions: constructors and user functions on them compute by refl
+use kstub
+size (t: Term) : nat :=
+  match t:
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    _ => 1
+is_zero (l: Level) : bool :=
+  match l:
+    LZero => true
+    _ => false
+t1 : size (App (Var 0) (Var 1)) = 3 := refl
+t2 : size (Lam (Sort LZero) (App (Var 0) (Var 0))) = 5 := refl
+t3 : Var 0 = Var 0 := refl
+t4 : is_zero LZero = true := refl
+t5 : is_zero (LSucc LZero) = false := refl
+main := 1

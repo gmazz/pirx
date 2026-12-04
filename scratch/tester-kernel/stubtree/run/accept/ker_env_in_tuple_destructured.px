@@ -1,0 +1,13 @@
+use kstub as kernel
+-- environments in a tuple, taken apart again
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+pair : (Env, Env) := (empty, nenv)
+main :=
+  match pair:
+    (a, b) => (cnt a, cnt b)

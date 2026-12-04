@@ -1,0 +1,14 @@
+use kstub as kernel
+-- patterns on the results of the functions
+use kstub
+f (e: Env) : nat :=
+  match infer Nil (Var 0) e:
+    Ok (Sort _) => 1
+    Ok _ => 2
+    Err _ => 3
+g (e: Env) : nat :=
+  match kind "x" e:
+    Some Axiom => 1
+    Some _ => 2
+    None => 3
+main := 1

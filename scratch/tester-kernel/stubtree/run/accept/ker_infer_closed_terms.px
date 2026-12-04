@@ -1,0 +1,41 @@
+use kstub as kernel
+-- the type of closed terms, compared with is_def_eq
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (t: Term, a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) t) a
+env0 : Env := results.or_else empty (load ("stub") empty)
+nf (ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t env0))
+deq (ctx: List Term, a: Term, b: Term) : str :=
+  match is_def_eq ctx a b env0:
+    Ok true => "true"
+    Ok false => "false"
+    Err _ => "err"
+infers_as (ctx: List Term, t: Term, ty: Term) : str :=
+  match infer ctx t env0:
+    Ok i => deq ctx i ty
+    Err _ => "err"
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+
+nat2 : Term := Sort two
+natnat : Term := Pi nat_t nat_t
+idty : Term := Pi (Sort one) (Pi (Var 0) (Var 1))
+main := lines (Cons (infers_as Nil (Sort LZero) (Sort one))
+  (Cons (infers_as Nil nat_t (Sort one))
+  (Cons (infers_as Nil (NatLit 3) nat_t)
+  (Cons (infers_as Nil (Lam nat_t (Var 0)) natnat)
+  (Cons (infers_as Nil natnat (Sort one))
+  (Cons (infers_as Nil (Pi (Sort one) (Sort one)) nat2)
+  (Cons (infers_as Nil (cn "add") (Pi nat_t natnat))
+  (Cons (infers_as Nil (App (cn "add") (NatLit 1)) natnat)
+  (Cons (infers_as Nil (Let nat_t (NatLit 2) (Var 0)) nat_t)
+  (Cons (infers_as Nil (StrLit "a") (cn "String"))
+  (Cons (infers_as Nil (Const "id" (Cons one Nil)) idty)
+  (Cons (infers_as Nil (App (App (Const "id" (Cons one Nil)) nat_t) (NatLit 3)) nat_t)
+  (Cons (infers_as Nil (reflt nat_t (NatLit 2)) (eqn (NatLit 2) (NatLit 2))) Nil)))))))))))))

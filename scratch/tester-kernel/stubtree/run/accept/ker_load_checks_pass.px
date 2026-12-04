@@ -1,0 +1,6 @@
+use kstub as kernel
+-- passing check commands add nothing
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(check-eq () (add 1 1) 2)\n(check-neq () (add 1 1) 3)\n(check-type () Nat Type)\n(check-level-eq (u v) (max u v) (max v u))\n(check-level-neq () 0 1)\n(check-level-le (u) u (succ u))\n(check-level-nle () 1 0)"
+main := (results.is_ok (load t base), results.or_else 0 (results.map (fn e: lists.length (kernel.names_ e)) (load t base)))

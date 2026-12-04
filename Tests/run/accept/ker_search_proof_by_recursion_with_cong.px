@@ -1,0 +1,23 @@
+-- a proof of n = n built by recursion on n with the theorem cong of the shelf, checked for n = 0 .. 24
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+cong_t (a: Term, b: Term, h: Term) : Term := App (App (App (App (App (App (cn "cong") nat_t) nat_t) (cn "Nat.succ")) a) b) h
+proof (k: nat) : Term :=
+  match k:
+    0 => reflt (cn "Nat.zero")
+    j + 1 => cong_t (num j) (num j) (proof j)
+ok (k: nat) : bool := results.is_ok (check (eqn (num k) (num k)) (proof k) sen)
+main := (lists.length (lists.filter ok (lists.range 0 25)), ok 3, results.is_ok (check (eqn (num 5) (num 6)) (proof 5) sen), results.is_ok (check (eqn (num 5) (num 5)) (proof 6) sen))

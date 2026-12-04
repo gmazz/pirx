@@ -1,0 +1,16 @@
+use kstub as kernel
+-- matching on every Kind
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+label (k: Kind) : str :=
+  match k:
+    Axiom => "axiom"
+    Def => "def"
+    Theorem => "theorem"
+    Opaque => "opaque"
+    Inductive => "inductive"
+    Constructor => "constructor"
+    Recursor => "recursor"
+    Quot => "quot"
+main := strings.join "," (lists.map label (Cons Quot (Cons Def (Cons Recursor Nil))))

@@ -1,0 +1,17 @@
+use kstub as kernel
+-- a record with an Env and a counter: add a constant, keep the rest
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+Session := record { env: Env, steps: nat := 0 }
+step (s: Session, name: str) : Session :=
+  match add_axiom name (Sort LZero) s.env:
+    Ok e => {env := e, steps := s.steps + 1}
+    Err _ => s
+s0 : Session := {env := nenv}
+s3 : Session := step (step (step (step s0 "p1") "p2") "p1") "p3"
+main := (s3.steps, cnt s3.env, lists.drop 8 (names_ s3.env))

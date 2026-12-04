@@ -9,6 +9,7 @@ kernel definition in core computes.
 -/
 import Pirx.Run.Code
 import Pirx.Run.Float
+import Pirx.Run.Kernel
 
 namespace Pirx.Run
 
@@ -40,11 +41,14 @@ def PrimOp.arity : PrimOp → Nat
   | .ineg _ | .ishow _ | .fneg _ | .fshow _ | .bshow | .slen | .natSucc | .natPred | .natIsZero
   | .intOfNat _ | .intToNat | .intKey _ | .intIsNeg _ | .intAbs _ | .intOfNeg _ => 1
   | .flit _ => 4
+  | .kernel f => f.arity
   | _ => 2
 
 /-- The native operation of a constant, by kernel name. -/
 def nativeOf? (name : String) : Option PrimOp :=
-  if name.startsWith "prim." then
+  if name.startsWith "core.kernel:" then (KFn.ofName? (name.drop 12).toString).map .kernel
+  else if name == "Kernel.empty" then some (.kernel .empty)
+  else if name.startsWith "prim." then
     let rest := (name.drop 5).toString
     match rest.splitOn "_" with
     | [op, ty] =>
@@ -175,6 +179,7 @@ def fcmp (k : FKind) (a b : Value) (f64 : Float → Float → Bool) (f32 : Float
 
 /-- Apply a native operation to exactly `op.arity` arguments. -/
 def applyPrim (op : PrimOp) (args : Array Value) : Except String Value := do
+  if let .kernel f := op then return ← applyKernel f args
   let a := args[0]!
   let b := args[1]?.getD .erased
   match op with
@@ -250,5 +255,6 @@ def applyPrim (op : PrimOp) (args : Array Value) : Except String Value := do
   | .intAbs w => return .nat (absW w (← getNat a))
   | .intOfNeg w => return .nat (ofNegW w (← getNat a))
   | .intOfSigned w => return .nat (ofSignedW w (← getBool a) (← getNat b))
+  | .kernel f => applyKernel f args
 
 end Pirx.Run

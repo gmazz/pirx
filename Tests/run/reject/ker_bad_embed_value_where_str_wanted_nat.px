@@ -1,0 +1,3 @@
+-- embed gives a str, which is not a nat
+use core.kernel
+main : nat := prim.len_str (embed "kerdata/a.txt") + embed "kerdata/a.txt"

@@ -1,0 +1,2 @@
+-- two embedded files joined with a string function
+main : str := prim.append_str (embed "kerdata/a.txt") (embed "kerdata/b.txt")

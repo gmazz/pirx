@@ -1,0 +1,7 @@
+use kstub as kernel
+-- levels in lists and options
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+lv : List Level := Cons LZero (Cons (LSucc LZero) (Cons (LParam "u") Nil))
+main := (lv, Some (LMax LZero LZero), lists.length lv)

@@ -1,0 +1,1 @@
+(pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (rev A (rev A xs)) xs)))

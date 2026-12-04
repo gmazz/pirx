@@ -1,0 +1,17 @@
+-- map a function over a list of terms and join the shown results
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+shift (d: nat, c: nat, t: Term) : Term :=
+  match t:
+    Var n => if n < c then Var n else Var (n + d)
+    Sort l => Sort l
+    Const s ls => Const s ls
+    App f a => App (shift d c f) (shift d c a)
+    Lam a b => Lam (shift d c a) (shift d (c + 1) b)
+    Pi a b => Pi (shift d c a) (shift d (c + 1) b)
+    Let a v b => Let (shift d c a) (shift d c v) (shift d (c + 1) b)
+    NatLit n => NatLit n
+    StrLit s => StrLit s
+wrap (t: Term) : Term := Lam (cn "A") (App (Var 0) (shift 1 0 t))
+main := strings.join " ; " (lists.map (fn t: show (wrap t)) (Cons (Var 0) (Cons (cn "c") (Cons (NatLit 2) Nil))))

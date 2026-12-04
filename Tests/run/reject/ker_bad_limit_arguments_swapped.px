@@ -1,0 +1,3 @@
+-- limit takes the number first and the environment last
+use core.kernel
+main := limit empty 5

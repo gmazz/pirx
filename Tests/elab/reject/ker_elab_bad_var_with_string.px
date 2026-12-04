@@ -1,0 +1,3 @@
+-- Var takes a nat
+use core.kernel
+x := Var "x"

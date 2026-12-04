@@ -1,0 +1,3 @@
+use kstub as kernel
+-- the embedded string inside an option and a tuple prints in quotes
+main := (Some ("stub"), "stub")

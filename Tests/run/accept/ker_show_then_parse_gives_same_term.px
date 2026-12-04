@@ -1,0 +1,22 @@
+-- closed terms with numeric levels survive show then parse unchanged
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+ts : List Term := Cons (cn "Nat") (Cons (Lam nat_t (Var 0)) (Cons (Pi (Sort one) (Pi (Var 0) (Var 1))) (Cons (App (App (Const "id" (Cons one Nil)) nat_t) (NatLit 3)) (Cons (Lam nat_t (Lam nat_t (App (App (cn "add") (Var 1)) (Var 0)))) (Cons (Sort two) (Cons (StrLit "q") (Cons (Pi nat_t nat_t) Nil)))))))
+rt (t: Term) : bool :=
+  match parse (show t) env0:
+    Ok u => same t u
+    Err _ => false
+main := lists.map rt ts

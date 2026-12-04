@@ -1,0 +1,6 @@
+(pi (x0 (sort u)) (pi (x1 x0) x0))
+(pi (x0 (sort u)) (pi (x1 (sort v)) (pi (x2 x0) (pi (x3 x1) x0))))
+(pi (x0 (sort u)) (pi (x1 x0) (pi (x2 x0) (sort 0))))
+(pi (x0 (sort u)) (pi (x1 x0) ((@ Eq u) x0 x1 x1)))
+(pi (x0 (sort u)) (sort (succ u)))
+(pi (x0 (sort u)) (pi (x1 x0) (pi (x2 ((@ List u) x0)) ((@ List u) x0))))

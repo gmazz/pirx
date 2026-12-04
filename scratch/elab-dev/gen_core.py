@@ -169,6 +169,12 @@ emit("-- show: the text `pirx run` prints for a value (docs/run.md); no computat
 for (p, T) in [("nat", "Nat"), ("bool", "Bool")] + [(p, T) for (p, T, _, _) in ints] + [("f32", "F32"), ("f64", "F64"), ("Real", "Real")]:
     emit(f"(axiom prim.show_{p} () (-> {T} String))")
 emit()
+emit("-- core.kernel (docs/core-kernel.md): the built-in type of kernel environments and the")
+emit("-- empty one (the value of `kernel.Env` for `partial`). The functions of core.kernel are")
+emit("-- axioms declared when that module is elaborated; values at run time only.")
+emit("(axiom Kernel.Env () Type)")
+emit("(axiom Kernel.empty () Kernel.Env)")
+emit()
 
 # checks that document the computation rules (run by `pirx kernel` and at load)
 emit("""-- Sanity checks of the computation rules promised by docs/elab.md

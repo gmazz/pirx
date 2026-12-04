@@ -1,0 +1,1 @@
+(Cons "Nat.zero" (Cons "Nat.succ" Nil), Cons "Bool.false" (Cons "Bool.true" Nil), Cons "Eq.refl" Nil, Cons "List.nil" (Cons "List.cons" Nil), Cons "Unit.star" Nil)

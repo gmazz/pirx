@@ -1,0 +1,3 @@
+-- the result is an ordinary string: it equals the literal with the same bytes
+t : embed "kerdata/a.txt" = "alpha" := refl
+main := 1

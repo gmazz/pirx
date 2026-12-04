@@ -1,0 +1,11 @@
+(fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul a (add b k)) (add (mul a b) (mul a k))))
+      ((@ Eq.refl 1) Nat (mul a b))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul a (add b k)) (add (mul a b) (mul a k))))
+        (trans Nat
+          (add (mul a (add b k)) a)
+          (add (add (mul a b) (mul a k)) a)
+          (add (mul a b) (add (mul a k) a))
+          (cong Nat Nat (fn (x Nat) (add x a)) (mul a (add b k)) (add (mul a b) (mul a k)) ih)
+          (add_assoc (mul a b) (mul a k) a))))
+      c))))

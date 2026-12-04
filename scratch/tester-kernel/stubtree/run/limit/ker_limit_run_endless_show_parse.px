@@ -1,0 +1,8 @@
+use kstub as kernel
+-- a partial loop that prints a term and reads it back for ever
+use kstub
+partial cycle (t: Term, n: nat) : nat :=
+  match parse (show t) empty:
+    Ok u => cycle (App u t) (n + 1)
+    Err _ => cycle t (n + 1)
+main := cycle (Var 0) 0

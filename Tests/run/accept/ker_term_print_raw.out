@@ -1,0 +1,1 @@
+(Var 0, Sort LZero, Const "f" Nil, App (Var 0) (Var 1), NatLit 5, StrLit "a\"b\n")

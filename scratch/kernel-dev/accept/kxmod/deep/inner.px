@@ -1,0 +1,1 @@
+pub text : str := embed "x.txt"

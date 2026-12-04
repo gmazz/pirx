@@ -1,0 +1,13 @@
+-- shared environment of the kx_ cases
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(axiom String () Type)
+(axiom P () (-> Nat Prop))
+(def id (u) (pi (A (sort u)) (-> A A)) (fn (A (sort u)) (fn (x A) x)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(theorem refl0 () ((@ Eq 1) Nat Nat.zero Nat.zero) ((@ Eq.refl 1) Nat Nat.zero))
+(opaque secret () Nat 7)
+(quot)

@@ -1,0 +1,25 @@
+use kstub as kernel
+-- a parsed proof checks against a parsed statement
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+stmt : str := "((@ Eq 1) Nat (add 2 2) 4)"
+good : str := "((@ Eq.refl 1) Nat 4)"
+bad : str := "((@ Eq.refl 1) Nat 5)"
+run (s: str, p: str) : str :=
+  match (parse s env0, parse p env0):
+    (Ok a, Ok b) => prim.show_bool (results.is_ok (check a b env0))
+    _ => "parse failed"
+main := (run stmt good, run stmt bad)

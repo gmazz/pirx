@@ -1,0 +1,1 @@
+("(fn (x0 Nat) (Nat.succ x0))", "none")

@@ -1,0 +1,10 @@
+-- error: universe too small: a constructor of a Type has a field of type Type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive U1 () () Type (U1.mk (-> Type U1)))

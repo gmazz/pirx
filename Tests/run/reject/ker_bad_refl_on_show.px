@@ -1,0 +1,4 @@
+-- refl does not see through kernel.show
+use core.kernel
+t : show (Var 0) = "#0" := refl
+main := 1

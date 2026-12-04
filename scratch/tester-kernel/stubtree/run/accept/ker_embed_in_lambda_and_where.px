@@ -1,0 +1,6 @@
+use kstub as kernel
+-- embed inside an fn and inside a where block
+f : nat -> nat := fn n: n + prim.len_str ("stub")
+g (x: nat) : nat := x + k
+  where k := prim.len_str ("stub")
+main := (f 1, g 1)

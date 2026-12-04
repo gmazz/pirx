@@ -1,0 +1,16 @@
+-- is_def_eq reports an Err when either side is bad, also the second
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+er (r: Result str a) : str :=
+  match r:
+    Ok _ => "ok"
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+all_fns (ctx: List Term, t: Term, e: Env) : str :=
+  strings.join " " (Cons (er (infer ctx t e)) (Cons (er (whnf ctx t e)) (Cons (er (normalize ctx t e)) (Cons (er (is_def_eq ctx t t e)) Nil))))
+t (a: Term, b: Term) : str := er (is_def_eq Nil a b env0)
+main := lines (Cons (t (NatLit 1) (Var 0)) (Cons (t (Var 0) (NatLit 1)) (Cons (t (NatLit 1) (cn "nope")) (Cons (t (NatLit 1) (Sort (LParam "u"))) (Cons (t (NatLit 1) (NatLit 1)) Nil)))))

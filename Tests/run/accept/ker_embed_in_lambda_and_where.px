@@ -1,0 +1,5 @@
+-- embed inside an fn and inside a where block
+f : nat -> nat := fn n: n + prim.len_str (embed "kerdata/b.txt")
+g (x: nat) : nat := x + k
+  where k := prim.len_str (embed "kerdata/hello.txt")
+main := (f 1, g 1)

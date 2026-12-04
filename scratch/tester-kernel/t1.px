@@ -1,0 +1,2 @@
+f (x: nat) : nat := names x
+g (x: nat) : nat := names x y

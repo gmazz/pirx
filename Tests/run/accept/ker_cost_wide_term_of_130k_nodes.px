@@ -1,0 +1,20 @@
+-- a balanced tree of 2^15 leaves under an axiom pair: check, normalize, same, hash on a term of 131069 nodes
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+tree (d: nat, k: nat) : Term :=
+  match d:
+    0 => NatLit k
+    j + 1 => App (App (cn "pair") (tree j (2 * k))) (tree j (2 * k + 1))
+size (t: Term) : nat :=
+  match t:
+    App f a => 1 + size f + size a
+    _ => 1
+pe : Env := results.or_else empty (add_axiom "pair" (Pi nat_t (Pi nat_t nat_t)) env0)
+t : Term := tree 15 1
+main :=
+  match normalize Nil t pe:
+    Ok n => (results.is_ok (check nat_t t pe), same t n, hash t == hash n, size t)
+    Err _ => (false, false, false, 0)

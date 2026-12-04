@@ -1,0 +1,23 @@
+use kstub as kernel
+-- None for names_ that are not declared, including near misses and the empty name
+use kstub
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+main := (kernel.kind "" env0, kernel.kind "nat" env0, kernel.kind "Nat " env0, kernel.kind "Nat.rec2" env0, kernel.kind "Nat" empty, kernel.kind "Quot" env0)

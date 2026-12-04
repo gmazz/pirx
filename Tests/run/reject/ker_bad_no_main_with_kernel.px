@@ -1,0 +1,3 @@
+-- a module that uses kernel but has no main
+use core.kernel
+x : Env := empty

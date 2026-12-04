@@ -1,0 +1,4 @@
+-- level simplification in printed sorts (see NOTES: depends on the simplifier)
+(nf (u) (sort (max u u)))
+(nf (u) (sort (max u 0)))
+(nf (u) (sort (imax u 0)))

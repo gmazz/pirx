@@ -1,0 +1,1 @@
+("3", "2", "(fn (x0 P) x0)", "(fn (x0 (sort u)) (fn (x1 x0) x1))", true, false)

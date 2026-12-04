@@ -1,0 +1,4 @@
+use kstub as kernel
+-- hash takes a term
+use kstub
+x := hash "x"

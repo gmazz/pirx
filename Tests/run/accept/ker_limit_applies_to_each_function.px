@@ -1,0 +1,19 @@
+-- normalize, is_def_eq, check and infer all stop under the small limit
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+tiny : Env := limit 20 env0
+t_eq : Term := eqn (plus (NatLit 3000) (NatLit 3000)) (NatLit 6000)
+redex : Term := App (Lam t_eq (Var 0)) (reflt (NatLit 6000))
+both (e: Env) : (bool, bool, bool, bool) :=
+  (results.is_ok (normalize Nil heavy e), results.is_ok (is_def_eq Nil heavy (NatLit 10000) e), results.is_ok (check t_eq (reflt (NatLit 6000)) e), results.is_ok (infer Nil redex e))
+main := (both env0, both tiny)

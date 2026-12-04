@@ -1,0 +1,4 @@
+-- refl does not see through kernel.limit
+use core.kernel
+t : names (limit 5 empty) = Nil := refl
+main := 1

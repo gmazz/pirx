@@ -1,0 +1,2 @@
+-- embed takes exactly one argument
+main : str := embed "kerdata/a.txt" "kerdata/b.txt"

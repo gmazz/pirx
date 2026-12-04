@@ -1,0 +1,2 @@
+-- `==` does not work on kernel.Env
+x := kernel.empty == kernel.empty

@@ -1,0 +1,39 @@
+use kstub as kernel
+-- for each polymorphic constant: put every parameter at one level in type_of, and compare with infer of the instance
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+nf (t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t env0))
+yn (b: bool) : str := prim.show_bool b
+lines (xs: List str) : str := strings.join "\n" xs
+inst_level (v: Level, l: Level) : Level :=
+  match l:
+    LParam _ => v
+    LSucc m => LSucc (inst_level v m)
+    LMax a b => LMax (inst_level v a) (inst_level v b)
+    LIMax a b => LIMax (inst_level v a) (inst_level v b)
+    LZero => LZero
+inst (v: Level, t: Term) : Term :=
+  match t:
+    Var n => Var n
+    Sort l => Sort (inst_level v l)
+    Const c ls => Const c (lists.map (fn l: inst_level v l) ls)
+    App f a => App (inst v f) (inst v a)
+    Lam a b => Lam (inst v a) (inst v b)
+    Pi a b => Pi (inst v a) (inst v b)
+    Let a x b => Let (inst v a) (inst v x) (inst v b)
+    NatLit n => NatLit n
+    StrLit s => StrLit s
+same_ty (i: Result str Term, ty: Term) : bool :=
+  match i:
+    Ok t => results.or_else false (is_def_eq Nil t ty env0)
+    Err _ => false
+ok (v: Level, c: str) : bool :=
+  match type_of c env0:
+    Some ty => same_ty (infer Nil (Const c (lists.map (fn _: v) (level_params c env0))) env0) (inst v ty)
+    None => false
+cs : List str := Cons "id" (Cons "const2" (Cons "Eq" (Cons "Eq.refl" (Cons "List" (Cons "List.nil" (Cons "List.cons" (Cons "Nat.rec" (Cons "List.rec" (Cons "Eq.rec" Nil)))))))))
+main := (lists.map (fn c: ok one c) cs, lists.map (fn c: ok two c) cs, ok one "Nat")

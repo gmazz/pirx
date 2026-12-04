@@ -1,0 +1,16 @@
+-- constants generated for And: type former, constructors and recursor
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive And () ((a Prop) (b Prop)) Prop
+  (And.intro (pi (ha a) (pi (hb b) (And a b)))))
+(check-type () And (pi (a Prop) (pi (b Prop) Prop)))
+(check-type () And.intro (pi (a Prop) (pi (b Prop) (pi (ha a) (pi (hb b) (And a b))))))
+(check-type (w) (@ And.rec w) (pi (a Prop) (pi (b Prop) (pi (motive (-> (And a b) (sort w))) (-> (pi (ha a) (pi (hb b) (motive (And.intro a b ha hb)))) (pi (t (And a b)) (motive t)))))))
+(check-type () (And.intro P Q p q) (And P Q))
+(check-type () (And P Q) Prop)

@@ -1,0 +1,4 @@
+(g a)
+((@ Quot.mk 1) A r a)
+true
+false

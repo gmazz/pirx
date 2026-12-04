@@ -1,0 +1,4 @@
+use kstub as kernel
+-- an error inside an imported module stops the run
+use kerlib.badmod
+main := 1

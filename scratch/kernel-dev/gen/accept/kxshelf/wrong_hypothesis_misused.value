@@ -1,0 +1,1 @@
+(fn (a Nat) (fn (b Nat) (fn (h ((@ Eq 1) Nat a b)) h)))

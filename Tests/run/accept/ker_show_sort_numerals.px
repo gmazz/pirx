@@ -1,0 +1,5 @@
+-- show of Sort with closed levels: the level prints as a number
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Sort LZero)) (Cons (show (Sort (LSucc LZero))) (Cons (show (Sort (LSucc (LSucc LZero)))) (Cons (show (Sort (LSucc (LSucc (LSucc (LSucc LZero)))))) Nil))))

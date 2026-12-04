@@ -1,0 +1,19 @@
+use kstub as kernel
+-- limit of the empty environment: no names_, and later additions keep the limit
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+e : Env := limit 100 empty
+main :=
+  match load "(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))" e:
+    Ok e2 => (lists.length (kernel.names_ e), lists.length (kernel.names_ e2), results.is_ok (check (cn "Nat") (NatLit 2) e2))
+    Err _ => (0, 0, false)

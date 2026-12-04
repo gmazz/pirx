@@ -1,0 +1,15 @@
+use kstub as kernel
+-- without a limit the kernel's own budget applies: 100000 unary steps is refused, 5000 is not
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load ("stub") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+main := (nfs env0 (plus (NatLit 100000) (NatLit 100000)), nfs env0 (plus (NatLit 5000) (NatLit 5000)))

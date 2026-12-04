@@ -1,0 +1,2 @@
+-- not even on constructor values
+t : kernel.show (kernel.NatLit 1) = "1" := refl

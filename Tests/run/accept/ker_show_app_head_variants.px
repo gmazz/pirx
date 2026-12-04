@@ -1,0 +1,8 @@
+-- the head of an application can be a variable, a sort, a literal or a lambda
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (App (Var 0) (Var 1)))
+  (Cons (show (App (NatLit 2) (NatLit 3)))
+  (Cons (show (App (Sort LZero) (Sort LZero)))
+  (Cons (show (App (Lam (cn "A") (Var 0)) (App (Lam (cn "A") (Var 0)) (cn "a")))) Nil))))

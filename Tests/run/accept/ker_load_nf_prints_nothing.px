@@ -1,0 +1,5 @@
+-- nf commands in a text print nothing and change nothing
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(nf () (add 2 3))\n(nf () add)\n(nf () Nat)"
+main := (results.is_ok (load t base), results.or_else 0 (results.map (fn e: lists.length (kernel.names e)) (load t base)))

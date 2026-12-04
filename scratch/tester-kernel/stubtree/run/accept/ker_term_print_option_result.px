@@ -1,0 +1,8 @@
+use kstub as kernel
+-- terms inside Option, Result and lists
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+r1 : Result str Term := Ok (Sort LZero)
+r2 : Result str Term := Err "x"
+main := (Some (Var 0), Some (NatLit 3), r1, r2, Cons (Var 1) (Cons (Var 2) Nil))

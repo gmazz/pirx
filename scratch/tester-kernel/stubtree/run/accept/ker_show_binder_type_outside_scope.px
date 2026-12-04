@@ -1,0 +1,9 @@
+use kstub as kernel
+-- the binder type is outside the binder's scope, so it restarts at x0
+use kstub
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Lam (Pi (cn "A") (cn "A")) (Var 0)))
+  (Cons (show (Pi (Pi (cn "A") (cn "A")) (cn "A")))
+  (Cons (show (Lam (Sort LZero) (Lam (Var 0) (Var 0))))
+  (Cons (show (Lam (Pi (cn "A") (cn "A")) (Lam (Pi (cn "B") (Var 1)) (Var 1)))) Nil))))

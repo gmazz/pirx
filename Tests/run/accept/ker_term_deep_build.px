@@ -1,0 +1,20 @@
+-- a term 20000 nodes deep, built and measured by recursion
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+size (t: Term) : nat :=
+  match t:
+    Var _ => 1
+    Sort _ => 1
+    Const _ _ => 1
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    Pi a b => 1 + size a + size b
+    Let a v b => 1 + size a + size v + size b
+    NatLit _ => 1
+    StrLit _ => 1
+tower (k: nat) : Term :=
+  match k:
+    0 => cn "z"
+    j + 1 => App (cn "s") (tower j)
+main := (size (tower 20000), prim.len_str (show (tower 3)))

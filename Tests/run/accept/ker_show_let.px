@@ -1,0 +1,7 @@
+-- show of a let: (let (xN TYPE VALUE) BODY), the body one binder deeper
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+main : str := lines (Cons (show (Let (cn "A") (cn "a") (Var 0)))
+  (Cons (show (Let (cn "A") (cn "a") (App (cn "f") (Var 0))))
+  (Cons (show (Lam (cn "A") (Let (Var 0) (Var 0) (Var 0)))) Nil)))

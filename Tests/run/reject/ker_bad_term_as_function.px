@@ -1,0 +1,3 @@
+-- Term is a type, not a function
+use core.kernel
+main := Term 3

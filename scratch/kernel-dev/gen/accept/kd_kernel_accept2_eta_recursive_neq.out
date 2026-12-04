@@ -1,0 +1,4 @@
+load: Ok
+hd: (fn (x0 Stream) ((@ Stream.rec 1) (fn (x1 Stream) Nat) (fn (x1 Nat) (fn (x2 Stream) (fn (x3 Nat) x1))) x0))
+tl: (fn (x0 Stream) ((@ Stream.rec 1) (fn (x1 Stream) Stream) (fn (x1 Nat) (fn (x2 Stream) (fn (x3 Stream) x2))) x0))
+roundtrip: ok

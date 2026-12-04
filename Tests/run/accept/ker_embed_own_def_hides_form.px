@@ -1,0 +1,3 @@
+-- a definition named embed hides the form: here it is an ordinary function
+embed (s: str) : str := prim.append_str s "!"
+main : str := embed "kerdata/no_such_file.txt"

@@ -1,0 +1,11 @@
+-- the quotient constants from a loaded (quot): Quot.lift applied to Quot.mk reduces to the function applied to the element
+use core.kernel
+cn (s: str) : Term := Const s Nil
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+qenv : Env := results.or_else empty (load (embed "kerdata/quot2.pk") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+nfq (t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t qenv))
+mk (x: Term) : Term := App (App (App (Const "Quot.mk" (Cons one Nil)) (cn "A")) (cn "r")) x
+lift (q: Term) : Term := App (App (App (App (App (App (Const "Quot.lift" (Cons one (Cons one Nil))) (cn "A")) (cn "r")) (cn "B")) (cn "g")) (cn "h")) q
+main := lines (Cons (nfq (lift (mk (cn "a")))) (Cons (nfq (mk (cn "a"))) (Cons (prim.show_bool (results.is_ok (check (App (App (Const "Quot" (Cons one Nil)) (cn "A")) (cn "r")) (mk (cn "a")) qenv))) (Cons (prim.show_bool (results.or_else true (is_def_eq Nil (mk (cn "a")) (mk (cn "a2")) qenv))) Nil))))

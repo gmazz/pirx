@@ -1,0 +1,4 @@
+-- an imported `kernel` hides the implicit one
+use kxmod.lib (kernel)
+
+main := kernel 2

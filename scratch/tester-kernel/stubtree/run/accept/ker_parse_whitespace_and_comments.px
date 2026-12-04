@@ -1,0 +1,18 @@
+use kstub as kernel
+-- spaces, newlines and -- comments are fine
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+two : Level := LSucc one
+env0 : Env := results.or_else empty (load ("stub") empty)
+ps (text: str) : str :=
+  match parse text env0:
+    Ok t => "ok"
+    Err _ => "err"
+sm (text: str, want: Term) : str :=
+  match parse text env0:
+    Ok t => prim.show_bool (same t want)
+    Err _ => "err"
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (sm "  Nat  " nat_t) (Cons (sm "( fn ( x Nat )\n   x )" (Lam nat_t (Var 0))) (Cons (sm "Nat -- the type\n" nat_t) (Cons (sm "-- first\n(add\n -- middle\n 1 2)" (App (App (cn "add") (NatLit 1)) (NatLit 2))) Nil))))

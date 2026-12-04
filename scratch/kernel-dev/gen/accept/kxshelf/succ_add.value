@@ -1,0 +1,6 @@
+(fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add (Nat.succ m) k) (Nat.succ (add m k))))
+      ((@ Eq.refl 1) Nat (Nat.succ m))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add (Nat.succ m) k) (Nat.succ (add m k))))
+        (cong Nat Nat Nat.succ (add (Nat.succ m) k) (Nat.succ (add m k)) ih)))
+      n)))

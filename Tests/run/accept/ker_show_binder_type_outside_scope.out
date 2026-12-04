@@ -1,0 +1,4 @@
+(fn (x0 (pi (x0 A) A)) x0)
+(pi (x0 (pi (x0 A) A)) A)
+(fn (x0 (sort 0)) (fn (x1 x0) x1))
+(fn (x0 (pi (x0 A) A)) (fn (x1 (pi (x1 B) x0)) x0))

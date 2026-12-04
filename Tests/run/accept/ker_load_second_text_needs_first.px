@@ -1,0 +1,8 @@
+-- the same second text fails on the original environment
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t2 : str := "(def four () Nat (add two two))"
+main :=
+  match load "(def two () Nat 2)" base:
+    Err _ => (false, false)
+    Ok e1 => (results.is_ok (load t2 e1), results.is_ok (load t2 base))

@@ -1,0 +1,4 @@
+load: Ok
+M: (fn (x0 A) (fn (x1 ((@ Eq 1) A a x0)) A))
+a2: a
+roundtrip: ok

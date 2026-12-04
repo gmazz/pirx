@@ -1,0 +1,6 @@
+use kstub as kernel
+-- an Env value is passed to a function of another module
+use kerlib.roundtrip
+use kstub
+ok_env : Env := results.or_else empty (load ("stub") empty)
+main := (holds ok_env (Const "Nat" Nil) (NatLit 3), holds ok_env (Const "Nat" Nil) (StrLit "x"), holds empty (Sort LZero) (Sort LZero))

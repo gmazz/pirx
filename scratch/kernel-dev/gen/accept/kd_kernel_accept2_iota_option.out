@@ -1,0 +1,3 @@
+load: Ok
+getD: (fn (x0 A) (fn (x1 ((@ Option 0) A)) ((@ Option.rec 1 0) A (fn (x2 ((@ Option 0) A)) A) x0 (fn (x2 A) x2) x1)))
+roundtrip: ok

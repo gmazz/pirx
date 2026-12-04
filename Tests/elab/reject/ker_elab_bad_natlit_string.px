@@ -1,0 +1,3 @@
+-- NatLit takes a nat
+use core.kernel
+x := NatLit "5"

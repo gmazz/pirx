@@ -1,0 +1,13 @@
+-- (-> A B) is a pi whose body ignores the argument
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (-> A A) (pi (x A) A))
+(check-eq () (-> A (-> A A)) (pi (x A) (pi (y A) A)))
+(check-eq () (pi (z A) A) (pi (w A) A))
+(check-type () h (-> A (-> A A)))

@@ -1,0 +1,59 @@
+-- core.kernel: kernel terms as data (docs/core-kernel.md).
+--
+-- A program builds kernel terms as ordinary values and asks the kernel about
+-- them. The terms are object-level data: checking one proves nothing in the
+-- program's own types.
+--
+-- The functions are built in: each body `prim.builtin` makes the definition
+-- an axiom of the elaborator's kernel (no computation rule, so `refl` never
+-- sees through it), and the interpreter gives it its meaning
+-- (`Pirx/Run/Kernel.lean`). `prim.KernelEnv` is the built-in type of kernel
+-- environments. Both names exist only inside `core` modules.
+--
+-- `type` is a keyword, so the parameter the contract calls `type` is `ty`.
+-- `names` is also a head the reader uses for groups of binders: the loader
+-- turns `names (env: Env) : ... := prim.builtin` into its definition
+-- (`builtinNamesDef` in `Pirx/Elab/Load.lean`).
+
+use core.lists (List, Nil, Cons)
+
+pub type Level := LZero | LSucc Level | LMax Level Level | LIMax Level Level | LParam str
+
+-- `Var 0` is the nearest binder; binders carry no names.
+pub type Term :=
+  Var nat
+  | Sort Level
+  | Const str (List Level)
+  | App Term Term
+  | Lam Term Term
+  | Pi Term Term
+  | Let Term Term Term
+  | NatLit nat
+  | StrLit str
+
+pub type Kind := Axiom | Def | Theorem | Opaque | Inductive | Constructor | Recursor | Quot
+
+-- An environment of checked declarations; it also remembers the order of its
+-- names and its work limit.
+pub Env := prim.KernelEnv
+
+pub empty : Env := prim.builtin
+pub load (text: str, env: Env) : Result str Env := prim.builtin
+pub add_def (name: str, ty: Term, value: Term, env: Env) : Result str Env := prim.builtin
+pub add_axiom (name: str, ty: Term, env: Env) : Result str Env := prim.builtin
+pub check (ty: Term, value: Term, env: Env) : Result str () := prim.builtin
+pub infer (ctx: List Term, t: Term, env: Env) : Result str Term := prim.builtin
+pub whnf (ctx: List Term, t: Term, env: Env) : Result str Term := prim.builtin
+pub normalize (ctx: List Term, t: Term, env: Env) : Result str Term := prim.builtin
+pub is_def_eq (ctx: List Term, a: Term, b: Term, env: Env) : Result str bool := prim.builtin
+pub limit (steps: nat, env: Env) : Env := prim.builtin
+pub names (env: Env) : List str := prim.builtin
+pub kind (name: str, env: Env) : Option Kind := prim.builtin
+pub type_of (name: str, env: Env) : Option Term := prim.builtin
+pub value_of (name: str, env: Env) : Option Term := prim.builtin
+pub level_params (name: str, env: Env) : List str := prim.builtin
+pub constructors (name: str, env: Env) : List str := prim.builtin
+pub show (t: Term) : str := prim.builtin
+pub parse (text: str, env: Env) : Result str Term := prim.builtin
+pub same (a: Term, b: Term) : bool := prim.builtin
+pub hash (t: Term) : nat := prim.builtin

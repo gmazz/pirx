@@ -1,0 +1,15 @@
+-- a recursive field that is a proof: one induction hypothesis, large elimination
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Loop () () Prop
+  (Loop.mk (pi (l Loop) Loop)))
+(check-type () Loop Prop)
+(check-type () Loop.mk (pi (l Loop) Loop))
+(check-type (w) (@ Loop.rec w) (pi (motive (-> Loop (sort w))) (-> (pi (l Loop) (-> (motive l) (motive (Loop.mk l)))) (pi (t Loop) (motive t)))))
+(check-type (w) (@ Loop.rec w) (pi (motive (-> Loop (sort w))) (-> (pi (l Loop) (-> (motive l) (motive (Loop.mk l)))) (pi (t Loop) (motive t)))))

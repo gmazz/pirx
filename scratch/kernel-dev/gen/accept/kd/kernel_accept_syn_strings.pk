@@ -1,0 +1,5 @@
+-- string literals with all four escapes and the empty string
+(axiom String () Type)
+(check-type () "abc" String)
+(check-type () "" String)
+(check-type () "a\"b\\c\nd\te" String)

@@ -1,0 +1,23 @@
+use kstub as kernel
+-- kind of constants of each of the eight kinds, and of an unknown name
+use kstub
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+lines (xs: List str) : str := strings.join "\n" xs
+main := lines (Cons (kn (kernel.kind "Nat" env0)) (Cons (kn (kernel.kind "Nat.zero" env0)) (Cons (kn (kernel.kind "Nat.rec" env0)) (Cons (kn (kernel.kind "add" env0)) (Cons (kn (kernel.kind "p" env0)) (Cons (kn (kernel.kind "pp" env0)) (Cons (kn (kernel.kind "two" env0)) (Cons (kn (kernel.kind "Quot" qenv)) (Cons (kn (kernel.kind "nope" env0)) Nil)))))))))

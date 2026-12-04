@@ -1,0 +1,6 @@
+use kstub as kernel
+-- an error in the last command (a failing check): Err
+use kstub
+base : Env := results.or_else empty (load ("stub") empty)
+t : str := "(def ok1 () Nat 1)\n(def ok2 () Nat 2)\n(check-neq () ok1 ok1)"
+main := (results.is_err (load t base), lists.length (kernel.names_ base), kernel.kind "ok2" base)

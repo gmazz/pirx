@@ -1,0 +1,17 @@
+-- TYPE may reach its sort only after reduction (a definition)
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(def S () (sort 2) Type)
+(inductive T1 () () S
+  (T1.mk T1))
+(check-type () T1 Type)
+(check-type () T1.mk T1)

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- helper: takes an environment and a term from outside
+use kstub
+pub holds (e: Env, t: Term, v: Term) : bool := results.is_ok (check t v e)

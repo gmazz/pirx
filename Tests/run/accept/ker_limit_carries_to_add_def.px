@@ -1,0 +1,20 @@
+-- the limit stays on an environment made from a limited one
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+heavy : Term := plus (NatLit 5000) (NatLit 5000)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+yn (x: bool) : str := prim.show_bool x
+lines (xs: List str) : str := strings.join "\n" xs
+nfs (e: Env, t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t e))
+tiny : Env := limit 20 env0
+r : Result str Env := add_def "small" nat_t (NatLit 1) tiny
+r2 : Result str Env := add_axiom "ax" (Sort LZero) tiny
+main :=
+  match (r, r2):
+    (Ok e, Ok e2) => (nfs e heavy, nfs e2 heavy, nfs e (NatLit 3))
+    _ => ("no", "no", "no")

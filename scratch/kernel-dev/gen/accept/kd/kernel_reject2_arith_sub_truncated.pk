@@ -1,0 +1,14 @@
+-- error: 5 - 3 is not 3 - 5
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(axiom Nat.sub () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.sub 3 5) 2)

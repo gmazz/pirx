@@ -1,0 +1,6 @@
+(theorem bad () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add k Nat.zero) k))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add k Nat.zero) k)) ((@ Eq.refl 1) Nat (Nat.succ k))))
+      n)))

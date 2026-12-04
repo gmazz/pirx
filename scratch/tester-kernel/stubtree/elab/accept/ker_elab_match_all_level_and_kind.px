@@ -1,0 +1,21 @@
+use kstub as kernel
+-- total matches on Level and on Kind
+use kstub
+f (l: Level) : nat :=
+  match l:
+    LZero => 0
+    LSucc m => 1 + f m
+    LMax a b => f a + f b
+    LIMax a b => f a + f b
+    LParam _ => 0
+g (k: Kind) : str :=
+  match k:
+    Axiom => "a"
+    Def => "d"
+    Theorem => "t"
+    Opaque => "o"
+    Inductive => "i"
+    Constructor => "c"
+    Recursor => "r"
+    Quot => "q"
+main := 1

@@ -1,0 +1,3 @@
+load: Ok
+plus: (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 1) (fn (x2 Nat) Nat) x0 (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1)))
+roundtrip: ok

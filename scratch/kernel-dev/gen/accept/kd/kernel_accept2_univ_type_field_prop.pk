@@ -1,0 +1,14 @@
+-- a Type with a field whose type is a proposition
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive TP () () Type
+  (TP.mk (pi (h P) (pi (t TP) TP))))
+(check-type () TP Type)
+(check-type () TP.mk (pi (h P) (pi (t TP) TP)))
+(check-type (w) (@ TP.rec w) (pi (motive (-> TP (sort w))) (-> (pi (h P) (pi (t TP) (-> (motive t) (motive (TP.mk h t))))) (pi (t TP) (motive t)))))

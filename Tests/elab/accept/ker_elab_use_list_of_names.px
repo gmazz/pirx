@@ -1,0 +1,6 @@
+-- use core.kernel (names): only the listed names are unqualified
+use core.kernel (Term, Var, Lam, Env, check, empty)
+f (e: Env) : Result str () := check (Var 0) (Lam (Var 0) (Var 0)) e
+g : Env := empty
+h (e: Env) : List str := kernel.names e
+main := 1

@@ -1,0 +1,2 @@
+-- embed with the empty path
+main := prim.len_str (embed "")

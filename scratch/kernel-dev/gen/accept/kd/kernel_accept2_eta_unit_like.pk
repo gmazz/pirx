@@ -1,0 +1,17 @@
+-- any two terms of Unit are equal, also under a binder
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Unit () () Type
+  (Unit.unit Unit))
+(axiom u1 () Unit)
+(axiom u2 () Unit)
+(check-eq () u1 u2)
+(check-eq () u1 Unit.unit)
+(check-eq () (fn (x Unit) x) (fn (x Unit) Unit.unit))
+(check-eq () (fn (f (-> Unit A)) (f u1)) (fn (f (-> Unit A)) (f u2)))

@@ -1,0 +1,10 @@
+-- partial functions returning terms, levels, kinds and results
+use core.kernel
+partial p1 (n: nat) : Term := Var n
+partial p2 (n: nat) : Level := LZero
+partial p3 (n: nat) : Kind := Axiom
+partial p4 (n: nat) : Result str Env := Err ""
+partial p5 (n: nat) : (Env, Term) := (empty, Var 0)
+partial p6 (n: nat) : Option Env := None
+partial p7 (n: nat) : List Term := Nil
+main := 1

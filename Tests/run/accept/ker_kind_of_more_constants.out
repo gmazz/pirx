@@ -1,0 +1,9 @@
+inductive
+constructor
+recursor
+inductive
+recursor
+inductive
+constructor
+def
+axiom

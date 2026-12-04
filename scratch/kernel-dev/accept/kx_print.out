@@ -1,0 +1,1 @@
+(<env>, App (Var 3) (Const "c" (Cons (LParam "u") Nil)), Some Axiom, Nil, <env>, StrLit "a\nb", NatLit 0, None)

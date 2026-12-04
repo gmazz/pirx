@@ -1,0 +1,18 @@
+-- the first n below 50 for which refl proves n + n = 36
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+suc (t: Term) : Term := App (cn "Nat.succ") t
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+sen : Env := results.or_else empty (load (embed "kerdata/seed.pk") empty)
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons one Nil)) nat_t) a) b
+reflt (a: Term) : Term := App (App (Const "Eq.refl" (Cons one Nil)) nat_t) a
+num (k: nat) : Term :=
+  match k:
+    0 => cn "Nat.zero"
+    j + 1 => suc (num j)
+lines (xs: List str) : str := strings.join "\n" xs
+works (n: nat) : bool := results.is_ok (check (eqn (plus (NatLit n) (NatLit n)) (NatLit 36)) (reflt (NatLit 36)) env0)
+main := (lists.find works (lists.range 0 50), lists.find works (lists.range 19 50), lists.length (lists.filter works (lists.range 0 50)))

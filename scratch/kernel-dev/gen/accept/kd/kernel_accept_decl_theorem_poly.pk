@@ -1,0 +1,12 @@
+-- a polymorphic theorem whose type is Prop for every level
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom f () (-> A A))
+(axiom h () (-> A (-> A A)))
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(theorem tp (u) (-> (sort u) P) (fn (T (sort u)) p))
+(check-type () ((@ tp 1) A) P)
+(check-eq () ((@ tp 1) A) p)

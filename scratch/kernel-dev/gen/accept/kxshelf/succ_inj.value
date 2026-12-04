@@ -1,0 +1,2 @@
+(fn (a Nat) (fn (b Nat) (fn (h ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)))
+    (cong Nat Nat pred (Nat.succ a) (Nat.succ b) h))))

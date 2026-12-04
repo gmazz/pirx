@@ -1,0 +1,10 @@
+-- error: result level u is 0 for some values of u and not others
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive U3 (u) () (sort u) (U3.mk (@ U3 u)))

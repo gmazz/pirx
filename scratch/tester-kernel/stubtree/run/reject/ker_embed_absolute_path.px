@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed with an absolute path (the file exists)
+main := prim.len_str ("stub")

@@ -1,0 +1,4 @@
+use kstub as kernel
+-- a module that uses kernel but has no main
+use kstub
+x : Env := empty

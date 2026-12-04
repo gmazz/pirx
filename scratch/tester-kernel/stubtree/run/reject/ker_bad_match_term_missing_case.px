@@ -1,0 +1,14 @@
+use kstub as kernel
+-- a match on Term that leaves out Let
+use kstub
+f (t: Term) : nat :=
+  match t:
+    Var _ => 1
+    Sort _ => 2
+    Const _ _ => 3
+    App _ _ => 4
+    Lam _ _ => 5
+    Pi _ _ => 6
+    NatLit _ => 8
+    StrLit _ => 9
+main := f (Var 0)

@@ -1,0 +1,2 @@
+mylist (e: nat) : nat := e
+main := lists.length (Cons 1 Nil)

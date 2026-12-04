@@ -1,0 +1,15 @@
+use kstub as kernel
+-- the names_ of a quotient environment, and the kind of the type Quot
+use kstub
+cn (s: str) : Term := Const s Nil
+one : Level := LSucc LZero
+env0 : Env := results.or_else empty (load ("stub") empty)
+qenv : Env := results.or_else empty (load ("stub") empty)
+lines (xs: List str) : str := strings.join "\n" xs
+nfq (t: Term) : str := results.or_else "ERR" (results.map show (normalize Nil t qenv))
+kn (o: Option Kind) : str :=
+  match o:
+    Some Quot => "quot"
+    Some _ => "other"
+    None => "none"
+main := (lists.drop 3 (names_ qenv), kn (kind "Quot" qenv), kn (kind "Eq" qenv), lists.length (level_params "Quot.lift" qenv), level_params "Quot" qenv)

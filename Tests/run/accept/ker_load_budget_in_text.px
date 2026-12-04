@@ -1,0 +1,5 @@
+-- a check far beyond the kernel's limits (unary recursion of 100000 steps) is an Err, not a crash
+use core.kernel
+base : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+t : str := "(check-eq () (add 100000 100000) 200000)"
+main := (results.is_err (load t base), results.is_ok (load "(check-eq () (add 2000 2000) 4000)" base))

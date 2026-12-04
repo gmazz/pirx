@@ -1,0 +1,15 @@
+-- parameters are in scope in later parameters and in constructor types
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Pt () ((X Type) (x X)) Type
+  (Pt.mk (Pt X x)))
+(check-type () Pt (pi (X Type) (pi (x X) Type)))
+(check-type () Pt.mk (pi (X Type) (pi (x X) (Pt X x))))
+(check-type (w) (@ Pt.rec w) (pi (X Type) (pi (x X) (pi (motive (-> (Pt X x) (sort w))) (-> (motive (Pt.mk X x)) (pi (t (Pt X x)) (motive t)))))))
+(check-type () (Pt.mk A a) (Pt A a))

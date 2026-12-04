@@ -1,0 +1,3 @@
+-- kind gives an Option Kind, not a string
+use core.kernel
+x := kind "x" empty == "axiom"

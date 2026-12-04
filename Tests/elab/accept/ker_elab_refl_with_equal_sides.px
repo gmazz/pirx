@@ -1,0 +1,10 @@
+-- refl is accepted when both sides are the same call: the functions have no rule, but equal terms are equal
+use core.kernel
+e : Env := empty
+t1 : check (Sort (LSucc LZero)) (Sort LZero) e = check (Sort (LSucc LZero)) (Sort LZero) e := refl
+t2 : show (Var 0) = show (Var 0) := refl
+t3 : names e = names e := refl
+t4 : empty = empty := refl
+t5 : hash (Var 3) = hash (Var 3) := refl
+t6 : limit 5 e = limit 5 e := refl
+main := 1

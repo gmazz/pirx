@@ -1,0 +1,4 @@
+use kstub as kernel
+-- Lam takes the binder type and the body
+use kstub
+main := Lam (Var 0)

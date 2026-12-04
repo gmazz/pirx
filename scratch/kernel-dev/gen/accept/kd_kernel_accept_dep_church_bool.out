@@ -1,0 +1,7 @@
+load: Ok
+CBool: (pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 x0) x0)))
+ctrue: (fn (x0 (sort 1)) (fn (x1 x0) (fn (x2 x0) x1)))
+cfalse: (fn (x0 (sort 1)) (fn (x1 x0) (fn (x2 x0) x2)))
+cnot: (fn (x0 (pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 x0) x0)))) (fn (x1 (sort 1)) (fn (x2 x1) (fn (x3 x1) (x0 x1 x3 x2)))))
+cand: (fn (x0 (pi (x0 (sort 1)) (pi (x1 x0) (pi (x2 x0) x0)))) (fn (x1 (pi (x1 (sort 1)) (pi (x2 x1) (pi (x3 x1) x1)))) (fn (x2 (sort 1)) (fn (x3 x2) (fn (x4 x2) (x0 x2 (x1 x2 x3 x4) x4))))))
+roundtrip: ok

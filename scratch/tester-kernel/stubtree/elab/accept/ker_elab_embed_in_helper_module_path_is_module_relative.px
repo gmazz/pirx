@@ -1,0 +1,5 @@
+use kstub as kernel
+-- a helper module embeds a file next to itself; the root also embeds one relative to the root
+use kerlib.emb
+t : prim.len_str ("stub") = prim.len_str ("stub") := refl
+main := (prim.len_str inner, prim.len_str ("stub"))

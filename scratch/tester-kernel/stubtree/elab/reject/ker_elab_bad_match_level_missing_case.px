@@ -1,0 +1,10 @@
+use kstub as kernel
+-- a match on Level that leaves out LIMax
+use kstub
+f (l: Level) : nat :=
+  match l:
+    LZero => 0
+    LSucc _ => 1
+    LMax _ _ => 2
+    LParam _ => 4
+main := f LZero

@@ -1,0 +1,25 @@
+-- Type : Type 1, so a definition of Type with type Type 1 is fine and the reverse is not
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+one : Level := LSucc LZero
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+nf (e: Env, ctx: List Term, t: Term) : str := results.or_else "ERR" (results.map show (normalize ctx t e))
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+go (r: Result str Env, f: Env -> str) : str :=
+  match r:
+    Ok e => f e
+    Err _ => "ERR"
+two_t : Term := Sort (LSucc (LSucc LZero))
+main := (results.is_ok (add_def "u1" two_t (Sort one) nenv), results.is_err (add_def "u2" (Sort one) (Sort one) nenv), results.is_ok (add_def "u3" (Sort one) nat_t nenv), results.is_ok (add_def "u4" (Sort one) (Sort LZero) nenv))

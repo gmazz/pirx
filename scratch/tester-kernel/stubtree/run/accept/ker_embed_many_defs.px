@@ -1,0 +1,7 @@
+use kstub as kernel
+-- a kernel text with 200 definitions loads from an embedded file
+use kstub
+main : (nat, Option Kind, str) :=
+  match load ("stub") empty:
+    Ok e => (lists.length (names_ e), kind "c199" e, strings.join " " (lists.take 3 (lists.drop 8 (names_ e))))
+    Err m => (0, None, m)

@@ -1,0 +1,16 @@
+-- size of terms by structural recursion
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+size (t: Term) : nat :=
+  match t:
+    Var _ => 1
+    Sort _ => 1
+    Const _ _ => 1
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    Pi a b => 1 + size a + size b
+    Let a v b => 1 + size a + size v + size b
+    NatLit _ => 1
+    StrLit _ => 1
+main := (size (Var 0), size (App (Var 0) (Var 1)), size (Lam (Sort LZero) (App (Var 0) (NatLit 2))), size (Let (Var 0) (Var 1) (Var 2)), size (Pi (Sort LZero) (Pi (Var 0) (Var 1))))

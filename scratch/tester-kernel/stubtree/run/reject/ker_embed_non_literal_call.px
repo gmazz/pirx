@@ -1,0 +1,3 @@
+use kstub as kernel
+-- embed with a computed string
+main := prim.len_str (embed (prim.append_str "kerdata/" "a.txt"))

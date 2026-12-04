@@ -5,9 +5,13 @@ A block `=== prelude NAME` is not a case: a line `@prelude NAME` in a later bloc
 is replaced by its text."""
 import os, sys, shutil
 here = os.path.dirname(os.path.abspath(__file__))
+# only the generated .pk and .tree files are replaced: accept/ and reject/ also
+# hold the .px cases of core.kernel (round 5), run by Tests/run_interp.sh
 for d in ("accept", "reject", "golden"):
-    shutil.rmtree(os.path.join(here, d), ignore_errors=True)
-    os.makedirs(os.path.join(here, d))
+    os.makedirs(os.path.join(here, d), exist_ok=True)
+    for f in os.listdir(os.path.join(here, d)):
+        if f.endswith(".pk") or f.endswith(".tree"):
+            os.remove(os.path.join(here, d, f))
 cur = None
 blocks = []
 for line in open(os.path.join(here, "cases.txt")):

@@ -1,0 +1,8 @@
+use kstub as kernel
+-- the pattern Const has two fields
+use kstub
+f (t: Term) : nat :=
+  match t:
+    Const _ => 1
+    _ => 0
+main := f (Var 0)

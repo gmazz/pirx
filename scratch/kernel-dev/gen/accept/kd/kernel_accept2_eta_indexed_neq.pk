@@ -1,0 +1,18 @@
+-- a one-constructor type with an index is not record-like
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom c () A)
+(axiom P () Prop)
+(axiom Q () Prop)
+(axiom p () P)
+(axiom q () Q)
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (pi (n Nat) Nat)))
+(inductive Idx () () (-> Nat Type)
+  (Idx.mk (Idx Nat.zero)))
+(axiom i1 () (Idx Nat.zero))
+(axiom i2 () (Idx Nat.zero))
+(check-neq () i1 i2)
+(check-neq () i1 Idx.mk)

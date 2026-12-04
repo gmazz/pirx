@@ -1,0 +1,2 @@
+-- exactly one argument
+x : str := embed "kxr/ok.txt" "kxr/ok.txt"

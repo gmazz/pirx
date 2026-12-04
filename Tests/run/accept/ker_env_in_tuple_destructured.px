@@ -1,0 +1,12 @@
+-- environments in a tuple, taken apart again
+use core.kernel
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load (embed "kerdata/rich.pk") empty)
+nenv : Env := results.or_else empty (load (embed "kerdata/nat.pk") empty)
+cnt (e: Env) : nat := lists.length (names e)
+lines (xs: List str) : str := strings.join "\n" xs
+pair : (Env, Env) := (empty, nenv)
+main :=
+  match pair:
+    (a, b) => (cnt a, cnt b)

@@ -1,0 +1,11 @@
+use kstub as kernel
+-- a list of environments, measured
+use kstub
+cn (s: str) : Term := Const s Nil
+nat_t : Term := cn "Nat"
+env0 : Env := results.or_else empty (load ("stub") empty)
+nenv : Env := results.or_else empty (load ("stub") empty)
+cnt (e: Env) : nat := lists.length (names_ e)
+lines (xs: List str) : str := strings.join "\n" xs
+es : List Env := Cons empty (Cons nenv (Cons env0 Nil))
+main := (lists.map cnt es, lists.fold (fn acc e: acc + cnt e) 0 es)

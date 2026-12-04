@@ -1,0 +1,3 @@
+use kstub as kernel
+-- two embedded files joined with a string function
+main : str := prim.append_str ("stub") ("stub")

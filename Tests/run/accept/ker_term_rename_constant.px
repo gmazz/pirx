@@ -1,0 +1,17 @@
+-- rewrite a constant by name everywhere in a term
+use core.kernel
+cn (s: str) : Term := Const s Nil
+lines (xs: List str) : str := strings.join "\n" xs
+rename (a: str, b: str, t: Term) : Term :=
+  match t:
+    Var n => Var n
+    Sort l => Sort l
+    Const c ls => if prim.eq_str c a then Const b ls else Const c ls
+    App f x => App (rename a b f) (rename a b x)
+    Lam x y => Lam (rename a b x) (rename a b y)
+    Pi x y => Pi (rename a b x) (rename a b y)
+    Let x v y => Let (rename a b x) (rename a b v) (rename a b y)
+    NatLit n => NatLit n
+    StrLit s => StrLit s
+t : Term := App (App (cn "f") (cn "g")) (App (cn "f") (Var 0))
+main := show (rename "f" "h" t)

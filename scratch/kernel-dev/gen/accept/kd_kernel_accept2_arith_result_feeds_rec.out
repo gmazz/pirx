@@ -1,0 +1,5 @@
+load: Ok
+not: (fn (x0 Bool) ((@ Bool.rec 1) (fn (x1 Bool) Bool) Bool.true Bool.false x0))
+even: (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Bool) Bool.true (fn (x1 Nat) (fn (x2 Bool) ((@ Bool.rec 1) (fn (x3 Bool) Bool) Bool.true Bool.false x2))) x0))
+isZero: (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Bool) Bool.true (fn (x1 Nat) (fn (x2 Bool) Bool.false)) x0))
+roundtrip: ok
