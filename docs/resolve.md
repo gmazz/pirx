@@ -182,6 +182,8 @@ In a match pattern, and in a tuple on the left of `:=`:
 - any other capitalized name is an error: "unknown constructor `Foo`";
 - `(C p ...)`: `C` must be a constructor and each `p` is a pattern;
 - `(tuple p ...)`: each `p` is a pattern;
+- `(+ p N)` with a number `N`: `p` is a pattern (elaborator round 2: a `nat`
+  of at least `N`; the elaborator checks that `p` is a variable or `_`);
 - `(brace (:= field p) ...)`: each `p` is a pattern; `(brace field ...)` with a
   bare name binds that name;
 - the same variable twice in one pattern is an error.

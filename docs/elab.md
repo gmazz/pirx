@@ -413,3 +413,249 @@ hand): each integer type is a one-field inductive over `Fin (2^N)`; floats
 and `str` are axioms and a float literal is `T.lit` applied to a sign, a
 mantissa and an exponent in normal form; tuples are one inductive per arity;
 user types are inductives with recursor-built projections.
+
+# Round 2 contract: recursion, `partial`, number patterns
+
+Everything from round 1 stays valid except the rules replaced here. Spec:
+section 4, inference rule 1 (result types on recursive definitions), section 6
+("`fn` vs definitions"), section 7 (`match`), and `docs/kernel.md` section 2
+(a `partial` definition is an opaque constant whose type has a value).
+
+Replaced round 1 rules: a definition that uses itself is no longer "not
+supported yet"; `(partial D)` and number patterns are supported. The round 1
+cases `Tests/elab/reject/unsupported_partial.px` and
+`Tests/elab/reject/match_number_pattern.px` are now accepted programs.
+
+## Recursive definitions
+
+A module-level definition with parameters may call itself.
+
+- It must state its result type; leaving it out is an error.
+- It must pass the structural rule below or be marked `partial`. Otherwise it
+  is an error whose message says the definition is not shown to terminate and
+  names `partial`.
+- Not supported yet: definitions that call each other when one of them is not
+  `partial`; a local function that calls itself; recursion on a decreasing
+  measure. A constant that uses itself stays an error.
+
+### The structural rule
+
+The definition has a decreasing parameter: an explicit parameter `x` such
+that
+
+1. the type of `x` is `nat`, or a union that uses itself in its alternatives
+   (with any type arguments);
+2. every use of the definition's own name in its body is a call, by the round
+   1 call rules, and the argument it gives for `x` is a variable one step
+   smaller than `x`.
+
+A variable `y` is one step smaller than `x` when it is bound by the pattern of
+an arm of a `match` whose subject is the parameter `x` itself, and either
+
+- that pattern is a constructor pattern and `y` is the variable written
+  directly at a field whose type is the union itself, or
+- `x` is a `nat` and that pattern is `y + 1`.
+
+The compiler takes the first parameter, in order, for which this holds.
+
+- The call may be anywhere inside the arm: under `if`, blocks, `where`, `fn`,
+  other matches, or the arguments of other calls. The other arguments are
+  free and may change from call to call.
+- Named arguments, defaults and implicit arguments work at a recursive call
+  as at any call. The implicit arguments must be the definition's own (the
+  element type may not change from call to call).
+- A default value may not use the definition itself.
+
+Outside the rule, so status 1 (as "not supported yet" or as the termination
+error; tests look at the status only):
+
+- a variable two or more steps smaller: `rest` in `Cons a (Cons b rest)`,
+  `k` in `k + 2`, or a variable bound by a second `match` on a smaller
+  variable;
+- a `match` whose subject is a tuple or any other expression that contains
+  `x`, or a later binding with the same name as `x`;
+- the definition's own name used as a value (`map f xs` inside `f`);
+- an argument for `x` that is not a variable, as in `f (g t)` or `f (f t)`.
+
+### What computes
+
+These hold by `refl`:
+
+- a call whose decreasing argument is a constructor application or a number
+  literal equals the body with the parameters put in; the other arguments
+  may be variables;
+- so, with the definitions of the examples below,
+  `length (Cons 1 (Cons 2 Nil)) = 2`, `add 2 3 = 5` and, for a parameter
+  `m`, `add m 0 = m`.
+
+A call whose decreasing argument is a variable does not compute:
+`add 0 n = n` is not proved by `refl` and must be rejected.
+
+A theorem may be recursive under the same rule. A branch of a `match` still
+does not learn which case it is in, so proofs by induction cannot be written
+in this round.
+
+## `partial`
+
+`(partial (def ...))`, also inside `pub`. Spec section 6: a `partial`
+definition is kept out of proofs.
+
+- It must have at least one parameter and must state its result type.
+- Its body is checked like any body. It may call itself in any way, and
+  `partial` definitions may call each other.
+- For proofs it is opaque, also when it does not call itself: `spin 3 = spin 3`
+  holds by `refl`, and no other equation about `spin` does.
+- Any definition may call a `partial` one.
+- **Its result type must have a value** that the compiler can write down;
+  otherwise it is an error. This is what keeps a `partial` definition from
+  proving a false statement. With the parameters in scope, a type has a value
+  when one of these holds:
+
+  | Type | Value |
+  | --- | --- |
+  | the type of one of the definition's parameters | that parameter |
+  | `bool`, an integer type, `nat`, `f32`, `f64`, `Real`, `str` | `false`, `0`, `""` |
+  | `()`, a tuple | each component has a value |
+  | a record | each field has a value |
+  | a union | some alternative has only fields with a value, not counting fields of the union's own type |
+  | a distinct type | the type it was made from has a value |
+  | `A -> R`, `(A, B) -> R` | `R` has a value (the arguments count as parameters) |
+
+  Nothing else has a value: not `Type`, not a type variable without a
+  parameter of that type, and a proposition only when a parameter proves it.
+
+`match partial` is still not supported yet.
+
+How it reaches the kernel: an opaque constant of the definition's type whose
+value is the value found above, and a second definition that holds the checked
+body for the interpreter of a later round. The name of the second definition
+is the implementer's choice and is recorded here after the round.
+
+## Number patterns
+
+In a match pattern, at any depth:
+
+| Pattern | Tree | Subject type | Matches |
+| --- | --- | --- | --- |
+| integer literal | a number, or `(neg N)` | an integer type or `nat` | that value |
+| `p + N` | `(+ p N)` | `nat` only | a value of at least `N`; `p` is bound to the value minus `N` |
+
+In `p + N`, `p` is a variable or `_` and `N` is an integer literal of at least
+1.
+
+- A literal pattern must be in the range of the subject type, as a literal
+  expression must (`-1` at `u8` or `nat`, `300` at `u8` are errors). A float
+  literal is not an integer pattern.
+- **Exhaustiveness.** A match on a fixed-width integer needs an arm that
+  catches everything (a variable or `_`), whatever values are listed. A match
+  on a `nat` is complete when its literals and `+` patterns cover every
+  number: `0` with `k + 1`; `0`, `1` with `k + 2`. The error names a missing
+  value.
+- **Unreachable arms** get the round 1 warning: the same literal twice,
+  `j + 1` after `k + 1`, `5` after `k + 3`, any number pattern after a
+  catch-all.
+- **What computes.** A match on a number literal equals the chosen arm, with
+  `p` replaced by its value.
+- Errors: a number pattern on a subject of any other type (`bool`, a union,
+  a record, a tuple); `p + N` on a fixed-width integer; `p + 0`.
+- Not supported yet: number patterns on `f32`, `f64` and `Real`; string
+  patterns.
+
+The resolver accepts `(+ p N)` as a pattern from this round on
+(`docs/resolve.md`, "Patterns").
+
+## Examples for round 2
+
+Accepted:
+
+```
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+t1 : length (Cons 1 (Cons 2 Nil)) = 2 := refl
+t2 : add 2 3 = 5 := refl
+t3 (m: nat) : add m 0 = m := refl
+t4 : rev_onto (Cons 1 (Cons 2 Nil)) Nil = Cons 2 (Cons 1 Nil) := refl
+t5 : sign (-1) = 7 := refl
+t6 : small 7 = false := refl
+t7 : spin 3 = spin 3 := refl
+```
+
+Rejected, each on its own (with the declarations above):
+
+| Program | Why |
+| --- | --- |
+| `f (x: i64) : i64 := f x` | not shown to terminate |
+| `down (n: i64) : i64 := if prim.eq_i64 n 0 then 0 else down (prim.sub_i64 n 1)` | an `i64` does not get structurally smaller; needs `partial` |
+| `length2 (xs: List a) :=` with the body of `length` | recursive without a result type |
+| `bad (n: nat) : add 0 n = n := refl` | a call on a variable does not compute |
+| `bad : spin 3 = 3 := refl` | `partial` is opaque |
+| `partial bad (x: nat) : x = 1 := bad x` | the result type has no value the compiler can write |
+| `partial bad (xs: List a) : a := bad xs` | the same: no parameter of type `a` |
+| `partial bad : i64 := bad` | `partial` needs a parameter |
+| `bad (x: i64) : i64 :=` match with arms `0 => 1` and `1 => 2` | no catch-all arm |
+| `bad (n: nat) : nat :=` match with arms `0 => 1` and `k + 2 => k` | `1` is missing |
+| `bad (x: i64) : i64 :=` match with the arm `k + 1 => k` and `_ => 0` | `+` pattern on an `i64` |
+| `bad (x: u8) : u8 :=` match with arms `300 => 1` and `_ => 0` | literal out of range |
+| `fib (n: nat) : nat :=` with arms `0`, `1` and `k + 2 => prim.add_nat (fib (prim.add_nat k 1)) (fib k)` | two steps smaller, and an argument that is not a variable |
+
+## Choices to confirm, round 2
+
+9. The `p + N` pattern on `nat`. The spec lists only literals among number
+   patterns; without it a definition cannot recurse on a `nat`.
+10. A match on a fixed-width integer always needs a catch-all arm.
+11. Structural recursion is one step deep in this round, and the decreasing
+    parameter must be the subject of the `match` itself. Wider forms are for a
+    later round.
+12. A `partial` definition is opaque in proofs even when it does not call
+    itself; `partial` definitions may call each other; a `partial` constant is
+    an error.
+13. The table that says which result types have a value.
