@@ -37,7 +37,9 @@ newline). -/
 def runMain (trees : Array Tree) (res : ElabResult) (limit : Option Nat) : Except RunError String := do
   let pos := (mainPos? trees).getD { line := 1, col := 1 }
   let st := res.state
-  match st.defs["main"]? with
+  -- `main` is looked for in the root module only, not among its imports
+  let own := st.ownNames.contains "main"
+  match (if own then st.defs["main"]? else none) with
   | some (.defn sig) =>
     if !sig.params.isEmpty then throw (.user pos "`main` must not have parameters")
   | some (.untyped _) =>

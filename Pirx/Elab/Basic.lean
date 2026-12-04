@@ -427,6 +427,24 @@ structure St where
   untypedEdges : Std.HashMap String (Array String) := {}
   /-- Local untyped constants (by id) that something uses. -/
   litUsed : Std.HashSet Nat := {}
+  -- modules (docs/elab.md, round 4): the tables above (`globals`, `defs`,
+  -- `types`, `records`, `untyped*`, `lines`, `warnings`) are the current
+  -- module's; `env`, `inds`, `display` and the variables are shared by all
+  -- the modules of a program.
+  /-- The prefix of the current module's kernel names: `m.` for the root
+  module, `PATH:` for module `PATH`. -/
+  kprefix : String := "m."
+  /-- The current module's own module-level names (they hide imports). -/
+  ownNames : Std.HashSet String := {}
+  /-- Roots of qualified names (`f` in `f.lj`, `md` in `md.forces.lj`) that
+  name an imported module. A qualified name is a key of `globals`. -/
+  qualRoots : Std.HashSet String := {}
+  /-- Public record types of the modules imported with `use M` or
+  `use M (...)`, and those reached by the implicit `core` rows. -/
+  importRecords : Array String := #[]
+  coreRecords : Array String := #[]
+  /-- Names that decide whether a one-alternative `type` is an alias. -/
+  aliasTypeNames : Std.HashSet String := {}
   deriving Inhabited
 
 abbrev M := StateT St (Except ElabError)
