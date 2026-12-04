@@ -1,0 +1,4 @@
+-- < <= > >= on str
+a : str := "abc"
+b : str := "abd"
+main := (a < b, a <= b, a > b, a >= b, a <= a, a >= a, a < a)

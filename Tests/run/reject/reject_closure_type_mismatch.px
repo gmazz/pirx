@@ -1,0 +1,3 @@
+-- a function of the wrong type
+apply (f: i64 -> i64, x: i64) : i64 := f x
+main := apply (fn (b: bool): b) 1

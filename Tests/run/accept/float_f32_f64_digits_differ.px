@@ -1,0 +1,4 @@
+-- f32 and f64 print the same source value differently
+x : f32 := 3.1415926535
+y : f64 := 3.1415926535
+main := (x, y)

@@ -1,0 +1,3 @@
+-- named arguments in any order
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+main := (pick false y:=3 x:=1, pick c:=true x:=9)

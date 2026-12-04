@@ -1,0 +1,2 @@
+-- an if condition that is not bool
+main := if 1 then 2 else 3

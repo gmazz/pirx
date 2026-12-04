@@ -1,0 +1,2 @@
+-- Some with a number
+main := Some 3

@@ -1,0 +1,2 @@
+-- prim.show_f64
+main := prim.show_f64 (0.1 + 0.2)

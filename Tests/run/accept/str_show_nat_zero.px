@@ -1,0 +1,2 @@
+-- show_nat of 0
+main := prim.show_nat 0

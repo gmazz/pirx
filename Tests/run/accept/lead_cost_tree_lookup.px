@@ -1,0 +1,18 @@
+-- lead probe: a lookup in a search tree follows one path
+type Tree := Leaf | Node Tree i64 Tree
+
+partial mk (lo: i64, hi: i64) : Tree :=
+  if lo >= hi then Leaf
+  else
+    mid := (lo + hi) / 2
+    Node (mk lo mid) mid (mk (mid + 1) hi)
+
+member (t: Tree, x: i64) : bool :=
+  match t:
+    Leaf => false
+    Node l v r => if x < v then member l x else if x > v then member r x else true
+
+partial count (i: i64, n: i64, t: Tree, hits: i64) : i64 :=
+  if i == n then hits else count (i + 1) n t (if member t (i * 7 % 70000) then hits + 1 else hits)
+
+main := count 0 100000 (mk 0 65536) 0

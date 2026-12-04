@@ -1,0 +1,7 @@
+-- number pattern inside Some
+f (o: Option i64) : str :=
+  match o:
+    Some 0 => "some zero"
+    Some n => "some"
+    None => "none"
+main := (f (Some 0), f (Some 4), f None)

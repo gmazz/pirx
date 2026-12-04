@@ -1,0 +1,6 @@
+-- 2^200 by repeated multiplication does not wrap
+pow2 (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => 2 * pow2 k
+main := pow2 200

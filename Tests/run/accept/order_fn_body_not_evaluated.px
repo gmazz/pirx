@@ -1,0 +1,4 @@
+-- the body of an fn is evaluated only when it is called
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := fn (x: i64): spin x

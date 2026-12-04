@@ -1,0 +1,2 @@
+-- a float literal alone is Real, printed with f64 digits
+main := 0.1

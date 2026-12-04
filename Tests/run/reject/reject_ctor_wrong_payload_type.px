@@ -1,0 +1,2 @@
+-- a constructor applied to a wrong payload type
+main : Option i64 := Some true

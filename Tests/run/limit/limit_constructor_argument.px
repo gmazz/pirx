@@ -1,0 +1,4 @@
+-- constructor arguments are evaluated
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := Some (spin 0)

@@ -1,0 +1,3 @@
+-- compose two functions
+compose (f: b -> c, g: a -> b) : a -> c := fn x: f (g x)
+main := (compose (fn (x: i64): x + 1) (fn (x: i64): x * 10)) 4

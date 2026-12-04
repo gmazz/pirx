@@ -909,3 +909,47 @@ Rejected, each on its own (with the declarations above):
 17. `%` is not defined on floats and `^` waits for a later round.
 18. An untyped constant may be arithmetic on numbers and other untyped
     constants.
+
+## Clarifications added after round 3
+
+Readings chosen by the implementation or the test corpus where the contract
+was silent.
+
+Operators:
+
+- **Messages.** On a built-in type outside the operator's list the error says
+  the operator does not work on that type; on a union, record, tuple,
+  distinct type, function, type variable or `()` it says "not supported yet"
+  (traits will make it work). Mixed operands are a type mismatch. All have
+  status 1.
+- For an arithmetic operator a known expected type is the operand type, so
+  `bad (x: i64) : bool := x + 1` reports that `+` does not work on `bool`.
+- `fn x: x + 1` on its own is an `i64 -> i64`: the literal default fixes `x`.
+  `fn x: -x` on its own is "cannot infer".
+- Only literals are range-checked, not results: `200 + 100` at `u8` is
+  accepted and is 44.
+- An operator may be the subject of a `match` (`match x % 2:`,
+  `match x < 3:`). An arithmetic expression is not a pattern (`2 * k`,
+  `k - 1`, `1 + 1`).
+- Reading, from the reader's rules: unary `-` binds tighter than `*`, `/` and
+  `%`; `not x < y` is `not (x < y)`; `f 4 y:=2 + 3` is `(f 4 y:=2) + 3`; a
+  line that starts with `+` or `*` continues the previous one and a line that
+  starts with `-` does not; comparisons do not chain (`1 < 2 < 3` and
+  `3 < 5 = true` are reader errors, status 1).
+- A hole inside a theorem statement is not turned into a function (the reader
+  does not mark parentheses in a type position): write `(_ * 2)` in a
+  definition body.
+
+Untyped constants:
+
+- "As if written there" works on the tree. With `two := 2`, `-two` is the
+  negative literal `-2` (out of range at `u8`); with `m := -(2 * 3)`, `m` at
+  `u8` is "`-` does not work on `u8`".
+- A body that is just the name of an untyped constant (`y := two`) is
+  untyped. A body with a call, a comparison, a string or a variable is not.
+- An untyped constant that uses itself, or two that use each other, are not
+  untyped and get the recursion errors.
+- Limit: an untyped constant of more than 100,000 tree nodes, once the
+  constants it uses are put in, is "not supported yet" (give it a type).
+- Errors of the default-type check come after all other errors of the module,
+  and point into the constant where the invalid part was written.

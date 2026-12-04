@@ -1,0 +1,2 @@
+-- not, and, or on bool values
+main := (not false, true and false, false or true)

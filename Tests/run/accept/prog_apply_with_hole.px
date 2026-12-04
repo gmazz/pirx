@@ -1,0 +1,4 @@
+-- a hole function as an argument (elab round 3 example)
+apply (f: i64 -> i64, x: i64) := f x
+doubled := apply (_ * 2) 21
+main := doubled

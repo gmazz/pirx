@@ -1,0 +1,4 @@
+-- minimum and maximum of i64
+lo : i64 := -9223372036854775808
+hi : i64 := 9223372036854775807
+main := (lo, hi)

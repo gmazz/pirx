@@ -1,0 +1,3 @@
+-- negating inf
+inf : f64 := 1.0 / 0
+main := -inf

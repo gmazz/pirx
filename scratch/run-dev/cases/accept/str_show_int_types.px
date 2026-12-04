@@ -1,0 +1,2 @@
+
+main := (prim.show_i16 (-32768), prim.show_i32 7, prim.show_i64 (-1), prim.show_u8 255, prim.show_u16 9, prim.show_u32 4294967295)

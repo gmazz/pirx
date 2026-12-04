@@ -1,0 +1,4 @@
+f (x: nat, h: x = x) : nat := x + 1
+thm (n: nat) : n = n := refl
+g (x: nat) : nat := f x (thm x)
+main := (g 3, f 7 refl)

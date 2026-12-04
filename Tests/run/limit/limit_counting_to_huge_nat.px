@@ -1,0 +1,3 @@
+-- a counting loop that would end only after 10^15 rounds
+partial count (n: nat) : nat := if n == 1000000000000000 then n else count (n + 1)
+main := count 0

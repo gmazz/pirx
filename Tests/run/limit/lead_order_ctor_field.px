@@ -1,0 +1,6 @@
+-- lead probe: this part is evaluated, so the program never stops
+partial spin (x: i64) : i64 := spin x
+main :=
+  match Some (spin 0):
+    Some x => 1
+    None => 2

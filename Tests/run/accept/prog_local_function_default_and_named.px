@@ -1,0 +1,5 @@
+-- a local function with a default and a named argument
+f (x: i64) : i64 :=
+  g (a: i64, b: i64 := 5) := a * 10 + b
+  g x + g 1 b:=2
+main := f 3

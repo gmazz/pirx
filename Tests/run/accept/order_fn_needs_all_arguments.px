@@ -1,0 +1,5 @@
+-- a call of a definition runs its body when it has all its arguments
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+g (a: i64, b: i64) : i64 := a
+main := g 1 2

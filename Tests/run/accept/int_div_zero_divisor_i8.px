@@ -1,0 +1,5 @@
+-- i8: division by zero gives 0 and remainder by zero gives the dividend
+a : i8 := 7
+b : i8 := -7
+z : i8 := 0
+main := (a / z, b / z, z / z, a % z, b % z, z % z)

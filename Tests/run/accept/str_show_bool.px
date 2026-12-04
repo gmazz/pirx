@@ -1,0 +1,2 @@
+-- show_bool
+main := (prim.show_bool true, prim.show_bool false)

@@ -1,0 +1,2 @@
+-- len_str counts bytes of ASCII
+main := prim.len_str "hello"

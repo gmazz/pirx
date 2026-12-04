@@ -1,0 +1,2 @@
+-- a hexadecimal literal prints in decimal
+main : u8 := 0xFF

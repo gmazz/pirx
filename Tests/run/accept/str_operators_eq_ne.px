@@ -1,0 +1,3 @@
+-- == and != on str
+a : str := "abc"
+main := (a == "abc", a == "abd", a != "abd", a != "abc")

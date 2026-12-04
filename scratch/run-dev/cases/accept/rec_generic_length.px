@@ -1,0 +1,7 @@
+
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => length t + 1
+main := (length (Cons "a" (Cons "b" Nil)), length (Cons 1.5 Nil))

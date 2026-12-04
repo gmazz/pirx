@@ -1,0 +1,4 @@
+-- minimum and maximum of u8
+lo : u8 := 0
+hi : u8 := 255
+main := (lo, hi)

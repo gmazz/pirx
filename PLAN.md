@@ -67,7 +67,10 @@ prints one tree per top-level form.
    untyped literals and constants, numeric defaults, `refl`. Round 2 done:
    structural recursion one step deep, `partial` definitions (opaque, with a
    result type that has a value), number patterns and `p + N` on `nat`.
-   682 cases in Tests/elab. Not done: operators, recursion more than one step
+   Round 3 done: the operators `+ - * / % == != < <= > >=` and unary `-` on
+   the built-in number types, `bool` and `str`, resolved to `prim` functions
+   until traits exist; untyped constants built by arithmetic.
+   1357 cases in Tests/elab. Not done: `^`, recursion more than one step
    deep or on a measure, definitions that call each other, proofs by
    induction (a branch does not learn its case), string patterns, rebinding,
    imports between modules.
@@ -81,7 +84,11 @@ prints one tree per top-level form.
     `capped`, per-selection lengths.
 11. [ ] `|>` rule (apply, compose, rejected case) and function arithmetic.
 12. [ ] Effects and context: `IO`, `Rand`, `Ctx`, `do`, `with`, `?`, `Result`.
-13. [ ] Tree-walking interpreter over elaborated terms; REPL (`pirx repl`).
+13. [~] Interpreter (contract `docs/run.md`, `pirx run`, runner
+    `Tests/run_interp.sh`). Round 1 done: `pirx run FILE` evaluates `main`
+    on the checked kernel terms (types and proofs erased, native numbers and
+    strings, an explicit stack) and prints its value. 767 cases in Tests/run.
+    Not done: effects (`IO`, `do`), the REPL, faster fixed-width integers.
 14. [ ] `core` prelude subset in Pirx, enough for the section 20 examples
     without `grad`.
 
@@ -167,9 +174,9 @@ Steps:
 3. [ ] What the compiler needs before the system can be written in Pirx:
    a. [x] elaborator round 2: structural recursion, `partial`, number
       patterns (M1 step 6);
-   b. a minimal interpreter (M1 step 13): `pirx run`, native arithmetic,
-      strings, printing; with it, operators on the built-in number types
-      (`+`, `==`, `<`), which programs need before traits exist;
+   b. [x] a minimal interpreter (M1 step 13): `pirx run`, native
+      arithmetic, strings, printing through the value of `main`; with it,
+      operators on the built-in number types (M1 step 6, round 3);
    c. a minimal `core`: lists, `Option`, `Result`, a map;
    d. kernel terms as Pirx data, and the gate as a built-in function.
    Traits (M1 step 7) are not needed for this and move after it.
@@ -223,3 +230,7 @@ for a ruling are listed at the end of `docs/reader.md` and in
   the Lean export implemented, each against an independent corpus.
   Corpora: read 180, desugar 53, resolve 154, kernel 367, elab 682,
   shelf 14, export 392.
+- 2026-12-04: operators (elaborator round 3) and the interpreter `pirx run`
+  implemented, each against an independent corpus. Corpora: read 180,
+  desugar 53, resolve 154, kernel 367, elab 1357, shelf 14, export 392,
+  run 767.

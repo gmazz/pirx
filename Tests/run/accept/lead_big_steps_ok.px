@@ -1,0 +1,2 @@
+partial go (i: i64, acc: i64) : i64 := if i == 0 then acc else go (i - 1) (acc + 1)
+main := go 300 0

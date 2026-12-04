@@ -1,0 +1,19 @@
+cls (n: nat) : i64 :=
+  match n:
+    0 => 10
+    1 => 11
+    5 => 15
+    k + 6 => 100
+    _ => 50
+sgn (x: i8) : i8 :=
+  match x:
+    -128 => 1
+    -1 => 2
+    0 => 3
+    127 => 4
+    _ => 5
+third (n: nat) : nat :=
+  match n:
+    k + 3 => k
+    _ => 0
+main := ((cls 0, cls 1, cls 2, cls 5, cls 6, cls 1000000000000000000000000), (sgn (-128), sgn (-1), sgn 0, sgn 127, sgn 5), (third 2, third 3, third 100000000000000000000))

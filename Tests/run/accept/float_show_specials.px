@@ -1,0 +1,4 @@
+-- show of nan, inf and -inf
+nan : f64 := 0.0 / 0
+inf : f64 := 1.0 / 0
+main := (prim.show_f64 nan, prim.show_f64 inf, prim.show_f64 (-inf))

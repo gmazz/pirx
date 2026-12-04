@@ -1,0 +1,4 @@
+-- cast moves one layer at a time
+Meters := distinct f64
+Mm := distinct Meters
+main := cast f64 (cast Meters (cast Mm (cast Meters 2.5)))

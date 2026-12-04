@@ -1,0 +1,2 @@
+-- prim.div_i64, prim.mod_i64 and prim.neg_i64
+main := (prim.div_i64 (-7) 2, prim.mod_i64 (-7) 2, prim.neg_i64 5, prim.div_nat 7 0, prim.mod_nat 7 0, prim.eq_bool true false)

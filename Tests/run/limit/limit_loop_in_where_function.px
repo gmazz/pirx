@@ -1,0 +1,5 @@
+-- an endless loop reached through a where function
+partial spin (x: i64) : i64 := spin x
+f (x: i64) : i64 := g x
+  where g (a: i64) : i64 := spin a
+main := f 1

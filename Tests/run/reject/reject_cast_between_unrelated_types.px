@@ -1,0 +1,3 @@
+-- cast to an unrelated type
+M := distinct f64
+main := cast i64 (cast M 1.5)

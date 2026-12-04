@@ -1,0 +1,10 @@
+type T := Leaf | Node T nat
+grow (n: nat, t: T) : T :=
+  match n:
+    0 => t
+    k + 1 => grow k (Node t k)
+depth (t: T) : nat :=
+  match t:
+    Leaf => 0
+    Node l v => 1 + depth l
+main := (depth (grow 200000 Leaf), grow 3 Leaf)

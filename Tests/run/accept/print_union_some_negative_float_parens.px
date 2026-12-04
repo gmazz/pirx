@@ -1,0 +1,2 @@
+-- a negative float field gets parentheses
+main := Some (-1.5)

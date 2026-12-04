@@ -1,0 +1,5 @@
+-- i16: division by zero gives 0 and remainder by zero gives the dividend
+a : i16 := 7
+b : i16 := -7
+z : i16 := 0
+main := (a / z, b / z, z / z, a % z, b % z, z % z)

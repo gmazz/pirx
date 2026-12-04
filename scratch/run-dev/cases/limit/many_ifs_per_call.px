@@ -1,0 +1,2 @@
+partial f (x: i64) : i64 := if x == 0 then f 0 else if x == 1 then f 1 else f x
+main := f 0

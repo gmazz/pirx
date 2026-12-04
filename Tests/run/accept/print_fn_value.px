@@ -1,0 +1,2 @@
+-- an fn value prints <fn> (contract example)
+main := fn (x: i64): x

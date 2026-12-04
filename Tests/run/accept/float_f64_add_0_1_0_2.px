@@ -1,0 +1,2 @@
+-- 0.1 + 0.2 at default type (contract example)
+main := 0.1 + 0.2

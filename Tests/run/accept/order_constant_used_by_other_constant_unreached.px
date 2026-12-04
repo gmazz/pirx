@@ -1,0 +1,6 @@
+-- a constant that depends on a diverging constant, not reached
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+bad : i64 := spin 0
+worse : i64 := bad + 1
+main := 0

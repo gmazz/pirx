@@ -1,0 +1,4 @@
+-- comparisons of ordinary f64 values
+x : f64 := 1.5
+y : f64 := 2.5
+main := (x < y, x <= y, x > y, x >= y, x == y, x != y, x <= x)

@@ -1,0 +1,3 @@
+-- a number literal never has a distinct type
+M := distinct f64
+main : M := 1.5

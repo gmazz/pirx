@@ -1,0 +1,6 @@
+-- a number pattern on a bool
+f (b: bool) : i64 :=
+  match b:
+    0 => 1
+    _ => 2
+main := f true

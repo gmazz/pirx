@@ -1,0 +1,3 @@
+-- a loop that swaps its arguments forever
+partial f (x: i64, y: i64) : i64 := f y x
+main := f 1 2

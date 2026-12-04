@@ -1,0 +1,2 @@
+-- tuples nested in a tuple
+main := ((1, 2), (3, (4, 5)))

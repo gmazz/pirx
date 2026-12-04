@@ -1,0 +1,6 @@
+
+type Box := MkBox i64
+R := record { x: i64 }
+r : R := {x := 1}
+none : Option i64 := None
+main := (Some (1, 2), Some "x", Some (MkBox 3), Some none, Some (), Some r, Some (-1.5), Some (prim.div_f64 0.0 0.0))

@@ -1,0 +1,4 @@
+
+R := record { f: i64 -> i64, k: i64 }
+r : R := {f := fn (x: i64): x, k := 2}
+main := ((fn (x: i64): x, 1), r)

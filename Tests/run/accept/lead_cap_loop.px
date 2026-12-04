@@ -1,0 +1,3 @@
+-- lead probe: a partial loop of 3,000,000 rounds
+partial go (i: i64, acc: i64) : i64 := if i == 0 then acc else go (i - 1) (acc + i % 7)
+main := go 3000000 0

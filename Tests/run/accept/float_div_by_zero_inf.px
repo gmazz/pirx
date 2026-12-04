@@ -1,0 +1,2 @@
+-- 1.0 / 0 is inf (contract example)
+main := 1.0 / 0

@@ -1,0 +1,3 @@
+-- a record with one field
+R := record { v: u8 }
+main : R := {v := 200}

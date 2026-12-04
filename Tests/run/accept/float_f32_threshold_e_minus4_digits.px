@@ -1,0 +1,2 @@
+-- f32 literal 1.25e-4: several digits at the format threshold
+main : f32 := 1.25e-4

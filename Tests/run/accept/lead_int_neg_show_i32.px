@@ -1,0 +1,4 @@
+-- lead probe: unary minus and show at i32
+type L t := N | C t (L t)
+neg1 (a: i32) := (-a, prim.show_i32 a)
+main := C (neg1 (-2147483648)) (C (neg1 (-2147483647)) (C (neg1 (-7)) (C (neg1 (-3)) (C (neg1 (-2)) (C (neg1 (-1)) (C (neg1 0) (C (neg1 1) (C (neg1 2) (C (neg1 3) (C (neg1 7) (C (neg1 2147483646) (C (neg1 2147483647) (C (neg1 (-1948787928)) (C (neg1 1214652107) (C (neg1 (-1979807599)) (C (neg1 1260127318) (C (neg1 (-173106463)) (C (neg1 (-1864579216)) (C (neg1 (-214892645)) (C (neg1 1197676423) N))))))))))))))))))))

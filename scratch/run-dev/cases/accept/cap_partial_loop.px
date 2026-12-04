@@ -1,0 +1,4 @@
+
+partial count (n: nat, acc: i64) : i64 :=
+  if n == 0 then acc else count (n - 1) (acc + 1)
+main := count 3000000 0

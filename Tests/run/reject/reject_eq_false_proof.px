@@ -1,0 +1,3 @@
+-- a refl that is false
+bad : 1 = 2 := refl
+main := 1

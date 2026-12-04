@@ -1,0 +1,4 @@
+-- a partial definition whose result type has no value
+type List a := Nil | Cons a (List a)
+partial bad (xs: List a) : a := bad xs
+main := 1

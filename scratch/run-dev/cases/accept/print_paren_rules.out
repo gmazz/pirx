@@ -1,0 +1,1 @@
+(Some (1, 2), Some "x", Some (MkBox 3), Some None, Some (), Some {x := 1}, Some (-1.5), Some nan)

@@ -1,0 +1,2 @@
+-- f64 literal 1.25e-5: several digits at the format threshold
+main : f64 := 1.25e-5

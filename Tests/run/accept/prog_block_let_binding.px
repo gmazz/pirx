@@ -1,0 +1,5 @@
+-- let in a block
+f (x: i64) : i64 :=
+  let y := x + 1
+  y * 2
+main := f 4

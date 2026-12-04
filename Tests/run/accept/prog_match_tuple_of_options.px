@@ -1,0 +1,8 @@
+-- nested patterns: tuple of options
+f (p: (Option i64, Option i64)) : i64 :=
+  match p:
+    (Some a, Some b) => a + b
+    (Some a, None) => a
+    (None, Some b) => b * 100
+    (None, None) => -1
+main := (f (Some 1, Some 2), f (Some 7, None), f (None, Some 3), f (None, None))

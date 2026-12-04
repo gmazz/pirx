@@ -4,6 +4,7 @@ import Pirx.Resolve
 import Pirx.Kernel
 import Pirx.Elab
 import Pirx.Export
+import Pirx.Run
 
 open Pirx
 
@@ -13,6 +14,7 @@ def usage : String :=
   "       pirx resolve FILE    print the trees after name resolution (warnings on stderr)\n" ++
   "       pirx kernel FILE     check the kernel declarations and commands of a .pk file\n" ++
   "       pirx elab FILE       elaborate FILE and check it with the kernel\n" ++
+  "       pirx run [--steps N] FILE  elaborate FILE and print the value of `main`\n" ++
   "       pirx export-lean FILE  write a Lean 4 script in which Lean's kernel checks the .pk file again"
 
 def printTrees (trees : Array Tree) : IO UInt32 := do
@@ -145,6 +147,42 @@ def runExportLean (path : String) : IO UInt32 := do
     return 0
   | .error (pos, msg) => fail path pos msg
 
+/-- `pirx run [--steps N] FILE` (docs/run.md): the value of `main` on stdout;
+1 for an error in the program, 2 for an internal error, 3 when the step limit
+is reached. -/
+def runRun (path : String) (limit : Option Nat) : IO UInt32 := do
+  let some trees ← readResolved path | return 1
+  match Pirx.«elab» trees with
+  | .error e =>
+    if e.internal then
+      IO.eprintln s!"{path}:{e.pos.line}:{e.pos.col}: internal error: {e.msg}"
+      return 2
+    else fail path e.pos e.msg
+  | .ok (res, warnings) =>
+    for w in warnings do
+      IO.eprintln s!"{path}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
+    match Pirx.Run.runMain trees res limit with
+    | .ok out =>
+      let stdout ← IO.getStdout
+      stdout.putStr out
+      stdout.putStr "\n"
+      stdout.flush
+      return 0
+    | .error (.user pos msg) => fail path pos msg
+    | .error (.internal pos msg) =>
+      IO.eprintln s!"{path}:{pos.line}:{pos.col}: internal error: {msg}"
+      return 2
+    | .error .stepLimit =>
+      IO.eprintln s!"{path}: error: step limit reached"
+      return 3
+
+def parseSteps (s : String) : Option Nat :=
+  if !s.isEmpty && s.all Char.isDigit then
+    match s.toNat? with
+    | some n => if n > 0 then some n else none
+    | none => none
+  else none
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["read", path] => runRead path
@@ -153,6 +191,13 @@ def main (args : List String) : IO UInt32 := do
   | ["kernel", path] => runKernel path
   | ["elab", path] => runElab path
   | ["export-lean", path] => runExportLean path
+  | ["run", path] => runRun path none
+  | ["run", "--steps", n, path] =>
+    match parseSteps n with
+    | some k => runRun path (some k)
+    | none =>
+      IO.eprintln usage
+      return 2
   | _ =>
     IO.eprintln usage
     return 2

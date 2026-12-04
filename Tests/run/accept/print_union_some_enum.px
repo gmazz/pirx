@@ -1,0 +1,3 @@
+-- a constant constructor field has no parentheses
+type Color := Red | Green | Blue
+main := Some Red

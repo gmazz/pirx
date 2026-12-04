@@ -1,0 +1,3 @@
+-- a type error in a definition that main does not use
+unused : i64 := true
+main := 1

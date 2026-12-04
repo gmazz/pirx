@@ -1,0 +1,2 @@
+-- a str inside Err is quoted
+main : Result str i64 := Err "bad"

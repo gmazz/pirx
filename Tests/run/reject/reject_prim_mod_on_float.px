@@ -1,0 +1,3 @@
+-- there is no prim.mod_f64
+x : f64 := 1.5
+main := prim.mod_f64 x x

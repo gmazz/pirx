@@ -1,0 +1,4 @@
+-- f32 0.1 + 0.2 prints f32 digits
+x : f32 := 0.1
+y : f32 := 0.2
+main := x + y

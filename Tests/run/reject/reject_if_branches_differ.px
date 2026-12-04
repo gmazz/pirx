@@ -1,0 +1,2 @@
+-- if branches of different types
+main := if true then 1 else "a"

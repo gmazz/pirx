@@ -1,0 +1,9 @@
+-- a constant used in an arm that is not chosen
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+bad : i64 := spin 0
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => bad
+main := f (Some 4)

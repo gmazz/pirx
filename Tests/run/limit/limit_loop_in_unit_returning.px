@@ -1,0 +1,3 @@
+-- an endless loop that returns unit
+partial u (n: nat) : () := u (n + 1)
+main := u 0

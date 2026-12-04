@@ -1,0 +1,6 @@
+-- a nat match that misses 1
+f (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 2 => k
+main := f 0

@@ -1,0 +1,2 @@
+
+main : str := "line1\nline2"

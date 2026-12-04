@@ -1,0 +1,2 @@
+-- a literal out of range
+main : u8 := 300

@@ -1,0 +1,2 @@
+-- append_str takes two arguments
+main := prim.append_str "a" "b" "c"

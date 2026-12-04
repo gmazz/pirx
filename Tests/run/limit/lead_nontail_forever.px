@@ -1,0 +1,2 @@
+partial up (n: nat) : nat := 1 + up n
+main := up 0

@@ -1,0 +1,5 @@
+-- an untyped constant used at f32 and i64 (contract text)
+two := 2
+a : f32 := two * 1.5
+b : i64 := two + 1
+main := (a, b)

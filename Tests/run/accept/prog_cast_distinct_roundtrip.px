@@ -1,0 +1,3 @@
+-- cast T (cast D x) is x
+Id := distinct u8
+main := cast u8 (cast Id 200)

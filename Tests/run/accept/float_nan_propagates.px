@@ -1,0 +1,3 @@
+-- nan + 1 is nan
+nan : f64 := 0.0 / 0
+main := nan + 1

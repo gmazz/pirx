@@ -1,0 +1,2 @@
+-- main whose only parameter has a default is still a function
+main (x: i64 := 3) : i64 := x

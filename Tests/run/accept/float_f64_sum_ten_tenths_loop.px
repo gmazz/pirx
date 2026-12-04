@@ -1,0 +1,3 @@
+-- adding 0.1 ten times in a partial loop at f64
+partial sumf (n: nat, acc: f64) : f64 := if n == 0 then acc else sumf (n - 1) (acc + 0.1)
+main := sumf 10 0.0

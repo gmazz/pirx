@@ -1,0 +1,8 @@
+u (x: ()) : i64 := 5
+k : () -> i64 := fn x: 9
+type E := A | B
+both (p: (bool, bool)) : E :=
+  match p:
+    (true, true) => A
+    (_, _) => B
+main := (u (), k (), (), ((), ()), Some (), both (true, true), both (true, false))

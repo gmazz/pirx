@@ -1,0 +1,7 @@
+-- the subject of a match is evaluated
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main : i64 :=
+  match spin_b 0:
+    true => 1
+    false => 2

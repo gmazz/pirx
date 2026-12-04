@@ -1,0 +1,2 @@
+-- fn x y: x + y with nothing to fix the type
+main := fn x y: x + y

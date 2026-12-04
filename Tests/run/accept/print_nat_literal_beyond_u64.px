@@ -1,0 +1,2 @@
+-- a nat literal far above 2^64
+main : nat := 123456789012345678901234567890

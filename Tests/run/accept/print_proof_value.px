@@ -1,0 +1,2 @@
+-- a proof as the value of main prints <proof> (UNCERTAIN: main a theorem)
+main : 2 = 2 := refl

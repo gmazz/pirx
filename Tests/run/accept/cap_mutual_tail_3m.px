@@ -1,0 +1,10 @@
+-- two partial definitions in a 3,000,000 round tail cycle
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+main := even 3000000

@@ -1,0 +1,2 @@
+-- a function inside a tuple
+main := (1, fn (x: i64): x)

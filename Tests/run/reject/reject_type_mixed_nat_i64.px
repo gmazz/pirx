@@ -1,0 +1,4 @@
+-- nat + i64
+x : nat := 1
+y : i64 := 2
+main := x + y

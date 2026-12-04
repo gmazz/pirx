@@ -1,0 +1,2 @@
+-- f32 literal just above a tie reads as the nearest f32, not as the nearest f64 rounded again
+main : f32 := 1.0000000596046447753906251

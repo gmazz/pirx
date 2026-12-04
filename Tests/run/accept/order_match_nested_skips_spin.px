@@ -1,0 +1,9 @@
+-- a nested match skips inner and outer arms
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+f (p: (Option i64, bool)) : i64 :=
+  match p:
+    (Some x, true) => x
+    (Some x, false) => spin x
+    (None, _) => spin 0
+main := f (Some 9, true)

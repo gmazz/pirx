@@ -1,0 +1,7 @@
+-- printing a constructor nested 100,000 deep
+type Nest := Z | S Nest
+mk (n: nat) : Nest :=
+  match n:
+    0 => Z
+    k + 1 => S (mk k)
+main := mk 100000

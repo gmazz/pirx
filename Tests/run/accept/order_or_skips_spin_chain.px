@@ -1,0 +1,4 @@
+-- a chain of or stops at the first true
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := false or true or spin_b 0

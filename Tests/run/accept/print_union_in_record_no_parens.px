@@ -1,0 +1,3 @@
+-- a constructor with fields as a record field has no parentheses
+R := record { o: Option i64 }
+main : R := {o := Some 1}

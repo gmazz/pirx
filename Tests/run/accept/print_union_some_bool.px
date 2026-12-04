@@ -1,0 +1,2 @@
+-- a bool field has no parentheses
+main := Some true

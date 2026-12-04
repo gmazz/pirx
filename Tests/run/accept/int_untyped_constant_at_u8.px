@@ -1,0 +1,3 @@
+-- an untyped constant at u8
+k := 200
+main : u8 := k + 100

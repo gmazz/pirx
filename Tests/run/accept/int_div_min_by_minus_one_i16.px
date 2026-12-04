@@ -1,0 +1,4 @@
+-- i16: MIN / -1 is MIN and MIN % -1 is 0
+mn : i16 := -32768
+m1 : i16 := -1
+main := (mn / m1, mn % m1, (mn + 1) / m1, mn / 1)

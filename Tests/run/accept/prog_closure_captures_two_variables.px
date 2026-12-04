@@ -1,0 +1,5 @@
+-- a closure captures two variables
+mk (a: i64, b: i64) : i64 -> i64 :=
+  s := a * b
+  fn x: x + s + a
+main := (mk 3 4) 10

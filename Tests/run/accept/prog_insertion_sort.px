@@ -1,0 +1,12 @@
+-- insertion sort
+type List a := Nil | Cons a (List a)
+
+insert_sorted (x: i64, xs: List i64) : List i64 :=
+  match xs:
+    Nil => Cons x Nil
+    Cons h t => if x <= h then Cons x xs else Cons h (insert_sorted x t)
+isort (xs: List i64) : List i64 :=
+  match xs:
+    Nil => Nil
+    Cons h t => insert_sorted h (isort t)
+main := isort (Cons 3 (Cons (-1) (Cons 2 (Cons 3 (Cons 0 Nil)))))

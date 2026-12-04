@@ -1,0 +1,7 @@
+-- number patterns inside a tuple pattern
+f (p: (nat, nat)) : nat :=
+  match p:
+    (0, 0) => 0
+    (0, b + 1) => b + 10
+    (a + 1, _) => a + 20
+main := (f (0, 0), f (0, 5), f (3, 9))

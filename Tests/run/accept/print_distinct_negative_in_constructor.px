@@ -1,0 +1,3 @@
+-- a distinct negative number inside a constructor gets parentheses
+Meters := distinct f64
+main := Some (cast Meters (-2.5))

@@ -1,0 +1,2 @@
+-- eq_str on UTF-8 text
+main := (prim.eq_str "é" "é", prim.eq_str "é" "e")

@@ -1,0 +1,4 @@
+-- lead probe: the part that never stops is not evaluated
+partial spin (x: i64) : i64 := spin x
+f (a: bool, b: bool) : i64 := if a then (if b then spin 0 else 2) else spin 1
+main := f true false

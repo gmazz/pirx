@@ -1,0 +1,2 @@
+-- an integer and a float literal that must agree make Real (contract example)
+main := 2.5 * 2

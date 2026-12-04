@@ -1,0 +1,2 @@
+-- lt_str and le_str on "é" and "€"
+main := (prim.lt_str "é" "€", prim.le_str "é" "€", prim.lt_str "€" "é", prim.le_str "€" "é")

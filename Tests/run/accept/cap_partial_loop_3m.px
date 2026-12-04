@@ -1,0 +1,3 @@
+-- a partial loop of 3,000,000 rounds
+partial lp (n: nat, acc: nat) : nat := if n == 0 then acc else lp (n - 1) (acc + n)
+main := lp 3000000 0

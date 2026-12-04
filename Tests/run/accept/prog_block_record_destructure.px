@@ -1,0 +1,6 @@
+-- record destructuring in a block
+Atom := record { pos: f64, charge: f64 }
+f (a: Atom) : f64 :=
+  {pos := p, charge := c} := a
+  p + c
+main := f {pos := 1.5, charge := 2.0}

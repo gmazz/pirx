@@ -1,0 +1,2 @@
+-- each escape is one byte
+main := prim.len_str "a\n\t\\\"\0"

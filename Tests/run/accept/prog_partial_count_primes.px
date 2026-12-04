@@ -1,0 +1,10 @@
+-- count the primes below 100 with partial loops
+partial has_divisor (n: nat, d: nat) : bool :=
+  if d * d > n then false
+  else if n % d == 0 then true
+  else has_divisor n (d + 1)
+partial count (i: nat, acc: nat) : nat :=
+  if i >= 100 then acc
+  else if i >= 2 and not (has_divisor i 2) then count (i + 1) (acc + 1)
+  else count (i + 1) acc
+main := count 0 0

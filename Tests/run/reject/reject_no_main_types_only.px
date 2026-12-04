@@ -1,0 +1,2 @@
+-- a module with only a type declaration
+type T := A | B

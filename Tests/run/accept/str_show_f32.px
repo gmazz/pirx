@@ -1,0 +1,5 @@
+-- show_f32 uses f32 digits
+x : f32 := 0.1
+y : f32 := 1e-5
+z : f32 := 1e16
+main := (prim.show_f32 x, prim.show_f32 y, prim.show_f32 z)

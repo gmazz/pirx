@@ -1,0 +1,2 @@
+-- a constructor as a function value
+main : i64 -> Option i64 := Some

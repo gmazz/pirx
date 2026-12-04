@@ -1,0 +1,6 @@
+-- local functions use earlier ones
+f (x: i64) : i64 :=
+  inc (a: i64) := a + 1
+  twice (a: i64) := inc (inc a)
+  twice (twice x)
+main := f 0

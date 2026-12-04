@@ -1,0 +1,5 @@
+-- lead probe: the part that never stops is not evaluated
+partial spin (x: i64) : i64 := spin x
+main :=
+  f (x: i64) : i64 := spin x
+  5

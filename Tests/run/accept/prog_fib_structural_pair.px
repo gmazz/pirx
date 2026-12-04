@@ -1,0 +1,8 @@
+-- fibonacci as a pair by structural recursion
+fibp (n: nat) : (nat, nat) :=
+  match n:
+    0 => (0, 1)
+    k + 1 =>
+      (a, b) := fibp k
+      (b, a + b)
+main := fibp 90

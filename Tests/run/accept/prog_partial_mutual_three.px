@@ -1,0 +1,5 @@
+-- three partial definitions in a cycle
+partial a (n: nat) : nat := if n == 0 then 100 else b (n - 1)
+partial b (n: nat) : nat := if n == 0 then 200 else c (n - 1)
+partial c (n: nat) : nat := if n == 0 then 300 else a (n - 1)
+main := (a 0, a 1, a 2, a 3, a 10)

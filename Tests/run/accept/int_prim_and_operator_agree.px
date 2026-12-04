@@ -1,0 +1,3 @@
+-- prim.add_i64 and + agree
+x : i64 := 40
+main := (prim.add_i64 x 2, x + 2, prim.sub_u8 0 1, prim.mul_i8 100 2, prim.lt_i8 (-1) 0, prim.sub_nat 2 5)

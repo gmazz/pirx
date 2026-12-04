@@ -1,0 +1,4 @@
+-- a record default may use a module constant
+base : i64 := 40
+R := record { a: i64 := base + 2, b: i64 := 1 }
+main : R := {b := 7}

@@ -1,0 +1,2 @@
+-- an unsigned field has no parentheses
+main : Option u8 := Some 255

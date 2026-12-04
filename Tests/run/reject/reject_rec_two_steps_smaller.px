@@ -1,0 +1,7 @@
+-- fib with two steps smaller needs partial
+fib (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 1
+    k + 2 => fib (k + 1) + fib k
+main := fib 5

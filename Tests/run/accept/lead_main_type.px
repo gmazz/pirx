@@ -1,0 +1,2 @@
+-- lead probe: a type prints as <type>
+main : Type := i64

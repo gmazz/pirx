@@ -1,0 +1,3 @@
+-- an endless search for a number that does not exist
+partial find (n: nat) : nat := if n * n == 2 then n else find (n + 1)
+main := find 0

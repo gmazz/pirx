@@ -1,0 +1,2 @@
+-- the minimum of i8 gets parentheses
+main : Option i8 := Some (-128)

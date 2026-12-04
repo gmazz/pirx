@@ -1,0 +1,20 @@
+-- lead probe: partial definitions: tree recursion, nested recursion, mutual recursion, a loop
+partial fib (n: i64) : i64 := if n < 2 then n else fib (n - 1) + fib (n - 2)
+
+partial ack (m: nat, n: nat) : nat :=
+  if m == 0 then n + 1
+  else if n == 0 then ack (m - 1) 1
+  else ack (m - 1) (ack m (n - 1))
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial gcd (a: u64, b: u64) : u64 := if b == 0 then a else gcd b (a % b)
+
+main := (fib 24, ack 2 3, ack 3 3, even 1001, odd 1001, gcd 1071 462, gcd 18446744073709551615 4294967295)

@@ -1,0 +1,4 @@
+-- == on a distinct type
+M := distinct i64
+x : M := cast M 1
+main := x == x

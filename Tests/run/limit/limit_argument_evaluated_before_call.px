@@ -1,0 +1,4 @@
+-- an argument is evaluated before the call even if the function ignores it (contract example)
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := (fn (x: i64): 0) (spin 0)

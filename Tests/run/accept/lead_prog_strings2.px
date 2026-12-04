@@ -1,0 +1,8 @@
+-- lead probe: string functions and comparisons; a str inside a value is quoted
+type List a := Nil | Cons a (List a)
+
+main := (
+  prim.len_str "héllo", prim.len_str "", prim.append_str "a\"b" "\\c\n",
+  ("abc" == "abc", "abc" != "abd", "abc" < "abd", "ab" < "abc", "abc" < "ab", "" < "a", "b" <= "a", "Z" < "a", "a" >= "a"),
+  Cons "x y" (Cons "" Nil), Some "tab\there",
+  (prim.show_bool true, prim.show_i8 (-128), prim.show_u64 18446744073709551615, prim.show_f64 1e21, prim.show_nat 0))

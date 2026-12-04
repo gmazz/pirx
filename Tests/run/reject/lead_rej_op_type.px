@@ -1,0 +1,2 @@
+-- lead probe: rejected before running
+main := true + 1

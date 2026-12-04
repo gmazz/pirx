@@ -1,0 +1,4 @@
+-- a local function that calls itself
+main : i64 :=
+  f (n: i64) : i64 := f n
+  f 1

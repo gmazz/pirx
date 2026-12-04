@@ -1,0 +1,4 @@
+-- show_i32 at the minimum and maximum
+lo : i32 := -2147483648
+hi : i32 := 2147483647
+main := (prim.show_i32 lo, prim.show_i32 hi)

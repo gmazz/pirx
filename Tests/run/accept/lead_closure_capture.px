@@ -1,0 +1,15 @@
+type List a := Nil | Cons a (List a)
+mk (n: nat, acc: List (i64 -> i64), i: i64) : List (i64 -> i64) :=
+  match n:
+    0 => acc
+    k + 1 => mk k (Cons (fn x: x * i + i) acc) (i + 1)
+apply_all (fs: List (i64 -> i64), x: i64) : List i64 :=
+  match fs:
+    Nil => Nil
+    Cons f t => Cons (f x) (apply_all t x)
+shadow (x: i64) : i64 :=
+  y := x + 1
+  x := y * 2
+  f (y: i64) : i64 := x + y
+  f 100 where z := 0
+main := (apply_all (mk 3 Nil 1) 10, shadow 1)

@@ -1,0 +1,4 @@
+-- nested tuple destructuring
+main :=
+  ((a, b), c) := ((1, 2), 3)
+  a * 100 + b * 10 + c

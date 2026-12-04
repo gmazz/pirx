@@ -1,0 +1,3 @@
+-- Nil alone
+type List a := Nil | Cons a (List a)
+main : List i64 := Nil

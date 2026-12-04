@@ -1,0 +1,3 @@
+-- enum constructors in a tuple
+type Color := Red | Green | Blue
+main := (Red, Blue)

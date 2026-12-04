@@ -1,0 +1,2 @@
+-- a string literal alone is a str, printed raw
+main := "hello world"

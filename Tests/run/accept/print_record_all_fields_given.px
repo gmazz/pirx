@@ -1,0 +1,3 @@
+-- a default can be overridden
+Atom := record { pos: f64, charge: i64 := 0 }
+main : Atom := {pos := 0.5, charge := -2}

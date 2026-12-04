@@ -1,0 +1,4 @@
+-- a tab in indentation
+f (x: i64) : i64 :=
+	x
+main := f 1

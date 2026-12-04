@@ -1,0 +1,3 @@
+-- unary minus on nat
+x : nat := 1
+main := -x

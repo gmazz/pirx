@@ -1,0 +1,4 @@
+-- lead probe: unary minus and show at i8
+type L t := N | C t (L t)
+neg1 (a: i8) := (-a, prim.show_i8 a)
+main := C (neg1 (-128)) (C (neg1 (-127)) (C (neg1 (-7)) (C (neg1 (-3)) (C (neg1 (-2)) (C (neg1 (-1)) (C (neg1 0) (C (neg1 1) (C (neg1 2) (C (neg1 3) (C (neg1 7) (C (neg1 126) (C (neg1 127) (C (neg1 88) (C (neg1 66) (C (neg1 112) (C (neg1 2) (C (neg1 (-109)) (C (neg1 119) (C (neg1 (-27)) (C (neg1 (-106)) N))))))))))))))))))))

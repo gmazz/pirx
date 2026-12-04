@@ -1,0 +1,2 @@
+-- str order: a proper prefix is smaller, with operators
+main : bool := "ab" < "abc" and "" < "a" and not ("b" < "abc")

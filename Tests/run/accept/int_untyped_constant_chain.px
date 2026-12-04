@@ -1,0 +1,9 @@
+-- untyped constants built from untyped constants (elab round 3)
+two := 2
+four := two * two
+half := 1 / two
+a : f32 := four * 1.5
+b : i64 := four + 1
+c : f32 := half
+d : i64 := half
+main := (a, b, c, d)

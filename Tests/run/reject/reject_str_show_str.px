@@ -1,0 +1,2 @@
+-- there is no prim.show_str
+main := prim.show_str "a"

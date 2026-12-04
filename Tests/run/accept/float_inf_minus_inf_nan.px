@@ -1,0 +1,3 @@
+-- inf - inf is nan
+inf : f64 := 1.0 / 0
+main := inf - inf

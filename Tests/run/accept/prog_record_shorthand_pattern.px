@@ -1,0 +1,6 @@
+-- record pattern shorthand
+P := record { x: i64, y: i64 }
+f (p: P) : i64 :=
+  match p:
+    {x, y} => x - y
+main := f {x := 10, y := 3}

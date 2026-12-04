@@ -1,0 +1,2 @@
+-- a tab at top level is the byte 9 (contract example)
+main : str := "a\tb"

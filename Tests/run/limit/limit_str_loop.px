@@ -1,0 +1,3 @@
+-- an endless loop over a constant string
+partial s (x: str, n: nat) : str := s "a" (n + 1)
+main := s "" 0

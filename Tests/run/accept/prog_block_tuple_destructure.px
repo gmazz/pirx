@@ -1,0 +1,5 @@
+-- tuple destructuring in a block
+f (p: (i64, bool, u8)) : u8 :=
+  (_, _, c) := p
+  c
+main := (f (1, true, 7), f (0, false, 255))

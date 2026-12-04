@@ -1,0 +1,12 @@
+-- lead probe: nat has no upper limit
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => n * fact k
+
+pow (b: nat, e: nat) : nat :=
+  match e:
+    0 => 1
+    k + 1 => b * pow b k
+
+main := (fact 30, pow 2 200, fact 25 % 1000007, pow 3 100 / pow 3 98, pow 2 64 - 1, 5 - pow 2 70)

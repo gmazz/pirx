@@ -1,0 +1,2 @@
+-- escapes in a quoted str inside a constructor (contract example)
+main := Some "a\tb"

@@ -1,0 +1,13 @@
+-- a prim function passed as an argument
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+foldl (f: (b, a) -> b, z: b, xs: List a) : b :=
+  match xs:
+    Nil => z
+    Cons h t => foldl f (f z h) t
+main := foldl prim.add_nat 0 (range 11)

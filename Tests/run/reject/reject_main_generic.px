@@ -1,0 +1,2 @@
+-- a generic main
+main (x: a) : a := x

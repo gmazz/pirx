@@ -1,0 +1,4 @@
+-- minimum and maximum of u64
+lo : u64 := 0
+hi : u64 := 18446744073709551615
+main := (lo, hi)

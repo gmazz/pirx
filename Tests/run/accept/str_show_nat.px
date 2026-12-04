@@ -1,0 +1,2 @@
+-- show_nat of a big nat
+main := prim.show_nat 123456789012345678901234567890

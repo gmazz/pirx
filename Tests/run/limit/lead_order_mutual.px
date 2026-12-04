@@ -1,0 +1,5 @@
+-- lead probe: this part is evaluated, so the program never stops
+partial spin (x: i64) : i64 := spin x
+partial ping (x: i64) : i64 := pong x
+partial pong (x: i64) : i64 := ping x
+main := ping 0

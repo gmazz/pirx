@@ -1,0 +1,2 @@
+-- f32 prints its own shortest digits
+main : f32 := 3.14159265

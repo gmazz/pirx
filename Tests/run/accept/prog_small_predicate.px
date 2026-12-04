@@ -1,0 +1,7 @@
+-- a nat match 0, 1, k + 2
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+main := (small 0, small 1, small 7)

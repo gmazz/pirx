@@ -1,0 +1,8 @@
+-- range 3 prints as nested Cons (contract example)
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+main := range 3

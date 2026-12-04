@@ -1,0 +1,4 @@
+-- an endless loop that wraps a value in constructors
+type Nest := Z | S Nest
+partial wrap (x: Nest) : Nest := wrap (S x)
+main := wrap Z

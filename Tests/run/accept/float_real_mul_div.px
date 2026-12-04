@@ -1,0 +1,3 @@
+-- Real multiply and divide
+x : Real := 10
+main := (x * 0.3, x / 3)

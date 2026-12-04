@@ -1,0 +1,2 @@
+-- nat subtraction stops at 0 (contract example)
+main : nat := 10 - 20

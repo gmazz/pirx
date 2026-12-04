@@ -1,0 +1,2 @@
+-- nan has no parentheses
+main := Some (0.0 / 0)

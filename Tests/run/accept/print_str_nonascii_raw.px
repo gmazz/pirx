@@ -1,0 +1,2 @@
+-- UTF-8 text at top level is printed byte for byte
+main : str := "héllo ✓ 日本語 😀"

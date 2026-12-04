@@ -1,0 +1,4 @@
+-- u32 + - * wrap around
+mx : u32 := 4294967295
+mn : u32 := 0
+main := (mx + 1, mn - 1, mx * 2, mx * mx, mn - mx)

@@ -1,0 +1,2 @@
+-- a tuple of mixed components; str is quoted inside
+main := (1, true, "x", 2.5)

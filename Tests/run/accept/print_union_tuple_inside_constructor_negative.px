@@ -1,0 +1,2 @@
+-- a tuple inside a constructor with negative parts
+main := Some (-1, 2)

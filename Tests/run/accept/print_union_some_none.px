@@ -1,0 +1,2 @@
+-- a constructor with no fields has no parentheses
+main : Option (Option i64) := Some None

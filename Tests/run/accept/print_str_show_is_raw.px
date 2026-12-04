@@ -1,0 +1,2 @@
+-- show of a number at top level is a raw str
+main := prim.show_i64 (-5)

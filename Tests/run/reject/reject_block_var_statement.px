@@ -1,0 +1,4 @@
+-- var inside a block
+main : i64 :=
+  var x: i64
+  1

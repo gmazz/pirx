@@ -1,0 +1,2 @@
+-- f64 literal 1e22
+main : f64 := 1e22

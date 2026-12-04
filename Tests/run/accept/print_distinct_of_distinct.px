@@ -1,0 +1,4 @@
+-- a distinct of a distinct prints the innermost value
+Meters := distinct f64
+Mm := distinct Meters
+main := cast Mm (cast Meters 1.5)

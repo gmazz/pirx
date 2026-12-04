@@ -1,0 +1,2 @@
+-- Real literal 6.02e23
+main : Real := 6.02e23

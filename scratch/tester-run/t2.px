@@ -1,0 +1,2 @@
+add (a: M, b: M) : M := cast M (cast f64 a + cast f64 b)
+main := (prim.len_str "ab" - 5, f x - 1, f -x, not true and false, - x * 2, a - -b, 2 * -3)

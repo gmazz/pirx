@@ -1,0 +1,2 @@
+-- lead probe: an untyped constant main with a float literal is a Real
+main := 7 / 2.0

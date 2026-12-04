@@ -1,0 +1,2 @@
+-- len_str has type nat (subtraction saturates)
+main := prim.len_str "ab" - 5

@@ -1,0 +1,7 @@
+-- arms are tried in order
+f (x: i64) : i64 :=
+  match x:
+    1 => 10
+    _ => 20
+    2 => 30
+main := (f 1, f 2)

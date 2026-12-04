@@ -1,0 +1,4 @@
+-- show_u64 at the minimum and maximum
+lo : u64 := 0
+hi : u64 := 18446744073709551615
+main := (prim.show_u64 lo, prim.show_u64 hi)

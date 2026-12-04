@@ -1,0 +1,4 @@
+-- minimum and maximum of u32
+lo : u32 := 0
+hi : u32 := 4294967295
+main := (lo, hi)

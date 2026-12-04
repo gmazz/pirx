@@ -1,0 +1,4 @@
+-- minimum and maximum of i8
+lo : i8 := -128
+hi : i8 := 127
+main := (lo, hi)

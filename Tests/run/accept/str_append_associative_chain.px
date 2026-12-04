@@ -1,0 +1,2 @@
+-- nested append_str
+main := prim.append_str (prim.append_str "a" "b") (prim.append_str "c" "d")

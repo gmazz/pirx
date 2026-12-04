@@ -1,0 +1,2 @@
+-- f32 literal 1e10
+main : f32 := 1e10

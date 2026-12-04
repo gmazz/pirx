@@ -1,0 +1,2 @@
+-- the empty string inside a value is two quotes
+main := ("", 1)

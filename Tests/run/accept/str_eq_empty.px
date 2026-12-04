@@ -1,0 +1,2 @@
+-- eq_str on empty strings
+main := (prim.eq_str "" "", prim.eq_str "" "a")

@@ -1,0 +1,2 @@
+-- all six escapes in one quoted str
+main := Some "\\\"\n\t\r\0"

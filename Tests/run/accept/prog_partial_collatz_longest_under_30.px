@@ -1,0 +1,7 @@
+-- the longest collatz run for starts below 30
+partial collatz (n: nat, steps: nat) : nat :=
+  if n == 1 then steps
+  else if n % 2 == 0 then collatz (n / 2) (steps + 1)
+  else collatz (3 * n + 1) (steps + 1)
+partial best (i: nat, b: nat) : nat := if i == 0 then b else best (i - 1) (if collatz i 0 > collatz b 0 then i else b)
+main := best 29 1

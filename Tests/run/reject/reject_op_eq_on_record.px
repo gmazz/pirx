@@ -1,0 +1,4 @@
+-- == on a record
+R := record { a: i64 }
+x : R := {a := 1}
+main := x == x

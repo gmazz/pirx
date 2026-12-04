@@ -1,0 +1,2 @@
+-- nat zero
+main : nat := 0

@@ -1,0 +1,4 @@
+-- arithmetic on fields of parameters
+V := record { x: i64, y: i64 }
+dot (a: V, b: V) : i64 := a.x * b.x + a.y * b.y
+main := dot {x := 1, y := 2} {x := 3, y := 4}

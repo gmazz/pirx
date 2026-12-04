@@ -1,0 +1,2 @@
+-- nat addition passes the u64 range
+main : nat := 18446744073709551615 + 1

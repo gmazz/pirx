@@ -1,0 +1,2 @@
+-- a tuple field keeps only its own parentheses (contract example)
+main := Some (1, 2)

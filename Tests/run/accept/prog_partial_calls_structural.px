@@ -1,0 +1,7 @@
+-- a partial definition that calls a structural one
+dbl (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => dbl k + 2
+partial f (n: nat) : nat := if n > 100 then n else f (dbl n + 1)
+main := f 1

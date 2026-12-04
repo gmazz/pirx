@@ -1,0 +1,2 @@
+-- an unknown escape in a string
+main : str := "a\qb"

@@ -1,0 +1,7 @@
+-- a local function called in a branch that is not taken
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+f (x: i64) : i64 :=
+  g (a: i64) : i64 := spin a
+  if x > 0 then x else g x
+main := f 5

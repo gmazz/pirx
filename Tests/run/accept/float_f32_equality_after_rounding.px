@@ -1,0 +1,4 @@
+-- two f32 literals that differ in f64 but not in f32 are equal
+x : f32 := 0.1
+y : f32 := 0.10000000149011612
+main := x == y

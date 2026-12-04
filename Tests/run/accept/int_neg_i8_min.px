@@ -1,0 +1,3 @@
+-- negating i8 -128 stays -128
+x : i8 := -128
+main := -x

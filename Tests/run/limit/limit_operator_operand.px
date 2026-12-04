@@ -1,0 +1,4 @@
+-- an operand of + is evaluated
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := 1 + spin 0

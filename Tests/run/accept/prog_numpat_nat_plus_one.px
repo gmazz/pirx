@@ -1,0 +1,6 @@
+-- nat patterns 0 and k + 1
+pred (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k
+main := (pred 0, pred 1, pred 100)

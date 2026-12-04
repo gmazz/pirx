@@ -1,0 +1,2 @@
+-- a prim function as a value prints <fn>
+main := prim.add_i64

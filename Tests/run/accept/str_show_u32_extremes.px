@@ -1,0 +1,4 @@
+-- show_u32 at the minimum and maximum
+lo : u32 := 0
+hi : u32 := 4294967295
+main := (prim.show_u32 lo, prim.show_u32 hi)

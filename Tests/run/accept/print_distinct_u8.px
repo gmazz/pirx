@@ -1,0 +1,3 @@
+-- a distinct integer
+Id := distinct u8
+main := cast Id 200

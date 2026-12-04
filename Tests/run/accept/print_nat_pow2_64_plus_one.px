@@ -1,0 +1,6 @@
+-- nat 2^64 + 1 does not wrap
+pow2 (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => 2 * pow2 k
+main := pow2 64 + 1

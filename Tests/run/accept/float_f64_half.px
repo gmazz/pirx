@@ -1,0 +1,2 @@
+-- f64 literal 0.5
+main : f64 := 0.5

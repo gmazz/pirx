@@ -1,0 +1,14 @@
+-- map with a capturing closure
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+map (f: a -> b, xs: List a) : List b :=
+  match xs:
+    Nil => Nil
+    Cons h t => Cons (f h) (map f t)
+scale (k: nat, xs: List nat) : List nat := map (fn (x: nat): x * k) xs
+main := scale 10 (range 3)

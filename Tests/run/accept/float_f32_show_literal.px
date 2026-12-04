@@ -1,0 +1,3 @@
+-- prim.show_f32 gives the f32 shortest digits
+x : f32 := 0.1
+main := prim.show_f32 x

@@ -1,0 +1,4 @@
+-- minimum and maximum of i16
+lo : i16 := -32768
+hi : i16 := 32767
+main := (lo, hi)

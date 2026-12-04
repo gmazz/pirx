@@ -1,0 +1,4 @@
+-- a record inside a record
+In := record { a: i64 }
+Out := record { i: In, b: bool }
+main : Out := {i := {a := 1}, b := true}

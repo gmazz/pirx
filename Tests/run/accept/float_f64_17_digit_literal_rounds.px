@@ -1,0 +1,2 @@
+-- a long literal reads as the nearest f64, prints shortest digits
+main : f64 := 0.1000000000000000055511151231257827

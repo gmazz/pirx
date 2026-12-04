@@ -1,0 +1,3 @@
+-- both children are nodes
+type Tree := Leaf | Node (l: Tree, v: i64, r: Tree)
+main := Node (Node Leaf 1 Leaf) 2 (Node Leaf (-3) Leaf)

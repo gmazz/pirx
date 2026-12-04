@@ -1,0 +1,2 @@
+-- a negative literal alone prints its sign
+main := -5

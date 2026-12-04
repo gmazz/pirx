@@ -1,0 +1,2 @@
+-- an integer literal at Real
+main : Real := 3

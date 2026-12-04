@@ -1,0 +1,2 @@
+-- a negative literal at nat
+main : nat := -1

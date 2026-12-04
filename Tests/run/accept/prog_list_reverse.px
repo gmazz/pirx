@@ -1,0 +1,14 @@
+-- reverse with an accumulator
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+rev (xs: List a) : List a := rev_onto xs Nil
+main := rev (range 4)

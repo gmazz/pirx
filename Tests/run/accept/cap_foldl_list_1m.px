@@ -1,0 +1,12 @@
+-- a tail-recursive fold over a list of 1,000,000 elements
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+foldl (f: (b, a) -> b, z: b, xs: List a) : b :=
+  match xs:
+    Nil => z
+    Cons h t => foldl f (f z h) t
+main := foldl (fn (a: nat, x: nat): a + x) 0 (range 1000000)

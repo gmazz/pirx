@@ -1,0 +1,2 @@
+-- eq_str is case sensitive
+main := prim.eq_str "a" "A"

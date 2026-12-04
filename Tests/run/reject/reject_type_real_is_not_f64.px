@@ -1,0 +1,4 @@
+-- Real + f64
+x : Real := 1.5
+y : f64 := 2.5
+main := x + y

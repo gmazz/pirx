@@ -1,0 +1,63 @@
+-- lead probe: insertion sort and merge sort of a pseudo-random list
+type List a := Nil | Cons a (List a)
+
+gen (n: nat, x: u32) : List u32 :=
+  match n:
+    0 => Nil
+    k + 1 => Cons (x % 1000) (gen k (x * 1664525 + 1013904223))
+
+insert (x: u32, xs: List u32) : List u32 :=
+  match xs:
+    Nil => Cons x Nil
+    Cons h t => if x <= h then Cons x xs else Cons h (insert x t)
+
+isort (xs: List u32) : List u32 :=
+  match xs:
+    Nil => Nil
+    Cons h t => insert h (isort t)
+
+partial merge (a: List u32, b: List u32) : List u32 :=
+  match (a, b):
+    (Nil, _) => b
+    (_, Nil) => a
+    (Cons x xt, Cons y yt) => if x <= y then Cons x (merge xt b) else Cons y (merge a yt)
+
+partial split (xs: List u32, l: List u32, r: List u32) : (List u32, List u32) :=
+  match xs:
+    Nil => (l, r)
+    Cons h t => split t r (Cons h l)
+
+partial msort (xs: List u32) : List u32 :=
+  match xs:
+    Nil => Nil
+    Cons h Nil => xs
+    _ =>
+      (l, r) := split xs Nil Nil
+      merge (msort l) (msort r)
+
+take (n: nat, xs: List u32) : List u32 :=
+  match n:
+    0 => Nil
+    k + 1 =>
+      match xs:
+        Nil => Nil
+        Cons h t => Cons h (take k t)
+
+sum (xs: List u32) : u32 :=
+  match xs:
+    Nil => 0
+    Cons h t => h + sum t
+
+same (a: List u32, b: List u32) : bool :=
+  match a:
+    Nil =>
+      match b:
+        Nil => true
+        _ => false
+    Cons x xt =>
+      match b:
+        Nil => false
+        Cons y yt => x == y and same xt yt
+
+data := gen 200 42
+main := (take 10 (isort data), take 5 data, sum data, same (isort data) (msort data), same data (msort data))

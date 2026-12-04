@@ -1,0 +1,3 @@
+-- every ordered comparison with nan is false and == is false
+nan : f64 := 0.0 / 0
+main := (nan == nan, nan < nan, nan <= nan, nan > nan, nan >= nan)

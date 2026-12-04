@@ -1,0 +1,7 @@
+-- nat patterns 0, 1 and k + 2
+f (n: nat) : nat :=
+  match n:
+    0 => 100
+    1 => 200
+    k + 2 => k
+main := (f 0, f 1, f 2, f 10)

@@ -1,0 +1,2 @@
+-- -inf gets parentheses
+main := Some (-1.0 / 0)

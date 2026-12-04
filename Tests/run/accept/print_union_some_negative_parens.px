@@ -1,0 +1,2 @@
+-- a negative integer field gets parentheses
+main := Some (-1)

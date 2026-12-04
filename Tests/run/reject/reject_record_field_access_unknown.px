@@ -1,0 +1,4 @@
+-- access to a field that does not exist
+P := record { x: i64 }
+p : P := {x := 1}
+main := p.z

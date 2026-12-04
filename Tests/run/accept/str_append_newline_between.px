@@ -1,0 +1,2 @@
+-- append_str with a newline in the middle prints two lines
+main := prim.append_str "a\n" "b"

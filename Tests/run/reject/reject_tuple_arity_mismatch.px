@@ -1,0 +1,3 @@
+-- tuples of different sizes
+f (p: (i64, i64, i64)) : (i64, (i64, i64)) := p
+main := 1

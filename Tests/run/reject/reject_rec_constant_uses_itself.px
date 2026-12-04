@@ -1,0 +1,3 @@
+-- a constant that uses itself
+x : i64 := x + 1
+main := x

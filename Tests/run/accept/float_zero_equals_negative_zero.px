@@ -1,0 +1,3 @@
+-- 0.0 == -0.0 is true
+negz (x: f64) : f64 := -x
+main := (0.0 == negz 0.0, negz 0.0 < 0.0, 0.0 <= negz 0.0, 0.0 != negz 0.0)

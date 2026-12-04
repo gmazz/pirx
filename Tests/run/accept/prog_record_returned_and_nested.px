@@ -1,0 +1,5 @@
+-- a function that returns a record with a nested record
+In := record { a: i64 }
+Out := record { i: In, b: bool }
+mk (n: i64) : Out := {i := {a := n}, b := n > 0}
+main := ((mk 5).i.a, (mk (-5)).b)

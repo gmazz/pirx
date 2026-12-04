@@ -1,0 +1,2 @@
+-- + on functions
+main := (fn (x: i64): x) + (fn (x: i64): x)

@@ -1,0 +1,4 @@
+-- u32: / and % on large values and with a zero divisor
+mx : u32 := 4294967295
+z : u32 := 0
+main := (mx / 7, mx % 7, mx / mx, mx % 1000, mx / z, mx % z, 5 / mx)

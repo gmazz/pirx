@@ -1,0 +1,6 @@
+-- a constant used only in a function that is never called
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+bad : i64 := spin 0
+f (x: i64) : i64 := x + bad
+main := 2

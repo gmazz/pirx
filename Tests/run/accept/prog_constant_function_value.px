@@ -1,0 +1,3 @@
+-- a constant holding a function
+f : i64 -> i64 := fn x: x * 3
+main := f 14

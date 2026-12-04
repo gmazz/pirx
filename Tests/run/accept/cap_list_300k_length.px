@@ -1,0 +1,12 @@
+-- a list of 300,000 elements and its length
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => 1 + length t
+main := length (range 300000)

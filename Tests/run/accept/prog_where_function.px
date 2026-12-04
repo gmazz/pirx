@@ -1,0 +1,4 @@
+-- a where-bound function
+f (x: i64) : i64 := g x
+  where g (a: i64) := a + 10
+main := f 1

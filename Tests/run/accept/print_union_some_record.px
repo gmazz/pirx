@@ -1,0 +1,3 @@
+-- a record field has no parentheses
+R := record { x: i64 }
+main : Option R := Some {x := 1}

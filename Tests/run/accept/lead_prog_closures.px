@@ -1,0 +1,36 @@
+-- lead probe: closures, functions as values and results
+type List a := Nil | Cons a (List a)
+
+upto (n: nat, i: i64) : List i64 :=
+  match n:
+    0 => Nil
+    k + 1 => Cons i (upto k (i + 1))
+
+map (f: a -> b, xs: List a) : List b :=
+  match xs:
+    Nil => Nil
+    Cons h t => Cons (f h) (map f t)
+
+filter (p: a -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if p h then Cons h (filter p t) else filter p t
+
+fold (f: (b, a) -> b, acc: b, xs: List a) : b :=
+  match xs:
+    Nil => acc
+    Cons h t => fold f (f acc h) t
+
+compose (f: b -> c, g: a -> b) : a -> c := fn x: f (g x)
+adder (n: i64) : i64 -> i64 := fn x: x + n
+twice (f: a -> a) : a -> a := compose f f
+scale (k: i64, xs: List i64) : List i64 := map (fn x: x * k) xs
+
+main := (
+  fold (fn acc x: acc + x) 0 (map (_ * 2) (filter (fn x: x % 3 == 0) (upto 20 0))),
+  (twice (adder 5)) 1,
+  (compose (adder 1) (_ * 10)) 4,
+  scale 3 (upto 4 1),
+  map (fn x: (x, x * x)) (upto 3 0),
+  map adder (upto 2 0),
+  fold (fn acc f: f acc) 2 (Cons (adder 3) (Cons (_ * 7) Nil)))

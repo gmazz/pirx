@@ -1,0 +1,13 @@
+-- map with a hole function (_ * 2)
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+map (f: a -> b, xs: List a) : List b :=
+  match xs:
+    Nil => Nil
+    Cons h t => Cons (f h) (map f t)
+main := map (_ * 2) (range 3)

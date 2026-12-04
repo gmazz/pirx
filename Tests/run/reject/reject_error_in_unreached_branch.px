@@ -1,0 +1,2 @@
+-- a type error in a branch that would not run
+main := if true then 1 else "x"

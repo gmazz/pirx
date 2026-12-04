@@ -1,0 +1,8 @@
+-- match on an enum
+type Color := Red | Green | Blue
+name (c: Color) : str :=
+  match c:
+    Red => "r"
+    Green => "g"
+    Blue => "b"
+main := (name Red, name Blue)

@@ -1,0 +1,2 @@
+-- main with an implicit (brace) parameter
+main {n: nat} : nat := 0

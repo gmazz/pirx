@@ -1,0 +1,2 @@
+-- ^ is not supported yet
+main := 2 ^ 3

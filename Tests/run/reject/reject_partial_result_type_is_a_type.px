@@ -1,0 +1,3 @@
+-- a partial definition cannot return a type
+partial bad (x: i64) : Type := bad x
+main := 1

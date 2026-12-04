@@ -1,0 +1,2 @@
+-- == on an appended str
+main := prim.append_str "a" "b" == "ab"

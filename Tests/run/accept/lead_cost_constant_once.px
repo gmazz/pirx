@@ -1,0 +1,11 @@
+-- lead probe: a module-level constant is evaluated once
+sum_to (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => n + sum_to k
+
+big : nat := sum_to 300000
+
+partial rep (n: i64, acc: nat) : nat := if n == 0 then acc else rep (n - 1) (acc + big)
+
+main := rep 3000 0

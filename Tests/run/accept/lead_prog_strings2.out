@@ -1,0 +1,1 @@
+(6, 0, "a\"b\\c\n", (true, true, true, true, false, true, false, true, true), Cons "x y" (Cons "" Nil), Some "tab\there", ("true", "-128", "18446744073709551615", "1e21", "0"))

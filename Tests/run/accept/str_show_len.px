@@ -1,0 +1,2 @@
+-- len_str of show_i64 counts characters
+main := prim.len_str (prim.show_i64 (-12345))

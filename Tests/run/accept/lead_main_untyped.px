@@ -1,0 +1,2 @@
+-- lead probe: an untyped constant main takes its default type
+main := 7 / 2

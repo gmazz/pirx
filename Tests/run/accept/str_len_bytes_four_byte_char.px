@@ -1,0 +1,2 @@
+-- len_str counts bytes: an emoji is 4
+main := prim.len_str "😀"

@@ -1,0 +1,6 @@
+-- a where-bound function that is never called
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+f (x: i64) : i64 := x + 1
+  where g (a: i64) : i64 := spin a
+main := f 1

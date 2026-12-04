@@ -1,0 +1,2 @@
+-- a negative float in a tuple has no parentheses
+main := (-1.5, 2.0)

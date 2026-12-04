@@ -1,0 +1,4 @@
+-- abs and clamp with defaults (elab round 3 examples)
+abs (x: i64) : i64 := if x < 0 then -x else x
+clamp (x: f32, lo: f32 := 0, hi: f32 := 1) := if x < lo then lo else if x > hi then hi else x
+main := (abs -4, abs 4, clamp 2.5, clamp -1.0, clamp 0.25, clamp 5.0 hi:=10)

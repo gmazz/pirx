@@ -1,0 +1,2 @@
+-- exponent spelling of 1.5
+main : f64 := 15e-1

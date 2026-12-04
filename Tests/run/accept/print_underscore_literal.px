@@ -1,0 +1,2 @@
+-- digit separators do not show
+main : u32 := 1_000_000

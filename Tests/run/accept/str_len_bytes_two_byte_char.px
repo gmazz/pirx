@@ -1,0 +1,2 @@
+-- len_str counts bytes: é is 2
+main := prim.len_str "é"

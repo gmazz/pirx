@@ -1,0 +1,4 @@
+-- close f64 values are different
+x : f64 := 0.1
+y : f64 := 0.10000000000000002
+main := x == y

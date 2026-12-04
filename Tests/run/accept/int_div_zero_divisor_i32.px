@@ -1,0 +1,5 @@
+-- i32: division by zero gives 0 and remainder by zero gives the dividend
+a : i32 := 7
+b : i32 := -7
+z : i32 := 0
+main := (a / z, b / z, z / z, a % z, b % z, z % z)

@@ -1,0 +1,5 @@
+-- a constant is evaluated once: 1000 uses of a 1,000,000 round constant must be cheap
+partial lp (n: nat, acc: nat) : nat := if n == 0 then acc else lp (n - 1) (acc + 1)
+slow : nat := lp 1000000 0
+partial rep (n: nat, acc: nat) : nat := if n == 0 then acc else rep (n - 1) (acc + slow)
+main := rep 1000 0

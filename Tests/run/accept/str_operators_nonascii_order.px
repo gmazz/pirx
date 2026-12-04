@@ -1,0 +1,4 @@
+-- str order is by bytes for non-ASCII text
+a : str := "é"
+b : str := "z"
+main := (a > b, a < b)

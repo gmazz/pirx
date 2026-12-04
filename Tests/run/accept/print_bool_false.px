@@ -1,0 +1,2 @@
+-- main of stated type bool is false
+main : bool := false

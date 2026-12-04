@@ -1,0 +1,3 @@
+-- x != x is true for nan
+nan : f64 := 0.0 / 0
+main := nan != nan

@@ -1,0 +1,2 @@
+-- eq_str with escapes
+main := prim.eq_str "a\nb" (prim.append_str "a" (prim.append_str "\n" "b"))

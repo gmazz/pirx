@@ -1,0 +1,3 @@
+partial ping (n: nat) : nat := pong n
+partial pong (n: nat) : nat := ping n
+main := ping 3

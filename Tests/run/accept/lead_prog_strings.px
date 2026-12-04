@@ -1,0 +1,15 @@
+-- lead probe: building text; a top-level str is printed as it is
+type List a := Nil | Cons a (List a)
+
+fizz (i: nat) : str :=
+  if i % 15 == 0 then "FizzBuzz"
+  else if i % 3 == 0 then "Fizz"
+  else if i % 5 == 0 then "Buzz"
+  else prim.show_nat i
+
+lines (n: nat, i: nat) : str :=
+  match n:
+    0 => ""
+    k + 1 => prim.append_str (prim.append_str (fizz i) "\n") (lines k (i + 1))
+
+main : str := prim.append_str (lines 15 1) "done: \"15\" lines\ttab"

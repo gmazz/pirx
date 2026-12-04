@@ -1,0 +1,4 @@
+-- comparisons of ordinary f32 values
+x : f32 := -1.5
+y : f32 := 2.5
+main := (x < y, x > y, x >= x, x != y)

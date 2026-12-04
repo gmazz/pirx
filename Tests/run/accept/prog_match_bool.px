@@ -1,0 +1,6 @@
+-- match on bool
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 0
+main := (f true, f false)

@@ -1,0 +1,4 @@
+-- show_u8 at the minimum and maximum
+lo : u8 := 0
+hi : u8 := 255
+main := (prim.show_u8 lo, prim.show_u8 hi)

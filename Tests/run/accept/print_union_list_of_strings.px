@@ -1,0 +1,3 @@
+-- strs inside a list are quoted
+type List a := Nil | Cons a (List a)
+main := Cons "a" (Cons "b" Nil)

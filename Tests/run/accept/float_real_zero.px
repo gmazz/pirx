@@ -1,0 +1,2 @@
+-- Real literal 0.0
+main : Real := 0.0

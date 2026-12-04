@@ -1,0 +1,6 @@
+-- i16: / rounds toward zero for each sign combination
+a : i16 := 7
+b : i16 := -7
+c : i16 := 2
+d : i16 := -2
+main := (a / c, b / c, a / d, b / d)

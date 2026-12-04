@@ -1,0 +1,2 @@
+-- a NUL at top level is the byte 0
+main : str := "a\0b"

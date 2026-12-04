@@ -1,0 +1,4 @@
+-- f32 subtraction
+x : f32 := 5.5
+y : f32 := 0.7
+main := x - y

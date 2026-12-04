@@ -1,0 +1,3 @@
+-- a distinct value is not its base type
+M := distinct f64
+main : f64 := cast M 1.5

@@ -1,0 +1,6 @@
+-- addition by recursion on the second argument
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => add m k + 1
+main := add 2 3

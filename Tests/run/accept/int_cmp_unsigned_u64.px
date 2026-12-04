@@ -1,0 +1,4 @@
+-- unsigned comparison on u64 above 2^63
+x : u64 := 18446744073709551615
+y : u64 := 9223372036854775808
+main := (x > y, y > 0, y < x, x <= y)

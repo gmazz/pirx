@@ -1,0 +1,6 @@
+-- calling a local function runs its body
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main : i64 :=
+  g (a: i64) : i64 := spin a
+  g 1

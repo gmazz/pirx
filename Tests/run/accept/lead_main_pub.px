@@ -1,0 +1,2 @@
+-- lead probe: pub main
+pub main : str := ""

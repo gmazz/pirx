@@ -260,3 +260,48 @@ R4. `Real` is `f64` in the interpreter.
 R5. The print format above, including the float format.
 R6. The string functions and `prim.show_T` are provisional names until `core`
     is written in Pirx and `Show` exists.
+
+## Clarifications added after round 1
+
+Readings chosen by the implementation or the test corpus where the contract
+was silent.
+
+Running:
+
+- **Steps** count calls: entering a function, and reading the result of a
+  recursive call in a structural definition.
+- `--steps N` comes before FILE.
+- **`main`.** Any parameter makes `main` an error: a unit parameter, one with
+  a default, a brace parameter, or an implicit type as in
+  `main : Option a := None`. "No `main`" is reported at line 1, column 1. A
+  file that cannot be read or does not parse gives status 1, as with
+  `pirx elab`.
+- **An untyped `main`** runs the kernel definition `m.main` that the
+  elaborator makes at the default type (`docs/elab.md`, round 3). If `main`
+  is not valid at its default type, that is an error with status 1.
+- **Defaults.** The default of a parameter is evaluated at each call that
+  leaves the parameter out, like any argument, and never at a call that gives
+  it.
+- **`a > b`** is `b < a`, so `b` is evaluated first. Only a program in which
+  one operand never stops can tell.
+- A constant with only type parameters (`empty : List a := Nil`) is evaluated
+  once, like any constant.
+
+Printing:
+
+- Only a `main` whose type is `str` itself (or an alias of it) prints as plain
+  text. A distinct type made from `str` prints in quotes.
+- A value of a distinct type prints exactly as the value it was made from,
+  including the parentheses it gets as a constructor field.
+- A record as a constructor field gets no parentheses (`Some {x := 1}`), and
+  a tuple only its own (`Some (1, 2)`). `-inf` and `-0.0` start with `-`, so
+  `Some (-0.0)`.
+
+Known limits of this round:
+
+- Arithmetic on the fixed-width integers is slow: a `partial` loop with four
+  `i64` operations per round does about 400,000 rounds per second. Recursion
+  on `nat` and on lists does about 2,500,000 calls per second.
+- A recursion 1,000,000 deep on a list takes about 460 MB.
+- A union field whose type is a function returning the union itself cannot
+  be run (the elaborator does not accept such a type yet).

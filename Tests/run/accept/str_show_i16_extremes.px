@@ -1,0 +1,4 @@
+-- show_i16 at the minimum and maximum
+lo : i16 := -32768
+hi : i16 := 32767
+main := (prim.show_i16 lo, prim.show_i16 hi)

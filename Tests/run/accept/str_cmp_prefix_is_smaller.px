@@ -1,0 +1,2 @@
+-- lt_str and le_str on "a" and "ab"
+main := (prim.lt_str "a" "ab", prim.le_str "a" "ab", prim.lt_str "ab" "a", prim.le_str "ab" "a")

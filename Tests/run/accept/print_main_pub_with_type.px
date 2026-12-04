@@ -1,0 +1,2 @@
+-- a pub main with a stated type runs like any main
+pub main : i64 := 3

@@ -1,0 +1,7 @@
+-- named payload fields on a constructor
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64)
+area (s: Shape) : f64 :=
+  match s:
+    Circle r => 3 * r * r
+    Rect w h => w * h
+main := (area (Rect h:=4 w:=2.5), area (Circle 2))

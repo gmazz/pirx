@@ -1,0 +1,2 @@
+-- append_str of two empty strings prints a bare newline
+main := prim.append_str "" ""

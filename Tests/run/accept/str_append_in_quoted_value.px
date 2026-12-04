@@ -1,0 +1,2 @@
+-- an appended string inside a value is quoted
+main := Some (prim.append_str "a" "b")

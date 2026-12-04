@@ -1,0 +1,2 @@
+-- a constant named mian instead of main
+mian := 1

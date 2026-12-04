@@ -1,0 +1,2 @@
+-- a carriage return at top level is the byte 13
+main : str := "a\rb"

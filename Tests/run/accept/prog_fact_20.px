@@ -1,0 +1,6 @@
+-- factorial of 20 by structural recursion on nat
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+main := (fact 5, fact 20, fact 25)

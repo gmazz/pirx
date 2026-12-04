@@ -1,0 +1,9 @@
+-- a nested pattern Cons (Some v) t
+type List a := Nil | Cons a (List a)
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+main := (first (Cons None (Cons None (Cons (Some 5) Nil))) 0, first (Cons None Nil) 9)

@@ -1,0 +1,3 @@
+-- a union with two positional fields
+type Pt := Mk i64 i64
+main := Mk 1 (-2)

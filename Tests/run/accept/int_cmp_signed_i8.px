@@ -1,0 +1,4 @@
+-- signed comparison on i8 including negatives
+mn : i8 := -128
+mx : i8 := 127
+main := (mn < mx, mn < 0, mx > mn, -1 < 0, mn <= mn, mx >= mx, mx < mn)

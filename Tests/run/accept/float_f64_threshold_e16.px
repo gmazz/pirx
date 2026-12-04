@@ -1,0 +1,2 @@
+-- f64 literal 1e16 on one side of the format threshold
+main : f64 := 1e16

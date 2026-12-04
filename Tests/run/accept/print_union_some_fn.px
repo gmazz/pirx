@@ -1,0 +1,2 @@
+-- a function field prints <fn> without parentheses
+main : Option (i64 -> i64) := Some (fn (x: i64): x)

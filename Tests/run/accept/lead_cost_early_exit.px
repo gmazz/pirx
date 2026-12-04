@@ -1,0 +1,17 @@
+-- lead probe: a recursion that returns at the first element does not walk the list
+type List a := Nil | Cons a (List a)
+
+build (n: nat, acc: List nat) : List nat :=
+  match n:
+    0 => acc
+    k + 1 => build k (Cons k acc)
+
+first_is (xs: List nat, x: nat) : bool :=
+  match xs:
+    Nil => false
+    Cons h t => if h == x then true else first_is t x
+
+partial repeat (n: i64, xs: List nat, hits: i64) : i64 :=
+  if n == 0 then hits else repeat (n - 1) xs (if first_is xs 0 then hits + 1 else hits)
+
+main := repeat 20000 (build 200000 Nil) 0

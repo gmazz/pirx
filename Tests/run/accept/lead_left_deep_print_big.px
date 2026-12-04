@@ -1,0 +1,6 @@
+type T := Leaf | Node T nat
+grow (n: nat, t: T) : T :=
+  match n:
+    0 => t
+    k + 1 => grow k (Node t k)
+main := grow 100000 Leaf

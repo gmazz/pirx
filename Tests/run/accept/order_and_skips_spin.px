@@ -1,0 +1,4 @@
+-- false and (spin == 0) does not evaluate the right side (contract example)
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+main := false and (spin 0 == 0)

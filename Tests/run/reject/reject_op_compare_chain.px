@@ -1,0 +1,2 @@
+-- comparisons do not chain
+main := 1 < 2 < 3

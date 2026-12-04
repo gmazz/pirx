@@ -1,0 +1,3 @@
+
+pick (c: bool, x: i64, y: i64 := 7) := if c then x else y
+main := (pick true 1, pick false 1, pick false y:=3 x:=1)

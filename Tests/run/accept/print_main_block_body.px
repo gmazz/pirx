@@ -1,0 +1,4 @@
+-- main with a block body
+main : i64 :=
+  x := 40
+  x + 2

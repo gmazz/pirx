@@ -1,0 +1,6 @@
+-- a constructor pattern with the wrong number of fields
+f (o: Option i64) : i64 :=
+  match o:
+    Some a b => a
+    None => 0
+main := f None

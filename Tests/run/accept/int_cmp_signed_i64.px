@@ -1,0 +1,4 @@
+-- signed comparison on i64 at the extremes
+mn : i64 := -9223372036854775808
+mx : i64 := 9223372036854775807
+main := (mn < mx, mx < mn, mn < -1, mn == mn, mn != mx)

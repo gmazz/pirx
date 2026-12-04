@@ -1,0 +1,3 @@
+-- a pub definition must state its type
+pub f (x: i64) := x
+main := 1

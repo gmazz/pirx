@@ -1,0 +1,3 @@
+
+M := distinct i64
+main := Some (cast M (-3))

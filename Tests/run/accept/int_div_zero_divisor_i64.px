@@ -1,0 +1,5 @@
+-- i64: division by zero gives 0 and remainder by zero gives the dividend
+a : i64 := 7
+b : i64 := -7
+z : i64 := 0
+main := (a / z, b / z, z / z, a % z, b % z, z % z)

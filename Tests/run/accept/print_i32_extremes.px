@@ -1,0 +1,4 @@
+-- minimum and maximum of i32
+lo : i32 := -2147483648
+hi : i32 := 2147483647
+main := (lo, hi)

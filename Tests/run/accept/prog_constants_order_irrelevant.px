@@ -1,0 +1,5 @@
+-- definitions may be used before they are written
+main := c
+c : i64 := b + 1
+b : i64 := a * 2
+a : i64 := 20

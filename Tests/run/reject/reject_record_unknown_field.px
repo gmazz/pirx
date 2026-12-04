@@ -1,0 +1,3 @@
+-- a record value with an unknown field
+P := record { x: i64 }
+main : P := {x := 1, z := 2}

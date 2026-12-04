@@ -1,0 +1,2 @@
+-- integer literal at f32: rounds to 16777220
+main : f32 := 16777219

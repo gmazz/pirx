@@ -1,0 +1,13 @@
+-- structural append
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+main := append (range 2) (range 3)

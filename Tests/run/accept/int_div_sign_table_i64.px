@@ -1,0 +1,6 @@
+-- i64: / rounds toward zero for each sign combination
+a : i64 := 7
+b : i64 := -7
+c : i64 := 2
+d : i64 := -2
+main := (a / c, b / c, a / d, b / d)

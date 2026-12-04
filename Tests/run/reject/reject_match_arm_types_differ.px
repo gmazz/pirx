@@ -1,0 +1,6 @@
+-- arms of different types
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => "x"
+main := f true

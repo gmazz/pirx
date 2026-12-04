@@ -1,0 +1,2 @@
+-- show_bool at top level is raw
+main := prim.show_bool (1 < 2)

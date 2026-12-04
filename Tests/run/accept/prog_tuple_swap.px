@@ -1,0 +1,5 @@
+-- swap by destructuring
+swap (p: (a, b)) : (b, a) :=
+  (x, y) := p
+  (y, x)
+main := swap (1, true)

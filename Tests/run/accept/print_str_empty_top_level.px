@@ -1,0 +1,2 @@
+-- the empty string at top level prints just a newline
+main : str := ""

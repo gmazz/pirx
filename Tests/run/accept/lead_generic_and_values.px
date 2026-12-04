@@ -1,0 +1,15 @@
+type List a := Nil | Cons a (List a)
+empty : List a := Nil
+idf (x: a) : a := x
+pair (x: a, y: b) : (a, b) := (x, y)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => 1 + len t
+partial last (xs: List a, d: a) : a :=
+  match xs:
+    Nil => d
+    Cons h t => last t h
+e1 : List i64 := empty
+e2 : List str := empty
+main := (len e1, len e2, idf 3, idf "s", pair true (idf ()), last (Cons 1 (Cons 2 Nil)) 0, last e2 "none", (idf idf) 4)

@@ -1,0 +1,2 @@
+-- a negative literal at an unsigned type
+main : u8 := -1

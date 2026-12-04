@@ -1,0 +1,2 @@
+-- untyped subtraction is i64 and goes negative (contract example)
+main := 10 - 20

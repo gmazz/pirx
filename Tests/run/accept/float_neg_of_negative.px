@@ -1,0 +1,3 @@
+-- double negation on f64
+x : f64 := -2.5
+main := -x

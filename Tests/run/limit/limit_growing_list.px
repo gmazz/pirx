@@ -1,0 +1,4 @@
+-- an endless loop that grows a list
+type List a := Nil | Cons a (List a)
+partial grow (xs: List nat, n: nat) : List nat := grow (Cons n xs) (n + 1)
+main := grow Nil 0

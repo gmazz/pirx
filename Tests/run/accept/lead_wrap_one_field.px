@@ -1,0 +1,9 @@
+type Box := MkBox i64
+Pt := record { x: i64 }
+Id := distinct Box
+type W a := Wrap a
+unbox (b: Box) : i64 :=
+  match b:
+    MkBox v => v + 1
+p : Pt := {x := 4}
+main := (MkBox 3, unbox (MkBox 3), p, p.x, cast Id (MkBox (-2)), Wrap (Wrap (MkBox 1)), Some (cast Id (MkBox 5)), Wrap "s", Wrap (-1.5))

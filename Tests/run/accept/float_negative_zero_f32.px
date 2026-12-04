@@ -1,0 +1,3 @@
+-- negating f32 0.0 gives -0.0
+negz (x: f32) : f32 := -x
+main := negz 0.0

@@ -1,0 +1,4 @@
+-- minimum and maximum of u16
+lo : u16 := 0
+hi : u16 := 65535
+main := (lo, hi)

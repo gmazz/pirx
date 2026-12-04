@@ -1,0 +1,2 @@
+-- main with a stated type and another value
+main : str := 1

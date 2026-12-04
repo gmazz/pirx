@@ -1,0 +1,2 @@
+-- lead probe: a proof prints as <proof>
+main : 2 + 2 = 4 := refl

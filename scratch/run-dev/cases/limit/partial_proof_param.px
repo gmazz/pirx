@@ -1,0 +1,2 @@
+partial f (h: 1 = 1) : i64 := f h
+main := f refl

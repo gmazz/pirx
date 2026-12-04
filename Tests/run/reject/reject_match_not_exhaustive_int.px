@@ -1,0 +1,6 @@
+-- a match on i64 without a catch-all
+f (x: i64) : i64 :=
+  match x:
+    0 => 1
+    1 => 2
+main := f 0

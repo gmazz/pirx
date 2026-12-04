@@ -1,0 +1,4 @@
+-- cast out of and into a distinct type
+Meters := distinct f64
+add (a: Meters, b: Meters) : Meters := cast Meters (cast f64 a + cast f64 b)
+main := add (cast Meters 1.5) (cast Meters 2.25)

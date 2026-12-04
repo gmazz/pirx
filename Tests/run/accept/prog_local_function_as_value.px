@@ -1,0 +1,6 @@
+-- a local function passed to another function
+twice (f: i64 -> i64, x: i64) : i64 := f (f x)
+h (n: i64) : i64 :=
+  dbl (a: i64) := a * n
+  twice dbl 3
+main := h 4

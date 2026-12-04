@@ -1,0 +1,6 @@
+-- wildcard and variable patterns
+f (x: i64) : i64 :=
+  match x:
+    0 => 100
+    n => n + 1
+main := (f 0, f 5, f -3)

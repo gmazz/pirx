@@ -1,0 +1,2 @@
+-- a negative f64 literal
+main : f64 := -0.1

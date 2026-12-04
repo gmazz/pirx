@@ -1,0 +1,3 @@
+-- an untyped constant with a float literal is Real
+k := 7 / 2.0
+main := k

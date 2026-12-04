@@ -1,0 +1,2 @@
+partial f (t: Type) : i64 := f t
+main := f i64

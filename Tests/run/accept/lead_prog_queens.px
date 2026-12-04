@@ -1,0 +1,14 @@
+-- lead probe: n-queens by backtracking (partial and structural recursion together)
+type List a := Nil | Cons a (List a)
+
+safe (q: i64, d: i64, qs: List i64) : bool :=
+  match qs:
+    Nil => true
+    Cons x rest => x != q and x != q + d and x != q - d and safe q (d + 1) rest
+
+partial place (n: i64, row: i64, col: i64, qs: List i64) : i64 :=
+  if row == n then 1
+  else if col == n then 0
+  else (if safe col 1 qs then place n (row + 1) 0 (Cons col qs) else 0) + place n row (col + 1) qs
+
+main := (place 4 0 0 Nil, place 6 0 0 Nil, place 8 0 0 Nil)

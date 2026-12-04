@@ -1,0 +1,9 @@
+
+swap (p: (a, b)) : (b, a) :=
+  (x, y) := p
+  (y, x)
+Atom2 := record { pos: f64, kind: i64 }
+at : Atom2 := {pos := 2.5, kind := 3}
+main :=
+  {pos := p, kind := k} := at
+  (swap (1, true), p, k)

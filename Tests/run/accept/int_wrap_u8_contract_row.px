@@ -1,0 +1,2 @@
+-- u8 200 + 100 is 44 (contract example)
+main : u8 := 200 + 100

@@ -1,0 +1,3 @@
+-- i16: MIN * MIN, -MIN and --MIN
+mn : i16 := -32768
+main := (mn * mn, -mn, -(-mn), -(mn + 1))

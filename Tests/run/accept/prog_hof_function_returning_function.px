@@ -1,0 +1,3 @@
+-- currying by hand
+add (a: i64) : i64 -> i64 := fn b: a + b
+main := ((add 3) 4, (add 10) (-1))

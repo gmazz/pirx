@@ -1,0 +1,4 @@
+-- partial definitions are opaque for refl
+partial spin (x: i64) : i64 := spin x
+bad : spin 3 = 3 := refl
+main := 1

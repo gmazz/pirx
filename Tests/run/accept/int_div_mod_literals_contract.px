@@ -1,0 +1,2 @@
+-- division and remainder on untyped literals
+main := (7 / 2, 7 % 2, -7 / 2, -7 % 2, 7 / -2, 7 % -2, -7 / -2, -7 % -2)

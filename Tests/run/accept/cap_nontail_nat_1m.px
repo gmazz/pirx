@@ -1,0 +1,6 @@
+-- a non-tail recursion 1,000,000 deep on a nat
+down (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => 1 + down k
+main := down 1000000

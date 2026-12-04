@@ -1,0 +1,4 @@
+-- show_u16 at the minimum and maximum
+lo : u16 := 0
+hi : u16 := 65535
+main := (prim.show_u16 lo, prim.show_u16 hi)

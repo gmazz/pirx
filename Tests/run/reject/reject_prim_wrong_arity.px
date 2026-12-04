@@ -1,0 +1,2 @@
+-- a prim with too many arguments
+main := prim.add_i64 1 2 3

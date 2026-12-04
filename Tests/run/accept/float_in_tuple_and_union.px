@@ -1,0 +1,5 @@
+-- floats of each type inside a value
+a : f32 := 0.1
+b : f64 := 0.1
+c : Real := 0.1
+main := Some (a, b, c)

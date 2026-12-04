@@ -1,0 +1,2 @@
+-- Real is f64: 0.1 prints 0.1
+main : Real := 0.1

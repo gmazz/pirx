@@ -1,0 +1,2 @@
+-- a float literal above the largest f32 is an error
+main : f32 := 1e39

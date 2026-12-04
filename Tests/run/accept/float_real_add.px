@@ -1,0 +1,4 @@
+-- Real addition uses f64
+x : Real := 0.1
+y : Real := 0.2
+main := x + y

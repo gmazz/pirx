@@ -1,0 +1,2 @@
+-- append_str with show_i64 (contract example)
+main := prim.append_str "n = " (prim.show_i64 (6 * 7))

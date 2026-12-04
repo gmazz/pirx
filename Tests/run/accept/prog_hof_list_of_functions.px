@@ -1,0 +1,8 @@
+-- a list of closures applied in turn
+type List a := Nil | Cons a (List a)
+
+apply_all (fs: List (i64 -> i64), x: i64) : List i64 :=
+  match fs:
+    Nil => Nil
+    Cons f r => Cons (f x) (apply_all r x)
+main := apply_all (Cons (fn (x: i64): x + 1) (Cons (fn (x: i64): x * 2) (Cons (fn (x: i64): -x) Nil))) 10

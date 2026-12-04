@@ -1,0 +1,8 @@
+-- lead probe: the part that never stops is not evaluated
+partial spin (x: i64) : i64 := spin x
+pick (x: i64) : i64 :=
+  match x:
+    0 => spin 0
+    1 => 10
+    _ => spin 1
+main := pick 1

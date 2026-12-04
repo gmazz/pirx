@@ -1,0 +1,5 @@
+-- == on each of nat, u8 and i16
+a : nat := 5
+b : u8 := 5
+c : i16 := -5
+main := (a == 5, b == 5, c == -5, c != 5)

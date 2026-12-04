@@ -1,0 +1,2 @@
+-- Result Ok
+main : Result str i64 := Ok 5

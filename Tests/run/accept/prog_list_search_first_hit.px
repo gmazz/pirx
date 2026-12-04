@@ -1,0 +1,8 @@
+-- a search that returns at the first hit
+type List a := Nil | Cons a (List a)
+
+find (xs: List i64, t: i64) : Option i64 :=
+  match xs:
+    Nil => None
+    Cons h r => if h == t then Some h else find r t
+main := (find (Cons 1 (Cons 2 (Cons 3 Nil))) 2, find (Cons 1 Nil) 5)

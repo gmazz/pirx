@@ -1,0 +1,3 @@
+-- a distinct over a union with fields prints as the union (UNCERTAIN: parentheses)
+D := distinct (Option i64)
+main := Some (cast D (Some 1))

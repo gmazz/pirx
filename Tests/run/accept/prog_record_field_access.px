@@ -1,0 +1,4 @@
+-- field access
+Atom := record { pos: f64, charge: i64 := 0 }
+a : Atom := {pos := 1.5}
+main := (a.pos, a.charge)

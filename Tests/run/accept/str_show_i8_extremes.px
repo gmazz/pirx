@@ -1,0 +1,4 @@
+-- show_i8 at the minimum and maximum
+lo : i8 := -128
+hi : i8 := 127
+main := (prim.show_i8 lo, prim.show_i8 hi)

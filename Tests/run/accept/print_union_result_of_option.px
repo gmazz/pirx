@@ -1,0 +1,2 @@
+-- Ok of Some
+main : Result str (Option i64) := Ok (Some 1)

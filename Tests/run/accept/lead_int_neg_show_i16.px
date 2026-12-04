@@ -1,0 +1,4 @@
+-- lead probe: unary minus and show at i16
+type L t := N | C t (L t)
+neg1 (a: i16) := (-a, prim.show_i16 a)
+main := C (neg1 (-32768)) (C (neg1 (-32767)) (C (neg1 (-7)) (C (neg1 (-3)) (C (neg1 (-2)) (C (neg1 (-1)) (C (neg1 0) (C (neg1 1) (C (neg1 2) (C (neg1 3) (C (neg1 7) (C (neg1 32766) (C (neg1 32767) (C (neg1 9411) (C (neg1 11047) (C (neg1 24647) (C (neg1 (-19460)) (C (neg1 (-17689)) (C (neg1 (-17375)) (C (neg1 (-11502)) (C (neg1 3772) N))))))))))))))))))))

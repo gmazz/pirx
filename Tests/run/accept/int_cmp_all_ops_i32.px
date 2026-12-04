@@ -1,0 +1,4 @@
+-- all six comparison operators on i32
+x : i32 := -5
+y : i32 := 3
+main := (x < y, x <= y, x > y, x >= y, x == y, x != y)

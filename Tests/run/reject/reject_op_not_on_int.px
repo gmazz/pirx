@@ -1,0 +1,2 @@
+-- not on an integer
+main := not 1

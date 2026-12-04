@@ -1,0 +1,2 @@
+-- a type as the value of main prints <type> (UNCERTAIN: main of type Type)
+main : Type := i64

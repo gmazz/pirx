@@ -1,0 +1,2 @@
+-- a module with definitions and no main
+f (x: i64) : i64 := x + 1

@@ -1,0 +1,2 @@
+-- < on bool
+main := true < false

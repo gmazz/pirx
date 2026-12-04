@@ -1,0 +1,3 @@
+-- a distinct str inside a tuple is printed as a quoted str
+Name := distinct str
+main := (cast Name "x", 1)

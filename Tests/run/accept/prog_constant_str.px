@@ -1,0 +1,4 @@
+-- string constants appended
+greeting : str := "hello"
+name : str := "world"
+main := prim.append_str greeting (prim.append_str " " name)

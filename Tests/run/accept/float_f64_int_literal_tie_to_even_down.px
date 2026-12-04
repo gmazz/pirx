@@ -1,0 +1,2 @@
+-- integer literal at f64 rounds to nearest, ties to even (down)
+main : f64 := 9007199254740993

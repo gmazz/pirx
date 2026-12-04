@@ -1,0 +1,2 @@
+
+main := (true and false, true and true, false or true, false or false)

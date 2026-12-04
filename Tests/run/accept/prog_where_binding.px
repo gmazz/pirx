@@ -1,0 +1,5 @@
+-- where bindings are visible in later ones
+f (x: i64) : i64 := c + 1
+  where a := x + 1
+  where c := a * 2
+main := f 1

@@ -1,0 +1,27 @@
+-- lead probe: records with defaults, unions with named fields, distinct types, nested printing
+V := record { x: f64, y: f64 }
+Body := record { pos: V, mass: f64 := 1, id: u8 := 7 }
+Meters := distinct f64
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64) | Dot
+type Color := Red | Green | Blue
+
+add (a: V, b: V) : V := {x := a.x + b.x, y := a.y + b.y}
+area (s: Shape) : f64 :=
+  match s:
+    Circle r => 3 * r * r
+    Rect w h => w * h
+    Dot => 0
+grow (m: Meters, k: f64) : Meters := cast Meters (cast f64 m * k)
+next (c: Color) : Color :=
+  match c:
+    Red => Green
+    Green => Blue
+    Blue => Red
+swap (p: (a, b)) : (b, a) :=
+  (u, v) := p
+  (v, u)
+
+b0 : Body := {pos := {x := 1.5, y := -2}}
+r0 : Result str (Result i64 bool) := Ok (Err 3)
+main := (add b0.pos {x := 0.25, y := 0.5}, b0, grow (cast Meters 2.5) 4, (area (Circle 2), area (Rect 2 3.5), area Dot),
+  (next Blue, Some Red, Some (Circle 1)), swap (1, (true, ())), r0, {x := -1.0, y := 1e100})

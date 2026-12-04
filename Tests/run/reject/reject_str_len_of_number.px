@@ -1,0 +1,2 @@
+-- len_str of a number
+main := prim.len_str 5

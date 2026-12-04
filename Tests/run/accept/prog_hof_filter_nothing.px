@@ -1,0 +1,13 @@
+-- filter that drops everything
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+filter (p: a -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if p h then Cons h (filter p t) else filter p t
+main := filter (fn (x: nat): x > 100) (range 8)

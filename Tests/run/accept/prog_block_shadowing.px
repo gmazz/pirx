@@ -1,0 +1,6 @@
+-- a later binding hides an earlier one
+f (x: i64) : i64 :=
+  y := x + 1
+  y := y * 10
+  y
+main := f 1

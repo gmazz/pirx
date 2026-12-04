@@ -1,0 +1,2 @@
+-- an undefined name
+main := nothing_here + 1

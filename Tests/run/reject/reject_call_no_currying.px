@@ -1,0 +1,3 @@
+-- f 1 2 on a function that returns a function
+f (a: i64) : i64 -> i64 := fn b: a + b
+main := f 1 2

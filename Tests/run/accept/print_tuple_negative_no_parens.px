@@ -1,0 +1,2 @@
+-- a negative number in a tuple has no parentheses
+main := (-1, 2, -3)

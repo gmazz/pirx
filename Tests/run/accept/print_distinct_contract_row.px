@@ -1,0 +1,4 @@
+-- the contract row with a Shape, a Meters and unit
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64)
+Meters := distinct f64
+main := (Rect 2 3, cast Meters 2.5, ())

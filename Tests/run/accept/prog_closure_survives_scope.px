@@ -1,0 +1,5 @@
+-- two closures from one function keep separate captures
+adder (n: i64) : i64 -> i64 := fn x: x + n
+a : i64 -> i64 := adder 1
+b : i64 -> i64 := adder 20
+main := (a 5, b 5, a 0)

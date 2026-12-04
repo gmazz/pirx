@@ -1,0 +1,3 @@
+-- a record with a defaulted field left out (contract example)
+Atom := record { pos: f64, charge: i64 := 0 }
+main : Atom := {pos := 1.5}

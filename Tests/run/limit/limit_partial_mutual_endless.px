@@ -1,0 +1,4 @@
+-- two partial definitions that call each other forever
+partial ping (n: nat) : nat := pong (n + 1)
+partial pong (n: nat) : nat := ping (n + 1)
+main := ping 0

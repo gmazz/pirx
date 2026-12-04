@@ -1,0 +1,42 @@
+-- lead probe: a binary search tree (two recursive fields, negative values from i64 remainder)
+type List a := Nil | Cons a (List a)
+
+type Tree := Leaf | Node Tree i64 Tree
+
+insert (t: Tree, x: i64) : Tree :=
+  match t:
+    Leaf => Node Leaf x Leaf
+    Node l v r => if x < v then Node (insert l x) v r else if x > v then Node l v (insert r x) else t
+
+member (t: Tree, x: i64) : bool :=
+  match t:
+    Leaf => false
+    Node l v r => if x < v then member l x else if x > v then member r x else true
+
+size (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => size l + 1 + size r
+
+max (a: nat, b: nat) : nat := if a < b then b else a
+
+depth (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => 1 + max (depth l) (depth r)
+
+smallest (t: Tree, d: i64) : i64 :=
+  match t:
+    Leaf => d
+    Node l v r => smallest l v
+
+gen (n: nat, x: i64, t: Tree) : Tree :=
+  match n:
+    0 => t
+    k + 1 =>
+      y := x * 6364136223846793005 + 1442695040888963407
+      gen k y (insert t (y % 1000))
+
+big := gen 300 7 Leaf
+small := insert (insert (insert (insert (insert (insert Leaf 5) (-3)) 8) 6) (-3)) 0
+main := (small, size big, depth big, smallest big 0, member big 849, member big 1000)

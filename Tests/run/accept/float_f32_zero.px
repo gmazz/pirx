@@ -1,0 +1,2 @@
+-- f32 literal 0.0
+main : f32 := 0.0

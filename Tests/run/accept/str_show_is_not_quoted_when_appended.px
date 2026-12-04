@@ -1,0 +1,2 @@
+-- show output appended into text
+main := prim.append_str (prim.show_bool false) (prim.append_str ", " (prim.show_f64 0.5))

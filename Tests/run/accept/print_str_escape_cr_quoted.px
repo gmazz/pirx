@@ -1,0 +1,2 @@
+-- cr inside a value is printed as an escape
+main := Some "a\rb"

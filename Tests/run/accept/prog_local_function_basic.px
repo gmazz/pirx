@@ -1,0 +1,6 @@
+-- a local function with a capture
+f (x: i64) : i64 :=
+  k := x + 1
+  addk (a: i64) := a + k
+  addk 10
+main := f 1

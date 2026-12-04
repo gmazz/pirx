@@ -1,0 +1,2 @@
+-- f32 0.1 prints 0.1, not the f64 digits of its value (contract example)
+main : f32 := 0.1

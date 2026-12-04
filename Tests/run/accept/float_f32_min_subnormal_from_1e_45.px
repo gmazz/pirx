@@ -1,0 +1,2 @@
+-- a decimal that rounds to the smallest f32 subnormal
+main : f32 := 1e-45

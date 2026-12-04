@@ -1,0 +1,4 @@
+-- nat / and % including a zero divisor
+a : nat := 100
+z : nat := 0
+main := (a / 7, a % 7, a / z, a % z, z / a, z % a)

@@ -1,0 +1,2 @@
+-- a str field is quoted (contract example)
+main := Some "x"

@@ -1,0 +1,2 @@
+-- integer literal at f32: tie rounds to even
+main : f32 := 16777217

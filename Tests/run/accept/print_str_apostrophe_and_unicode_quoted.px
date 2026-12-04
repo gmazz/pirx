@@ -1,0 +1,2 @@
+-- other characters are printed as they are inside quotes
+main := Some "it's é"

@@ -1,0 +1,2 @@
+-- i64 minimum as a bare main prints with a minus sign
+main : i64 := -9223372036854775808

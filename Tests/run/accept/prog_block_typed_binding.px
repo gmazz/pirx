@@ -1,0 +1,5 @@
+-- a typed block binding
+f (x: i64) : u8 :=
+  y : u8 := 250
+  y + 10
+main := f 0

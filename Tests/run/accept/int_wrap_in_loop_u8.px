@@ -1,0 +1,3 @@
+-- a u8 counter loops past 255
+partial run (n: nat, x: u8) : u8 := if n == 0 then x else run (n - 1) (x + 7)
+main := run 1000 0

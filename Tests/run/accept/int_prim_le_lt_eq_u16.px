@@ -1,0 +1,2 @@
+-- prim comparisons on u16
+main := (prim.lt_u16 1 2, prim.le_u16 2 2, prim.eq_u16 3 4)

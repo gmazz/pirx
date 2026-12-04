@@ -1,0 +1,3 @@
+-- a record value with a repeated field
+P := record { x: i64 }
+main : P := {x := 1, x := 2}

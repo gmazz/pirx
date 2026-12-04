@@ -1,0 +1,2 @@
+-- a name after prim. that is not in the table
+main := prim.shift_i64 1 2

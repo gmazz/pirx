@@ -1,0 +1,3 @@
+-- a named payload prints without its name
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64)
+main := Circle 1.5

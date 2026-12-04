@@ -1,0 +1,11 @@
+-- a lookup follows one path: the unchosen subtree is never visited
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+
+type T := Lf | Nd (l: T, p: nat -> bool, r: T)
+look (t: T, x: nat) : bool :=
+  match t:
+    Lf => false
+    Nd l p r => if p x then true else if x < 10 then look l x else look r x
+bad : T := Nd Lf (fn (n: nat): spin_b 0) Lf
+main := look (Nd (Nd Lf (fn (n: nat): n == 8) Lf) (fn (n: nat): n == 7) bad) 2

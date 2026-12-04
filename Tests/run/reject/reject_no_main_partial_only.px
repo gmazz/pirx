@@ -1,0 +1,2 @@
+-- a module with only a partial definition
+partial spin (x: i64) : i64 := spin x

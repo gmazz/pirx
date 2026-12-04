@@ -1,0 +1,2 @@
+-- there is no show for unit
+main := prim.show_unit ()

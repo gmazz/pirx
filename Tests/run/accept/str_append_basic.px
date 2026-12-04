@@ -1,0 +1,2 @@
+-- append_str joins two strings
+main := prim.append_str "foo" "bar"

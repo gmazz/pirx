@@ -1,0 +1,2 @@
+-- unit used as an integer
+main : i64 := ()

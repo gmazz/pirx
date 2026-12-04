@@ -1,0 +1,2 @@
+-- append_str with an empty right side
+main := prim.append_str "abc" ""

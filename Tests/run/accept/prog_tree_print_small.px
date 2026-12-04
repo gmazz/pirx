@@ -1,0 +1,37 @@
+-- a built tree prints with parentheses
+type List a := Nil | Cons a (List a)
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+type Tree := Leaf | Node (l: Tree, v: i64, r: Tree)
+
+insert (t: Tree, x: i64) : Tree :=
+  match t:
+    Leaf => Node Leaf x Leaf
+    Node l v r => if x < v then Node (insert l x) v r else if x > v then Node l v (insert r x) else t
+contains (t: Tree, x: i64) : bool :=
+  match t:
+    Leaf => false
+    Node l v r => if x == v then true else if x < v then contains l x else contains r x
+size (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => size l + 1 + size r
+depth (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r =>
+      a := depth l
+      b := depth r
+      1 + (if a > b then a else b)
+inorder (t: Tree) : List i64 :=
+  match t:
+    Leaf => Nil
+    Node l v r => append (inorder l) (Cons v (inorder r))
+build (xs: List i64) : Tree :=
+  match xs:
+    Nil => Leaf
+    Cons h t => insert (build t) h
+main := insert (insert (insert Leaf 2) 1) 3

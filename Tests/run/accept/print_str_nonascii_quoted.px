@@ -1,0 +1,2 @@
+-- UTF-8 text inside a value is quoted and not escaped
+main := ("é✓😀", 1)

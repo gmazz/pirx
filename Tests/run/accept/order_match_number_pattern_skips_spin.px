@@ -1,0 +1,9 @@
+-- a match on a number evaluates only the chosen arm
+partial spin (x: i64) : i64 := spin x
+partial spin_b (x: i64) : bool := spin_b x
+f (n: i64) : i64 :=
+  match n:
+    0 => spin 0
+    1 => 11
+    _ => spin 1
+main := f 1

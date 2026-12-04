@@ -1,0 +1,3 @@
+-- Some of a non-empty list
+type List a := Nil | Cons a (List a)
+main := Some (Cons 1 Nil)

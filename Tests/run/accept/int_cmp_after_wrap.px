@@ -1,0 +1,3 @@
+-- comparing after wrap-around
+x : u8 := 250
+main := x + 10 < x

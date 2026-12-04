@@ -1,0 +1,6 @@
+-- i32: % has the sign of the dividend
+a : i32 := 7
+b : i32 := -7
+c : i32 := 2
+d : i32 := -2
+main := (a % c, b % c, a % d, b % d)

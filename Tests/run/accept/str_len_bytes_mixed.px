@@ -1,0 +1,2 @@
+-- len_str of mixed text in bytes
+main := prim.len_str "héllo ✓ 日本"

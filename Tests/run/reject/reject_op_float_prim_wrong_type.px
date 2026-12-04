@@ -1,0 +1,3 @@
+-- a prim at the wrong type
+main := prim.add_f32 1.5 x
+x : f64 := 2.5

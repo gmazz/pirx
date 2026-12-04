@@ -1,0 +1,2 @@
+-- an integer literal at f64 prints with .0
+main : f64 := 2

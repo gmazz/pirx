@@ -1,0 +1,2 @@
+-- a backslash at top level is one backslash
+main : str := "a\\b"

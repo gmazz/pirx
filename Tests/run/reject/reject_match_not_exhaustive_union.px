@@ -1,0 +1,6 @@
+-- a match that misses a constructor
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+f (s: Shape) : f32 :=
+  match s:
+    Circle r => r
+main := 1

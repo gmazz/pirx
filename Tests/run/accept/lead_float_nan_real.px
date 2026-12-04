@@ -1,0 +1,4 @@
+-- lead probe: nan comparisons, Real as f64, show on floats
+nan : f64 := 0.0 / 0
+r : Real := 0.1
+main := ((nan == nan, nan != nan, nan < 1, nan >= 1, 1 < nan), r + 0.2, prim.show_f64 nan, prim.show_Real (r * 3), prim.show_f32 0.1, -0.0, 0.0 == -0.0, 1 / -0.0)

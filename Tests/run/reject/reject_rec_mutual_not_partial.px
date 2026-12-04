@@ -1,0 +1,10 @@
+-- mutual recursion where one member is not partial
+even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+main := even 2

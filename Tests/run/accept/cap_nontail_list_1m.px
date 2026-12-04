@@ -1,0 +1,12 @@
+-- a non-tail recursion 1,000,000 deep on a list: build then sum
+type List a := Nil | Cons a (List a)
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+sum (xs: List nat) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => h + sum t
+main := sum (range 1000000)

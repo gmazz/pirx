@@ -1,0 +1,2 @@
+-- bool components of a tuple
+main := (true, false)

@@ -1,0 +1,2 @@
+-- f32 literal 1.5e-7
+main : f32 := 1.5e-7

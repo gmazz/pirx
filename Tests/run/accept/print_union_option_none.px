@@ -1,0 +1,2 @@
+-- None with a context type
+main : Option i64 := None

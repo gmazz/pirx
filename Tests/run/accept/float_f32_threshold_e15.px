@@ -1,0 +1,2 @@
+-- f32 literal 1e15 on one side of the format threshold
+main : f32 := 1e15

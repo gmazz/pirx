@@ -1,0 +1,18 @@
+-- quicksort with partial and filter
+type List a := Nil | Cons a (List a)
+
+filter (p: a -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if p h then Cons h (filter p t) else filter p t
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+partial qsort (xs: List i64) : List i64 :=
+  match xs:
+    Nil => Nil
+    Cons p t => append (qsort (filter (fn (x: i64): x < p) t)) (Cons p (qsort (filter (fn (x: i64): x >= p) t)))
+main := qsort (Cons 5 (Cons 1 (Cons 4 (Cons 1 (Cons 9 (Cons (-2) Nil))))))

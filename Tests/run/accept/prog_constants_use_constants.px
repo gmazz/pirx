@@ -1,0 +1,5 @@
+-- a constant defined from other constants
+a : i64 := 6
+b : i64 := a * 7
+c : i64 := b - a
+main := (a, b, c)

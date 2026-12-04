@@ -1,0 +1,3 @@
+-- a tail loop that flips a bool forever
+partial f (b: bool) : bool := f (not b)
+main := f true

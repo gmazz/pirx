@@ -129,3 +129,12 @@ wrap into range, nat subtraction stopping at 0, `a / 0 = 0`, `a % 0 = a`) and
 - `form_*` : operators inside forms of rounds 1 and 2.
 - `unsup_*` : forms that stay unsupported. `contract_reject_*` : the rows of
   the contract's reject table, one each. `warn/` : warnings.
+
+## Triage by the lead (2026-12-04)
+
+First run against the implementation: 665 of 666 passed. The one failure
+(`ops_reject_mod_on_float_literals_default`: `bad := 1.5 % 2.5` on its own)
+was a gap in the contract; the rule "an untyped constant that nothing uses is
+checked at its default type" was added and the case passes. The questions
+above are answered in `docs/elab.md`, "Clarifications added after round 3".
+Cases named `lead_*` were added by the lead.

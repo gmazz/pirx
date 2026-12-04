@@ -1,0 +1,2 @@
+-- a positive number has no parentheses
+main := Some 1.5

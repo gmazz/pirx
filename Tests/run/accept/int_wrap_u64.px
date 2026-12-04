@@ -1,0 +1,4 @@
+-- u64 + - * wrap around
+mx : u64 := 18446744073709551615
+mn : u64 := 0
+main := (mx + 1, mn - 1, mx * 2, mx * mx, mn - mx)

@@ -1,0 +1,2 @@
+-- a double quote at top level is one quote
+main : str := "say \"hi\""

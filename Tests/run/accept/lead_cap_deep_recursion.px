@@ -1,0 +1,6 @@
+-- lead probe: 1,000,000 calls deep, not a tail call
+sum_to (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => n + sum_to k
+main := sum_to 1000000

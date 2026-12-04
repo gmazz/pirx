@@ -1,0 +1,3 @@
+-- Some of an empty list
+type List a := Nil | Cons a (List a)
+main : Option (List i64) := Some Nil

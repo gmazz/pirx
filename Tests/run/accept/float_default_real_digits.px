@@ -1,0 +1,2 @@
+-- a Real expression keeps f64 digits
+main := 1.0 / 3

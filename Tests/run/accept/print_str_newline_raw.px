@@ -1,0 +1,2 @@
+-- a newline at top level is the byte 10
+main : str := "a\nb"

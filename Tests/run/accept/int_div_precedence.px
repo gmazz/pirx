@@ -1,0 +1,2 @@
+-- * / % are left associative at one level
+main := (100 / 10 / 5, 100 - 10 - 5, 2 * 3 % 4, 17 % 5 * 2)

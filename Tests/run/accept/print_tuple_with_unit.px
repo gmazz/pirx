@@ -1,0 +1,2 @@
+-- unit as a tuple component
+main := ((), 1)

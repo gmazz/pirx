@@ -1,0 +1,3 @@
+-- a record value missing a field without a default
+P := record { x: i64, y: i64 }
+main : P := {x := 1}

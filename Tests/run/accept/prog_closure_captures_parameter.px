@@ -1,0 +1,3 @@
+-- a fn captures a parameter (after elab test)
+adder (n: i64) : i64 -> i64 := fn x: x + n
+main := ((adder 3) 4, (adder 100) 1)

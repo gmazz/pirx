@@ -1,0 +1,4 @@
+-- cast out of a distinct gives the plain value
+Meters := distinct f64
+m : Meters := cast Meters 4.5
+main := cast f64 m

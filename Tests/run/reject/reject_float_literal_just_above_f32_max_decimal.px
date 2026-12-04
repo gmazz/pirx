@@ -1,0 +1,2 @@
+-- the decimal written is compared with no rounding: 3.4028235e38 is above the f32 maximum
+main : f32 := 3.4028235e38

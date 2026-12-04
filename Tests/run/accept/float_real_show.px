@@ -1,0 +1,3 @@
+-- prim.show_Real
+x : Real := 1e16
+main := prim.show_Real x

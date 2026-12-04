@@ -1,0 +1,2 @@
+-- Real keeps f64 digits
+main : Real := 3.14159265

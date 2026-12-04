@@ -1,0 +1,3 @@
+-- a str with a quote inside a record
+R := record { s: str }
+main : R := {s := "a\"b"}

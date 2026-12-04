@@ -1,0 +1,3 @@
+-- a call with an argument of the wrong type
+f (a: i64) : i64 := a
+main := f true

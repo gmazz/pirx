@@ -1,0 +1,2 @@
+-- main as an untyped constant (contract text)
+main := 7 / 2

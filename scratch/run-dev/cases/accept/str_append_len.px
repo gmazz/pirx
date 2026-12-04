@@ -1,0 +1,2 @@
+
+main := (prim.append_str "ab" "cd", prim.len_str "héllo", prim.len_str "")

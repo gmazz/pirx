@@ -1,0 +1,2 @@
+-- if with an integer and a float branch is Real
+main := if true then 1 else 2.5

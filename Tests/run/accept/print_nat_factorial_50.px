@@ -1,0 +1,6 @@
+-- 50! as a nat
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+main := fact 50

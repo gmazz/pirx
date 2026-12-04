@@ -1,0 +1,6 @@
+-- a k + 1 pattern on a nat beyond 64 bits
+pred (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k
+main := pred 340282366920938463463374607431768211456

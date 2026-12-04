@@ -1,0 +1,2 @@
+-- append_str joins UTF-8 text without altering bytes
+main := prim.append_str "é" "✓"

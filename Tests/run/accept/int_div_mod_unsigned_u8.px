@@ -1,0 +1,4 @@
+-- u8: / and % on large values and with a zero divisor
+mx : u8 := 255
+z : u8 := 0
+main := (mx / 7, mx % 7, mx / mx, mx % 200, mx / z, mx % z, 5 / mx)

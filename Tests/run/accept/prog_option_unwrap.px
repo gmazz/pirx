@@ -1,0 +1,6 @@
+-- unwrap with a default
+unwrap (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+main := (unwrap (Some 3) 0, unwrap None 4)

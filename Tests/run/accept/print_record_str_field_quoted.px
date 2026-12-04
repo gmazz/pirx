@@ -1,0 +1,3 @@
+-- a str field of a record is quoted
+N := record { name: str, n: nat }
+main : N := {name := "ab", n := 1}

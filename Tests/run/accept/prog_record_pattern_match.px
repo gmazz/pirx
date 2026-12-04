@@ -1,0 +1,8 @@
+-- a record pattern with a constructor inside
+type Element := H | C
+Atom := record { pos: i64, kind: Element }
+f (a: Atom) : i64 :=
+  match a:
+    {kind := H, pos := p} => p
+    {kind := C} => 0
+main := (f {pos := 5, kind := H}, f {pos := 6, kind := C})

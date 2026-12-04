@@ -1,0 +1,3 @@
+-- negating 0.0 gives -0.0
+negz (x: f64) : f64 := -x
+main := negz 0.0

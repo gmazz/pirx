@@ -1,0 +1,4 @@
+-- show_i64 at the minimum and maximum
+lo : i64 := -9223372036854775808
+hi : i64 := 9223372036854775807
+main := (prim.show_i64 lo, prim.show_i64 hi)
