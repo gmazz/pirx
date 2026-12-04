@@ -540,6 +540,17 @@ def findWitness : Nat → List (Nat × Ty) → List String → Ty → M (Option 
       | none => return none
     | _ => return none
 
+/-- A key of `St.defs` as the program writes it: the key of a record field's
+default (`PREFIX.R.default.f`) is shown as `R.f`. -/
+def keyDisplay (key : String) : String :=
+  match key.splitOn ".default." with
+  | [k, f] =>
+    let r := match k.splitOn ":" with
+      | [_, n] => n
+      | _ => if k.startsWith "m." then (k.drop 2).toString else k
+    s!"{r}.{f}"
+  | _ => key
+
 /-! ### Expressions -/
 
 def isBraceArg : Tree → Bool
@@ -1361,7 +1372,7 @@ def ensureDef : Nat → Pos → String → M DefSt
     let stack := (← get).defStack
     let isTop := (stack.back?.map (·.1)) == some key
     let mutualErr : M DefSt :=
-      notYet p s!"definitions that call each other unless all of them are `partial` (`{key}` is used while it is being defined)"
+      notYet p s!"definitions that call each other unless all of them are `partial` (`{keyDisplay key}` is used while it is being defined)"
     match (← get).defs[key]? with
     | some (.pending tree pub isPartial kname) =>
       modify fun s => { s with defs := s.defs.insert key .inProgress }
@@ -1369,7 +1380,7 @@ def ensureDef : Nat → Pos → String → M DefSt
       modify fun s => { s with defs := s.defs.insert key r }
       return r
     | some .inProgress =>
-      if isTop then err p s!"the signature of `{key}` cannot use `{key}` itself"
+      if isTop then err p s!"the signature of `{keyDisplay key}` cannot use `{keyDisplay key}` itself"
       else mutualErr
     | some (.bodyInProgress why) => if isTop then err p why else mutualErr
     | some (.active sig isPartial) =>

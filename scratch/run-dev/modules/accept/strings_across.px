@@ -1,0 +1,2 @@
+use util.text
+main : str := render (Loud 3) (greet "pirx")

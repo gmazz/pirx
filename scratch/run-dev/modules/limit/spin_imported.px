@@ -1,0 +1,2 @@
+use util.loop
+main := spin 0

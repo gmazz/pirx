@@ -1,0 +1,2 @@
+pub ok : i64 := 1
+bad : i64 := true

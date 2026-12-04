@@ -591,10 +591,22 @@ end
 
 /-! ### Printing types -/
 
-def displayName (k : String) : M String := do
-  match (← get).display[k]? with
-  | some d => return d
-  | none => return if k.startsWith "m." then (k.drop 2).toString else k
+/-- How the type with kernel name `k` is written in the current module: its
+name, or `PATH.NAME` for a type of module `PATH` that the module does not see
+under its name. -/
+def dispNameIn (s : St) (k : String) : String :=
+  match s.display[k]? with
+  | some d =>
+    match k.splitOn ":" with
+    | [path, _] =>
+      if k.startsWith s.kprefix then d
+      else match s.types[d]? with
+        | some (.done (.ind k')) => if k' == k then d else s!"{path}.{d}"
+        | _ => s!"{path}.{d}"
+    | _ => d
+  | none => if k.startsWith "m." then (k.drop 2).toString else k
+
+def displayName (k : String) : M String := return dispNameIn (← get) k
 
 mutual
 def showTyP (disp : String → String) : Nat → Ty → String
@@ -626,12 +638,8 @@ end
 /-- A type as the program writes it. -/
 def showTyRaw (t : Ty) : M String := do
   let t ← instTy t
-  let d := (← get).display
-  let disp : String → String := fun k =>
-    match d[k]? with
-    | some x => x
-    | none => if k.startsWith "m." then (k.drop 2).toString else k
-  return showTyP disp 200 t
+  let s ← get
+  return showTyP (dispNameIn s) 200 t
 
 /-- A type for messages, in backquotes. -/
 def showTy (t : Ty) : M String := return "`" ++ (← showTyRaw t) ++ "`"

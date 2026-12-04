@@ -162,6 +162,10 @@ def visit : Nat → String → List String → LM Unit
       | .alias a => explicitNames := explicitNames.insert a
     let cores := if md.isCore then [] else implicitCore md explicitNames
     for c in cores do
+      -- only a root file named like a `core` module (`core.lists.px`) can be
+      -- on the stack here
+      if c == m || stack.contains c then
+        fail md.file { line := 1, col := 1 } s!"the module `{c}` has the name of a `core` module"
       let _ ← ensureRead c md.file {}
       visit fuel c (m :: stack)
     -- name resolution

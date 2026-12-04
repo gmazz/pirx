@@ -1,0 +1,2 @@
+use cyc.a
+main : i64 := cyc.a.fa

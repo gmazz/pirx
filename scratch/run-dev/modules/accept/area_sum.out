@@ -1,0 +1,1 @@
+(25, 3, Cons (Circle 2) (Cons (Rect 2 5) (Cons (Circle 1) Nil)))

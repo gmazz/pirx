@@ -1,0 +1,7 @@
+use geo.shapes as g
+shapes : List g.Shape := Cons (g.Circle 1) (Cons (g.Rect 2 5) (Cons (g.Circle 2) Nil))
+sum_areas (xs: List g.Shape) : i64 :=
+  match xs:
+    Nil => 0
+    Cons s t => g.area s + sum_areas t
+main := (sum_areas shapes, lists.length shapes, lists.rev shapes)

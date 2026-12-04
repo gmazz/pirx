@@ -176,11 +176,12 @@ partial def expr (t : Tree) : M Tree := do
       declareVar t
       return t
     | "=>", [pat, e] => return mkL p [hd, pat, ← expr e]
-    | ":", x :: rest => return mkL p (hd :: (← expr x) :: rest)
-    | "cast", ty :: rest => return mkL p (hd :: ty :: (← rest.mapM expr))
+    | ":", x :: rest => return mkL p (hd :: (← expr x) :: (← rest.mapM tyTree))
+    | "cast", t :: rest => return mkL p (hd :: (← tyTree t) :: (← rest.mapM expr))
     | "fn", [.list pp (.sym psp "params" :: ps), body] =>
       let ps' ← ps.mapM fnParam
-      return mkL p [hd, mkL pp (.sym psp "params" :: ps'.flatten), ← expr body]
+      let ps' ← ps'.flatten.mapM typed
+      return mkL p [hd, mkL pp (.sym psp "params" :: ps'), ← expr body]
     | ":=", [_, _] => assign t
     | "+=", [l, r] | "-=", [l, r] | "*=", [l, r] | "/=", [l, r] =>
       return mkL p [hd, l, ← expr r]
@@ -195,6 +196,24 @@ partial def expr (t : Tree) : M Tree := do
     | "elements", [is, ty, body] => return mkL p [hd, is, ty, ← expr body]
     | _, _ => return mkL p (hd :: (← args.mapM expr))
   | .list p items => return mkL p (← items.mapM expr)
+  | t => return t
+
+/-- A type: only parentheses that own holes (`(paren e)`, which the reader
+writes in a type position from round 4 of docs/elab.md on) become functions;
+a bare `_` in a type is left alone. -/
+partial def tyTree (t : Tree) : M Tree := do
+  match t with
+  | .list p [.sym _ "paren", e] =>
+    let (e', ns) ← boundary (expr e)
+    return mkFn p ns e'
+  | .list p items => return mkL p (← items.mapM tyTree)
+  | t => return t
+
+/-- The type of a typed name `(: x T)`, also under a default `(:= (: x T) d)`. -/
+partial def typed (t : Tree) : M Tree := do
+  match t with
+  | .list p [c@(.sym _ ":"), x, t'] => return mkL p [c, x, ← tyTree t']
+  | .list p [a@(.sym _ ":="), l, d] => return mkL p [a, ← typed l, d]
   | t => return t
 
 /-- A default value: an expression with no enclosing hole boundary. -/
@@ -247,13 +266,16 @@ partial def defn (impl : Bool) (t : Tree) : M Tree := do
     | none => return mkL p [hd, lhs, ← expr rhs]
     | some h =>
       let ps ← h.params.mapM (defParam impl)
+      let ps ← ps.flatten.mapM typed
+      let res ← h.result.mapM tyTree
+      let h := { h with result := res }
       let body ← expr rhs
       let unit := mkL p []
       let (result, body) := match h.indices with
         | some is =>
           (unit, mkL p [mkS p "elements", mkL p (mkS p "indices" :: is), h.result.getD unit, body])
         | none => (h.result.getD unit, body)
-      return mkL p [mkS p "def", h.name, mkL p (mkS p "params" :: ps.flatten),
+      return mkL p [mkS p "def", h.name, mkL p (mkS p "params" :: ps),
         mkL p [mkS p "result", result], mkL p (mkS p "requires" :: h.reqs), body]
   | t => expr t
 
@@ -263,8 +285,8 @@ partial def assign (t : Tree) : M Tree := do
   match t with
   | .list p [hd, lhs, rhs] =>
     match analyzeHead lhs with
-    | some h => if h.isFun then defn false t else return mkL p [hd, lhs, ← expr rhs]
-    | none => return mkL p [hd, lhs, ← expr rhs]
+    | some h => if h.isFun then defn false t else return mkL p [hd, ← typed lhs, ← expr rhs]
+    | none => return mkL p [hd, ← typed lhs, ← expr rhs]
   | t => expr t
 
 /-- The item of a `let`, or a binding of a `where`: a `:=` there is a definition. -/

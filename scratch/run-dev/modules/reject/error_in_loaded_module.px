@@ -1,0 +1,2 @@
+use bad.shapes
+main : i64 := ok

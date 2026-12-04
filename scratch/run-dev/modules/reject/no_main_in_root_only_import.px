@@ -1,0 +1,2 @@
+use withmain.m
+x : i64 := 1

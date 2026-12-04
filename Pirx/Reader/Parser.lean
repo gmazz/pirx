@@ -20,6 +20,9 @@ structure PState where
   ty : Bool := false
   /-- Pattern or parameter position: `_` is a wildcard, not a hole. -/
   pat : Bool := false
+  /-- Inside parentheses in a type position: a `_` there is a hole, as in an
+  expression (docs/elab.md, round 4); a bare `_` in a type is not. -/
+  tyParen : Bool := false
   /-- Current expression nesting depth, bounded by `maxDepth`. -/
   depth : Nat := 0
   /-- Reading the binding of a `where`: a further `where` is left to the
@@ -76,6 +79,13 @@ def withTy {α : Type} (b : Bool) (x : P α) : P α := do
   modify fun s => { s with ty := b }
   let r ← x
   modify fun s => { s with ty := old }
+  return r
+
+def withTyParen {α : Type} (b : Bool) (x : P α) : P α := do
+  let old := (← get).tyParen
+  modify fun s => { s with tyParen := b }
+  let r ← x
+  modify fun s => { s with tyParen := old }
   return r
 
 def withPat {α : Type} (b : Bool) (x : P α) : P α := do
@@ -227,7 +237,7 @@ partial def parsePrimary : P Tree := do
     advance
     if t.text == "_" then
       let s ← get
-      if !s.ty && !s.pat then set { s with holes := s.holes + 1 }
+      if !s.pat && (!s.ty || s.tyParen) then set { s with holes := s.holes + 1 }
     return sym t.pos t.text
   | .num => advance; return .num t.pos t.text
   | .str => advance; return .str t.pos t.text
@@ -327,7 +337,8 @@ partial def parseParenItems (params : Bool) : P (List Tree × Bool) := do
 tuple with a hole of its own is kept as `(paren e)`. -/
 partial def parseParen : P Tree := do
   let t ← peek
-  let ((items, tuple), holes) ← isolateHoles (parseParenItems false)
+  let inTy := (← get).ty
+  let ((items, tuple), holes) ← isolateHoles (withTyParen inTy (parseParenItems false))
   let e ← if tuple then pure (node t.pos "tuple" items)
     else match items with
       | [e] => pure e
@@ -588,7 +599,7 @@ partial def parseExpr : P Tree := do
   return nodeAt e.pos w.pos "where" (e :: ds.toList)
 
 partial def parseType : P Tree :=
-  withTy true (withPat false (parseBinary 0 false))
+  withTy true (withPat false (withTyParen false (parseBinary 0 false)))
 
 /-- Statements of an indented block: `indent s1 newline s2 ... dedent`. -/
 partial def parseBlock : P (List Tree) := withNoWhere false do

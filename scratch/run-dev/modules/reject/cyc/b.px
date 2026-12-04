@@ -1,0 +1,2 @@
+use cyc.a
+pub fb : i64 := 2

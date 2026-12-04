@@ -1,0 +1,6 @@
+pub greet (name: str) : str := prim.append_str "hello, " name
+pub type Tag := Plain | Loud (n: nat)
+pub render (t: Tag, s: str) : str :=
+  match t:
+    Plain => s
+    Loud n => strings.concat (Cons s (Cons (prim.show_nat n) Nil))

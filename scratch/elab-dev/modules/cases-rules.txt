@@ -835,3 +835,112 @@ pub v : i64 := 1
 --- expect
 elab 0
 out 9
+
+=== structural_on_imported_union
+--- main.px
+use a
+count (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l _ r => count l + 1 + count r
+t1 : count (Node Leaf 1 (Node Leaf 2 Leaf)) = 2 := refl
+main := count (a.build 3)
+--- a.px
+pub type Tree := Leaf | Node Tree i64 Tree
+pub build (n: nat) : Tree :=
+  match n:
+    0 => Leaf
+    k + 1 => Node (build k) 0 Leaf
+--- expect
+elab 0
+out 3
+
+=== structural_on_core_list
+--- main.px
+total (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t => h + total t
+t : total (Cons 1 (Cons 2 Nil)) = 3 := refl
+main := total (Cons 4 (Cons 5 Nil))
+--- expect
+elab 0
+out 9
+
+=== imported_constant_refl
+--- main.px
+use a
+t : k = 7 := refl
+t2 : a.k + 1 = 8 := refl
+main := k
+--- a.px
+pub k : i64 := 3 + 4
+--- expect
+elab 0
+out 7
+
+=== imported_generic_alias
+--- main.px
+use a
+x : Pair2 i64 := (1, 2)
+main := x
+--- a.px
+pub type Pair2 t := (t, t)
+--- expect
+elab 0
+out (1, 2)
+
+=== imported_partial_from_partial
+--- main.px
+use a
+partial loop2 (n: nat, acc: nat) : nat := if n == 0 then acc else loop2 (n - 1) (a.step acc)
+main := loop2 10 0
+--- a.px
+pub partial step (x: nat) : nat := x + 2
+--- expect
+elab 0
+out 20
+
+=== deep_chain_of_modules
+--- main.px
+use m1
+main := f1 0
+--- m1.px
+use m2
+pub f1 (x: i64) : i64 := f2 x + 1
+--- m2.px
+use m3
+pub f2 (x: i64) : i64 := f3 x + 1
+--- m3.px
+use m4
+pub f3 (x: i64) : i64 := f4 x + 1
+--- m4.px
+pub f4 (x: i64) : i64 := x + 1
+--- expect
+elab 0
+out 4
+
+=== typo_warning_in_module
+--- main.px
+use a
+main := a.scale 2 3 4
+--- a.px
+pub scale (xs: i64, natoms: nat, y: natom) : i64 := xs
+--- expect
+elab 0
+err a.px:1:37: warning: `natom` is used only once
+out 2
+
+=== unused_import_ok
+--- main.px
+use a
+use b as q
+main : i64 := 1
+--- a.px
+pub f (x: i64) : i64 := x
+--- b.px
+pub g (x: i64) : i64 := x
+--- expect
+elab 0
+noerr warning
+out 1

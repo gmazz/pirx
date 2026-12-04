@@ -1,0 +1,29 @@
+=== accept hole_in_theorem_statement
+apply (f: i64 -> i64, x: i64) := f x
+t : apply (_ * 2) 21 = 42 := refl
+=== accept hole_in_theorem_with_parameter
+apply (f: i64 -> i64, x: i64) := f x
+t (y: i64) : apply (_ + y) 1 = 1 + y := refl
+=== accept hole_two_in_theorem
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+t : apply2 (_ - _) 5 3 = 2 := refl
+=== accept hole_nested_parens_in_theorem
+apply (f: i64 -> i64, x: i64) := f x
+t : apply ((_ * 2) 3 + _) 1 = 7 := refl
+=== reject hole_in_theorem_wrong_value: not equal
+apply (f: i64 -> i64, x: i64) := f x
+t : apply (_ * 2) 21 = 43 := refl
+=== accept hole_in_param_type_position_default_untouched
+f (x: i64, g: i64 -> i64 := (_ + 1)) : i64 := g x
+t : f 1 = 2 := refl
+=== accept hole_in_block_binding_type
+f (x: i64) : i64 :=
+  y : i64 := (_ * 3) x
+  y
+t : f 2 = 6 := refl
+=== reject hole_in_type_tuple:
+y : (_, f32) := (1, 2)
+=== accept bare_wildcard_type_still_fine_in_pattern
+f (p: (i64, i64)) : i64 :=
+  (a, _) := p
+  a
