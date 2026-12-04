@@ -128,10 +128,16 @@ def collectModule (trees : Array Tree) : M (Array (String × Pos)) := do
   -- type names first: they decide which one-alternative `type`s are aliases
   let mut typeNames : Std.HashSet String := {}
   for (n, _) in coreTypes do typeNames := typeNames.insert n
-  for n in ["Option", "Result"] do typeNames := typeNames.insert n
+  -- as for name resolution: the built-in unions and the types `core` declares
+  for n in ["Option", "Result", "List", "Map"] do typeNames := typeNames.insert n
   for t in trees do
     let (d, _) := unwrapDecl 100 t false
     if let some n := typeDeclName? d then typeNames := typeNames.insert n
+  let pfx := (← get).kprefix
+  modify fun s => { s with aliasTypeNames := typeNames }
+  let own : M Unit → String → M Unit := fun act n => do
+    modify fun s => { s with ownNames := s.ownNames.insert n }
+    act
   for t in trees do
     let (d, pub) := unwrapDecl 100 t false
     let isPartial := declIsPartial 100 t
@@ -141,12 +147,13 @@ def collectModule (trees : Array Tree) : M (Array (String × Pos)) := do
       | _ => err d.pos "only a definition can be `partial`"
     match d with
     | .list p (.sym _ "def" :: .sym _ n :: _) =>
-      modify fun s => { s with defs := s.defs.insert n (.pending d pub isPartial s!"m.{n}"),
-                               globals := s.globals.insert n .defn }
+      own (modify fun s => { s with defs := s.defs.insert n (.pending d pub isPartial s!"{pfx}{n}"),
+                                    globals := s.globals.insert n .defn, types := s.types.erase n }) n
       order := order.push (n, p)
     | .list _ (.sym _ "type" :: head :: alts) =>
       let some n := typeDeclName? d | err d.pos "malformed type declaration"
-      modify fun s => { s with types := s.types.insert n (.pending d), globals := s.globals.insert n .type }
+      own (modify fun s => { s with types := s.types.insert n (.pending d), globals := s.globals.insert n .type,
+                                    defs := s.defs.erase n }) n
       -- constructors are registered when the type is declared; reserve the names
       let isAlias := match alts with
         | [x] => isAliasAlt typeNames x
@@ -159,27 +166,52 @@ def collectModule (trees : Array Tree) : M (Array (String × Pos)) := do
             | .list _ (.sym _ c :: _) => some c
             | _ => none
           if let some c := c? then
-            modify fun s => { s with globals := s.globals.insert c .type }
+            own (modify fun s => { s with globals := s.globals.insert c .type, types := s.types.erase c,
+                                          defs := s.defs.erase c }) c
     | .list _ [.sym _ ":=", .sym _ n, _] =>
       if isCapName n then
-        modify fun s => { s with types := s.types.insert n (.pending d), globals := s.globals.insert n .type }
+        own (modify fun s => { s with types := s.types.insert n (.pending d), globals := s.globals.insert n .type,
+                                      defs := s.defs.erase n }) n
       else notYet d.pos "this form at module level"
     | .list _ (.sym _ "var" :: _) => pure ()
-    | .list p (.sym _ "use" :: m :: _) =>
-      let root := match m with
-        | .sym _ r => r
-        | .list _ (.sym _ "." :: _) =>
-          let rec rootOf : Nat → Tree → String
-            | 0, _ => ""
-            | k + 1, .list _ [.sym _ ".", a, _] => rootOf k a
-            | _, .sym _ r => r
-            | _, _ => ""
-          rootOf 100 m
-        | _ => ""
-      if root != "core" then notYet p "`use` of a module"
+    -- imports are set up before the module is elaborated (`Pirx/Elab.lean`)
+    | .list _ (.sym _ "use" :: _) => pure ()
     | .list p (.sym _ h :: _) => notYet p s!"`{h}`"
     | t => notYet t.pos "this form at module level"
   return order
+
+/-! ### Qualified names -/
+
+/-- The key in `globals` of a qualified name (`f.lj`, `md.forces.Shape`):
+a dotted chain whose root is not a local variable or one of the module's own
+names and names an imported module (docs/elab.md, round 4). -/
+def qualKey? (ctx : LCtx) (t : Tree) : M (Option String) := do
+  match t with
+  | .list _ [.sym _ ".", _, _] =>
+    match Pirx.Resolve.chain? 1000 t with
+    | some parts@((r, _) :: _ :: _) =>
+      if (ctx.find? r).isSome then return none
+      let s ← get
+      if s.ownNames.contains r || !s.qualRoots.contains r then return none
+      let key := ".".intercalate (parts.map (·.1))
+      return if s.globals.contains key then some key else none
+    | _ => return none
+  | _ => return none
+
+/-- A qualified name, alone or at the head of a form, as the symbol of its
+key. -/
+def qualify (ctx : LCtx) (t : Tree) : M Tree := do
+  if (← get).qualRoots.isEmpty then return t
+  match t with
+  | .list p [.sym _ ".", _, _] =>
+    match ← qualKey? ctx t with
+    | some key => return .sym p key
+    | none => return t
+  | .list p (h@(.list hp [.sym _ ".", _, _]) :: args) =>
+    match ← qualKey? ctx h with
+    | some key => return .list p (.sym hp key :: args)
+    | none => return t
+  | t => return t
 
 /-! ### Translating type trees -/
 
@@ -269,6 +301,7 @@ def ensureType : Nat → Pos → String → M TypeInfo
 def declTy : Nat → DeclEnv → Tree → M Ty
   | 0, _, t => internal t.pos "type nested too deeply"
   | fuel + 1, env, t => do
+    let t ← qualify [] t
     match t with
     | .sym p n =>
       if let some (_, ty) := env.params.find? (·.1 == n) then return ty
@@ -343,9 +376,7 @@ def declareType : Nat → String → Tree → M TypeInfo
         let id ← freshFVar x (.sort false)
         params := params.push (x, id)
       let penv : List (String × Ty) := params.toList.map fun (x, id) => (x, .var id x false)
-      let typeNames ← do
-        let s ← get
-        pure (s.types.fold (fun acc k _ => acc.insert k) ({} : Std.HashSet String))
+      let typeNames := (← get).aliasTypeNames
       match alts with
       | [x] =>
         if isAliasAlt typeNames x then
@@ -367,7 +398,7 @@ def declareType : Nat → String → Tree → M TypeInfo
 def declareUnion : Nat → Pos → String → Array (String × Nat) → List Tree → M TypeInfo
   | 0, p, _, _, _ => internal p "type declarations nested too deeply"
   | fuel + 1, p, name, params, alts => do
-    let k := s!"m.{name}"
+    let k := (← get).kprefix ++ name
     let penv : List (String × Ty) := params.toList.map fun (x, id) => (x, .var id x false)
     let pvars : List Ty := penv.map (·.2)
     let selfTy : Ty := .con k pvars
@@ -439,7 +470,7 @@ where
 def declareRecord : Nat → Pos → String → List Tree → M TypeInfo
   | 0, p, _, _ => internal p "type declarations nested too deeply"
   | fuel + 1, p, name, items => do
-    let k := s!"m.{name}"
+    let k := (← get).kprefix ++ name
     let env : DeclEnv := { self := some (name, k, []) }
     -- fields: (name, type tree, default)
     let mut raw : Array (String × Tree × Option Tree × Pos) := #[]
@@ -495,10 +526,11 @@ def declareRecord : Nat → Pos → String → List Tree → M TypeInfo
       let (_, ft, dflt, q) := raw[i]!
       match dflt with
       | some dv =>
-        let key := s!"{name}.{f}"
+        -- the key is the kernel name, unique among all the modules of a program
+        let key := s!"{k}.default.{f}"
         let tree : Tree := .list q [.sym q "def", .sym q f, .list q [.sym q "implicit"],
           .list q [.sym q "params"], .list q [.sym q "result", ft], .list q [.sym q "requires"], dv]
-        modify fun s => { s with defs := s.defs.insert key (.pending tree false false s!"{k}.default.{f}") }
+        modify fun s => { s with defs := s.defs.insert key (.pending tree false false key) }
         defaults := defaults.push (some key)
       | none => defaults := defaults.push none
     let d : IndDecl :=
@@ -519,7 +551,7 @@ where
 def declareDistinct : Nat → Pos → String → Tree → M TypeInfo
   | 0, p, _, _ => internal p "type declarations nested too deeply"
   | fuel + 1, p, name, baseT => do
-    let k := s!"m.{name}"
+    let k := (← get).kprefix ++ name
     if treeMentions name 1000 baseT then err baseT.pos s!"the distinct type `{name}` refers to itself"
     let base ← declTy fuel {} baseT
     match ← isSmall base with

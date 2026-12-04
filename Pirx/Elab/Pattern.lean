@@ -210,13 +210,15 @@ mutual
 def checkPat : Nat → LCtx → Tree → Ty → Array PVar → M (Pat × Array PVar)
   | 0, _, p, _, _ => internal p.pos "pattern nested too deeply"
   | fuel + 1, ctx, p, ty, vars => do
+    let p ← qualify ctx p
     match p with
     | .sym _ "_" => return (.wild, vars)
     | .sym q x =>
       match ← isCtorName ctx x with
       | some (k, i) => checkCtorPat fuel ctx q x k i [] ty vars
       | none =>
-        if isCapName x then err q s!"unknown constructor `{x}`"
+        -- a qualified name that is not a constructor
+        if isCapName x || x.contains '.' then err q s!"unknown constructor `{x}`"
         let id ← freshFVar x ty
         return (.var id, vars.push { name := x, fvar := id, ty })
     | .list q [.sym _ "neg", .num _ text] => return (← checkNumPat q text true ty, vars)
@@ -288,6 +290,7 @@ def checkPat : Nat → LCtx → Tree → Ty → Array PVar → M (Pat × Array P
           args := args.push a
         | none => args := args.push .wild
       return (.ctor 0 args.toList, vars)
+    | .list q [.sym _ ".", _, _] => err q "a field or a qualified name that is not a constructor cannot be a pattern"
     | .list q (.sym hq c :: ps) =>
       match ← isCtorName ctx c with
       | some (k, i) => checkCtorPat fuel ctx q c k i ps ty vars

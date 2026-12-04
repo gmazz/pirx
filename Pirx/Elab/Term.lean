@@ -559,6 +559,7 @@ def elabExpr : Nat → LCtx → Tree → Option Ty → M (Expr × Ty)
 def elabCore : Nat → LCtx → Tree → Option Ty → M (Expr × Ty)
   | 0, _, t, _ => internal t.pos "expression nested too deeply"
   | f + 1, ctx, t, exp => do
+    let t ← qualify ctx t
     -- where a type is expected, the expression is read as a type
     if let some x := exp then
       if let .sort _ ← headTy x then
@@ -829,13 +830,17 @@ def elabRecordValue : Nat → LCtx → Pos → List Tree → Option Ty → M (Ex
       | some k => pure k
       | none => do
         let st ← get
-        let cands := st.records.filter fun k =>
+        let fits := fun (k : String) =>
           match (st.inds[k]? : Option IndDecl) with
           | some { kind := .record _ dflts, ctors, .. } =>
             let fs := ctors[0]!.fields
             given.all (fun (g, _, _) => fs.any (·.1 == g)) &&
               (fs.zip dflts).all (fun ((fn, _), d) => d.isSome || given.any (·.1 == fn))
           | _ => false
+        -- the module's own record types and those of its imports; the `core`
+        -- layer only when none of these fits
+        let cands := (st.records ++ st.importRecords.filter (!st.records.contains ·)).filter fits
+        let cands := if cands.isEmpty then st.coreRecords.filter fits else cands
         let names := ", ".intercalate (given.toList.map fun (g, _, _) => s!"`{g}`")
         match cands.toList with
         | [k] => pure k
@@ -1293,6 +1298,7 @@ def elabApp : Nat → LCtx → Pos → Expr → Ty → List Tree → Option Ty �
 def elabType : Nat → LCtx → Tree → M Ty
   | 0, _, t => internal t.pos "type nested too deeply"
   | f + 1, ctx, t => do
+    let t ← qualify ctx t
     match t with
     | .sym p n =>
       match ctx.find? n with

@@ -3,6 +3,7 @@ import Pirx.Desugar
 import Pirx.Resolve
 import Pirx.Kernel
 import Pirx.Elab
+import Pirx.Elab.Load
 import Pirx.Export
 import Pirx.Run
 
@@ -70,42 +71,36 @@ def moduleFile (path : String) (m : String) : System.FilePath :=
   | some d => if d.toString.isEmpty then rel else d / rel
   | none => rel
 
-/-- Read, desugar and resolve FILE (loading the modules it imports); print
-the warnings and return the trees, or print the error and return `none`. -/
-def readResolved (path : String) : IO (Option (Array Tree)) := do
-  let some trees ← readDesugared path | return none
-  let mut env : ModuleEnv := {}
-  for (m, pos) in Resolve.usePaths trees do
-    if env.contains m then continue
-    let file := moduleFile path m
-    unless ← file.pathExists do
-      let _ ← fail path pos s!"module `{m}` not found (looked for {file})"
-      return none
-    let some mt ← readDesugared file.toString | return none
-    env := env.insert m (Pirx.exports mt)
-  match Pirx.resolve trees env with
-  | .error e =>
-    let _ ← fail path e.pos e.msg
-    return none
-  | .ok (out, warnings) =>
-    for w in warnings do
-      IO.eprintln s!"{path}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
-    return some out
+/-- Print the warnings of a program, each with its module's file. -/
+def printWarnings (ws : Array (String × Warning)) : IO Unit := do
+  for (file, w) in ws do
+    IO.eprintln s!"{file}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
+
+/-- Load FILE and every module it imports, and elaborate them
+(docs/elab.md, round 4); on error print it with its module's file and return
+its status (1, or 2 for an internal error). -/
+def loadElab (path : String) : IO (Except UInt32 Load.Program) := do
+  let some src ← readSource path | return .error 1
+  match ← Load.loadProgram path src with
+  | .ok prog =>
+    printWarnings prog.warnings
+    return .ok prog
+  | .error (e, ws) =>
+    printWarnings ws
+    if e.internal then
+      IO.eprintln s!"{e.file}:{e.pos.line}:{e.pos.col}: internal error: {e.msg}"
+      return .error 2
+    else
+      let _ ← fail e.file e.pos e.msg
+      return .error 1
 
 /-- `pirx elab FILE` (docs/elab.md): 0 on success, 1 for an error in the
 program or a form outside the round, 2 for an internal error. -/
 def runElab (path : String) : IO UInt32 := do
-  let some trees ← readResolved path | return 1
-  match Pirx.«elab» trees with
-  | .error e =>
-    if e.internal then
-      IO.eprintln s!"{path}:{e.pos.line}:{e.pos.col}: internal error: {e.msg}"
-      return 2
-    else fail path e.pos e.msg
-  | .ok (res, warnings) =>
-    for w in warnings do
-      IO.eprintln s!"{path}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
-    for l in res.lines do
+  match ← loadElab path with
+  | .error status => return status
+  | .ok prog =>
+    for l in prog.result.lines do
       IO.println l
     return 0
 
@@ -151,17 +146,10 @@ def runExportLean (path : String) : IO UInt32 := do
 1 for an error in the program, 2 for an internal error, 3 when the step limit
 is reached. -/
 def runRun (path : String) (limit : Option Nat) : IO UInt32 := do
-  let some trees ← readResolved path | return 1
-  match Pirx.«elab» trees with
-  | .error e =>
-    if e.internal then
-      IO.eprintln s!"{path}:{e.pos.line}:{e.pos.col}: internal error: {e.msg}"
-      return 2
-    else fail path e.pos e.msg
-  | .ok (res, warnings) =>
-    for w in warnings do
-      IO.eprintln s!"{path}:{w.pos.line}:{w.pos.col}: warning: {w.msg}"
-    match Pirx.Run.runMain trees res limit with
+  match ← loadElab path with
+  | .error status => return status
+  | .ok prog =>
+    match Pirx.Run.runMain prog.rootTrees prog.result limit with
     | .ok out =>
       let stdout ← IO.getStdout
       stdout.putStr out
