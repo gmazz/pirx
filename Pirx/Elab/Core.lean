@@ -9,7 +9,7 @@ namespace Pirx.Elab
 
 open Pirx.Kernel (Expr Level Environment)
 
--- core.pk digest: 9ff88effaa60c07e
+-- core.pk digest: 33020e35f184c007
 -- (written by scratch/elab-dev/gen_core.py: Lake does not track `include_str`,
 -- so regenerating core.pk changes this line and rebuilds this file)
 def coreSource : String := include_str "core.pk"
@@ -50,31 +50,46 @@ def intInfo? (k : String) : Option (String × Nat × Bool) :=
 
 def isFloatKName (k : String) : Bool := floatTypes.any (·.2 == k)
 
-/-- The signature of `prim.NAME`. -/
-def primSigP? (name : String) (ix iy : Nat) : Option Sig := do
-  let parts := name.splitOn "_"
-  match parts with
+/-- The parameter types and result type of `prim.NAME` (docs/elab.md, the
+`prim` tables of rounds 1 and 3). -/
+def primType? (name : String) : Option (List Ty × Ty) := do
+  match name.splitOn "_" with
   | [op, ty] =>
-    let (kt, isInt) ← if ty == "nat" then some ("Nat", true)
+    let bool : Ty := .con "Bool" []
+    let str : Ty := .con "String" []
+    if ty == "str" then
+      if ["eq", "lt", "le"].contains op then return ([str, str], bool)
+      if op == "append" then return ([str, str], str)
+      if op == "len" then return ([str], .con "Nat" [])
+      none
+    if ty == "bool" then
+      if op == "eq" then return ([bool, bool], bool)
+      if op == "show" then return ([bool], str)
+      none
+    -- number types: (kernel name, integer?, signed?)
+    let (kt, isInt, signed) ← if ty == "nat" then some ("Nat", true, false)
       else match intTypes.find? (·.1 == ty) with
-        | some (_, k, _, _) => some (k, true)
+        | some (_, k, _, s) => some (k, true, s)
         | none => match floatTypes.find? (·.1 == ty) with
-          | some (_, k) => some (k, false)
+          | some (_, k) => some (k, false, true)
           | none => none
     let t : Ty := .con kt []
-    let res ← if isInt then
-        if ["add", "sub", "mul"].contains op then some t
-        else if ["eq", "lt", "le"].contains op then some (.con "Bool" [])
-        else none
-      else
-        if ["add", "sub", "mul", "div"].contains op then some t
-        else if ["lt", "eq"].contains op then some (.con "Bool" [])
-        else none
-    let params : Array Param := #[{ name := "x", fvar := ix, ty := t, implicit := false },
-      { name := "y", fvar := iy, ty := t, implicit := false }]
-    return { params, result := res, head := .const s!"prim.{name}" [], named := false,
-             what := s!"prim.{name}" }
+    if ["add", "sub", "mul", "div"].contains op then return ([t, t], t)
+    if ["eq", "lt", "le"].contains op then return ([t, t], bool)
+    if op == "mod" && isInt then return ([t, t], t)
+    if op == "neg" && signed then return ([t], t)
+    if op == "show" then return ([t], str)
+    none
   | _ => none
+
+/-- The signature of `prim.NAME`. -/
+def primSigP? (name : String) (ix iy : Nat) : Option Sig := do
+  let (args, res) ← primType? name
+  let ps : List Param := [{ name := "x", fvar := ix, ty := .tuple [], implicit := false },
+    { name := "y", fvar := iy, ty := .tuple [], implicit := false }]
+  let params := (ps.zip args).map fun (p, t) => { p with ty := t }
+  return { params := params.toArray, result := res, head := .const s!"prim.{name}" [], named := false,
+           what := s!"prim.{name}" }
 
 /-- The signature of `prim.NAME`, with fresh parameter variables. -/
 def primSig? (name : String) : M (Option Sig) := do
