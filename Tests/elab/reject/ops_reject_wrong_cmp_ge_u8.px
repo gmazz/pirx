@@ -1,0 +1,4 @@
+-- reject: a >= comparison at u8 with the wrong answer
+p0 : u8 := 0
+p255 : u8 := 255
+t1 : (p0 >= p255) = true := refl

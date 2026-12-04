@@ -1,0 +1,2 @@
+-- reject: there is no prim.ne_i64: != is not
+bad (x: i64, y: i64) := prim.ne_i64 x y

@@ -1,0 +1,3 @@
+-- accept: bool == is prim.eq_bool
+t1 (a: bool, b: bool) : (a == b) = prim.eq_bool a b := refl
+t2 (a: bool, b: bool) : (a != b) = not (a == b) := refl

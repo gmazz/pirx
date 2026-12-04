@@ -1,0 +1,4 @@
+-- accept: a default made from an operator
+f (x: i64, y: i64 := 1 + 2) : i64 := x + y
+t1 : f 1 = 4 := refl
+t2 : f 1 10 = 11 := refl

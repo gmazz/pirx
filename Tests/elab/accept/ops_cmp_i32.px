@@ -1,0 +1,73 @@
+-- accept: comparisons at i32 at the boundaries
+n2147483648 : i32 := -2147483648
+p2147483647 : i32 := 2147483647
+n1 : i32 := -1
+p0 : i32 := 0
+p1 : i32 := 1
+n2147483647 : i32 := -2147483647
+t1 : (n2147483648 < p2147483647) = true := refl
+t2 : (n2147483648 <= p2147483647) = true := refl
+t3 : (n2147483648 > p2147483647) = false := refl
+t4 : (n2147483648 >= p2147483647) = false := refl
+t5 : (n2147483648 == p2147483647) = false := refl
+t6 : (n2147483648 != p2147483647) = true := refl
+t7 : (p2147483647 < n2147483648) = false := refl
+t8 : (p2147483647 <= n2147483648) = false := refl
+t9 : (p2147483647 > n2147483648) = true := refl
+t10 : (p2147483647 >= n2147483648) = true := refl
+t11 : (p2147483647 == n2147483648) = false := refl
+t12 : (p2147483647 != n2147483648) = true := refl
+t13 : (n2147483648 < n2147483648) = false := refl
+t14 : (n2147483648 <= n2147483648) = true := refl
+t15 : (n2147483648 > n2147483648) = false := refl
+t16 : (n2147483648 >= n2147483648) = true := refl
+t17 : (n2147483648 == n2147483648) = true := refl
+t18 : (n2147483648 != n2147483648) = false := refl
+t19 : (p2147483647 < p2147483647) = false := refl
+t20 : (p2147483647 <= p2147483647) = true := refl
+t21 : (p2147483647 > p2147483647) = false := refl
+t22 : (p2147483647 >= p2147483647) = true := refl
+t23 : (p2147483647 == p2147483647) = true := refl
+t24 : (p2147483647 != p2147483647) = false := refl
+t25 : (n1 < p0) = true := refl
+t26 : (n1 <= p0) = true := refl
+t27 : (n1 > p0) = false := refl
+t28 : (n1 >= p0) = false := refl
+t29 : (n1 == p0) = false := refl
+t30 : (n1 != p0) = true := refl
+t31 : (p0 < n1) = false := refl
+t32 : (p0 <= n1) = false := refl
+t33 : (p0 > n1) = true := refl
+t34 : (p0 >= n1) = true := refl
+t35 : (p0 == n1) = false := refl
+t36 : (p0 != n1) = true := refl
+t37 : (p0 < p0) = false := refl
+t38 : (p0 <= p0) = true := refl
+t39 : (p0 > p0) = false := refl
+t40 : (p0 >= p0) = true := refl
+t41 : (p0 == p0) = true := refl
+t42 : (p0 != p0) = false := refl
+t43 : (p1 < n1) = false := refl
+t44 : (p1 <= n1) = false := refl
+t45 : (p1 > n1) = true := refl
+t46 : (p1 >= n1) = true := refl
+t47 : (p1 == n1) = false := refl
+t48 : (p1 != n1) = true := refl
+t49 : (n2147483648 < p0) = true := refl
+t50 : (n2147483648 <= p0) = true := refl
+t51 : (n2147483648 > p0) = false := refl
+t52 : (n2147483648 >= p0) = false := refl
+t53 : (n2147483648 == p0) = false := refl
+t54 : (n2147483648 != p0) = true := refl
+t55 : (p2147483647 < p0) = false := refl
+t56 : (p2147483647 <= p0) = false := refl
+t57 : (p2147483647 > p0) = true := refl
+t58 : (p2147483647 >= p0) = true := refl
+t59 : (p2147483647 == p0) = false := refl
+t60 : (p2147483647 != p0) = true := refl
+t61 : (n2147483648 < n2147483647) = true := refl
+t62 : (n2147483648 <= n2147483647) = true := refl
+t63 : (n2147483648 > n2147483647) = false := refl
+t64 : (n2147483648 >= n2147483647) = false := refl
+t65 : (n2147483648 == n2147483647) = false := refl
+t66 : (n2147483648 != n2147483647) = true := refl

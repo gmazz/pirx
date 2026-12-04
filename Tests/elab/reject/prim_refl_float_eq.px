@@ -1,0 +1,2 @@
+-- reject: (1.5 == 1.5) = true is not by refl
+bad : (1.5 == 1.5) = true := refl

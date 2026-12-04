@@ -1,0 +1,2 @@
+-- reject: x - y on nat is not y - x
+t (x: nat, y: nat) : x - y = y - x := refl

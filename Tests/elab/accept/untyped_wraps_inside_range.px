@@ -1,0 +1,6 @@
+-- accept: the body 100 + 100 fits at u8 and wraps at i8
+big := 100 + 100
+a : u8 := big
+b : i8 := big
+t1 : a = 200 := refl
+t2 : b = -56 := refl

@@ -1,0 +1,2 @@
+-- reject: x + 1 is an i64, not a bool
+bad (x: i64) : bool := x + 1

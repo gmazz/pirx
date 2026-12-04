@@ -1,0 +1,6 @@
+-- reject: fact 5 is not 24
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+bad : fact 5 = 24 := refl

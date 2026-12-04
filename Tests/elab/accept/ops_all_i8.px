@@ -1,0 +1,13 @@
+-- accept: every operator that works on i8, with the result type stated
+add (x: i8, y: i8) : i8 := x + y
+sub (x: i8, y: i8) : i8 := x - y
+mul (x: i8, y: i8) : i8 := x * y
+div (x: i8, y: i8) : i8 := x / y
+rem (x: i8, y: i8) : i8 := x % y
+neg (x: i8) : i8 := -x
+eq (x: i8, y: i8) : bool := x == y
+ne (x: i8, y: i8) : bool := x != y
+lt (x: i8, y: i8) : bool := x < y
+le (x: i8, y: i8) : bool := x <= y
+gt (x: i8, y: i8) : bool := x > y
+ge (x: i8, y: i8) : bool := x >= y

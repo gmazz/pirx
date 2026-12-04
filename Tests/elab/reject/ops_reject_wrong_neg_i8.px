@@ -1,0 +1,5 @@
+-- reject: unary minus at i8: -MIN is not MAX
+n128 : i8 := -128
+p0 : i8 := 0
+n127 : i8 := -127
+t1 : -n128 = n127 := refl

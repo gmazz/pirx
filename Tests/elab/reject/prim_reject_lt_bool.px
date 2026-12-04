@@ -1,0 +1,2 @@
+-- reject: there is no prim.lt_bool
+bad := prim.lt_bool true false

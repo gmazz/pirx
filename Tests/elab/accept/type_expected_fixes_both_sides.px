@@ -1,0 +1,4 @@
+-- accept: a stated f64 result fixes both operands of a literal sum
+a : f64 := 1 + 2
+b : f32 := 1.5 * 2
+c : Real := 3 / 2

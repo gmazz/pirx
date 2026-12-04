@@ -1,0 +1,5 @@
+-- accept: two identical float expressions are equal without computing
+a : 1.5 + 2.5 = 1.5 + 2.5 := refl
+b (x: f32, y: f32) : x + y = x + y := refl
+c (x: f64) : -x = -x := refl
+d (x: Real, y: Real) : (x < y) = (x < y) := refl

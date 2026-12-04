@@ -1,0 +1,5 @@
+-- accept: a = (a / b) * b + a % b for all sign combinations on literals
+t1 : 7 = (7 / 2) * 2 + 7 % 2 := refl
+t2 : -7 = (-7 / 2) * 2 + -7 % 2 := refl
+t3 : 7 = (7 / -2) * -2 + 7 % -2 := refl
+t4 : -7 = (-7 / -2) * -2 + -7 % -2 := refl

@@ -1,0 +1,2 @@
+-- accept: >= is a flipped prim.le
+t (x: u8, y: u8) : (x >= y) = prim.le_u8 y x := refl

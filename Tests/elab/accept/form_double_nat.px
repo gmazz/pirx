@@ -1,0 +1,6 @@
+-- accept: dbl k + 2 is (dbl k) + 2
+dbl (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => dbl k + 2
+t : dbl 4 = 8 := refl

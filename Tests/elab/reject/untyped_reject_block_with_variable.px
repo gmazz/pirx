@@ -1,0 +1,4 @@
+-- reject: k := n + 1 is not untyped: it has the type of n
+f (x: f32, n: i64) :=
+  k := n + 1
+  x * k

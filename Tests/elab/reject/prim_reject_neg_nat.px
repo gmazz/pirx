@@ -1,0 +1,2 @@
+-- reject: there is no prim.neg_nat
+bad (x: nat) := prim.neg_nat x

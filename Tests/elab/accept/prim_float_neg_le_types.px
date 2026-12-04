@@ -1,0 +1,7 @@
+-- accept: neg and le on floats
+n_f32 (x: f32) : f32 := prim.neg_f32 x
+l_f32 (x: f32, y: f32) : bool := prim.le_f32 x y
+n_f64 (x: f64) : f64 := prim.neg_f64 x
+l_f64 (x: f64, y: f64) : bool := prim.le_f64 x y
+n_Real (x: Real) : Real := prim.neg_Real x
+l_Real (x: Real, y: Real) : bool := prim.le_Real x y

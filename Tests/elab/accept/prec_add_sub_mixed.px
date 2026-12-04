@@ -1,0 +1,3 @@
+-- accept: additive operators are left associative together
+t1 : 1 - 2 + 3 = 2 := refl
+t2 : 10 - 2 - 3 + 4 = 9 := refl

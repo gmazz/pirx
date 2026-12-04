@@ -1,0 +1,12 @@
+-- accept: every operator that works on nat, with the result type stated
+add (x: nat, y: nat) : nat := x + y
+sub (x: nat, y: nat) : nat := x - y
+mul (x: nat, y: nat) : nat := x * y
+div (x: nat, y: nat) : nat := x / y
+rem (x: nat, y: nat) : nat := x % y
+eq (x: nat, y: nat) : bool := x == y
+ne (x: nat, y: nat) : bool := x != y
+lt (x: nat, y: nat) : bool := x < y
+le (x: nat, y: nat) : bool := x <= y
+gt (x: nat, y: nat) : bool := x > y
+ge (x: nat, y: nat) : bool := x >= y

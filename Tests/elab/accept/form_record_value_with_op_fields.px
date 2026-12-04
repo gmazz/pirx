@@ -1,0 +1,5 @@
+-- accept: record literal fields are operators
+P := record { x: u8, y: u8 }
+p : P := {x := 200 + 100, y := 0 - 1}
+t1 : p.x = 44 := refl
+t2 : p.y = 255 := refl

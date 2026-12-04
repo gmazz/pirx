@@ -1,0 +1,4 @@
+-- reject: a >= comparison at u16 with the wrong answer
+p0 : u16 := 0
+p65535 : u16 := 65535
+t1 : (p0 >= p65535) = true := refl

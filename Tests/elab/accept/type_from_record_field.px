@@ -1,0 +1,5 @@
+-- accept: record field types fix the literals
+R := record { a: u8, b: i8 }
+r : R := {a := 255 + 1, b := 127 + 1}
+t1 : r.a = 0 := refl
+t2 : r.b = -128 := refl

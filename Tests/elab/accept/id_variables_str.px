@@ -1,0 +1,7 @@
+-- accept: operators on str are the prim functions
+i_eq (x: str, y: str) : (x == y) = prim.eq_str x y := refl
+i_lt (x: str, y: str) : (x < y) = prim.lt_str x y := refl
+i_le (x: str, y: str) : (x <= y) = prim.le_str x y := refl
+i_ne (x: str, y: str) : (x != y) = not (x == y) := refl
+i_gt (x: str, y: str) : (x > y) = (y < x) := refl
+i_ge (x: str, y: str) : (x >= y) = (y <= x) := refl

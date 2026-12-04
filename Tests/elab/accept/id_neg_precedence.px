@@ -1,0 +1,2 @@
+-- accept: -x * y is (-x) * y as prim calls
+t (x: i32, y: i32) : -x * y = prim.mul_i32 (prim.neg_i32 x) y := refl

@@ -1,0 +1,17 @@
+-- accept: unary minus at i8, -MIN = MIN
+p0 : i8 := 0
+p1 : i8 := 1
+n1 : i8 := -1
+p5 : i8 := 5
+n5 : i8 := -5
+p127 : i8 := 127
+n127 : i8 := -127
+n128 : i8 := -128
+t1 : -p0 = p0 := refl
+t2 : -p1 = n1 := refl
+t3 : -n1 = p1 := refl
+t4 : -p5 = n5 := refl
+t5 : -n5 = p5 := refl
+t6 : -p127 = n127 := refl
+t7 : -n128 = n128 := refl
+t8 : -n127 = p127 := refl

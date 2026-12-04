@@ -1,0 +1,16 @@
+-- accept: prim.neg_i8 wraps, neg MIN = MIN
+n128 : i8 := -128
+n127 : i8 := -127
+n5 : i8 := -5
+n1 : i8 := -1
+p0 : i8 := 0
+p1 : i8 := 1
+p5 : i8 := 5
+p127 : i8 := 127
+t1 : prim.neg_i8 p0 = p0 := refl
+t2 : prim.neg_i8 p1 = n1 := refl
+t3 : prim.neg_i8 n1 = p1 := refl
+t4 : prim.neg_i8 p5 = n5 := refl
+t5 : prim.neg_i8 n5 = p5 := refl
+t6 : prim.neg_i8 p127 = n127 := refl
+t7 : prim.neg_i8 n128 = n128 := refl

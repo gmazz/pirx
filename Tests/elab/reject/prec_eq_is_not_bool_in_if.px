@@ -1,0 +1,2 @@
+-- reject: if x = 0 uses a proposition as a condition
+bad (x: i64) := if x = 0 then 1 else 2

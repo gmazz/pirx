@@ -100,6 +100,8 @@ The interpreter is strict:
 - A float literal is the representable value nearest to the decimal number
   written (ties to even); for `f32` the nearest `f32`, not the nearest `f64`
   rounded again. An integer literal at a float type is read the same way.
+- A negative literal whose digits are all zero (`-0.0`, `-0` at a float
+  type) is negative zero (`docs/elab.md`, round 3).
 - `+ - * /` and unary `-` on floats are the IEEE operations: `1.0 / 0` is
   `inf`, `0.0 / 0` is `nan`. Comparisons are the IEEE ones: every comparison
   with `nan` is `false`, so `x != x` is `true` for a `nan`; `0.0 == -0.0` is
@@ -146,7 +148,9 @@ at least one field or a number whose text starts with `-`:
 `Some "x"`. Nothing else gets parentheses: `(-1, 2)`, `{x := -1}`.
 
 **Floats.** A float prints as the shortest decimal number that reads back as
-the same value (for `f32`, the same `f32`). With digits `d1 d2 ... dk` (no
+the same value (for `f32`, the same `f32`). When several numbers of that
+length do, it is the one nearest to the exact value, and of two equally near
+the one whose last digit is even. With digits `d1 d2 ... dk` (no
 trailing zero) and the value equal to `d1.d2...dk` times `10^e`:
 
 - for `-4 <= e < 16`: without an exponent and with at least one digit on each

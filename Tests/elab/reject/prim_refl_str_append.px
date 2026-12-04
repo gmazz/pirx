@@ -1,0 +1,2 @@
+-- reject: append_str does not compute
+bad : prim.append_str "a" "b" = "ab" := refl

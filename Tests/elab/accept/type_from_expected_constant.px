@@ -1,0 +1,3 @@
+-- accept: a typed constant fixes the literals of its body
+z : u8 := 200 + 100
+t : z = 44 := refl

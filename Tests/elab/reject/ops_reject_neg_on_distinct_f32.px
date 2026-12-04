@@ -1,0 +1,3 @@
+-- reject: unary minus on distinct_f32 is outside the operator table
+M := distinct f32
+bad (x: M) := -x

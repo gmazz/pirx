@@ -1,0 +1,16 @@
+-- accept: prim.neg_i16 wraps, neg MIN = MIN
+n32768 : i16 := -32768
+n32767 : i16 := -32767
+n5 : i16 := -5
+n1 : i16 := -1
+p0 : i16 := 0
+p1 : i16 := 1
+p5 : i16 := 5
+p32767 : i16 := 32767
+t1 : prim.neg_i16 p0 = p0 := refl
+t2 : prim.neg_i16 p1 = n1 := refl
+t3 : prim.neg_i16 n1 = p1 := refl
+t4 : prim.neg_i16 p5 = n5 := refl
+t5 : prim.neg_i16 n5 = p5 := refl
+t6 : prim.neg_i16 p32767 = n32767 := refl
+t7 : prim.neg_i16 n32768 = n32768 := refl

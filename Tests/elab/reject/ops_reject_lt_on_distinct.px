@@ -1,0 +1,3 @@
+-- reject: < on distinct is outside the operator table
+M := distinct i64
+bad (x: M, y: M) := x < y

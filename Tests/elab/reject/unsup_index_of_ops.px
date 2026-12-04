@@ -1,0 +1,2 @@
+-- reject: a[i + 1] stays unsupported
+bad (a: i64, i: i64) := a[i + 1]

@@ -1,0 +1,2 @@
+-- reject: -1 as a u8 is still the round 1 error
+bad : u8 := -1

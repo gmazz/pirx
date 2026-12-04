@@ -1,0 +1,2 @@
+-- accept: a theorem about operators of variables that holds by the prim identity
+t (x: i64, y: i64, z: i64) : x + y + z = prim.add_i64 (prim.add_i64 x y) z := refl

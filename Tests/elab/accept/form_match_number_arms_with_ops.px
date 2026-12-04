@@ -1,0 +1,9 @@
+-- accept: arms of a number match are expressions
+f (x: i64) : i64 :=
+  match x:
+    0 => 1 + 1
+    -1 => -5
+    _ => x * 2
+t1 : f 0 = 2 := refl
+t2 : f (-1) = -5 := refl
+t3 : f 4 = 8 := refl

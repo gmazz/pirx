@@ -1,0 +1,3 @@
+-- reject: 1 + 2.5 is a Real, not an f32
+m (u: i64) := 1 + 2.5
+bad : f32 := m 0

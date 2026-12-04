@@ -1,0 +1,17 @@
+-- accept: + at i8: addition wraps at both ends
+p127 : i8 := 127
+p1 : i8 := 1
+n128 : i8 := -128
+n2 : i8 := -2
+n1 : i8 := -1
+p0 : i8 := 0
+p5 : i8 := 5
+n7 : i8 := -7
+t1 : p127 + p1 = n128 := refl
+t2 : p127 + p127 = n2 := refl
+t3 : n128 + n1 = p127 := refl
+t4 : n128 + n128 = p0 := refl
+t5 : n128 + p127 = n1 := refl
+t6 : p5 + n7 = n2 := refl
+t7 : p0 + p0 = p0 := refl
+t8 : p127 + p0 = p127 := refl

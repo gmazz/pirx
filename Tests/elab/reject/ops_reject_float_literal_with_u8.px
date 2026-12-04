@@ -1,0 +1,2 @@
+-- reject: a float literal cannot be a u8
+bad (x: u8) := x * 1.5

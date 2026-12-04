@@ -1,0 +1,13 @@
+-- accept: the operator and its prim function are the same term at i32
+i_add (x: i32, y: i32) : x + y = prim.add_i32 x y := refl
+i_sub (x: i32, y: i32) : x - y = prim.sub_i32 x y := refl
+i_mul (x: i32, y: i32) : x * y = prim.mul_i32 x y := refl
+i_div (x: i32, y: i32) : x / y = prim.div_i32 x y := refl
+i_mod (x: i32, y: i32) : x % y = prim.mod_i32 x y := refl
+i_neg (x: i32) : -x = prim.neg_i32 x := refl
+i_eq (x: i32, y: i32) : (x == y) = prim.eq_i32 x y := refl
+i_lt (x: i32, y: i32) : (x < y) = prim.lt_i32 x y := refl
+i_le (x: i32, y: i32) : (x <= y) = prim.le_i32 x y := refl
+i_ne (x: i32, y: i32) : (x != y) = not (x == y) := refl
+i_gt (x: i32, y: i32) : (x > y) = (y < x) := refl
+i_ge (x: i32, y: i32) : (x >= y) = (y <= x) := refl

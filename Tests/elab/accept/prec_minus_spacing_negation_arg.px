@@ -1,0 +1,6 @@
+-- accept: f -x passes -x, f - x subtracts
+g (x: i64) : i64 := x
+h (x: i64) := g -x
+k (x: i64) := g x - 1
+t1 : h 4 = -4 := refl
+t2 : k 4 = 3 := refl

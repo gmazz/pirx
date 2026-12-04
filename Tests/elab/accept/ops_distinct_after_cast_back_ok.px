@@ -1,0 +1,5 @@
+-- accept: arithmetic goes through cast on a distinct type
+M := distinct f32
+f (m: M) : f32 := (cast f32 m) + 1.5
+g (x: f32) : M := cast M (x * 2)
+h (m: M, n: M) : M := cast M ((cast f32 m) - (cast f32 n))

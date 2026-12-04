@@ -1,0 +1,2 @@
+-- reject: % on str is outside the operator table
+bad (x: str, y: str) := x % y

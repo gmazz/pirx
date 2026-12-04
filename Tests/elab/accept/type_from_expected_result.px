@@ -1,0 +1,3 @@
+-- accept: a stated result type fixes the literals
+f (x: i8) : i8 := 127 + 1
+t : f 0 = -128 := refl

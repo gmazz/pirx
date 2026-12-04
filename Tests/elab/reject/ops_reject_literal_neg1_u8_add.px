@@ -1,0 +1,2 @@
+-- reject: x + -1 with x: u8 (the round 1 error)
+bad (x: u8) := x + -1

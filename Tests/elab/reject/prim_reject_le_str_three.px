@@ -1,0 +1,2 @@
+-- reject: prim.le_str with three arguments
+bad := prim.le_str "a" "b" "c"

@@ -1,0 +1,2 @@
+-- reject: ("a" < "b") = true is not by refl
+bad : ("a" < "b") = true := refl

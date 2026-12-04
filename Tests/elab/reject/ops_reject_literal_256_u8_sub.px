@@ -1,0 +1,2 @@
+-- reject: x - 256 with x: u8
+bad (x: u8) := x - 256

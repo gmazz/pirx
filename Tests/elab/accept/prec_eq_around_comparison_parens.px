@@ -1,0 +1,4 @@
+-- accept: an = proposition around a comparison needs parentheses
+t1 : (3 < 5) = true := refl
+t2 : (5 <= 3) = false := refl
+t3 : (2 + 3 == 5) = true := refl

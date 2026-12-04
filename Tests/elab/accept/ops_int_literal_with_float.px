@@ -1,0 +1,5 @@
+-- accept: an integer literal can be a float
+f (x: f32) := x + 2
+g (x: f64) := 3 * x
+h (x: Real) := x / 2
+k (x: f32) := x < 2

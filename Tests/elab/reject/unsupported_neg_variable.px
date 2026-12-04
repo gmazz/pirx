@@ -1,2 +1,0 @@
--- reject: unary minus on a variable is not supported yet
-f (x: i64) : i64 := -x

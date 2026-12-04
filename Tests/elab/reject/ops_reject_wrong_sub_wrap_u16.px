@@ -1,0 +1,4 @@
+-- reject: - at u16 with a wrong value (sub 0 1)
+p0 : u16 := 0
+p1 : u16 := 1
+t1 : p0 - p1 = p0 := refl

@@ -1,0 +1,6 @@
+-- accept: comparisons sit below and / or: a < b and b < 10 or a == 0
+f (a: i64, b: i64) : bool := a < b and b < 10 or a == 0
+t1 : f 1 2 = true := refl
+t2 : f 5 2 = false := refl
+t3 : f 0 0 = true := refl
+t4 : f 1 20 = false := refl

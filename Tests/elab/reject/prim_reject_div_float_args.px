@@ -1,0 +1,2 @@
+-- reject: prim.div_i64 with a float literal
+bad := prim.div_i64 1.5 2

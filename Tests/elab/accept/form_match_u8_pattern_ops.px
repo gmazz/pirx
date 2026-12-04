@@ -1,0 +1,7 @@
+-- accept: u8 number patterns and a wrapping arm
+f (x: u8) : u8 :=
+  match x:
+    255 => 0
+    _ => x + 1
+t1 : f 255 = 0 := refl
+t2 : f 7 = 8 := refl

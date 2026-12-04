@@ -1,0 +1,5 @@
+-- reject: % at nat with a wrong value (mod 6 3)
+p6 : nat := 6
+p3 : nat := 3
+p1 : nat := 1
+t1 : p6 % p3 = p1 := refl

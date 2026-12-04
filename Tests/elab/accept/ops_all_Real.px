@@ -1,0 +1,12 @@
+-- accept: every operator that works on Real, with the result type stated
+add (x: Real, y: Real) : Real := x + y
+sub (x: Real, y: Real) : Real := x - y
+mul (x: Real, y: Real) : Real := x * y
+div (x: Real, y: Real) : Real := x / y
+neg (x: Real) : Real := -x
+eq (x: Real, y: Real) : bool := x == y
+ne (x: Real, y: Real) : bool := x != y
+lt (x: Real, y: Real) : bool := x < y
+le (x: Real, y: Real) : bool := x <= y
+gt (x: Real, y: Real) : bool := x > y
+ge (x: Real, y: Real) : bool := x >= y

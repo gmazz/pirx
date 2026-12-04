@@ -1,0 +1,3 @@
+-- reject: comparing two record values by ==
+R := record { a: i64 }
+bad := {a := 1} == {a := 1}

@@ -1,0 +1,2 @@
+-- reject: fn x y: x % y has no type
+bad := fn x y: x % y

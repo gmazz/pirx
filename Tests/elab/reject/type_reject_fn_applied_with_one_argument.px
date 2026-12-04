@@ -1,0 +1,2 @@
+-- reject: a two-parameter fn applied to one argument
+f (a: i64) := (fn x y: x + y) a

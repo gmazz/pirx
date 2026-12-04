@@ -1,0 +1,5 @@
+-- reject: a product is not a pattern
+f (n: nat) : nat :=
+  match n:
+    2 * k => k
+    _ => 0

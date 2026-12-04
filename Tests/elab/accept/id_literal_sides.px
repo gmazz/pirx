@@ -1,0 +1,3 @@
+-- accept: identities with literals mixed with variables
+t (x: i64) : x + 1 = prim.add_i64 x 1 := refl
+u (x: i64) : 2 * x = prim.mul_i64 2 x := refl

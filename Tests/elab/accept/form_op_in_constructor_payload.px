@@ -1,0 +1,7 @@
+-- accept: operator in a constructor payload
+unwrap (o: Option a, d: a) : a :=
+  match o:
+    Some x => x
+    None => d
+o : Option i64 := Some (1 + 2)
+t : unwrap o 0 = 3 := refl

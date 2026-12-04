@@ -1,0 +1,2 @@
+-- reject: % on u32 and u64
+bad (x: u32, y: u64) := x % y

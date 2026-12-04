@@ -1,0 +1,6 @@
+-- accept: float operators in the arms of a union match
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+area (s: Shape) : f32 :=
+  match s:
+    Circle r => 3 * r * r
+    Rect w h => w * h

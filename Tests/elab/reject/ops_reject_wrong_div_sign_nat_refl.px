@@ -1,0 +1,5 @@
+-- reject: / at nat with a wrong value (div 7 2)
+p7 : nat := 7
+p2 : nat := 2
+p4 : nat := 4
+t1 : p7 / p2 = p4 := refl

@@ -1,0 +1,2 @@
+-- reject: == on f32 and f64
+bad (x: f32, y: f64) := x == y

@@ -1,0 +1,2 @@
+-- reject: prim.sub_Real does not compute
+bad : prim.sub_Real 3.0 1.0 = 2.0 := refl

@@ -1,0 +1,2 @@
+-- reject: recursion on a nat through n - 1 is not structural
+down (n: nat) : nat := if n == 0 then 0 else down (n - 1)

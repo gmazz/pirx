@@ -1,0 +1,2 @@
+-- reject: x + -129 with x: i8
+bad (x: i8) := x + -129

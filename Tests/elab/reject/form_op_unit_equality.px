@@ -1,0 +1,2 @@
+-- reject: x == y on unit values
+bad (x: (), y: ()) := x == y

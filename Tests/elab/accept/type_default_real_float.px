@@ -1,0 +1,3 @@
+-- accept: a float sum with no other type is a Real
+r2 (u: i64) := 1.5 + 2.5
+ok : Real := r2 0

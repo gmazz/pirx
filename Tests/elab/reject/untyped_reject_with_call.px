@@ -1,0 +1,4 @@
+-- reject: k := inc 1 * 2 is not untyped
+inc (x: i64) := x + 1
+k := inc 1 * 2
+bad (z: f32) := z * k

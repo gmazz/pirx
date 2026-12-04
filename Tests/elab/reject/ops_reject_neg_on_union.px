@@ -1,0 +1,2 @@
+-- reject: unary minus on union is outside the operator table
+bad (x: Option i64) := -x

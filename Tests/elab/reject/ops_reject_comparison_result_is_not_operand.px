@@ -1,0 +1,2 @@
+-- reject: a bool cannot be added to an i64
+bad (x: i64) := (x < 1) + 1

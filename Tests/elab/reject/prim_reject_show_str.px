@@ -1,0 +1,2 @@
+-- reject: there is no prim.show_str
+bad := prim.show_str "a"

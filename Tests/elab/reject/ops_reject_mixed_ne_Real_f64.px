@@ -1,0 +1,2 @@
+-- reject: != on Real and f64
+bad (x: Real, y: f64) := x != y

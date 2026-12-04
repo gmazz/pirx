@@ -1,0 +1,4 @@
+-- accept: a literal sum on the right of < takes the type of x
+f (x: i8) : bool := x < 100 + 100
+t1 : f 0 = false := refl
+t2 : f (-100) = true := refl

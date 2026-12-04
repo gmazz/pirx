@@ -1,0 +1,4 @@
+-- reject: k := 1.5 * 2 defaults to Real, not f64
+k := 1.5 * 2
+r (u: i64) := k
+bad : f64 := r 0

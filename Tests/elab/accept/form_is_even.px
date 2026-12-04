@@ -1,0 +1,5 @@
+-- accept: n % 2 == 0 on nat
+is_even (n: nat) := n % 2 == 0
+t1 : is_even 10 = true := refl
+t2 : is_even 7 = false := refl
+t3 : is_even 0 = true := refl

@@ -1,0 +1,2 @@
+-- accept: unary minus on a variable (rejected before round 3)
+f (x: i64) : i64 := -x

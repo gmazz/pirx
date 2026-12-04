@@ -1,0 +1,17 @@
+-- accept: unary minus at i16, -MIN = MIN
+p0 : i16 := 0
+p1 : i16 := 1
+n1 : i16 := -1
+p5 : i16 := 5
+n5 : i16 := -5
+p32767 : i16 := 32767
+n32767 : i16 := -32767
+n32768 : i16 := -32768
+t1 : -p0 = p0 := refl
+t2 : -p1 = n1 := refl
+t3 : -n1 = p1 := refl
+t4 : -p5 = n5 := refl
+t5 : -n5 = p5 := refl
+t6 : -p32767 = n32767 := refl
+t7 : -n32768 = n32768 := refl
+t8 : -n32767 = p32767 := refl

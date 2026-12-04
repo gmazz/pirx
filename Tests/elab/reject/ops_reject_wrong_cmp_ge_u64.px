@@ -1,0 +1,4 @@
+-- reject: a >= comparison at u64 with the wrong answer
+p0 : u64 := 0
+p18446744073709551615 : u64 := 18446744073709551615
+t1 : (p0 >= p18446744073709551615) = true := refl

@@ -1,0 +1,4 @@
+-- reject: * at u8 with a wrong value (mul 255 2)
+p255 : u8 := 255
+p2 : u8 := 2
+t1 : p255 * p2 = p255 := refl

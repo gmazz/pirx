@@ -1,0 +1,12 @@
+-- accept: every operator that works on f64, with the result type stated
+add (x: f64, y: f64) : f64 := x + y
+sub (x: f64, y: f64) : f64 := x - y
+mul (x: f64, y: f64) : f64 := x * y
+div (x: f64, y: f64) : f64 := x / y
+neg (x: f64) : f64 := -x
+eq (x: f64, y: f64) : bool := x == y
+ne (x: f64, y: f64) : bool := x != y
+lt (x: f64, y: f64) : bool := x < y
+le (x: f64, y: f64) : bool := x <= y
+gt (x: f64, y: f64) : bool := x > y
+ge (x: f64, y: f64) : bool := x >= y

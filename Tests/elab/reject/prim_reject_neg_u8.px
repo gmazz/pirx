@@ -1,0 +1,2 @@
+-- reject: there is no prim.neg_u8
+bad := prim.neg_u8 1

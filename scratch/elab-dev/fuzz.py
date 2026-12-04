@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mutation fuzzer: `pirx elab` must exit 0 or 1 (never 2, never crash or hang)
-on mutated versions of the dev cases. Run from the project root:
+on mutated versions of the dev cases (all cases files, round 3 operators
+included). Run from the project root:
 
     python3 scratch/elab-dev/fuzz.py [N] [SEED]
 """
@@ -28,12 +29,17 @@ tokens = ["1", "-1", "2.5", "true", "false", "None", "Some 1", "()", "(1, true)"
           "i64 -> i64", "fn x: x", "prim.add_i64", "prim.lt_i8", "cast f32", "{x := 1}", "_", "300",
           "1e40", "0x10", "\"s\"", "a", "b", "(a, b)", "Shape", "Atom", "Meters", "Rect 1 2", "Circle 1",
           "k + 1", "_ + 2", "k + 0", "-1", "partial", "List i64", "Nil", "Cons 1 Nil", "t", "h", "f", "add",
-          "length", "spin", "n", "xs", "Cons h t", "0 =>", "(f t)", "(f k)"]
+          "length", "spin", "n", "xs", "Cons h t", "0 =>", "(f t)", "(f k)",
+          # round 3: operators
+          "x + 1", "-x", "x * x", "1 / 0", "x % 2", "(x == x)", "x != 1", "x < 2", "x <= x", "x > 0",
+          "x >= 1", "1.5 - x", "-(x + 1)", "\"a\" < \"b\"", "true == false", "two * two", "(_ * 2)",
+          "-128", "18446744073709551615", "9223372036854775808", "+", "-", "*", "/", "%", "==", "<"]
+OPS = ["+", "-", "*", "/", "%", "==", "!=", "<", "<=", ">", ">="]
 
 def mutate(src):
     lines = src.split("\n")
     for _ in range(rng.randint(1, 3)):
-        k = rng.randint(0, 5 if rng.random() < 0.1 else 4)
+        k = rng.randint(0, 6 if rng.random() < 0.1 else 5)
         if k == 0 and len(lines) > 1:
             del lines[rng.randrange(len(lines))]
         elif k == 1:
@@ -51,7 +57,11 @@ def mutate(src):
             lines[i] = re.sub(r"\d+", lambda m: str(rng.choice([0, 1, 127, 128, 255, 256, 2**63, 2**64])), lines[i])
         elif k == 4:
             i = rng.randrange(len(lines))
-            lines[i] = lines[i].replace("i64", rng.choice(["u8", "f32", "nat", "bool", "a"]))
+            lines[i] = lines[i].replace("i64", rng.choice(["u8", "f32", "nat", "bool", "a", "str", "i8", "Real"]))
+        elif k == 5:
+            # swap an operator for another (round 3)
+            i = rng.randrange(len(lines))
+            lines[i] = re.sub(r"(?<= )(\+|-|\*|/|%|==|!=|<=|>=|<|>)(?= )", lambda m: rng.choice(OPS), lines[i])
         else:
             src2 = rng.choice(sources)
             lines += src2.split("\n")

@@ -1,0 +1,5 @@
+-- reject: / at u16 with a wrong value (div 7 2)
+p7 : u16 := 7
+p2 : u16 := 2
+p4 : u16 := 4
+t1 : p7 / p2 = p4 := refl

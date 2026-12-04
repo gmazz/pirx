@@ -1,0 +1,7 @@
+-- accept: a chain of untyped constants used at i16
+a := 2
+b := a + 3
+c := b * b
+d := c - a
+x : i16 := d
+t : x = 23 := refl

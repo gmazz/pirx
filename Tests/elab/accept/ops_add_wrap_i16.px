@@ -1,0 +1,17 @@
+-- accept: + at i16: addition wraps at both ends
+p32767 : i16 := 32767
+p1 : i16 := 1
+n32768 : i16 := -32768
+n2 : i16 := -2
+n1 : i16 := -1
+p0 : i16 := 0
+p5 : i16 := 5
+n7 : i16 := -7
+t1 : p32767 + p1 = n32768 := refl
+t2 : p32767 + p32767 = n2 := refl
+t3 : n32768 + n1 = p32767 := refl
+t4 : n32768 + n32768 = p0 := refl
+t5 : n32768 + p32767 = n1 := refl
+t6 : p5 + n7 = n2 := refl
+t7 : p0 + p0 = p0 := refl
+t8 : p32767 + p0 = p32767 := refl

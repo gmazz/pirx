@@ -1,0 +1,7 @@
+-- accept: str supports == != < <= > >=
+eq (a: str, b: str) : bool := a == b
+ne (a: str, b: str) : bool := a != b
+lt (a: str, b: str) : bool := a < b
+le (a: str, b: str) : bool := a <= b
+gt (a: str, b: str) : bool := a > b
+ge (a: str, b: str) : bool := a >= b

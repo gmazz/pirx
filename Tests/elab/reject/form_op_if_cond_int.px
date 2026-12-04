@@ -1,0 +1,2 @@
+-- reject: an integer as the condition
+bad (x: i64) := if x + 1 then 1 else 2

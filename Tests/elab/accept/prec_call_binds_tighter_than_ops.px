@@ -1,0 +1,4 @@
+-- accept: f x + 1 is (f x) + 1; prim calls too
+t1 : prim.add_i64 1 2 + 3 = 6 := refl
+t2 : prim.mul_i64 2 3 * 4 = 24 := refl
+t3 : 1 + prim.sub_i64 5 2 * 2 = 7 := refl

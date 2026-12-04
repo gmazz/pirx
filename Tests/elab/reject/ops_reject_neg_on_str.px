@@ -1,0 +1,2 @@
+-- reject: unary minus on str is outside the operator table
+bad (x: str) := -x

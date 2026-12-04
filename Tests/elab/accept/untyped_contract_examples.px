@@ -1,0 +1,10 @@
+-- accept: the untyped constants of the contract and their values
+two := 2
+four := two * two
+half := 1 / two
+a : f32 := four * 1.5
+b : i64 := four + 1
+c : f32 := half
+d : i64 := half
+tb : b = 5 := refl
+td : d = 0 := refl

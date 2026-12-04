@@ -1,0 +1,6 @@
+-- warn: a bool arm after a wildcard, on a comparison
+f (x: i64) : i64 :=
+  match x < 3:
+    true => 1 + 1
+    _ => 2
+    false => 3

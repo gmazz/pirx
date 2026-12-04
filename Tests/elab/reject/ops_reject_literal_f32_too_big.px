@@ -1,0 +1,2 @@
+-- reject: x * 1e39 with x: f32
+bad (x: f32) := x * 1e39

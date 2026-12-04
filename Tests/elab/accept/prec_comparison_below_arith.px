@@ -1,0 +1,7 @@
+-- accept: comparison binds looser than + and *
+t1 : (1 + 2 < 2 * 2) = true := refl
+t2 : (1 + 2 * 3 == 7) = true := refl
+t3 : (10 - 3 >= 2 * 4) = false := refl
+t4 : (7 % 4 <= 3) = true := refl
+t5 : (7 / 2 != 3) = false := refl
+t6 : (-1 + 2 > 0) = true := refl

@@ -1,0 +1,3 @@
+-- accept: a pub constant with a stated type
+pub k : i64 := 1 + 2
+pub m (x: i64) : i64 := x * 2

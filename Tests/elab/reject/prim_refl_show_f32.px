@@ -1,0 +1,2 @@
+-- reject: show_f32 does not compute
+bad : prim.show_f32 1.5 = "1.5" := refl

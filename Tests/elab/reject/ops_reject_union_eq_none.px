@@ -1,0 +1,2 @@
+-- reject: o == None on a union
+bad (o: Option i64) := o == None

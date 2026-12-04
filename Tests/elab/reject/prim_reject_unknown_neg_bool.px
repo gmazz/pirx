@@ -1,0 +1,2 @@
+-- reject: there is no prim.neg_bool
+bad := prim.neg_bool true

@@ -1,0 +1,5 @@
+-- accept: ops in all three positions of a nested if
+f (x: i64) : i64 := if x < 0 then 0 - x else if x < 10 then x * 2 else x / 2
+t1 : f (-5) = 5 := refl
+t2 : f 4 = 8 := refl
+t3 : f 40 = 20 := refl

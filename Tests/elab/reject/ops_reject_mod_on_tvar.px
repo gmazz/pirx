@@ -1,0 +1,2 @@
+-- reject: % on tvar is outside the operator table
+bad (x: a, y: a) := x % y

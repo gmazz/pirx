@@ -1,0 +1,2 @@
+-- reject: Real neg does not compute
+bad : prim.neg_Real 1.5 = -1.5 := refl

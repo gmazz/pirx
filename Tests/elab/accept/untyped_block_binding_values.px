@@ -1,0 +1,5 @@
+-- accept: a block binding of a sum used at two integer types
+f (n: u8, m: i8) : (u8, i8) :=
+  k := 100 + 100
+  (n + k, m + k)
+t : f 100 0 = (44, -56) := refl

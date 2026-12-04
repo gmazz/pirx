@@ -1,0 +1,3 @@
+-- accept: a tuple result with different operators
+f (x: i64, y: i64) : (i64, bool) := (x - y, x < y)
+t : f 1 2 = (-1, true) := refl

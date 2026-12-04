@@ -1,0 +1,2 @@
+-- reject: prim.le_f32 on an f32 and an f64
+bad (x: f32, y: f64) := prim.le_f32 x y

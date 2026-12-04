@@ -1,0 +1,8 @@
+-- accept: match on x == y with constructor patterns
+f (x: u8, y: u8) : i8 :=
+  match x == y:
+    true => 0
+    false => if x < y then -1 else 1
+t1 : f 3 3 = 0 := refl
+t2 : f 3 4 = -1 := refl
+t3 : f 4 3 = 1 := refl

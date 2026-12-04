@@ -1,0 +1,12 @@
+-- accept: the operator and its prim function are the same term at Real
+i_add (x: Real, y: Real) : x + y = prim.add_Real x y := refl
+i_sub (x: Real, y: Real) : x - y = prim.sub_Real x y := refl
+i_mul (x: Real, y: Real) : x * y = prim.mul_Real x y := refl
+i_div (x: Real, y: Real) : x / y = prim.div_Real x y := refl
+i_neg (x: Real) : -x = prim.neg_Real x := refl
+i_eq (x: Real, y: Real) : (x == y) = prim.eq_Real x y := refl
+i_lt (x: Real, y: Real) : (x < y) = prim.lt_Real x y := refl
+i_le (x: Real, y: Real) : (x <= y) = prim.le_Real x y := refl
+i_ne (x: Real, y: Real) : (x != y) = not (x == y) := refl
+i_gt (x: Real, y: Real) : (x > y) = (y < x) := refl
+i_ge (x: Real, y: Real) : (x >= y) = (y <= x) := refl

@@ -1,0 +1,3 @@
+-- accept: a constant that holds a comparison is an ordinary bool
+b := 1 < 2
+t : b = true := refl

@@ -1,0 +1,4 @@
+-- accept: two identical string expressions are equal without computing
+a : ("a" == "a") = ("a" == "a") := refl
+b (x: str, y: str) : (x < y) = (x < y) := refl
+c (x: str, y: str) : prim.append_str x y = prim.append_str x y := refl

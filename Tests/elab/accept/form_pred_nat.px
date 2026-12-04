@@ -1,0 +1,7 @@
+-- accept: k + 1 is still a pattern, and k * 2 is an expression in the arm
+pred (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k * 2
+t1 : pred 5 = 8 := refl
+t2 : pred 0 = 0 := refl

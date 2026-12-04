@@ -1,0 +1,13 @@
+-- accept: every operator that works on i32, with the result type stated
+add (x: i32, y: i32) : i32 := x + y
+sub (x: i32, y: i32) : i32 := x - y
+mul (x: i32, y: i32) : i32 := x * y
+div (x: i32, y: i32) : i32 := x / y
+rem (x: i32, y: i32) : i32 := x % y
+neg (x: i32) : i32 := -x
+eq (x: i32, y: i32) : bool := x == y
+ne (x: i32, y: i32) : bool := x != y
+lt (x: i32, y: i32) : bool := x < y
+le (x: i32, y: i32) : bool := x <= y
+gt (x: i32, y: i32) : bool := x > y
+ge (x: i32, y: i32) : bool := x >= y

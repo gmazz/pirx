@@ -1,0 +1,4 @@
+-- accept: x + -128 with x: i8 uses the negative literal
+f (x: i8) : i8 := x + -128
+z : i8 := 0
+t : f z = -128 := refl

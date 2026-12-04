@@ -1,0 +1,2 @@
+-- reject: u8 constant from an out of range literal sum
+bad : u8 := 256 - 1

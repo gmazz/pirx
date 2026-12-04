@@ -1,0 +1,2 @@
+-- reject: prim.eq_str does not compute
+bad : prim.eq_str "a" "a" = true := refl

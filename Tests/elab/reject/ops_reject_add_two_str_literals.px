@@ -1,0 +1,2 @@
+-- reject: "a" + "b" is not append
+bad := "a" + "b"

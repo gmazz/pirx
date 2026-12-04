@@ -1,0 +1,3 @@
+-- reject: a pub untyped constant built from other constants
+two := 2
+pub four := two * two

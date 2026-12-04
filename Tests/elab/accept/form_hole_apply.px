@@ -1,0 +1,10 @@
+-- accept: a hole with a binary operator
+apply (f: i64 -> i64, x: i64) := f x
+doubled := apply (_ * 2) 21
+a := apply (_ + 1) 4
+b := apply (_ % 3) 10
+c := apply (_ / 3) (-10)
+t1 : doubled = 42 := refl
+t2 : a = 5 := refl
+t3 : b = 1 := refl
+t4 : c = -3 := refl

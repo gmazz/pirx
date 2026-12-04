@@ -1,0 +1,3 @@
+-- accept: operator on the result of applying a returned function
+mk (a: i64) := fn b: a * b
+t : (mk 3) 4 + 1 = 13 := refl

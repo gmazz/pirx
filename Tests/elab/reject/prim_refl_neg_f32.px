@@ -1,0 +1,2 @@
+-- reject: float neg does not compute
+bad : prim.neg_f32 1.5 = -1.5 := refl

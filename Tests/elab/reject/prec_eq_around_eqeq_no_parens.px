@@ -1,0 +1,2 @@
+-- reject: 2 + 3 == 5 = true does not chain
+t : 2 + 3 == 5 = true := refl

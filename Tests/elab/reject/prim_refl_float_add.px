@@ -1,0 +1,2 @@
+-- reject: 1.5 + 2.5 = 4.0 is not by refl
+bad : 1.5 + 2.5 = 4.0 := refl

@@ -1,0 +1,3 @@
+-- reject: adding a function value
+f (x: i64) := x
+bad := f + 1

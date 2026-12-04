@@ -1,0 +1,4 @@
+-- reject: - at i16 with a wrong value (sub -32768 1)
+n32768 : i16 := -32768
+p1 : i16 := 1
+t1 : n32768 - p1 = n32768 := refl

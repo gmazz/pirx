@@ -1,0 +1,55 @@
+-- accept: comparisons at u8 at the boundaries
+p0 : u8 := 0
+p255 : u8 := 255
+p128 : u8 := 128
+p127 : u8 := 127
+p1 : u8 := 1
+p254 : u8 := 254
+t1 : (p0 < p255) = true := refl
+t2 : (p0 <= p255) = true := refl
+t3 : (p0 > p255) = false := refl
+t4 : (p0 >= p255) = false := refl
+t5 : (p0 == p255) = false := refl
+t6 : (p0 != p255) = true := refl
+t7 : (p255 < p0) = false := refl
+t8 : (p255 <= p0) = false := refl
+t9 : (p255 > p0) = true := refl
+t10 : (p255 >= p0) = true := refl
+t11 : (p255 == p0) = false := refl
+t12 : (p255 != p0) = true := refl
+t13 : (p0 < p0) = false := refl
+t14 : (p0 <= p0) = true := refl
+t15 : (p0 > p0) = false := refl
+t16 : (p0 >= p0) = true := refl
+t17 : (p0 == p0) = true := refl
+t18 : (p0 != p0) = false := refl
+t19 : (p255 < p255) = false := refl
+t20 : (p255 <= p255) = true := refl
+t21 : (p255 > p255) = false := refl
+t22 : (p255 >= p255) = true := refl
+t23 : (p255 == p255) = true := refl
+t24 : (p255 != p255) = false := refl
+t25 : (p128 < p127) = false := refl
+t26 : (p128 <= p127) = false := refl
+t27 : (p128 > p127) = true := refl
+t28 : (p128 >= p127) = true := refl
+t29 : (p128 == p127) = false := refl
+t30 : (p128 != p127) = true := refl
+t31 : (p127 < p128) = true := refl
+t32 : (p127 <= p128) = true := refl
+t33 : (p127 > p128) = false := refl
+t34 : (p127 >= p128) = false := refl
+t35 : (p127 == p128) = false := refl
+t36 : (p127 != p128) = true := refl
+t37 : (p1 < p0) = false := refl
+t38 : (p1 <= p0) = false := refl
+t39 : (p1 > p0) = true := refl
+t40 : (p1 >= p0) = true := refl
+t41 : (p1 == p0) = false := refl
+t42 : (p1 != p0) = true := refl
+t43 : (p255 < p254) = false := refl
+t44 : (p255 <= p254) = false := refl
+t45 : (p255 > p254) = true := refl
+t46 : (p255 >= p254) = true := refl
+t47 : (p255 == p254) = false := refl
+t48 : (p255 != p254) = true := refl

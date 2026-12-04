@@ -1,0 +1,73 @@
+-- accept: comparisons at i16 at the boundaries
+n32768 : i16 := -32768
+p32767 : i16 := 32767
+n1 : i16 := -1
+p0 : i16 := 0
+p1 : i16 := 1
+n32767 : i16 := -32767
+t1 : (n32768 < p32767) = true := refl
+t2 : (n32768 <= p32767) = true := refl
+t3 : (n32768 > p32767) = false := refl
+t4 : (n32768 >= p32767) = false := refl
+t5 : (n32768 == p32767) = false := refl
+t6 : (n32768 != p32767) = true := refl
+t7 : (p32767 < n32768) = false := refl
+t8 : (p32767 <= n32768) = false := refl
+t9 : (p32767 > n32768) = true := refl
+t10 : (p32767 >= n32768) = true := refl
+t11 : (p32767 == n32768) = false := refl
+t12 : (p32767 != n32768) = true := refl
+t13 : (n32768 < n32768) = false := refl
+t14 : (n32768 <= n32768) = true := refl
+t15 : (n32768 > n32768) = false := refl
+t16 : (n32768 >= n32768) = true := refl
+t17 : (n32768 == n32768) = true := refl
+t18 : (n32768 != n32768) = false := refl
+t19 : (p32767 < p32767) = false := refl
+t20 : (p32767 <= p32767) = true := refl
+t21 : (p32767 > p32767) = false := refl
+t22 : (p32767 >= p32767) = true := refl
+t23 : (p32767 == p32767) = true := refl
+t24 : (p32767 != p32767) = false := refl
+t25 : (n1 < p0) = true := refl
+t26 : (n1 <= p0) = true := refl
+t27 : (n1 > p0) = false := refl
+t28 : (n1 >= p0) = false := refl
+t29 : (n1 == p0) = false := refl
+t30 : (n1 != p0) = true := refl
+t31 : (p0 < n1) = false := refl
+t32 : (p0 <= n1) = false := refl
+t33 : (p0 > n1) = true := refl
+t34 : (p0 >= n1) = true := refl
+t35 : (p0 == n1) = false := refl
+t36 : (p0 != n1) = true := refl
+t37 : (p0 < p0) = false := refl
+t38 : (p0 <= p0) = true := refl
+t39 : (p0 > p0) = false := refl
+t40 : (p0 >= p0) = true := refl
+t41 : (p0 == p0) = true := refl
+t42 : (p0 != p0) = false := refl
+t43 : (p1 < n1) = false := refl
+t44 : (p1 <= n1) = false := refl
+t45 : (p1 > n1) = true := refl
+t46 : (p1 >= n1) = true := refl
+t47 : (p1 == n1) = false := refl
+t48 : (p1 != n1) = true := refl
+t49 : (n32768 < p0) = true := refl
+t50 : (n32768 <= p0) = true := refl
+t51 : (n32768 > p0) = false := refl
+t52 : (n32768 >= p0) = false := refl
+t53 : (n32768 == p0) = false := refl
+t54 : (n32768 != p0) = true := refl
+t55 : (p32767 < p0) = false := refl
+t56 : (p32767 <= p0) = false := refl
+t57 : (p32767 > p0) = true := refl
+t58 : (p32767 >= p0) = true := refl
+t59 : (p32767 == p0) = false := refl
+t60 : (p32767 != p0) = true := refl
+t61 : (n32768 < n32767) = true := refl
+t62 : (n32768 <= n32767) = true := refl
+t63 : (n32768 > n32767) = false := refl
+t64 : (n32768 >= n32767) = false := refl
+t65 : (n32768 == n32767) = false := refl
+t66 : (n32768 != n32767) = true := refl

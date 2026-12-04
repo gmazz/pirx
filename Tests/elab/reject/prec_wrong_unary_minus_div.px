@@ -1,0 +1,3 @@
+-- reject: -m / 2 is not 64 (that would be -(m / 2))
+m : i8 := -128
+t : -m / 2 = 64 := refl

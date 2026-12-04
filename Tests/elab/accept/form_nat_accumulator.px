@@ -1,0 +1,6 @@
+-- accept: nat recursion with an accumulator updated by +
+count (n: nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => count k (acc + n)
+t : count 4 0 = 10 := refl

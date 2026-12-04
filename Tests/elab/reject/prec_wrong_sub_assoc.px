@@ -1,0 +1,2 @@
+-- reject: 10 - 3 - 2 is not 9
+t : 10 - 3 - 2 = 9 := refl

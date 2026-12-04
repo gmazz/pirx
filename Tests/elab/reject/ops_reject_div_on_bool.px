@@ -1,0 +1,2 @@
+-- reject: / on bool is outside the operator table
+bad (x: bool, y: bool) := x / y

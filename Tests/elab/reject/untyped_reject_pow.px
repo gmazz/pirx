@@ -1,0 +1,2 @@
+-- reject: k := 2 ^ 3 uses an operator that is not supported yet
+k := 2 ^ 3

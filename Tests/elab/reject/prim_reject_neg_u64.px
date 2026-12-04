@@ -1,0 +1,2 @@
+-- reject: there is no prim.neg_u64
+bad (x: u64) := prim.neg_u64 x

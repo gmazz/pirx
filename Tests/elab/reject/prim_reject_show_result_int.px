@@ -1,0 +1,2 @@
+-- reject: prim.show_i64 returns a str
+bad : i64 := prim.show_i64 1

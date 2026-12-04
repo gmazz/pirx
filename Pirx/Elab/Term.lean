@@ -39,11 +39,6 @@ def elabNum (pos : Pos) (text : String) (neg : Bool) (exp : Option Ty) : M (Expr
                           ty := t, hole := 0 }
     return (← litExpr li t, t)
 
-def isUntypedLit : Tree → Bool
-  | .num .. => true
-  | .list _ [.sym _ "neg", .num ..] => true
-  | _ => false
-
 /-! ### Small helpers -/
 
 def requireSmall (pos : Pos) (t : Ty) : M Unit := do
@@ -137,8 +132,11 @@ def isBindingStmt : Tree → Bool
   | .list _ (.sym _ h :: _) => [":=", "+=", "-=", "*=", "/=", "let", "def", "var"].contains h
   | _ => false
 
+/-- The operators of round 3 (docs/elab.md, "Operators"); unary `-` is `neg`. -/
+def opHeads : List String := ["+", "-", "*", "/", "%", "==", "!=", "<", "<=", ">", ">="]
+
 def unsupportedHeads : List String :=
-  ["+", "-", "*", "/", "%", "^", "@", "==", "!=", "<", "<=", ">", ">=", "..", "|>", "|@", "?",
+  ["^", "@", "..", "|>", "|@", "?",
    "index", "array", "do", "with", "when", "defer", "loop", "by", "quote", "partial", "row", "mat",
    "unquote", "unquote-splice", "elements", ":", "arr", "shape", "names"]
 
@@ -156,6 +154,105 @@ def mentionsAny (t : Ty) (ids : List Nat) : M Bool := do
 def noEscape (pos : Pos) (t : Ty) (ids : List Nat) (what : String) : M Unit := do
   if ← mentionsAny t ids then
     notYet pos s!"{what} whose type depends on a variable bound inside it"
+
+/-! ### Operators -/
+
+/-- How an operator is written, for messages. -/
+def opText (op : String) : String := if op == "neg" then "-" else op
+
+/-- The `prim` operation of an operator: `add`, ..., and whether the operands
+are swapped (`a > b` is `b < a`). -/
+def opBase (op : String) : String × Bool :=
+  match op with
+  | "+" => ("add", false) | "-" => ("sub", false) | "*" => ("mul", false) | "/" => ("div", false)
+  | "%" => ("mod", false) | "neg" => ("neg", false) | "==" | "!=" => ("eq", false)
+  | "<" => ("lt", false) | "<=" => ("le", false) | ">" => ("lt", true) | ">=" => ("le", true)
+  | _ => ("", false)
+
+/-- The suffix of the `prim` functions of a `core` type, by kernel name. -/
+def primSuffix? (k : String) : Option String :=
+  if k == "Nat" then some "nat" else if k == "Bool" then some "bool"
+  else if k == "String" then some "str"
+  else match intTypes.find? (·.2.1 == k) with
+    | some (n, _, _, _) => some n
+    | none => (floatTypes.find? (·.2 == k)).map (·.1)
+
+/-- The `prim` function an operator stands for at operand type `t`; `none`
+while `t` is unknown; an error when the operator does not work on `t`
+(docs/elab.md, round 3, "Operators"). -/
+def opHead? (pos : Pos) (op : String) (t : Ty) : M (Option Expr) := do
+  let t ← instTy t
+  match ← headTy t with
+  | .mvar _ => return none
+  | t =>
+    let (base, _) := opBase op
+    if let .con k [] := t then
+      if let some suf := primSuffix? k then
+        let name := s!"{base}_{suf}"
+        if (primType? name).isSome then return some (.const s!"prim.{name}" [])
+        err pos s!"`{opText op}` does not work on values of type {← showTy t}"
+    notYet pos s!"`{opText op}` on values of type {← showTy t} (until traits exist, operators work on numbers, `bool` and `str` only)"
+
+/-- The largest untyped constant, in tree nodes, once the untyped constants it
+uses are put in. -/
+def untypedLimit : Nat := 100000
+
+/-- The size of a tree (counting stops a little above `untypedLimit`). -/
+def treeSize : Nat → Tree → Nat
+  | 0, _ => 1
+  | f + 1, .list _ items => items.foldl (fun n t => if n > untypedLimit then n else n + treeSize f t) 1
+  | _, _ => 1
+
+/-- A module-level definition that is an untyped constant by its form alone:
+no parameters, no stated type, not `partial` or `pub`; its body. -/
+def untypedCandidate? (key : String) : M (Option Tree) := do
+  match (← get).defs[key]? with
+  | some (.untyped t) => return some t
+  | some (.pending tree pub isPartial _) =>
+    if pub || isPartial then return none
+    match tree with
+    | .list _ [.sym _ "def", .sym _ _, .list _ [.sym _ "implicit"], .list _ [.sym _ "params"],
+        .list _ [.sym _ "result", r], .list _ [.sym _ "requires"], body] =>
+      match r with
+      | .sym _ "()" | .list _ [] => return some body
+      | _ => return none
+    | _ => return none
+  | _ => return none
+
+/-- The body of a definition or block binding with no parameters and no
+stated type, when it is untyped (docs/elab.md, round 3, "Untyped constants"):
+built only from numbers, names of untyped constants, `+ - * / %` and unary
+`-`. The names are replaced by their bodies, so the result has none. `vis`:
+module-level constants being expanded (a cycle is not untyped). -/
+def expandUntyped : Nat → LCtx → List String → Tree → M (Option (Tree × Nat))
+  | 0, _, _, t => notYet t.pos "an untyped constant nested this deeply (give it a type)"
+  | f + 1, ctx, vis, t => do
+    match t with
+    | .num .. => return some (t, 1)
+    | .list p [h@(.sym _ "neg"), a] =>
+      let some (a', n) ← expandUntyped f ctx vis a | return none
+      return some (.list p [h, a'], n + 2)
+    | .list p [h@(.sym _ op), a, b] =>
+      if !["+", "-", "*", "/", "%"].contains op then return none
+      let some (a', n) ← expandUntyped f ctx vis a | return none
+      let some (b', m) ← expandUntyped f ctx vis b | return none
+      let size := n + m + 2
+      if size > untypedLimit then
+        notYet p "an untyped constant this large once the constants it uses are put in (give it a type)"
+      return some (.list p [h, a', b'], size)
+    | .sym _ n =>
+      match ctx.find? n with
+      | some { kind := .lit t', .. } => return some (t', treeSize 10000 t')
+      | some _ => return none
+      | none =>
+        if vis.contains n then return none
+        if (← get).globals[n]? != some .defn then return none
+        match (← get).defs[n]? with
+        | some (.untyped t') => return some (t', treeSize 10000 t')
+        | _ =>
+          let some body ← untypedCandidate? n | return none
+          expandUntyped f [] (n :: vis) body
+    | _ => return none
 
 /-! ### The end of a definition -/
 
@@ -215,12 +312,16 @@ def finalizeDef : M Unit := do
     let ty ← instTy lit.ty
     let e ← litExpr lit ty
     setMVar lit.hole fun x => { x with tval := some e }
+  for o in (← get).ops do
+    -- an operand type still unknown is reported below
+    if let some h ← opHead? o.pos o.op o.ty then
+      setMVar o.hole fun x => { x with tval := some h }
   for k in [0:(← get).mvars.size] do
     let d := (← get).mvars[k]!
     match d.kind with
     | .small | .anyType => if d.val.isNone then err d.pos s!"cannot infer the type of {d.desc}"
     | .term _ => if d.tval.isNone then err d.pos s!"cannot infer {d.desc}"
-    | .litHole => pure ()
+    | .litHole | .opHole => pure ()
   runChecks
 
 def showSig (sig : Sig) : M String := do
@@ -473,7 +574,7 @@ def elabCore : Nat → LCtx → Tree → Option Ty → M (Expr × Ty)
     | .list p (.sym hp h :: rest) =>
       match h, rest with
       | "neg", [.num q text] => elabNum q text true exp
-      | "neg", _ => notYet p "unary `-` on anything but a number"
+      | "neg", [a] => elabOp f ctx p "neg" [a] exp
       | "not", [a] =>
         let (ea, _) ← elabExpr f ctx a (some boolTy)
         return (.app (.const "Bool.not" []) ea, boolTy)
@@ -504,7 +605,17 @@ def elabCore : Nat → LCtx → Tree → Option Ty → M (Expr × Ty)
       | "block", stmts => elabBlock f ctx p stmts exp
       | "where", e :: ds => elabBlock f ctx p (ds ++ [e]) exp
       | "fn", [.list _ (.sym _ "params" :: ps), body] => elabFn f ctx p ps body exp
-      | _, _ =>
+      | op, [a, b] =>
+        if opHeads.contains op then elabOp f ctx p op [a, b] exp
+        else elabOther f ctx p hp h rest exp
+      | _, _ => elabOther f ctx p hp h rest exp
+    | .list p (hd :: rest) => elabCall f ctx p hd rest exp
+
+/-- A form headed by a symbol that is not one of the forms above: a call, or
+an error. -/
+def elabOther : Nat → LCtx → Pos → Pos → String → List Tree → Option Ty → M (Expr × Ty)
+  | 0, _, p, _, _, _, _ => internal p "expression nested too deeply"
+  | f + 1, ctx, p, hp, h, rest, exp => do
         if (ctx.find? h).isSome || (← get).globals.contains h then
           elabCall f ctx p (.sym hp h) rest exp
         else if unsupportedHeads.contains h then notYet p s!"`{h}`"
@@ -513,7 +624,35 @@ def elabCore : Nat → LCtx → Tree → Option Ty → M (Expr × Ty)
         else if h == ":=" then err p "a named argument (`x:=v`) is only allowed in a call"
         else if formHeads.contains h then err p s!"malformed `{h}`"
         else elabCall f ctx p (.sym hp h) rest exp
-    | .list p (hd :: rest) => elabCall f ctx p hd rest exp
+
+/-- An operator (docs/elab.md, round 3): both operands have one type `T`,
+found like a literal's; the `prim` function is chosen from `T`, at once when
+`T` is known and at the end of the definition otherwise. -/
+def elabOp : Nat → LCtx → Pos → String → List Tree → Option Ty → M (Expr × Ty)
+  | 0, _, p, _, _, _ => internal p "expression nested too deeply"
+  | f + 1, ctx, p, op, args, exp => do
+    let arith := ["+", "-", "*", "/", "%", "neg"].contains op
+    -- an arithmetic result has the operand type, so the expected type is it
+    let t ← match arith, exp with
+      | true, some x => do
+        let x' ← headTy x
+        if !x'.isMVar then let _ ← opHead? p op x'
+        pure x
+      | _, _ => newTyMVar p s!"the operands of `{opText op}`" .small
+    let mut es : Array Expr := #[]
+    for a in args do
+      let (e, _) ← elabExpr f ctx a (some t)
+      es := es.push e
+    let head ← match ← opHead? p op t with
+      | some h => pure h
+      | none =>
+        let hole ← newMVar p s!"the operator `{opText op}`" .opHole
+        modify fun s => { s with ops := s.ops.push { pos := p, op, ty := t, hole } }
+        pure (mvarConst hole)
+    let (_, swap) := opBase op
+    let app := ExprU.mkApps head (if swap then es.toList.reverse else es.toList)
+    let e := if op == "!=" then .app (.const "Bool.not" []) app else app
+    return (e, if arith then t else boolTy)
 
 def elabSym : Nat → LCtx → Pos → String → Option Ty → M (Expr × Ty)
   | 0, _, p, _, _ => internal p "expression nested too deeply"
@@ -828,8 +967,9 @@ def elabStmt : Nat → LCtx → Tree → List Tree → Option Ty → M (Expr × 
   | f + 1, ctx, s, rest, exp => do
     match s with
     | .list q [.sym _ ":=", .sym _ x, e] =>
-      if isUntypedLit e then elabBlock f ({ name := x, kind := .lit e } :: ctx) q rest exp
-      else
+      match ← expandUntyped 10000 ctx [] e with
+      | some (e', _) => elabBlock f ({ name := x, kind := .lit e' } :: ctx) q rest exp
+      | none =>
         let (ev, ty) ← elabExpr f ctx e none
         bindLet f ctx q x ty ev rest exp
     | .list q [.sym _ ":=", .list _ [.sym _ ":", .sym _ x, tt], e] =>
@@ -879,10 +1019,11 @@ def elabLocalDef : Nat → LCtx → Tree → List Tree → Option Ty → M (Expr
     if !d.implicits.isEmpty then notYet d.pos "generic local functions"
     if !d.requires.isEmpty then notYet d.pos "trait requirements"
     if let .list q (.sym _ "elements" :: _) := d.body then notYet q "element definitions"
-    if d.params.isEmpty then
-      if d.result.isNone && isUntypedLit d.body then
-        elabBlock f ({ name := d.name, kind := .lit d.body } :: ctx) d.pos rest exp
-      else
+    let untyped? ← if d.params.isEmpty && d.result.isNone then expandUntyped 10000 ctx [] d.body
+      else pure none
+    if let some (body', _) := untyped? then
+      elabBlock f ({ name := d.name, kind := .lit body' } :: ctx) d.pos rest exp
+    else if d.params.isEmpty then
         let rty ← match d.result with
           | some r => some <$> elabType f ctx r
           | none => pure none
@@ -1180,7 +1321,7 @@ def elabType : Nat → LCtx → Tree → M Ty
         for a in args do tys := tys.push (← elabType f ctx a)
         applyTypeInfo p h i tys.toList
       | _ =>
-        if unsupportedHeads.contains h then notYet p s!"`{h}` in a type"
+        if unsupportedHeads.contains h || opHeads.contains h then notYet p s!"`{h}` in a type"
         err q s!"`{h}` is not a type"
     | t => err t.pos "expected a type"
 
@@ -1250,16 +1391,18 @@ def elabTopDef : Nat → String → Tree → Bool → Bool → String → M DefS
     if isPartial then
       if d.params.isEmpty then err d.pos s!"the `partial` definition `{d.name}` needs at least one parameter"
       if d.result.isNone then err d.pos s!"the `partial` definition `{d.name}` must state its result type"
-    if !isPartial && d.params.isEmpty && d.implicits.isEmpty && d.result.isNone && isUntypedLit d.body then
-      if pub then err d.pos "a public definition must state its result type"
-      return .untyped d.body
+    if !isPartial && d.params.isEmpty && d.implicits.isEmpty && d.result.isNone then
+      if let some (body', _) ← expandUntyped 10000 [] [key] d.body then
+        if pub then err d.pos "a public definition must state its result type"
+        return .untyped body'
+    if pub && d.result.isNone then err d.pos "a public definition must state its result type"
     if pub && d.result.isNone then err d.pos "a public definition must state its result type"
     -- a fresh set of metavariables
     let saved ← get
-    modify fun s => { s with mvars := #[], lits := #[], checks := #[], recCtx := none, smaller := {},
+    modify fun s => { s with mvars := #[], lits := #[], ops := #[], checks := #[], recCtx := none, smaller := {},
                              deferArms := false, armLog := #[], defStack := s.defStack.push (key, isPartial) }
     let restore : M Unit := modify fun s =>
-      { s with mvars := saved.mvars, lits := saved.lits, checks := saved.checks, recCtx := saved.recCtx,
+      { s with mvars := saved.mvars, lits := saved.lits, ops := saved.ops, checks := saved.checks, recCtx := saved.recCtx,
                smaller := saved.smaller, deferArms := saved.deferArms, armLog := saved.armLog,
                defStack := saved.defStack }
     let (params, ctx, rty) ← elabSignature f d
@@ -1273,7 +1416,7 @@ def elabTopDef : Nat → String → Tree → Bool → Bool → String → M DefS
         err d.pos s!"the result type {← showTy res} of the `partial` definition `{d.name}` has no value the compiler can write down (a parameter of that type, `false`, `0`, `\"\"`, or a value built from these)"
       declareDef d kname fparams res w (isOpaque := true)
       let sig : Sig := { params := fparams, result := res, head := .const kname [], what := d.name }
-      modify fun s => { s with defs := s.defs.insert key (.active sig true), checks := #[], lits := #[] }
+      modify fun s => { s with defs := s.defs.insert key (.active sig true), checks := #[], lits := #[], ops := #[] }
       let ctx' : LCtx := fparams.foldl (fun c prm => { name := prm.name, kind := .var prm.fvar prm.ty } :: c) []
       let (body, _) ← elabExpr f ctx' d.body (some res)
       finalizeDef

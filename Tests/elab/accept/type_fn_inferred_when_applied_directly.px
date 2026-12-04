@@ -1,0 +1,3 @@
+-- accept: a fn applied at once takes its type from the arguments
+f (a: f32) := (fn x y: x * y) a a
+g (a: i8) := (fn x y: x - y) a a

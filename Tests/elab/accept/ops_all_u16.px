@@ -1,0 +1,12 @@
+-- accept: every operator that works on u16, with the result type stated
+add (x: u16, y: u16) : u16 := x + y
+sub (x: u16, y: u16) : u16 := x - y
+mul (x: u16, y: u16) : u16 := x * y
+div (x: u16, y: u16) : u16 := x / y
+rem (x: u16, y: u16) : u16 := x % y
+eq (x: u16, y: u16) : bool := x == y
+ne (x: u16, y: u16) : bool := x != y
+lt (x: u16, y: u16) : bool := x < y
+le (x: u16, y: u16) : bool := x <= y
+gt (x: u16, y: u16) : bool := x > y
+ge (x: u16, y: u16) : bool := x >= y

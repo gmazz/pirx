@@ -1,0 +1,2 @@
+-- reject: 1 < 2 < 3 does not chain
+bad := 1 < 2 < 3

@@ -1,0 +1,4 @@
+-- accept: a fn passed to a function takes its parameter types from the function
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+r := apply2 (fn a b: a + b) 1 2
+t : r = 3 := refl

@@ -1,0 +1,5 @@
+-- accept: one untyped constant at f32 and u8 in one body
+k := 3
+f (a: f32, n: u8) := (a * k, n + k)
+g (n: u8) : u8 := n + k
+t : g 4 = 7 := refl

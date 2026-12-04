@@ -1,0 +1,2 @@
+-- reject: prim.neg_i8 1.5
+bad := prim.neg_i8 1.5

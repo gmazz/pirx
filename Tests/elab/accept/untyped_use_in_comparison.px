@@ -1,0 +1,4 @@
+-- accept: an untyped constant in a comparison
+two := 2
+f (x: i8) : bool := x < two
+t : f 1 = true := refl

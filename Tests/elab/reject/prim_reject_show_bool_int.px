@@ -1,0 +1,2 @@
+-- reject: prim.show_bool on an integer
+bad := prim.show_bool 1

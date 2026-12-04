@@ -1,0 +1,5 @@
+-- reject: *= stays unsupported
+f (x: i64) : i64 :=
+  y := x
+  y *= 2
+  y

@@ -1,0 +1,2 @@
+-- reject: there is no prim.mod_f64
+bad (x: f64, y: f64) := prim.mod_f64 x y

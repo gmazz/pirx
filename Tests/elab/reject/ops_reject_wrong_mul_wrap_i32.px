@@ -1,0 +1,5 @@
+-- reject: * at i32 with a wrong value (mul 2147483647 2)
+p2147483647 : i32 := 2147483647
+p2 : i32 := 2
+n1 : i32 := -1
+t1 : p2147483647 * p2 = n1 := refl

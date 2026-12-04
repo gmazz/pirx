@@ -1,0 +1,3 @@
+-- accept: a fn with bare parameters takes their types from where it is applied
+h (a: u8) := (fn x y: x * y) a a
+t : h 16 = 0 := refl

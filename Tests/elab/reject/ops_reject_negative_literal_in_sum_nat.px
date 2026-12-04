@@ -1,0 +1,2 @@
+-- reject: 2 + -3 as a nat
+bad : nat := 2 + -3

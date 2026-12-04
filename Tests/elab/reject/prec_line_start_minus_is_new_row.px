@@ -1,0 +1,4 @@
+-- reject: a line that starts with - is negation, so the block has a bare row
+f (x: i64) : i64 :=
+  x
+  -1

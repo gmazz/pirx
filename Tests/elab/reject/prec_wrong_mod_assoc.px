@@ -1,0 +1,2 @@
+-- reject: 7 % 4 * 2 is not 7
+t : 7 % 4 * 2 = 7 := refl

@@ -1,0 +1,4 @@
+-- reject: + at u8 with a wrong value (add 255 1)
+p255 : u8 := 255
+p1 : u8 := 1
+t1 : p255 + p1 = p1 := refl

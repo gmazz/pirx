@@ -1,0 +1,2 @@
+-- reject: show_bool does not compute
+bad : prim.show_bool true = "true" := refl

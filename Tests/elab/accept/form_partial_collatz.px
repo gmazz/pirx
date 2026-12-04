@@ -1,0 +1,5 @@
+-- accept: a partial loop with %, /, * and + in the arguments
+partial steps (n: i64, acc: i64 := 0) : i64 :=
+  if n == 1 then acc
+  else if n % 2 == 0 then steps (n / 2) (acc + 1)
+  else steps (3 * n + 1) (acc + 1)

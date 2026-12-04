@@ -1,0 +1,2 @@
+-- reject: a mixed sum nested inside a comparison
+bad (x: f32, y: f64) := (x + y) < x

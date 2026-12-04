@@ -1,0 +1,4 @@
+-- accept: nat subtraction from a parameter
+f (x: nat) := x - 1
+t1 : f 0 = 0 := refl
+t2 : f 5 = 4 := refl

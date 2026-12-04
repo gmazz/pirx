@@ -1,0 +1,2 @@
+-- reject: (a > b) on str is not (a < b)
+t (a: str, b: str) : (a > b) = (a < b) := refl

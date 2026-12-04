@@ -1,0 +1,3 @@
+-- reject: the body -2 at u8 is the literal error
+m := -2
+bad : u8 := m

@@ -1,0 +1,4 @@
+-- reject: + at u32 with a wrong value (add 4294967295 1)
+p4294967295 : u32 := 4294967295
+p1 : u32 := 1
+t1 : p4294967295 + p1 = p1 := refl

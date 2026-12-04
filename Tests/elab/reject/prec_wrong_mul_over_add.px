@@ -1,0 +1,2 @@
+-- reject: 2 + 3 * 4 is not 20
+t : 2 + 3 * 4 = 20 := refl

@@ -1,0 +1,5 @@
+-- accept: float operators equal their prim functions, with literals too
+a : 1.5 + 2.5 = prim.add_Real 1.5 2.5 := refl
+b (x: f32) : x / 2 = prim.div_f32 x 2 := refl
+c (x: f32) : -x = prim.neg_f32 x := refl
+d (x: f32, y: f32) : (x >= y) = prim.le_f32 y x := refl

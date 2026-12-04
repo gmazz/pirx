@@ -1,2 +1,0 @@
--- reject: there is no le for floats
-f (x: f32, y: f32) := prim.le_f32 x y
