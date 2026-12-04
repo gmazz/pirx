@@ -1164,3 +1164,21 @@ Names:
 
 Holes in a type position: only a `_` inside parentheses is a hole; the desugar
 pass now walks result types, parameter types, binding types and `cast` types.
+
+# Round 5 contract: `core.kernel` and `embed`
+
+Everything from rounds 1 to 4 stays valid. This round adds one `core` module
+with built-in functions (`docs/core-kernel.md`) and one expression form.
+
+- **One more implicit row.** Every module that is not a `core` module also
+  starts with `use core.kernel as kernel`, in the `core` layer like the other
+  rows. A module's own `kernel`, or an imported one, hides it.
+- **`embed "PATH"`** is an expression of type `str` (`docs/core-kernel.md`,
+  "`embed`"). `embed` is not a function: it has no value on its own and takes
+  exactly one string literal. A module's own definition named `embed` hides
+  the form.
+- **`partial`.** In the table of result types that have a value (round 2),
+  `kernel.Env` has one: the empty environment.
+- The functions of `core.kernel` are built in. Like the string functions they
+  have no computation rule: `refl` does not see through them.
+- A program that does not mention `kernel` or `embed` pays nothing for them.
