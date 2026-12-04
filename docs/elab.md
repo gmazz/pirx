@@ -936,9 +936,9 @@ Operators:
   line that starts with `+` or `*` continues the previous one and a line that
   starts with `-` does not; comparisons do not chain (`1 < 2 < 3` and
   `3 < 5 = true` are reader errors, status 1).
-- A hole inside a theorem statement is not turned into a function (the reader
-  does not mark parentheses in a type position): write `(_ * 2)` in a
-  definition body.
+- A hole inside a theorem statement was not turned into a function in this
+  round (the reader did not mark parentheses in a type position); round 4
+  changes that.
 
 Untyped constants:
 
@@ -953,3 +953,169 @@ Untyped constants:
   constants it uses are put in, is "not supported yet" (give it a type).
 - Errors of the default-type check come after all other errors of the module,
   and point into the constant where the invalid part was written.
+
+# Round 4 contract: modules
+
+Everything from rounds 1 to 3 stays valid except the rules replaced here.
+Spec: section 18 ("Modules", "Collections"), section 6 ("Visibility").
+`docs/resolve.md` already describes `use` for name resolution; this round
+makes imported modules real for `pirx elab` and `pirx run`, and writes the
+first part of `core` in Pirx (`docs/core.md`).
+
+Replaced round 1 rule: `use` of a module other than `core` is no longer "not
+supported yet".
+
+## Loading modules
+
+`pirx elab FILE` and `pirx run FILE` load FILE, the root module, and every
+module it imports, directly or through other modules.
+
+- **Where.** `use md.forces` names the file `md/forces.px` under the root
+  directory, which is the directory of FILE. This holds for every module of
+  the run: an import inside `md/forces.px` is also looked up from the root
+  directory, not from `md/`.
+- **Once.** A module is read, desugared, resolved and elaborated once,
+  however many modules import it, and before the modules that import it. A
+  type or a definition reached along two import paths is the same type and
+  the same definition.
+- **Cycles.** Modules that import each other, and a module that imports
+  itself, are an error.
+- **Errors.** A module that is not found, or the first error in any loaded
+  module, stops the run with status 1. The message carries the name of the
+  file it is in. Warnings of every loaded module are printed, each with its
+  own file name.
+- **Output.** `pirx elab` prints the `NAME : TYPE` lines of the root module
+  only. `main` is looked for in the root module only.
+- `pirx resolve` keeps its own behaviour (`docs/resolve.md`).
+
+## What an importing module sees
+
+Exactly the public names of the imported module, by the three forms of
+`docs/resolve.md`: `use M` (every public name, and `M.name`), `use M (a, b)`
+(the listed names), `use M as f` (`f.name` only). A private name of another
+module cannot be reached in any way.
+
+| Public thing | What importers can do with it |
+| --- | --- |
+| `pub` definition (it states its result type) | call it, use it as a value; it unfolds in proofs like a local definition, so `refl` computes through it |
+| `pub partial` definition | call it; it is opaque, as in its own module |
+| `pub` union | use the type, its constructors (in expressions and patterns) |
+| `pub` record | use the type, build values, read fields, match on it |
+| `pub` distinct type | use the type and `cast` in both directions |
+| `pub` alias | use the name; it is interchangeable with the type it names |
+
+- A public definition may mention a private type in its signature. Importers
+  can pass such values around but cannot name the type.
+- An untyped constant cannot be public (round 1), so none crosses a module.
+- **Record values without an expected type** are resolved by field names
+  among the record types the module can name: its own and the public ones of
+  the modules it imports with `use M` or `use M (...)`.
+- **Qualified names** work in every position a name does: `f.lj 1 2`,
+  `f.Shape`, `f.Circle 1` as an expression and as a pattern, `md.forces.lj`.
+- A module's own definition of a name hides an imported one; two imports of
+  one name are ambiguous only when the name is used (`docs/resolve.md`).
+- Names of different modules never clash in the kernel: two modules may each
+  have a private `helper`, and each may define a type `Shape`. The root
+  module's definitions keep the kernel names `m.NAME`.
+
+## `core`
+
+`core` is a set of modules written in Pirx and shipped inside the compiler.
+`docs/core.md` lists them. Every module starts as if it began with these
+rows:
+
+```
+use core.lists (List, Nil, Cons)
+use core.lists as lists
+use core.maps (Map)
+use core.maps as maps
+use core.options as options
+use core.results as results
+use core.strings as strings
+```
+
+- These names sit in the `core` layer of name resolution, below a module's
+  own names and below its imports: a module may define its own `List`,
+  `Nil`, `lists` or `Map`, or import one, with no message, and then its own
+  is used everywhere in that module.
+- `Option`, `Some`, `None`, `Result`, `Ok`, `Err` stay as in round 1.
+- Writing `use core.lists` (any form) is allowed and behaves like `use` of
+  any module: `use core.lists` brings every public name of the module in
+  unqualified.
+- `lists.nope` is an error: the name must be public in `core.lists`.
+- A `core` module is an ordinary module: its definitions are checked by the
+  kernel like any others and unfold in proofs.
+- **Cost.** A program that uses nothing from `core` must not pay for it:
+  `pirx elab` on a one-line module stays under 50 milliseconds, and a module
+  that uses `lists` and `maps` elaborates in well under a second.
+
+## Holes in a type position
+
+Until this round the reader did not mark parentheses that own a hole when
+they stood in a type position, so a hole in a theorem statement was an error
+(`t : apply (_ * 2) 21 = 42 := refl`). From this round the reader writes
+`(paren e)` there too, as in any expression (`docs/reader.md`, `docs/desugar.md`),
+and the statement above is accepted. Nothing else in the reader changes.
+
+## Examples for round 4
+
+Files, with `main.px` as the root:
+
+```
+-- geo/shapes.px
+pub type Shape := Circle (r: i64) | Rect (w: i64, h: i64)
+pub Size := record { w: i64, h: i64 := 1 }
+pub Meters := distinct i64
+pub area (s: Shape) : i64 :=
+  match s:
+    Circle r => 3 * r * r
+    Rect w h => w * h
+scale : i64 := 2
+pub double (x: i64) : i64 := x * scale
+helper (x: i64) : i64 := x
+
+-- geo/more.px
+use geo.shapes
+pub total (a: Shape, b: Shape) : i64 := area a + area b
+helper (x: i64) : i64 := x + 1
+pub bump (x: i64) : i64 := helper x
+
+-- main.px
+use geo.shapes
+use geo.more as more
+t1 : area (Rect 2 3) = 6 := refl
+t2 : more.total (Circle 1) (Rect 1 1) = 4 := refl
+t3 : double 4 = 8 := refl
+t4 : more.bump 1 = 2 := refl
+s : Size := {w := 3}
+m : Meters := cast Meters 5
+t5 : lists.length (Cons 1 (Cons 2 Nil)) = 2 := refl
+main := (area (Circle 2), s, more.total (Circle 1) (Rect 2 2), lists.rev (lists.range 0 3))
+```
+
+`pirx run main.px` prints
+`(12, {w := 3, h := 1}, 7, Cons 2 (Cons 1 (Cons 0 Nil)))`.
+
+Rejected, each as a change to `main.px`:
+
+| Change | Why |
+| --- | --- |
+| `x := helper 1` | `helper` is private in `geo.shapes` |
+| `x := scale` | the same |
+| `x := more.helper 1` | not public in `geo.more` |
+| `use geo.nothing` | module not found |
+| `x := total (Circle 1) (Circle 1)` | `geo.more` was imported with `as`, so `total` is not in scope |
+| `geo/shapes.px` gets `use geo.more` | the two modules import each other |
+| `geo/shapes.px` gets `bad : i64 := true` | an error in a loaded module, reported with its file name |
+| `x := lists.nope 1` | not public in `core.lists` |
+
+## Choices to confirm, round 4
+
+19. Module files are looked up from the directory of the file given on the
+    command line, for every module of the run (no package manifest yet).
+20. A public definition may mention a private type.
+21. `core` reaches a module through the fixed `use` rows above: types and
+    list constructors unqualified, functions through the namespaces `lists`,
+    `maps`, `options`, `results`, `strings`. The plural names keep them apart
+    from the types (`str`, `Map`) and from the array functions the spec
+    reserves (`map`, `filter`, `fold`, `sum`).
