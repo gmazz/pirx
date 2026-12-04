@@ -1,2 +1,0 @@
-partial spin (x: i64) : i64 := spin x
-main := spin 0
