@@ -1,0 +1,77 @@
+-- core.strings: building strings.
+--
+-- `prim.append_str` has no computation rule, so these functions have values
+-- at run time only.
+--
+-- Appending copies both strings, so adding the pieces one by one to a growing
+-- string costs time quadratic in the length of the result. `concat` instead
+-- appends neighbouring pieces in passes, halving their number each time, and
+-- `repeat` doubles: both copy each byte about log n times.
+
+use core.lists (List, Nil, Cons)
+
+-- `xs` reversed, in front of `acc`.
+rev_onto (xs: List str, acc: List str) : List str :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+length_go (xs: List str, acc: nat) : nat :=
+  match xs:
+    Nil => acc
+    Cons h t => length_go t (acc + 1)
+
+-- One pass: neighbouring pieces appended in pairs, onto `acc`, so the order
+-- of the pieces is reversed. With `fwd` the pieces of `xs` are in their
+-- order; without it, in reverse order, and a pair is appended the other way.
+pair_pass (fwd: bool, xs: List str, pending: Option str, acc: List str) : List str :=
+  match xs:
+    Nil =>
+      match pending:
+        None => acc
+        Some p => Cons p acc
+    Cons x t =>
+      match pending:
+        None => pair_pass fwd t (Some x) acc
+        Some p =>
+          s := if fwd then prim.append_str p x else prim.append_str x p
+          pair_pass fwd t None (Cons s acc)
+
+-- Passes until one piece is left. Each pass halves the number of pieces, so
+-- `fuel`, the number of pieces, is never used up.
+concat_passes (fuel: nat, fwd: bool, xs: List str) : str :=
+  match fuel:
+    0 => ""
+    k + 1 =>
+      match xs:
+        Nil => ""
+        Cons x t =>
+          match t:
+            Nil => x
+            Cons y u => concat_passes k (not fwd) (pair_pass fwd xs None Nil)
+
+pub concat (xs: List str) : str := concat_passes (length_go xs 0) true xs
+
+-- `sep` in front of every element of `xs`, reversed onto `acc`
+sep_onto (sep: str, xs: List str, acc: List str) : List str :=
+  match xs:
+    Nil => acc
+    Cons h t => sep_onto sep t (Cons h (Cons sep acc))
+
+pub join (sep: str, xs: List str) : str :=
+  match xs:
+    Nil => ""
+    Cons h t => concat (rev_onto (sep_onto sep t (Cons h Nil)) Nil)
+
+-- `acc` followed by `m` copies of `s`, with `m` halved at each step; `fuel`
+-- (at first `m`) bounds the number of steps.
+repeat_go (fuel: nat, m: nat, s: str, acc: str) : str :=
+  match fuel:
+    0 => acc
+    k + 1 =>
+      if m == 0 then acc
+      else
+        acc2 := if m % 2 == 1 then prim.append_str acc s else acc
+        if m < 2 then acc2 else repeat_go k (m / 2) (prim.append_str s s) acc2
+
+pub repeat (n: nat, s: str) : str := repeat_go n n s ""

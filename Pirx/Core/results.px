@@ -1,0 +1,36 @@
+-- core.results: helpers for `Result`.
+
+pub or_else (d: a, r: Result e a) : a :=
+  match r:
+    Ok x => x
+    Err err => d
+
+pub map (f: a -> b, r: Result e a) : Result e b :=
+  match r:
+    Ok x => Ok (f x)
+    Err err => Err err
+
+pub map_err (f: e -> g, r: Result e a) : Result g a :=
+  match r:
+    Ok x => Ok x
+    Err err => Err (f err)
+
+pub and_then (f: a -> Result e b, r: Result e a) : Result e b :=
+  match r:
+    Ok x => f x
+    Err err => Err err
+
+pub is_ok (r: Result e a) : bool :=
+  match r:
+    Ok x => true
+    Err err => false
+
+pub is_err (r: Result e a) : bool :=
+  match r:
+    Ok x => false
+    Err err => true
+
+pub ok (r: Result e a) : Option a :=
+  match r:
+    Ok x => Some x
+    Err err => None

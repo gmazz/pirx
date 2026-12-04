@@ -1,0 +1,5 @@
+mk (n: nat, acc: List str) : List str :=
+  match n:
+    0 => acc
+    k + 1 => mk k (Cons "abcdefghij" acc)
+main : nat := prim.len_str (concat (mk 300000 Nil)) + prim.len_str (join ", " (mk 300000 Nil)) + prim.len_str (repeat 300000 "abcdefghij")

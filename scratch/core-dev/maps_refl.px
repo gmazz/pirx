@@ -1,0 +1,65 @@
+-- refl checks for core.maps on small inputs
+ltn (a: nat, b: nat) : bool := a < b
+e : Map nat nat := empty
+-- shape: 4 at the root (two subtrees), 2 with two leaves, 6 with only a right
+-- subtree 7, leaves 1, 3, 7
+m : Map nat nat := from_list ltn (Cons (4, 40) (Cons (2, 20) (Cons (6, 60) (Cons (1, 10) (Cons (3, 30) (Cons (7, 70) Nil))))))
+r_shape : m = MapNode 6 4 40 (MapNode 3 2 20 (MapNode 1 1 10 MapLeaf MapLeaf) (MapNode 1 3 30 MapLeaf MapLeaf)) (MapNode 2 6 60 MapLeaf (MapNode 1 7 70 MapLeaf MapLeaf)) := refl
+
+r_e_size : size e = 0 := refl
+r_e_empty : is_empty e = true := refl
+r_e_list : to_list e = Nil := refl
+r_e_get : get ltn 3 e = None := refl
+r_e_has : has ltn 3 e = false := refl
+r_e_remove : to_list (remove ltn 3 e) = Nil := refl
+r_e_keys : keys e = Nil := refl
+r_e_values : values e = Nil := refl
+r_e_fold : fold (fn (acc: nat, k: nat, v: nat): acc + k) 9 e = 9 := refl
+r_e_from : to_list (from_list ltn Nil) = to_list e := refl
+
+r_size : size m = 6 := refl
+r_empty : is_empty m = false := refl
+r_list : to_list m = Cons (1, 10) (Cons (2, 20) (Cons (3, 30) (Cons (4, 40) (Cons (6, 60) (Cons (7, 70) Nil))))) := refl
+r_keys : keys m = Cons 1 (Cons 2 (Cons 3 (Cons 4 (Cons 6 (Cons 7 Nil))))) := refl
+r_values : values m = Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 60 (Cons 70 Nil))))) := refl
+r_get_root : get ltn 4 m = Some 40 := refl
+r_get_leaf : get ltn 7 m = Some 70 := refl
+r_get_absent : get ltn 5 m = None := refl
+r_get_above : get ltn 9 m = None := refl
+r_has : has ltn 3 m = true := refl
+r_has_absent : has ltn 0 m = false := refl
+r_fold_order : fold (fn (acc: nat, k: nat, v: nat): acc * 10 + k) 0 m = 123467 := refl
+r_fold_values : fold (fn (acc: List nat, k: nat, v: nat): Cons v acc) Nil m = Cons 70 (Cons 60 (Cons 40 (Cons 30 (Cons 20 (Cons 10 Nil))))) := refl
+
+-- replacement
+r_replace : to_list (insert ltn 3 33 m) = Cons (1, 10) (Cons (2, 20) (Cons (3, 33) (Cons (4, 40) (Cons (6, 60) (Cons (7, 70) Nil))))) := refl
+r_replace_size : size (insert ltn 4 0 m) = 6 := refl
+r_replace_get : get ltn 4 (insert ltn 4 0 m) = Some 0 := refl
+r_insert_new : to_list (insert ltn 5 50 m) = Cons (1, 10) (Cons (2, 20) (Cons (3, 30) (Cons (4, 40) (Cons (5, 50) (Cons (6, 60) (Cons (7, 70) Nil)))))) := refl
+r_insert_size : size (insert ltn 5 50 m) = 7 := refl
+r_from_later_wins : to_list (from_list ltn (Cons (2, 1) (Cons (1, 1) (Cons (2, 2) (Cons (2, 3) Nil))))) = Cons (1, 1) (Cons (2, 3) Nil) := refl
+r_doc_m : keys (from_list ltn (Cons (2, 0) (Cons (1, 0) (Cons (2, 0) Nil)))) = Cons 1 (Cons 2 Nil) := refl
+
+-- removal: a leaf, a node with one subtree, nodes with two (the root too),
+-- an absent key, everything
+r_rm_leaf : to_list (remove ltn 3 m) = Cons (1, 10) (Cons (2, 20) (Cons (4, 40) (Cons (6, 60) (Cons (7, 70) Nil)))) := refl
+r_rm_one : to_list (remove ltn 6 m) = Cons (1, 10) (Cons (2, 20) (Cons (3, 30) (Cons (4, 40) (Cons (7, 70) Nil)))) := refl
+r_rm_two : to_list (remove ltn 2 m) = Cons (1, 10) (Cons (3, 30) (Cons (4, 40) (Cons (6, 60) (Cons (7, 70) Nil)))) := refl
+r_rm_root : to_list (remove ltn 4 m) = Cons (1, 10) (Cons (2, 20) (Cons (3, 30) (Cons (6, 60) (Cons (7, 70) Nil)))) := refl
+r_rm_root_size : size (remove ltn 4 m) = 5 := refl
+r_rm_root_get : get ltn 4 (remove ltn 4 m) = None := refl
+r_rm_absent : to_list (remove ltn 5 m) = to_list m := refl
+r_rm_absent_size : size (remove ltn 5 m) = 6 := refl
+r_rm_absent_tree : remove ltn 5 m = m := refl
+r_rm_all : is_empty (remove ltn 7 (remove ltn 6 (remove ltn 4 (remove ltn 3 (remove ltn 2 (remove ltn 1 m)))))) = true := refl
+r_rm_single : remove ltn 1 (insert ltn 1 1 e) = e := refl
+
+-- keys of other types: strings compare by prim.lt_str, which has no
+-- computation rule, so only run-time checks for them; tuples of nats here
+ltp (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  a < c or (a == c and b < d)
+mp : Map (nat, nat) bool := from_list ltp (Cons ((1, 2), true) (Cons ((1, 1), false) (Cons ((0, 5), true) Nil)))
+r_tuple_keys : keys mp = Cons (0, 5) (Cons (1, 1) (Cons (1, 2) Nil)) := refl
+main := (to_list m, to_list (remove ltn 4 m), keys mp)

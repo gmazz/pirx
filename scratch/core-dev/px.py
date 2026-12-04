@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Build a single-file program from core modules plus a test, then run a pirx command.
+
+usage: px.py [--elab] [--steps N] MODULES TEST.px [-e 'main := ...']
+MODULES is a comma list like lists,maps. `use core.` rows are dropped.
+Prints pirx output, exit status, wall time and max RSS.
+"""
+import os, sys, subprocess, time, resource
+
+D = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(D, '..', '..'))
+PIRX = os.path.join(ROOT, '.lake', 'build', 'bin', 'pirx')
+CORE = os.path.join(ROOT, 'Pirx', 'Core')
+PRELUDE_LIST = 'type List a := Nil | Cons a (List a)\n'
+
+
+def build(mods, test_text, out):
+    parts = []
+    if 'lists' not in mods:
+        parts.append(PRELUDE_LIST)
+    for m in mods:
+        with open(os.path.join(CORE, m + '.px')) as f:
+            parts.append(''.join(l for l in f if not l.startswith('use core.')))
+    parts.append(test_text)
+    with open(out, 'w') as f:
+        f.write('\n'.join(parts))
+
+
+def run(cmd, out, steps=None, timeout=600):
+    args = ['/usr/bin/time', '-l', PIRX, cmd] + (['--steps', str(steps)] if steps else []) + [out]
+    t0 = time.time()
+    p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    dt = time.time() - t0
+    rss = 0
+    keep = []
+    for line in p.stderr.split('\n'):
+        if 'maximum resident set size' in line:
+            rss = int(line.split()[0])
+        elif line.startswith('  ') or line.strip().endswith(' sys') or not line.strip():
+            pass
+        else:
+            keep.append(line)
+    p.stderr = '\n'.join(keep)
+    return p, dt, rss
+
+
+def main():
+    a = sys.argv[1:]
+    cmd = 'run'
+    steps = None
+    if a and a[0] == '--elab':
+        cmd = 'elab'; a = a[1:]
+    if a and a[0] == '--steps':
+        steps = a[1]; a = a[2:]
+    mods = [m for m in a[0].split(',') if m]
+    if a[1] == '-e':
+        text = a[2] + '\n'
+        name = 'expr'
+    else:
+        text = open(a[1]).read()
+        name = os.path.splitext(os.path.basename(a[1]))[0]
+    out = os.path.join(D, 'build', name + '.px')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    build(mods, text, out)
+    p, dt, rss = run(cmd, out, steps)
+    if cmd == 'run':
+        sys.stdout.write(p.stdout[:2000])
+    sys.stdout.write(p.stderr[:2000])
+    print(f'[status {p.returncode}, {dt:.2f}s, {rss/1e6:.0f} MB]')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,237 @@
+-- core.lists: singly linked lists.
+--
+-- Every function is total: recursion is structural, one step at a time, on a
+-- list or on a `nat`. Functions that walk a whole list are tail calls with an
+-- accumulator, so they run in constant stack on long lists; the ones that
+-- build a list in order build it reversed and turn it around once.
+
+pub type List a := Nil | Cons a (List a)
+
+-- `xs` reversed, in front of `acc`.
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+length_go (xs: List a, acc: nat) : nat :=
+  match xs:
+    Nil => acc
+    Cons h t => length_go t (acc + 1)
+
+pub length (xs: List a) : nat := length_go xs 0
+
+pub is_empty (xs: List a) : bool :=
+  match xs:
+    Nil => true
+    Cons h t => false
+
+pub rev (xs: List a) : List a := rev_onto xs Nil
+
+pub append (xs: List a, ys: List a) : List a := rev_onto (rev_onto xs Nil) ys
+
+-- `f` applied to each element, in order, onto `acc` (so reversed).
+map_onto (f: a -> b, xs: List a, acc: List b) : List b :=
+  match xs:
+    Nil => acc
+    Cons h t => map_onto f t (Cons (f h) acc)
+
+pub map (f: a -> b, xs: List a) : List b := rev_onto (map_onto f xs Nil) Nil
+
+filter_onto (p: a -> bool, xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => filter_onto p t (if p h then Cons h acc else acc)
+
+pub filter (p: a -> bool, xs: List a) : List a := rev_onto (filter_onto p xs Nil) Nil
+
+pub fold (f: (b, a) -> b, init: b, xs: List a) : b :=
+  match xs:
+    Nil => init
+    Cons h t => fold f (f init h) t
+
+-- the elements of `xs` from the last to the first, folded into `acc`
+fold_rev (f: (a, b) -> b, xs: List a, acc: b) : b :=
+  match xs:
+    Nil => acc
+    Cons h t => fold_rev f t (f h acc)
+
+pub fold_right (f: (a, b) -> b, init: b, xs: List a) : b := fold_rev f (rev_onto xs Nil) init
+
+-- every list of `xss`, each reversed onto `acc` in turn
+concat_onto (xss: List (List a), acc: List a) : List a :=
+  match xss:
+    Nil => acc
+    Cons xs t => concat_onto t (rev_onto xs acc)
+
+pub concat (xss: List (List a)) : List a := rev_onto (concat_onto xss Nil) Nil
+
+pub any (p: a -> bool, xs: List a) : bool :=
+  match xs:
+    Nil => false
+    Cons h t => if p h then true else any p t
+
+pub all (p: a -> bool, xs: List a) : bool :=
+  match xs:
+    Nil => true
+    Cons h t => if p h then all p t else false
+
+pub find (p: a -> bool, xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => if p h then Some h else find p t
+
+pub head (xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => Some h
+
+pub tail (xs: List a) : Option (List a) :=
+  match xs:
+    Nil => None
+    Cons h t => Some t
+
+-- the last element of `Cons x xs`
+last_of (xs: List a, x: a) : a :=
+  match xs:
+    Nil => x
+    Cons h t => last_of t h
+
+pub last (xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => Some (last_of t h)
+
+pub nth (i: nat, xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t =>
+      match i:
+        0 => Some h
+        k + 1 => nth k t
+
+take_onto (n: nat, xs: List a, acc: List a) : List a :=
+  match n:
+    0 => acc
+    k + 1 =>
+      match xs:
+        Nil => acc
+        Cons h t => take_onto k t (Cons h acc)
+
+pub take (n: nat, xs: List a) : List a := rev_onto (take_onto n xs Nil) Nil
+
+pub drop (n: nat, xs: List a) : List a :=
+  match n:
+    0 => xs
+    k + 1 =>
+      match xs:
+        Nil => Nil
+        Cons h t => drop k t
+
+zip_onto (xs: List a, ys: List b, acc: List (a, b)) : List (a, b) :=
+  match xs:
+    Nil => acc
+    Cons x xt =>
+      match ys:
+        Nil => acc
+        Cons y yt => zip_onto xt yt (Cons (x, y) acc)
+
+pub zip (xs: List a, ys: List b) : List (a, b) := rev_onto (zip_onto xs ys Nil) Nil
+
+-- `lo + n - 1`, ..., `lo + 1`, `lo` put in front of `acc`, the smallest first
+range_onto (n: nat, lo: nat, acc: List nat) : List nat :=
+  match n:
+    0 => acc
+    k + 1 => range_onto k lo (Cons (lo + k) acc)
+
+pub range (lo: nat, hi: nat) : List nat := range_onto (hi - lo) lo Nil
+
+repeat_onto (n: nat, x: a, acc: List a) : List a :=
+  match n:
+    0 => acc
+    k + 1 => repeat_onto k x (Cons x acc)
+
+pub repeat (n: nat, x: a) : List a := repeat_onto n x Nil
+
+pub member (eq: (a, a) -> bool, x: a, xs: List a) : bool :=
+  match xs:
+    Nil => false
+    Cons y t => if eq x y then true else member eq x t
+
+-- Sorting: a bottom-up merge sort.
+--
+-- The list is first cut into its longest non-descending runs; each pass then
+-- merges neighbouring runs, so the number of runs halves. A merge conses its
+-- output, so it comes out reversed; instead of turning every run around, the
+-- passes alternate between two states:
+--
+--   up:   every run ascending, the runs in their original order;
+--   down: every run descending, with equal elements latest first, and the
+--         runs in reverse order.
+--
+-- A pass from up merges an earlier run `xs` with a later run `ys`, taking the
+-- head of `ys` first only when it is less than the head of `xs`; a pass from
+-- down meets the later run first and takes the greater head first, the later
+-- one on ties. Both keep equal elements in their original order, so the sort
+-- is stable.
+--
+-- Termination: a merge takes one step per element of its two runs and there
+-- are at most as many passes as elements, so `fuel`, the length of the whole
+-- list, bounds both recursions; it never runs out.
+
+-- Merge `xs` and `ys` onto `acc`. With `up`, both are ascending, `xs` is
+-- the earlier run, and the result is descending; without `up`, both are
+-- descending, `xs` is the later run, and the result is ascending.
+merge_onto (fuel: nat, lt: (a, a) -> bool, up: bool, xs: List a, ys: List a, acc: List a) : List a :=
+  match fuel:
+    0 => rev_onto ys (rev_onto xs acc)
+    k + 1 =>
+      match xs:
+        Nil => rev_onto ys acc
+        Cons x xt =>
+          match ys:
+            Nil => rev_onto xs acc
+            Cons y yt =>
+              if (if up then lt y x else lt x y) then merge_onto k lt up xs yt (Cons y acc)
+              else merge_onto k lt up xt ys (Cons x acc)
+
+-- One pass over the runs `rs`: `pending` is a run waiting for its neighbour;
+-- merged runs go onto `acc`, so their order is reversed. A run left without a
+-- neighbour is reversed to match the others.
+merge_pass (fuel: nat, lt: (a, a) -> bool, up: bool, rs: List (List a), pending: Option (List a), acc: List (List a)) : List (List a) :=
+  match rs:
+    Nil =>
+      match pending:
+        None => acc
+        Some p => Cons (rev_onto p Nil) acc
+    Cons r t =>
+      match pending:
+        None => merge_pass fuel lt up t (Some r) acc
+        Some p => merge_pass fuel lt up t None (Cons (merge_onto fuel lt up p r Nil) acc)
+
+-- Passes until one run is left.
+sort_runs (passes: nat, fuel: nat, lt: (a, a) -> bool, up: bool, rs: List (List a)) : List a :=
+  match passes:
+    0 => concat rs
+    k + 1 =>
+      match rs:
+        Nil => Nil
+        Cons r t =>
+          match t:
+            Nil => if up then r else rev_onto r Nil
+            Cons r2 t2 => sort_runs k fuel lt (not up) (merge_pass fuel lt up rs None Nil)
+
+-- The non-descending runs of `Cons last xs`, in the down state: `cur` is the
+-- run being read, reversed, and `acc` holds the finished runs, last first.
+runs_onto (lt: (a, a) -> bool, xs: List a, last: a, cur: List a, acc: List (List a)) : List (List a) :=
+  match xs:
+    Nil => Cons cur acc
+    Cons h t =>
+      if lt h last then runs_onto lt t h (Cons h Nil) (Cons cur acc)
+      else runs_onto lt t h (Cons h cur) acc
+
+pub sort (lt: (a, a) -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t =>
+      n := length xs
+      sort_runs n n lt false (runs_onto lt t h (Cons h Nil) Nil)

@@ -1,0 +1,14 @@
+m : Map nat str := from_list (fn (a: nat, b: nat): a < b) (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+t5 : size m = 2 := refl
+t6 : keys m = Cons 1 (Cons 2 Nil) := refl
+lt (a: nat, b: nat) : bool := a < b
+m2 : Map nat nat := from_list lt (Cons (5, 50) (Cons (3, 30) (Cons (8, 80) (Cons (1, 10) (Cons (4, 40) (Cons (7, 70) (Cons (9, 90) Nil)))))))
+t7 : to_list (remove lt 5 m2) = Cons (1, 10) (Cons (3, 30) (Cons (4, 40) (Cons (7, 70) (Cons (8, 80) (Cons (9, 90) Nil))))) := refl
+t8 : get lt 4 m2 = Some 40 := refl
+t9 : get lt 6 m2 = None := refl
+t10 : fold (fn (acc: nat, k: nat, v: nat): acc + v) 0 m2 = 370 := refl
+main : str := prim.append_str (prim.append_str (option_s (get lt 1 m)) ", ") (option_s (get lt 2 m))
+option_s (o: Option str) : str :=
+  match o:
+    Some s => s
+    None => "?"
