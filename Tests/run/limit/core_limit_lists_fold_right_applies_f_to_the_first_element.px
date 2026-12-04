@@ -1,0 +1,4 @@
+-- fold_right applies f at every element, here the first
+partial spin_n (x: nat) : nat := spin_n x
+f (x: nat, acc: nat) : nat := if x == 1 then spin_n x else acc + x
+main := lists.fold_right f 0 (Cons 1 (Cons 2 (Cons 3 Nil)))

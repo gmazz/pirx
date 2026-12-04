@@ -1,0 +1,3 @@
+-- any, all, find, member and nth over 300,000 elements (full scans)
+xs : List nat := lists.range 0 300000
+main := (lists.any (_ > 300000) xs, lists.all (_ < 300000) xs, lists.find (_ == 299999) xs, lists.member (_ == _) 299999 xs, lists.member (_ == _) 300000 xs, lists.nth 300000 xs)

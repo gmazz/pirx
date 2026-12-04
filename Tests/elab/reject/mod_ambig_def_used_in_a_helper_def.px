@@ -1,0 +1,4 @@
+-- reject: the ambiguous name is used inside a root definition that nothing calls
+use modlib.arith
+use modlib.arith2
+unused (x: i64) : i64 := inc x

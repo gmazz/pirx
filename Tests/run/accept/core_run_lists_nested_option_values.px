@@ -1,0 +1,2 @@
+-- a list of options prints with parentheses
+main := lists.map (fn x: if x > 1 then Some (x, "y") else None) (lists.range 0 4)

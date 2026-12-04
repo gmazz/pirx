@@ -1,0 +1,2 @@
+use modcyc.bo (fb)
+pub fa : i64 := 1

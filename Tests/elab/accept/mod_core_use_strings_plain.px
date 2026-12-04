@@ -1,0 +1,4 @@
+-- accept: use core.strings
+use core.strings
+a : str := join ", " (Cons "a" (Cons "b" Nil))
+b : str := concat (Cons "a" Nil)

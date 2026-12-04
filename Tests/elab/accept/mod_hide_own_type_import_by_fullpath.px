@@ -1,0 +1,5 @@
+-- accept: the imported type is still reachable by its full path
+use modlib.types
+Point := record { z: i64 }
+q : modlib.types.Point := {x := 1}
+t : q.y = 0 := refl

@@ -1,0 +1,3 @@
+-- a wrong theorem about lists.length rejects the program although main is fine
+t : lists.length (Cons 1 (Cons 2 Nil)) = 3 := refl
+main := 1

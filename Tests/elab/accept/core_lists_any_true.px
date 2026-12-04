@@ -1,0 +1,2 @@
+-- any with a satisfying element
+t1 : lists.any (_ > 2) (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

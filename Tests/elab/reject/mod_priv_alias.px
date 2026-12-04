@@ -1,0 +1,3 @@
+-- reject: a private alias
+use modlib.hidden
+x : Al := (1, 2)

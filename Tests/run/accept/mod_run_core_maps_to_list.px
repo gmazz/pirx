@@ -1,0 +1,4 @@
+-- run accept: a map built from a list, printed through to_list
+lt (a: nat, b: nat) : bool := a < b
+m : Map nat str := maps.from_list lt (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+main := (maps.to_list m, maps.size m)

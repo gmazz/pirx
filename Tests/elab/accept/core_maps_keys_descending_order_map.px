@@ -1,0 +1,3 @@
+-- keys of a map built with a descending order are descending
+em_ns : Map nat str := maps.empty
+t1 : maps.keys (maps.insert (_ > _) 3 "e" (maps.insert (_ > _) 4 "d" (maps.insert (_ > _) 1 "c" (maps.insert (_ > _) 5 "b" (maps.insert (_ > _) 2 "a" em_ns))))) = Cons 5 (Cons 4 (Cons 3 (Cons 2 (Cons 1 Nil)))) := refl

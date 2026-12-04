@@ -1,0 +1,2 @@
+-- lists.repeat with the element first
+x := lists.repeat "a" 3

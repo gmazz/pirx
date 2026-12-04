@@ -1,0 +1,3 @@
+-- run reject: the root has no main; a helper has one
+use modmain.h as h
+x : i64 := h.main

@@ -1,0 +1,7 @@
+-- helper: a constant that costs three million rounds
+partial rounds (n: nat, acc: nat) : nat := if n == 0 then acc else rounds (n - 1) (acc + 1)
+pub big : nat := rounds 3000000 0
+pub bigs (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => big + bigs k

@@ -1,0 +1,2 @@
+-- maps.nope is not a public name of core.maps
+x := maps.nope 1

@@ -1,0 +1,3 @@
+-- reject: a helper that uses lists does not export lists
+use modlib.coreuse as c
+x := c.lists

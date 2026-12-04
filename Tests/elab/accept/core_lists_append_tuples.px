@@ -1,0 +1,2 @@
+-- append of lists of pairs
+t1 : lists.append (Cons (1, "a") Nil) (Cons (2, "b") Nil) = Cons (1, "a") (Cons (2, "b") Nil) := refl

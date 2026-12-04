@@ -1,0 +1,3 @@
+-- reject: an alias of a pair is not a triple
+use modlib.types
+x : Pair := (1, 2, 3)

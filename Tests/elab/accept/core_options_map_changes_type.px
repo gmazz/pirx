@@ -1,0 +1,2 @@
+-- map to another type
+t1 : options.map (_ > 3) (Some 4) = Some true := refl

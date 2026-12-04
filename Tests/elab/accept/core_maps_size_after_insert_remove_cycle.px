@@ -1,0 +1,4 @@
+-- size after inserts and removes
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 4 "d" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" em_ns))
+t1 : maps.size (maps.remove (_ < _) 1 (maps.insert (_ < _) 3 "c" (maps.remove (_ < _) 2 m))) = 2 := refl

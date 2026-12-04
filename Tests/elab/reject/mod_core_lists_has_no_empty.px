@@ -1,0 +1,2 @@
+-- reject: empty is in core.maps, not in core.lists
+x := lists.empty

@@ -1,0 +1,2 @@
+-- a list of lists prints with nested parentheses
+main := lists.map (fn n: lists.range 0 n) (lists.range 0 4)

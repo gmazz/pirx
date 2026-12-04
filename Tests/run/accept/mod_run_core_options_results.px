@@ -1,0 +1,4 @@
+-- run accept: options and results through the implicit rows
+e : List i64 := Nil
+r : Result str i64 := Err "bad"
+main := (options.or_else 7 (lists.head e), results.or_else 8 r, results.ok r, lists.head (lists.range 4 7))

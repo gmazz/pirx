@@ -1,0 +1,4 @@
+-- accept: a root List type does not change the List of an imported module
+use modlib.coreuse
+type List a := Nil | Cons a (List a)
+t : count (lists.Cons 1 lists.Nil) = 1 := refl

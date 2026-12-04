@@ -1,0 +1,2 @@
+-- zip of two lists of equal length
+t1 : lists.zip (Cons 1 (Cons 2 (Cons 3 Nil))) (Cons "a" (Cons "b" (Cons "c" Nil))) = Cons (1, "a") (Cons (2, "b") (Cons (3, "c") Nil)) := refl

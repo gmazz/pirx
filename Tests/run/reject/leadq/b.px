@@ -1,0 +1,2 @@
+use leadq.c
+pub fb (x: i64) : i64 := x

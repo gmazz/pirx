@@ -1,0 +1,2 @@
+-- fold with subtraction goes left to right
+t1 : lists.fold (fn acc x: acc - x) 100 (Cons 1 (Cons 2 (Cons 3 Nil))) = 94 := refl

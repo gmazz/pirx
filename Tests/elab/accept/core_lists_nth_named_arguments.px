@@ -1,0 +1,2 @@
+-- nth with named arguments in reverse order
+t1 : lists.nth xs:=(Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) i:=2 = Some 30 := refl

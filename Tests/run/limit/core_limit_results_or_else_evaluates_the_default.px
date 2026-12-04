@@ -1,0 +1,4 @@
+-- results.or_else evaluates its default even for Ok
+partial spin_n (x: nat) : nat := spin_n x
+r : Result str nat := Ok 1
+main := results.or_else (spin_n 0) r

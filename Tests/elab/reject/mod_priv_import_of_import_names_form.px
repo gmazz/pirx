@@ -1,0 +1,3 @@
+-- reject: the import of an imported module is not public in it
+use modlib.chain_a (a_val, b_val)
+x : i64 := 1

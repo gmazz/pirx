@@ -1,0 +1,2 @@
+secret (x: i64) : i64 := x
+pub open1 (x: i64) : i64 := secret x

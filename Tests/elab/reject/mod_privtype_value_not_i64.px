@@ -1,0 +1,3 @@
+-- reject: a value of a private type is not an i64
+use modlib.hidden
+x : i64 := mk 3

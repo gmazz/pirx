@@ -1,0 +1,3 @@
+-- or_else with strings
+none_s : Option str := None
+t1 : options.or_else "d" none_s = "d" := refl

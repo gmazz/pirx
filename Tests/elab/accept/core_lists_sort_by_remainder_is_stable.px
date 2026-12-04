@@ -1,0 +1,2 @@
+-- sort by remainder modulo 3 keeps the original order inside each class
+t1 : lists.sort (fn a b: a % 3 < b % 3) (Cons 7 (Cons 3 (Cons 4 (Cons 9 (Cons 1 (Cons 6 (Cons 5 Nil))))))) = Cons 3 (Cons 9 (Cons 6 (Cons 7 (Cons 4 (Cons 1 (Cons 5 Nil)))))) := refl

@@ -1,0 +1,2 @@
+-- tail of a one-element list is Some of the empty list
+t1 : lists.tail (Cons 4 Nil) = Some Nil := refl

@@ -1,0 +1,2 @@
+-- maps.empty is a value, not a function
+x : Map nat str := maps.empty 1

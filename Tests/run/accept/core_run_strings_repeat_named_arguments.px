@@ -1,0 +1,2 @@
+-- repeat with named arguments in reverse order
+main := strings.repeat s:="-" n:=10

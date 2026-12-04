@@ -1,0 +1,3 @@
+-- options.and_then on Some calls f
+partial spin_n (x: nat) : nat := spin_n x
+main := options.and_then (fn x: Some (spin_n x)) (Some 1)

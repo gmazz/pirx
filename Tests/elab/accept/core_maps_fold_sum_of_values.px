@@ -1,0 +1,4 @@
+-- fold adding the values
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := maps.insert (_ < _) 2 20 (maps.insert (_ < _) 1 10 (maps.insert (_ < _) 3 30 em_nn))
+t1 : maps.fold (fn acc k v: acc + v) 0 m = 60 := refl

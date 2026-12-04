@@ -1,0 +1,3 @@
+-- compose a list of functions with fold
+fs : List (nat -> nat) := Cons (_ + 1) (Cons (_ * 2) (Cons (fn x: x * x) Nil))
+main := lists.fold (fn acc f: f acc) 3 fs

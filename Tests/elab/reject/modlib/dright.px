@@ -1,0 +1,4 @@
+-- helper: right side of a diamond
+use modlib.dbase
+pub right (n: i64) : D := dmk (n * 2)
+pub rdval (d: D) : i64 := dval d

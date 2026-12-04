@@ -1,0 +1,3 @@
+-- strings.concat evaluates the strings of its list first
+partial spin_s (x: nat) : str := spin_s x
+main := strings.concat (Cons (spin_s 0) Nil)

@@ -1,0 +1,3 @@
+-- keys with many digits
+em_nn : Map nat nat := maps.empty
+t1 : maps.keys (maps.insert (_ < _) 3 3 (maps.insert (_ < _) 100000000000000000000 2 (maps.insert (_ < _) 100000000000000000005 1 em_nn))) = Cons 3 (Cons 100000000000000000000 (Cons 100000000000000000005 Nil)) := refl

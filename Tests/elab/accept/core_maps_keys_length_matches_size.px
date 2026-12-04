@@ -1,0 +1,4 @@
+-- keys has as many elements as size
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 15 "i" (maps.insert (_ < _) 11 "h" (maps.insert (_ < _) 6 "g" (maps.insert (_ < _) 19 "f" (maps.insert (_ < _) 1 "e" (maps.insert (_ < _) 8 "d" (maps.insert (_ < _) 17 "c" (maps.insert (_ < _) 4 "b" (maps.insert (_ < _) 13 "a" em_ns))))))))
+t1 : (lists.length (maps.keys m), maps.size m) = (9, 9) := refl

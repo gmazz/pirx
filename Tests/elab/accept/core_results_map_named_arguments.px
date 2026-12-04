@@ -1,0 +1,4 @@
+-- map with named arguments in reverse order
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.map r:=r_ok f:=(_ * 2) = Ok 10 := refl

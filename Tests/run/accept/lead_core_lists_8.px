@@ -1,0 +1,15 @@
+-- lead probe: list functions against a Python model
+xs : List nat := Cons 19 (Cons 77 (Cons 5 (Cons 69 (Cons 62 (Cons 74 (Cons 31 (Cons 41 (Cons 4 (Cons 15 (Cons 67 (Cons 37 (Cons 99 (Cons 52 (Cons 83 (Cons 25 (Cons 61 (Cons 25 (Cons 30 (Cons 56 (Cons 52 (Cons 62 (Cons 4 (Cons 28 (Cons 53 (Cons 56 (Cons 31 (Cons 82 (Cons 54 (Cons 27 (Cons 63 (Cons 24 (Cons 4 (Cons 4 (Cons 32 (Cons 32 (Cons 31 (Cons 67 (Cons 26 (Cons 98 (Cons 29 (Cons 53 (Cons 33 (Cons 18 (Cons 41 (Cons 6 (Cons 40 (Cons 72 (Cons 14 (Cons 72 (Cons 51 (Cons 83 (Cons 83 (Cons 91 (Cons 95 (Cons 5 (Cons 63 (Cons 49 (Cons 11 (Cons 55 Nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+ys : List nat := Cons 73 Nil
+lt1 (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  a < c
+ps : List (nat, nat) := Cons (3, 0) (Cons (1, 1) (Cons (1, 2) (Cons (1, 3) (Cons (2, 4) (Cons (2, 5) (Cons (3, 6) (Cons (1, 7) (Cons (0, 8) (Cons (3, 9) (Cons (3, 10) (Cons (1, 11) (Cons (3, 12) (Cons (0, 13) (Cons (3, 14) (Cons (1, 15) (Cons (1, 16) (Cons (1, 17) (Cons (2, 18) (Cons (0, 19) (Cons (0, 20) (Cons (2, 21) (Cons (0, 22) (Cons (0, 23) (Cons (1, 24) (Cons (0, 25) (Cons (3, 26) (Cons (2, 27) (Cons (2, 28) (Cons (3, 29) (Cons (3, 30) (Cons (0, 31) (Cons (0, 32) (Cons (0, 33) (Cons (0, 34) (Cons (0, 35) (Cons (3, 36) (Cons (3, 37) (Cons (2, 38) (Cons (2, 39) (Cons (1, 40) (Cons (1, 41) (Cons (1, 42) (Cons (2, 43) (Cons (1, 44) (Cons (2, 45) (Cons (0, 46) (Cons (0, 47) (Cons (2, 48) (Cons (0, 49) (Cons (3, 50) (Cons (3, 51) (Cons (3, 52) (Cons (3, 53) (Cons (3, 54) (Cons (1, 55) (Cons (3, 56) (Cons (1, 57) (Cons (3, 58) (Cons (3, 59) Nil)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+main := (
+  (lists.length xs, lists.is_empty xs, lists.append xs ys, lists.rev xs),
+  (lists.map (fn x: x * 2 + 1) xs, lists.filter (fn x: x % 3 == 0) xs, lists.fold (fn acc x: acc * 3 + x) 7 xs, lists.fold_right (fn x acc: acc * 3 + x) 7 xs),
+  (lists.concat (Cons xs (Cons ys (Cons xs Nil))), lists.any (_ > 50) xs, lists.all (_ < 90) xs, lists.find (fn x: x % 7 == 3) xs),
+  (lists.head xs, lists.tail xs, lists.last xs, lists.nth 57 xs),
+  (lists.take 57 xs, lists.drop 57 xs, lists.zip xs ys, lists.range 1 5),
+  (lists.repeat 1 9, lists.member (_ == _) 5 xs, lists.sort (_ < _) xs, lists.sort (_ > _) xs, lists.sort lt1 ps))

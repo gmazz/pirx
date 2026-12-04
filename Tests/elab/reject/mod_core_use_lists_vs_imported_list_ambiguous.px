@@ -1,0 +1,4 @@
+-- reject (UNCERTAIN, see NOTES.md): use core.lists and an imported List both give Cons, used
+use core.lists
+use modlib.mylist
+x : i64 := mylen (Cons 1 Nil)

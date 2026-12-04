@@ -1,0 +1,3 @@
+-- head of a list whose first element is the empty list
+nil_n : List nat := Nil
+t1 : lists.head (Cons nil_n Nil) = Some Nil := refl

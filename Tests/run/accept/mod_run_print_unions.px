@@ -1,0 +1,4 @@
+-- run accept: printing values of imported unions
+use modlib.types
+use modgeo.shapes
+main := (Red, Green, Blue, Circle 1, Rect 2 3, Some Red)

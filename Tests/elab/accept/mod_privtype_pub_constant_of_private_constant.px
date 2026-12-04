@@ -1,0 +1,3 @@
+-- accept: refl through a pub constant that returns a private constant
+use modlib.hidden
+t : get_k = 7 := refl

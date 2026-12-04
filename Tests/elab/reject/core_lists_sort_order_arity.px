@@ -1,0 +1,3 @@
+-- lists.sort with a one-argument order
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := lists.sort (fn a: true) xs

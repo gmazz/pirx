@@ -1,0 +1,2 @@
+-- main takes a parameter
+main (xs: List nat) : nat := lists.length xs

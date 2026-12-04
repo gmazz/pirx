@@ -1,0 +1,3 @@
+-- a map whose values are lists
+m : Map nat (List nat) := maps.insert (_ < _) 2 (Cons 4 (Cons 5 Nil)) (maps.insert (_ < _) 1 (Cons 1 Nil) maps.empty)
+t1 : maps.get (_ < _) 2 m = Some (Cons 4 (Cons 5 Nil)) := refl

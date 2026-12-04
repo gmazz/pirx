@@ -1,0 +1,18 @@
+-- sixty listed inserts, removes and gets over twelve keys
+type Op := Ins (k: nat, v: nat) | Del (k: nat) | Get (k: nat)
+St := (Map nat nat, List (Option nat))
+init : St := (maps.empty, Nil)
+step (st: St, op: Op) : St :=
+  (m, log) := st
+  match op:
+    Ins k v => (maps.insert (_ < _) k v m, log)
+    Del k => (maps.remove (_ < _) k m, log)
+    Get k => (m, Cons (maps.get (_ < _) k m) log)
+map_of (st: St) : Map nat nat :=
+  (m, _) := st
+  m
+log_of (st: St) : List (Option nat) :=
+  (_, log) := st
+  lists.rev log
+ops : List Op := Cons (Ins 11 0) (Cons (Ins 4 1) (Cons (Ins 3 2) (Cons (Get 7) (Cons (Get 8) (Cons (Ins 8 5) (Cons (Ins 0 6) (Cons (Ins 9 7) (Cons (Ins 2 8) (Cons (Del 3) (Cons (Get 11) (Cons (Ins 11 11) (Cons (Del 6) (Cons (Del 0) (Cons (Get 8) (Cons (Ins 1 15) (Cons (Del 5) (Cons (Ins 11 17) (Cons (Get 1) (Cons (Get 0) (Cons (Ins 8 20) (Cons (Del 6) (Cons (Ins 2 22) (Cons (Del 7) (Cons (Get 3) (Cons (Ins 3 25) (Cons (Ins 10 26) (Cons (Del 9) (Cons (Get 1) (Cons (Ins 7 29) (Cons (Del 6) (Cons (Ins 2 31) (Cons (Get 6) (Cons (Ins 7 33) (Cons (Del 5) (Cons (Get 6) (Cons (Ins 1 36) (Cons (Ins 11 37) (Cons (Get 7) (Cons (Ins 1 39) (Cons (Del 11) (Cons (Del 9) (Cons (Del 8) (Cons (Get 1) (Cons (Ins 2 44) (Cons (Del 5) (Cons (Ins 9 46) (Cons (Get 3) (Cons (Ins 1 48) (Cons (Get 2) (Cons (Del 5) (Cons (Ins 0 51) (Cons (Del 10) (Cons (Get 6) (Cons (Get 2) (Cons (Get 9) (Cons (Ins 5 56) (Cons (Ins 6 57) (Cons (Del 3) (Cons (Ins 1 59) (Nil))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+main := (maps.to_list (map_of (lists.fold step init ops)), log_of (lists.fold step init ops))

@@ -1,0 +1,3 @@
+-- strings.join with the list first
+ss : List str := Cons "a" Nil
+x := strings.join ss ", "

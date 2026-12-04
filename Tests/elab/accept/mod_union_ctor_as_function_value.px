@@ -1,0 +1,4 @@
+-- accept: a constructor of an imported union as a function value
+use modgeo.shapes
+mk : i64 -> Shape := Circle
+t : area (mk 2) = 12 := refl

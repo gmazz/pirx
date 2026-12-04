@@ -1,0 +1,2 @@
+-- map over a one-element list
+t1 : lists.map (_ + 10) (Cons 1 Nil) = Cons 11 Nil := refl

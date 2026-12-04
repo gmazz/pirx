@@ -1,0 +1,5 @@
+-- accept: use core.lists and use core.maps share names; the shared ones are not used
+use core.lists
+use core.maps
+t1 : length (Cons 1 Nil) = 1 := refl
+t2 : rev (Cons 1 Nil) = Cons 1 Nil := refl

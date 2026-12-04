@@ -1,0 +1,3 @@
+-- repeat of None
+none_n : Option nat := None
+t1 : lists.repeat 2 none_n = Cons None (Cons None Nil) := refl

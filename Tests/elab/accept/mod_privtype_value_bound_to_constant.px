@@ -1,0 +1,4 @@
+-- accept: UNCERTAIN: an untyped constant whose type the module cannot name
+use modlib.hidden
+s := mk 3
+t : reveal s = 3 := refl

@@ -1,0 +1,4 @@
+-- find does not look at the elements after the first match
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 9 then spin x else x == 2
+main := lists.find p (Cons 1 (Cons 2 (Cons 9 Nil)))

@@ -1,0 +1,5 @@
+-- accept: two imports of inc, never used
+use modlib.arith
+use modlib.arith2
+t1 : twice 1 = 3 := refl
+t2 : dec 5 = 4 := refl

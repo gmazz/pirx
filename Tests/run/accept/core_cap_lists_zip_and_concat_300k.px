@@ -1,0 +1,3 @@
+-- zip and concat on 300,000 elements
+xs : List nat := lists.range 0 300000
+main := (lists.length (lists.zip xs xs), lists.length (lists.concat (Cons xs (Cons xs (Cons xs Nil)))), lists.last (lists.zip xs (lists.rev xs)))

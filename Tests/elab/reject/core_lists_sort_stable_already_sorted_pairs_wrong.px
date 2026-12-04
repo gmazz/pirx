@@ -1,0 +1,6 @@
+-- wrong value: sorted pairs with equal keys keep their order
+by_fst (p: (nat, str), q: (nat, str)) : bool :=
+  (a, _) := p
+  (b, _) := q
+  a < b
+t1 : lists.sort by_fst (Cons (1, "a") (Cons (1, "b") (Cons (2, "c") (Cons (2, "d") (Cons (3, "e") Nil))))) = Cons (1, "b") (Cons (1, "a") (Cons (2, "c") (Cons (2, "d") (Cons (3, "e") Nil)))) := refl

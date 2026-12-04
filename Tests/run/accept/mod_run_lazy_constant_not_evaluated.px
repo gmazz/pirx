@@ -1,0 +1,4 @@
+-- run accept: a constant that main never reaches is not evaluated, in the root or in a module
+use modrun.lazy
+trap : i64 := forever
+main := fine

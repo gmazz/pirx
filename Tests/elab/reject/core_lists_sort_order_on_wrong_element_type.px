@@ -1,0 +1,3 @@
+-- lists.sort with an order on strings applied to numbers
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := lists.sort (fn (a: str) (b: str): true) xs

@@ -1,0 +1,2 @@
+use modbad.c2
+pub c1 (x: i64) : i64 := c2 x

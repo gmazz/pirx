@@ -1,0 +1,3 @@
+-- the example of the contract
+m : Map nat str := maps.from_list (_ < _) (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+main := strings.join ", " (maps.values m)

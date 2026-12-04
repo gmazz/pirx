@@ -1,0 +1,2 @@
+-- lists.nope is not a public name of core.lists
+x := lists.nope 1

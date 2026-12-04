@@ -1,0 +1,3 @@
+-- sort of the empty list
+nil_n : List nat := Nil
+t1 : lists.sort (_ < _) nil_n = Nil := refl

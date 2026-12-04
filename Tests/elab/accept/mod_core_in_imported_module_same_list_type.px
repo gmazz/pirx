@@ -1,0 +1,4 @@
+-- accept: the List of the root and of the imported module is one type
+use modlib.coreuse
+xs : List i64 := lists.append (Cons 1 Nil) (Cons 2 Nil)
+t : count xs = 2 := refl

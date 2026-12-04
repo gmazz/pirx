@@ -1,0 +1,4 @@
+-- accept: use core.lists (List, Nil, Cons) repeats the implicit row
+use core.lists (List, Nil, Cons)
+x : List i64 := Cons 1 Nil
+t : lists.length x = 1 := refl

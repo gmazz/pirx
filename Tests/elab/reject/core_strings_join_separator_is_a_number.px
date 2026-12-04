@@ -1,0 +1,3 @@
+-- strings.join with a number as the separator
+ss : List str := Cons "a" Nil
+x := strings.join 1 ss

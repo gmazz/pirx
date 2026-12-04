@@ -1,0 +1,4 @@
+-- accept: a root type called List that is not a list
+List := record { len: i64 }
+x : List := {len := 1}
+t : x.len = 1 := refl

@@ -1,0 +1,3 @@
+-- wrong value: fold on one entry applies f once
+em_nn : Map nat nat := maps.empty
+t1 : maps.fold (fn acc k v: acc * 100 + k * 10 + v) 5 (maps.insert (_ < _) 4 7 em_nn) = 5 := refl

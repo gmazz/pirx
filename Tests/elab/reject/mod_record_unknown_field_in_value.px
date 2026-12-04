@@ -1,0 +1,3 @@
+-- reject: a field the imported record does not have
+use modlib.types
+p : Point := {x := 1, z := 2}

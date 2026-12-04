@@ -1,0 +1,4 @@
+-- accept: cast with a qualified distinct type
+use modgeo.shapes as s
+m : s.Meters := cast s.Meters 5
+t : cast i64 m = 5 := refl

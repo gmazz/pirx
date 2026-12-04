@@ -1,0 +1,3 @@
+-- run limit: an imported constant that never stops, inside a tuple
+use modrun.lazy
+main := (fine, forever)

@@ -1,0 +1,7 @@
+-- sort pairs of strings on the first only
+ps : List (str, nat) := Cons ("b", 1) (Cons ("a", 2) (Cons ("b", 3) (Cons ("a", 4) (Cons ("c", 5) Nil))))
+by_fst (p: (str, nat), q: (str, nat)) : bool :=
+  (a, _) := p
+  (b, _) := q
+  a < b
+main := lists.sort by_fst ps

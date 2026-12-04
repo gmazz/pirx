@@ -1,0 +1,2 @@
+-- results.nope is not a public name of core.results
+x := results.nope 1

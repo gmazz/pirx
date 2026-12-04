@@ -1,0 +1,5 @@
+-- 100,000 inserts in pseudo-random key order, then 100,000 lookups
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := lists.fold (fn acc i: maps.insert (_ < _) ((i * 7919 + 13) % 100003) i acc) em_nn (lists.range 0 100000)
+found (acc: nat, i: nat) : nat := acc + options.or_else 0 (maps.get (_ < _) ((i * 7919 + 13) % 100003) m)
+main := (maps.size m, lists.fold found 0 (lists.range 0 100000), lists.head (maps.keys m), lists.last (maps.keys m))

@@ -1,0 +1,5 @@
+-- lead probe: string keys, a descending order, from_list with repeats
+m1 : Map str i64 := maps.from_list (_ < _) (Cons ("pear", 1) (Cons ("apple", 2) (Cons ("fig", 3) (Cons ("apple", 4) Nil))))
+m2 : Map i64 str := maps.from_list (_ > _) (Cons (-1, "a") (Cons (5, "b") (Cons (0, "c") Nil)))
+e : Map nat nat := maps.empty
+main := (maps.to_list m1, maps.get (_ < _) "apple" m1, maps.get (_ < _) "kiwi" m1, maps.keys m2, maps.values (maps.remove (_ > _) 5 m2), maps.size e, maps.to_list (maps.remove (_ < _) 3 e))

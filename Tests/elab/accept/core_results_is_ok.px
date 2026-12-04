@@ -1,0 +1,4 @@
+-- is_ok on Ok and Err
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : (results.is_ok r_ok, results.is_ok r_err) = (true, false) := refl

@@ -1,0 +1,2 @@
+-- repeat with named arguments in reverse order
+t1 : lists.repeat x:=0 n:=3 = Cons 0 (Cons 0 (Cons 0 Nil)) := refl

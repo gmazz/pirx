@@ -1,0 +1,3 @@
+-- a looping element of a list argument is evaluated before lists.nth is called
+partial spin_n (x: nat) : nat := spin_n x
+main := lists.nth 0 (Cons 1 (Cons (spin_n 0) Nil))

@@ -1,0 +1,13 @@
+-- lead probe: map operations against a Python model
+type Op := Ins nat nat | Del nat
+step (m: Map nat nat, op: Op) : Map nat nat :=
+  match op:
+    Ins k v => maps.insert (_ < _) k v m
+    Del k => maps.remove (_ < _) k m
+ops : List Op := Cons (Ins 6 795) (Cons (Del 7) (Cons (Ins 3 952) (Cons (Ins 7 817) (Cons (Del 8) (Cons (Del 2) (Cons (Ins 2 880) (Cons (Del 5) (Cons (Ins 0 5) (Cons (Ins 10 558) (Cons (Ins 1 732) (Cons (Ins 9 77) (Cons (Del 8) (Cons (Ins 4 785) (Cons (Ins 2 641) (Cons (Ins 0 624) (Cons (Ins 5 930) (Cons (Ins 7 581) (Cons (Ins 4 518) (Cons (Ins 12 632) (Cons (Ins 7 257) (Cons (Ins 12 677) (Cons (Del 5) (Cons (Ins 1 691) (Cons (Ins 12 292) (Cons (Del 5) (Cons (Ins 12 635) (Cons (Del 1) (Cons (Ins 10 183) (Cons (Ins 5 334) (Cons (Ins 2 23) (Cons (Del 9) (Cons (Ins 12 820) (Cons (Ins 5 976) (Cons (Del 1) (Cons (Ins 9 676) (Cons (Ins 9 78) (Cons (Ins 12 119) (Cons (Ins 2 691) (Cons (Del 11) Nil)))))))))))))))))))))))))))))))))))))))
+start : Map nat nat := maps.empty
+m : Map nat nat := lists.fold step start ops
+main := (maps.size m, maps.is_empty m, maps.to_list m, maps.keys m, maps.values m,
+  (maps.get (_ < _) 12 m, maps.get (_ < _) 10 m, maps.get (_ < _) 4 m, maps.get (_ < _) 11 m, maps.get (_ < _) 6 m, maps.get (_ < _) 9 m),
+  (maps.has (_ < _) 12 m, maps.has (_ < _) 10 m, maps.has (_ < _) 4 m, maps.has (_ < _) 11 m, maps.has (_ < _) 6 m, maps.has (_ < _) 9 m),
+  maps.fold (fn acc k v: acc * 31 + k * 7 + v) 1 m)

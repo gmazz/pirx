@@ -1,0 +1,3 @@
+-- reject: a field of the wrong type
+use modlib.types
+p : Point := {x := true}

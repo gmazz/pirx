@@ -1,0 +1,4 @@
+-- helper: a record type whose field names are x and y
+pub Vec := record { x: i64, y: i64 }
+pub vlen (v: Vec) : i64 := v.x + v.y
+pub origin : Vec := {x := 0, y := 0}

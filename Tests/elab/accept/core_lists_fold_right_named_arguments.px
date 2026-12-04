@@ -1,0 +1,2 @@
+-- fold_right with named arguments
+t1 : lists.fold_right init:=0 xs:=(Cons 1 (Cons 2 (Cons 3 Nil))) f:=(fn x acc: x * 10 + acc) = 60 := refl

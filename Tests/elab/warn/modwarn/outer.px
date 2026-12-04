@@ -1,0 +1,3 @@
+-- helper: imports a module that warns
+use modwarn.arm
+pub k (x: i64) : i64 := g x + f true

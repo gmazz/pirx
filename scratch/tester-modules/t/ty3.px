@@ -1,0 +1,2 @@
+pub g2 (a: Option natoms, b: Option natom) : i64 := 1
+t : g2 (Some 1) (Some 2) = 1 := refl

@@ -1,0 +1,3 @@
+-- reject: an error in a private definition nobody uses, in a loaded module
+use modbad.unused_def (ok)
+t : ok = 1 := refl

@@ -1,0 +1,5 @@
+-- accept: a root alias hides an imported alias
+use modlib.types
+Pair := (bool, bool)
+x : Pair := (true, false)
+t : x = (true, false) := refl

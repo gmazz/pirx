@@ -1,0 +1,5 @@
+-- accept: a root length hides the length of use core.lists
+use core.lists
+length (x: i64) : i64 := x + 1
+t1 : length 1 = 2 := refl
+t2 : rev (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 1 Nil) := refl

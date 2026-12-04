@@ -1,0 +1,4 @@
+-- ok of Ok is Some
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.ok r_ok = Some 5 := refl

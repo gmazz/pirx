@@ -1,0 +1,3 @@
+-- accept: refl through nested calls of imported definitions
+use modlib.arith
+t : twice (twice (twice 1)) = 7 := refl

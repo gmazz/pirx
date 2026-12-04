@@ -1,0 +1,3 @@
+-- apply each function of a list
+fs : List (nat -> nat) := Cons (_ + 1) (Cons (_ * 2) (Cons (fn x: x * x) Nil))
+main := lists.map (fn f: f 7) fs

@@ -1,0 +1,4 @@
+-- accept: constructors and type by the full module path
+use modlib.types
+c : modlib.types.Color := modlib.types.Red
+t : color_code modlib.types.Blue = 2 := refl

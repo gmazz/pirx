@@ -1,0 +1,2 @@
+-- reject: lists.length on something that is not a list
+x := lists.length 3

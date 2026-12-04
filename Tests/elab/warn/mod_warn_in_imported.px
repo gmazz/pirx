@@ -1,0 +1,3 @@
+-- warn: a warning in a loaded module is printed (the root is clean)
+use modwarn.arm
+t : g 1 = 2 := refl

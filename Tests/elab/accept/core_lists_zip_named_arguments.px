@@ -1,0 +1,2 @@
+-- zip with named arguments in reverse order
+t1 : lists.zip ys:=(Cons "a" (Cons "b" Nil)) xs:=(Cons 1 (Cons 2 Nil)) = Cons (1, "a") (Cons (2, "b") Nil) := refl

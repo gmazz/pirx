@@ -1,0 +1,6 @@
+-- accept: match on an imported record with field patterns
+use modlib.types
+f (p: Point) : i64 :=
+  match p:
+    {x := a, y := b} => a + b
+t : f (mkpoint 3 4) = 7 := refl

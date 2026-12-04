@@ -1,0 +1,2 @@
+-- map over Some
+t1 : options.map (_ + 1) (Some 4) = Some 5 := refl

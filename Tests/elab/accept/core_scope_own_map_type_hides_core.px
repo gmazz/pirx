@@ -1,0 +1,4 @@
+-- a module may define its own Map type
+Map := record { size: nat, label: str }
+m : Map := {size := 3, label := "x"}
+t1 : m.size = 3 := refl

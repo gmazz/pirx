@@ -1,0 +1,3 @@
+-- join the keys of a map
+m : Map str nat := maps.insert (_ < _) "b" 2 (maps.insert (_ < _) "a" 1 maps.empty)
+main := strings.join "," (maps.keys m)

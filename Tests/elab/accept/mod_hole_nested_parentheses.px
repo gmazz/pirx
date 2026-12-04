@@ -1,0 +1,3 @@
+-- accept: a hole inside nested parentheses in a statement
+apply (f: i64 -> i64, x: i64) := f x
+t : apply ((_ + 1)) 4 = 5 := refl

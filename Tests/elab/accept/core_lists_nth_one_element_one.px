@@ -1,0 +1,2 @@
+-- nth 1 of a one-element list is None
+t1 : lists.nth 1 (Cons 9 Nil) = None := refl

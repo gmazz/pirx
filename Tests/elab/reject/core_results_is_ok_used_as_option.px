@@ -1,0 +1,3 @@
+-- results.is_ok gives a bool
+r : Result str nat := Ok 1
+x : Option nat := results.is_ok r

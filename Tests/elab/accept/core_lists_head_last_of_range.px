@@ -1,0 +1,2 @@
+-- head and last of a range
+t1 : (lists.head (lists.range 3 9), lists.last (lists.range 3 9)) = (Some 3, Some 8) := refl

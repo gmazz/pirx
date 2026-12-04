@@ -1,0 +1,3 @@
+-- a module that uses core but has no main
+nil_n : List nat := Nil
+x := lists.length nil_n

@@ -1,0 +1,11 @@
+-- accept: a root constructor hides an imported one
+use modlib.types
+type Light := Red | Off
+x : Light := Red
+f (l: Light) : i64 :=
+  match l:
+    Red => 1
+    Off => 0
+t1 : f Red = 1 := refl
+t2 : color_code modlib.types.Red = 0 := refl
+t3 : color_code Blue = 2 := refl

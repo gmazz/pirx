@@ -1,0 +1,4 @@
+-- accept: call a pub definition after use M (a, b)
+use modlib.arith (inc, twice)
+t1 : inc 1 = 2 := refl
+t2 : twice 5 = 7 := refl

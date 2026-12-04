@@ -1,0 +1,2 @@
+-- map each element to a list
+t1 : lists.map (fn x: lists.range 0 x) (Cons 0 (Cons 1 (Cons 3 Nil))) = Cons Nil (Cons (Cons 0 Nil) (Cons (Cons 0 (Cons 1 (Cons 2 Nil))) Nil)) := refl

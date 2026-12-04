@@ -1,0 +1,2 @@
+-- sum of the squares of the even numbers below 10
+t1 : lists.fold (_ + _) 0 (lists.map (fn x: x * x) (lists.filter (fn x: x % 2 == 0) (lists.range 0 10))) = 120 := refl

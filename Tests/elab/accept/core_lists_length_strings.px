@@ -1,0 +1,2 @@
+-- length of a list of strings
+t1 : lists.length (Cons "a" (Cons "b" (Cons "a" (Cons "" Nil)))) = 4 := refl

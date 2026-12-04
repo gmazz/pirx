@@ -1,0 +1,3 @@
+-- accept: a root definition called options
+options (x: i64) : i64 := x + 3
+t : options 1 = 4 := refl

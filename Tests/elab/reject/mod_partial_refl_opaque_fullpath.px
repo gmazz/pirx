@@ -1,0 +1,3 @@
+-- reject: the same, by the full path
+use modlib.part
+t : modlib.part.countdown 0 = 0 := refl

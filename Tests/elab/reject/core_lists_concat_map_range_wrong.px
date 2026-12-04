@@ -1,0 +1,2 @@
+-- wrong value: concat of map range
+t1 : lists.concat (lists.map (fn n: lists.range 0 n) (lists.range 1 4)) = Cons 0 (Cons 1 (Cons 0 (Cons 1 (Cons 2 Nil)))) := refl

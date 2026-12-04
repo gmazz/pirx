@@ -1,0 +1,2 @@
+-- strings.repeat with the string first
+x := strings.repeat "ab" 2

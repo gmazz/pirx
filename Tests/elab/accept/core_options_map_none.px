@@ -1,0 +1,3 @@
+-- map over None
+none_n : Option nat := None
+t1 : options.map (_ + 1) none_n = None := refl

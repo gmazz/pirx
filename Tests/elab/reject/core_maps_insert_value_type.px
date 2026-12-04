@@ -1,0 +1,3 @@
+-- maps.insert of a number value into a map with string values
+em_ns : Map nat str := maps.empty
+x := maps.insert (_ < _) 1 2 em_ns

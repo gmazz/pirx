@@ -1,0 +1,4 @@
+-- map_err over Ok leaves the value
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.map_err (fn s: 7) r_ok = Ok 5 := refl

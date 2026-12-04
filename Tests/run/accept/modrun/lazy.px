@@ -1,0 +1,4 @@
+-- helper: a constant that never stops, and one that does
+use modlib.part
+pub forever : i64 := spin 0
+pub fine : i64 := 5

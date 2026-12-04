@@ -1,0 +1,3 @@
+-- map with a named function
+double (x: nat) : nat := x * 2
+t1 : options.map double (Some 4) = Some 8 := refl

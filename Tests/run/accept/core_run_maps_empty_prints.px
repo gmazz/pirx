@@ -1,0 +1,3 @@
+-- empty map operations print
+em_ns : Map nat str := maps.empty
+main := (maps.to_list em_ns, maps.keys em_ns, maps.values em_ns, maps.size em_ns, maps.is_empty em_ns, maps.get (_ < _) 3 em_ns, maps.has (_ < _) 3 em_ns)

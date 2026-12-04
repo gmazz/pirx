@@ -1,0 +1,4 @@
+-- accept: refl through an imported module and a core function
+use modlib.coreuse
+use modlib.arith
+t : sum_list (lists.map inc (Cons 1 (Cons 2 Nil))) = 5 := refl

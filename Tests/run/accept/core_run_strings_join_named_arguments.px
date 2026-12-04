@@ -1,0 +1,2 @@
+-- join with named arguments in reverse order
+main := strings.join xs:=(Cons "a" (Cons "b" Nil)) sep:="+"

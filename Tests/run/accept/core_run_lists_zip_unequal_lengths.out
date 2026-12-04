@@ -1,0 +1,1 @@
+(Cons (0, "x") (Cons (1, "x") Nil), Cons ("x", 0) (Cons ("x", 1) Nil), Nil)

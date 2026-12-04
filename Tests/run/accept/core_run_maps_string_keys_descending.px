@@ -1,0 +1,4 @@
+-- string keys under a descending order
+em_sn : Map str nat := maps.empty
+m : Map str nat := maps.insert (_ > _) "été" 8 (maps.insert (_ > _) "Zed" 7 (maps.insert (_ > _) "ap" 6 (maps.insert (_ > _) "" 5 (maps.insert (_ > _) "kiwi" 4 (maps.insert (_ > _) "banana" 3 (maps.insert (_ > _) "fig" 2 (maps.insert (_ > _) "apple" 1 (maps.insert (_ > _) "pear" 0 em_sn))))))))
+main := maps.keys m

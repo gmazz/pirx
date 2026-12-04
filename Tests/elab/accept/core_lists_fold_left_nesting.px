@@ -1,0 +1,2 @@
+-- fold nests to the left: f (f (f init x0) x1) x2, here the digits 123
+t1 : lists.fold (fn acc x: acc * 10 + x) 0 (Cons 1 (Cons 2 (Cons 3 Nil))) = 123 := refl

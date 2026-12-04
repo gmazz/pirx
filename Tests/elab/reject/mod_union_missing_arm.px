@@ -1,0 +1,6 @@
+-- reject: a match on an imported union that misses a constructor
+use modlib.types
+name (c: Color) : i64 :=
+  match c:
+    Red => 10
+    Green => 20

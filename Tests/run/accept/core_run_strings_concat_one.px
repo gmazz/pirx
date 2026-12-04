@@ -1,0 +1,2 @@
+-- concat of one string
+main := strings.concat (Cons "ab" Nil)

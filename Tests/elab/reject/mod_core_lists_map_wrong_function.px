@@ -1,0 +1,2 @@
+-- reject: a function of the wrong type to lists.map
+x := lists.map (fn b: not b) (Cons 1 Nil)

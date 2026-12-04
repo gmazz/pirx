@@ -1,0 +1,4 @@
+-- use core.maps (insert, empty) imports the listed names
+use core.maps (insert, empty, size)
+m : Map nat nat := insert (_ < _) 1 2 empty
+t1 : size m = 1 := refl

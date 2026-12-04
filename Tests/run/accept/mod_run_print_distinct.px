@@ -1,0 +1,3 @@
+-- run accept: values of an imported distinct type print as the value they were made from
+use modlib.types
+main := (mkid 5, cast Id 7, Some (mkid (-3)))

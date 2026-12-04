@@ -1,0 +1,2 @@
+-- strings.concat of one string
+x := strings.concat "ab"

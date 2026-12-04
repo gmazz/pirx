@@ -1,0 +1,6 @@
+-- accept: the imported type is still reachable through a namespace
+use modlib.types
+use modlib.types as t
+Point := record { z: i64 }
+q : t.Point := {x := 1}
+t1 : q.y = 0 := refl

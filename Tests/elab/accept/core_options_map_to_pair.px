@@ -1,0 +1,2 @@
+-- map to a pair
+t1 : options.map (fn x: (x, x)) (Some 2) = Some (2, 2) := refl

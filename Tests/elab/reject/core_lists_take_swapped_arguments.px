@@ -1,0 +1,3 @@
+-- lists.take with the list first
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := lists.take xs 2

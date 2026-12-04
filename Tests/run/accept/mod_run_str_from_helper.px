@@ -1,0 +1,3 @@
+-- run accept: a str built in a module, as main
+use modrun.strs
+main : str := greeting "bob"

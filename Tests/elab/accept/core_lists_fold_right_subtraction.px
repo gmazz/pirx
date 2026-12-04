@@ -1,0 +1,2 @@
+-- fold_right with subtraction: 1 - (2 - (3 - 0))
+t1 : lists.fold_right (fn x acc: x - acc) 0 (Cons 1 (Cons 2 (Cons 3 Nil))) = 2 := refl

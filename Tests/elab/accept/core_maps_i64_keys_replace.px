@@ -1,0 +1,4 @@
+-- insert replaces on an existing negative key
+em_is : Map i64 str := maps.empty
+m : Map i64 str := maps.insert (_ < _) 2 "e" (maps.insert (_ < _) (-10) "d" (maps.insert (_ < _) 0 "c" (maps.insert (_ < _) 5 "b" (maps.insert (_ < _) (-3) "a" em_is))))
+t1 : maps.to_list (maps.insert (_ < _) (-3) "new" m) = Cons (-10, "d") (Cons (-3, "new") (Cons (0, "c") (Cons (2, "e") (Cons (5, "b") Nil)))) := refl

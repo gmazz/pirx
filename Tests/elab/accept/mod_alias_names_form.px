@@ -1,0 +1,4 @@
+-- accept: an imported alias in a names list
+use modlib.types (Pair, swap)
+x : Pair := (5, 6)
+t : swap x = (6, 5) := refl

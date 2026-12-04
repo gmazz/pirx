@@ -1,0 +1,2 @@
+-- map over strings building pairs without inspecting them
+t1 : lists.map (fn s: (s, 1)) (Cons "a" (Cons "b" Nil)) = Cons ("a", 1) (Cons ("b", 1) Nil) := refl

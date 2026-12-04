@@ -1,0 +1,5 @@
+-- accept: cast with a distinct type in a names list
+use modlib.types (Id, mkid, unid)
+t1 : unid (mkid 3) = 3 := refl
+x : Id := cast Id 9
+t2 : cast i64 x = 9 := refl

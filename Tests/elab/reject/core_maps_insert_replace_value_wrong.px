@@ -1,0 +1,3 @@
+-- wrong value: insert on an existing key replaces the value
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.insert (_ < _) 1 "z" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" em_ns))) = Cons (1, "a") (Cons (2, "b") Nil) := refl

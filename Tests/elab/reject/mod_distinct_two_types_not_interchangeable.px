@@ -1,0 +1,4 @@
+-- reject: two distinct types called Id are different types
+use modlib.types
+use modlib.idother as o
+x : Id := o.mkid2 1

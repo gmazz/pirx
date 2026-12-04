@@ -1,0 +1,2 @@
+-- wrong value: map with a function returning an option gives a nested option
+t1 : options.map (fn x: Some x) (Some 2) = Some 2 := refl

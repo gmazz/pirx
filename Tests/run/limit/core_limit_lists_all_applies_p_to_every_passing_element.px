@@ -1,0 +1,4 @@
+-- all goes past passing elements and reaches the looping one
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 2 then spin x else x < 5
+main := lists.all p (Cons 1 (Cons 2 (Cons 3 Nil)))

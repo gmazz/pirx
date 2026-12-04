@@ -1,0 +1,5 @@
+-- a map of maps: the other inner map to_list
+inner1 : Map nat str := maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" maps.empty)
+inner2 : Map nat str := maps.insert (_ < _) 7 "g" maps.empty
+outer : Map nat (Map nat str) := maps.insert (_ < _) 2 inner2 (maps.insert (_ < _) 1 inner1 maps.empty)
+t1 : options.map (fn inner: maps.to_list inner) (maps.get (_ < _) 2 outer) = Some (Cons (7, "g") Nil) := refl

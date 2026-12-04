@@ -1,0 +1,2 @@
+-- is_empty on a one-element list
+t1 : lists.is_empty (Cons 0 Nil) = false := refl

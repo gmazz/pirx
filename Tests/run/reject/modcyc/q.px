@@ -1,0 +1,2 @@
+use modcyc.p
+pub fq : i64 := 2

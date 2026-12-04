@@ -1,0 +1,7 @@
+-- lead probe: any, all, find, member and nth stop at the element that decides
+partial spin (x: nat) : bool := spin x
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+p (x: nat) : bool := if x == 2 then true else if x == 3 then spin x else false
+q (x: nat) : bool := if x == 2 then false else if x == 3 then spin x else true
+eq2 (a: nat, b: nat) : bool := if b == 3 then spin b else a == b
+main := (lists.any p xs, lists.all q xs, lists.find p xs, lists.member eq2 2 xs)

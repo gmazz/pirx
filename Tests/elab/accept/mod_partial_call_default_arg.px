@@ -1,0 +1,4 @@
+-- accept: a pub partial definition with a default argument
+use modlib.part
+f (n: nat) : nat := sum_to n
+g (n: nat) : nat := sum_to n 5

@@ -1,0 +1,2 @@
+-- lists.fold without its list
+x := lists.fold (_ + _) 0

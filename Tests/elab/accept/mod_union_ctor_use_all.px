@@ -1,0 +1,7 @@
+-- accept: constructors after use M
+use modlib.types
+c1 : Color := Red
+c2 : Color := Blue
+t1 : color_code c1 = 0 := refl
+t2 : color_code c2 = 2 := refl
+t3 : color_code Green = 1 := refl

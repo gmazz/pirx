@@ -1,0 +1,7 @@
+-- helper: uses core names without any use row, and one use row of its own
+use core.lists as l
+pub count (xs: List i64) : nat := lists.length xs
+pub count2 (xs: List i64) : nat := l.length xs
+pub sum_list (xs: List i64) : i64 := lists.fold (fn acc x: acc + x) 0 xs
+pub firsts (xs: List i64) : Option i64 := lists.head xs
+pub rng : List nat := lists.range 0 3

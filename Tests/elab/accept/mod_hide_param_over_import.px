@@ -1,0 +1,4 @@
+-- accept: a parameter hides an imported name
+use modlib.arith
+f (inc: i64) : i64 := inc + 1
+t : f 1 = 2 := refl

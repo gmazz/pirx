@@ -1,0 +1,3 @@
+-- reject: a loaded module proves something about a partial definition by refl
+use modbad.refl_partial
+t : 1 = 1 := refl

@@ -1,0 +1,3 @@
+-- fold_right on the empty list returns the initial value
+nil_n : List nat := Nil
+t1 : lists.fold_right (_ + _) 42 nil_n = 42 := refl

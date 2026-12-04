@@ -1,0 +1,8 @@
+-- sort union values by a computed key, stable
+type Shape := Sq (s: nat) | Rect (w: nat, h: nat)
+area (s: Shape) : nat :=
+  match s:
+    Sq x => x * x
+    Rect w h => w * h
+ss : List Shape := Cons (Rect 2 8) (Cons (Sq 3) (Cons (Rect 1 4) (Cons (Sq 4) (Cons (Rect 3 3) Nil))))
+main := lists.sort (fn a b: area a < area b) ss

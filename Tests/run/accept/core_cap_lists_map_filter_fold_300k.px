@@ -1,0 +1,2 @@
+-- map, filter and fold over 300,000 elements
+main := lists.fold (_ + _) 0 (lists.map (fn x: x % 7) (lists.filter (fn x: x % 2 == 0) (lists.range 0 300000)))

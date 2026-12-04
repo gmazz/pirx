@@ -1,0 +1,4 @@
+-- accept: names from two imported modules in one expression
+use modlib.arith
+use modlib.arith2 (dec)
+t : dec (inc 1) = 1 := refl

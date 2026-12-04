@@ -1,0 +1,3 @@
+-- run accept: an imported function passed to a core function
+use modlib.arith
+main := lists.map inc (Cons 1 (Cons 2 Nil))

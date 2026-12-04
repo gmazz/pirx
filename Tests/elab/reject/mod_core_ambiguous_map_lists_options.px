@@ -1,0 +1,4 @@
+-- reject: map of core.lists and core.options, used
+use core.lists
+use core.options
+x := map (fn y: y + 1) (Some 1)

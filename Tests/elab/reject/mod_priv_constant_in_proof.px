@@ -1,0 +1,3 @@
+-- reject: a private constant in a theorem
+use modlib.arith
+t : hidden_k = 7 := refl

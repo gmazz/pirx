@@ -1,0 +1,4 @@
+-- fold applies f at every element, here a looping last one
+partial spin_n (x: nat) : nat := spin_n x
+f (acc: nat, x: nat) : nat := if x == 3 then spin_n x else acc + x
+main := lists.fold f 0 (Cons 1 (Cons 2 (Cons 3 Nil)))

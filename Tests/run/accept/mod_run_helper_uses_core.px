@@ -1,0 +1,3 @@
+-- run accept: a module that uses core names, run from the root
+use modlib.coreuse
+main := (count (Cons 1 (Cons 2 Nil)), sum_list (Cons 1 (Cons 2 Nil)), firsts (Cons 5 Nil), rng)

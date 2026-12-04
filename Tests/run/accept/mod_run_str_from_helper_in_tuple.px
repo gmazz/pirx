@@ -1,0 +1,3 @@
+-- run accept: a str built in a module, inside a tuple (quoted)
+use modrun.strs
+main := ("a", greeting "x")

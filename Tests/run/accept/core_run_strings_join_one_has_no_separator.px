@@ -1,0 +1,2 @@
+-- join of one string has no separator
+main := strings.join ", " (Cons "solo" Nil)

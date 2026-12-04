@@ -1,0 +1,2 @@
+-- map of a map
+t1 : lists.map (_ * 2) (lists.map (_ + 1) (Cons 1 (Cons 2 (Cons 3 Nil)))) = Cons 4 (Cons 6 (Cons 8 Nil)) := refl

@@ -1,0 +1,2 @@
+-- all on lists of lists: every inner list is non-empty
+t1 : lists.all (fn l: lists.length l > 0) (Cons (Cons 1 Nil) (Cons (Cons 2 (Cons 3 Nil)) Nil)) = true := refl

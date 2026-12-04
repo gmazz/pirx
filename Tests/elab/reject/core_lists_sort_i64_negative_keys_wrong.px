@@ -1,0 +1,2 @@
+-- wrong value: sort of i64 numbers
+t1 : lists.sort (_ < _) (lists.map (fn x: x - 3) (Cons 4 (Cons 1 (Cons 3 (Cons 0 Nil))))) = Cons 1 (Cons 0 (Cons (-2) (Cons (-3) Nil))) := refl

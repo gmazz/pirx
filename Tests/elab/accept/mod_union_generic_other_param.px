@@ -1,0 +1,8 @@
+-- accept: an imported parameterized union at another type argument
+use modlib.types
+tr : Tree bool := Node Leaf true Leaf
+f (t: Tree bool) : bool :=
+  match t:
+    Leaf => false
+    Node _ v _ => v
+t : f tr = true := refl

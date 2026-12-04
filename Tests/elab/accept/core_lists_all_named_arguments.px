@@ -1,0 +1,2 @@
+-- all with named arguments
+t1 : lists.all xs:=(Cons 1 (Cons 2 (Cons 3 Nil))) p:=(_ == 2) = false := refl

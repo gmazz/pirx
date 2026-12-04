@@ -1,0 +1,6 @@
+-- helper: a private type Secret of its own, with the constructor name Mk
+type Secret := Mk (n: i64)
+pub mk_b (n: i64) : Secret := Mk n
+pub reveal_b (s: Secret) : i64 :=
+  match s:
+    Mk n => n + 100

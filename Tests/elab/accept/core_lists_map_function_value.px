@@ -1,0 +1,3 @@
+-- map with a named function passed as a value
+double (x: nat) : nat := x * 2
+t1 : lists.map double (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons 2 (Cons 4 (Cons 6 Nil)) := refl

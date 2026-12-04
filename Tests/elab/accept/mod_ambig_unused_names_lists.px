@@ -1,0 +1,5 @@
+-- accept: both names lists name inc, never used
+use modlib.arith (inc, twice)
+use modlib.arith2 (inc, dec)
+t1 : twice 1 = 3 := refl
+t2 : dec 5 = 4 := refl

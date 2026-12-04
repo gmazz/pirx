@@ -1,0 +1,3 @@
+-- run accept: a pub constant through a namespace
+use modlib.arith as a
+main := a.limit + 1

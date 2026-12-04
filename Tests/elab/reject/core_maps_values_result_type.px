@@ -1,0 +1,4 @@
+-- maps.values result used at the wrong element type
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x : List nat := maps.values m

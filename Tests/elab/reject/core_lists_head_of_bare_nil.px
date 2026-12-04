@@ -1,0 +1,2 @@
+-- lists.head Nil has no element type
+x := lists.head Nil

@@ -1,0 +1,5 @@
+-- accept: two namespaces, one name in each
+use modlib.arith as a
+use modlib.arith2 as b
+t1 : a.inc 1 = 2 := refl
+t2 : b.inc 1 = 11 := refl

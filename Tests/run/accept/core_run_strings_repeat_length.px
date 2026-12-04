@@ -1,0 +1,2 @@
+-- the byte length of a repeated string
+main := prim.len_str (strings.repeat 7 "é")

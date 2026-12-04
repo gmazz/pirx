@@ -1,0 +1,3 @@
+-- a list of functions prints each as <fn>
+fs : List (nat -> nat) := Cons (_ + 1) (Cons (_ * 2) Nil)
+main := fs

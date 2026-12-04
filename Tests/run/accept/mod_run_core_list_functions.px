@@ -1,0 +1,3 @@
+-- run accept: several list functions in one program
+xs := lists.range 1 5
+main := (lists.length xs, lists.rev xs, lists.take 2 xs, lists.fold (fn (acc: nat, x: nat): acc + x) 0 xs)

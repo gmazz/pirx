@@ -1,0 +1,2 @@
+-- range 5 0
+t1 : lists.range 5 0 = Nil := refl

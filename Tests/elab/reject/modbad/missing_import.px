@@ -1,0 +1,2 @@
+use modbad.zzz
+pub z : i64 := 1

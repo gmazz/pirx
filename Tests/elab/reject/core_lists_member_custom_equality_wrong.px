@@ -1,0 +1,2 @@
+-- wrong value: member with an equality that compares remainders
+t1 : lists.member (fn a b: a % 10 == b % 10) 13 (Cons 5 (Cons 23 (Cons 7 Nil))) = false := refl

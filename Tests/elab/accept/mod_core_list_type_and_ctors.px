@@ -1,0 +1,10 @@
+-- accept: List, Nil and Cons with no use row, in types, expressions and patterns
+xs : List i64 := Cons 1 (Cons 2 Nil)
+count (ys: List i64) : nat := lists.length ys
+first_or (d: i64, ys: List i64) : i64 :=
+  match ys:
+    Nil => d
+    Cons h _ => h
+t1 : count xs = 2 := refl
+t2 : first_or 9 xs = 1 := refl
+t3 : first_or 9 Nil = 9 := refl

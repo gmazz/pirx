@@ -1,0 +1,4 @@
+-- results helpers used together
+ok1 : Result str nat := Ok 4
+bad : Result str nat := Err "no"
+main := (results.and_then (fn x: if x > 3 then Err "big" else Ok x) ok1, results.map_err (fn s: prim.len_str s) bad, results.or_else 0 bad, results.is_ok ok1, results.is_err ok1)

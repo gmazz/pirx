@@ -1,0 +1,5 @@
+-- accept: use core.results
+use core.results
+r : Result str nat := Ok 3
+t1 : or_else 0 r = 3 := refl
+t2 : is_ok r = true := refl

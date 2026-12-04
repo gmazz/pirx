@@ -1,0 +1,4 @@
+-- accept: a defaulted field left out, resolved by the other field
+use modlib.types
+q := {x := 1}
+t : q.y = 0 := refl

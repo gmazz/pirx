@@ -1,0 +1,3 @@
+-- member of strings, present and absent
+ss : List str := Cons "apple" (Cons "fig" Nil)
+main := (lists.member (_ == _) "fig" ss, lists.member (_ == _) "kiwi" ss)

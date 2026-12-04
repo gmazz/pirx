@@ -1,0 +1,253 @@
+type List a := Nil | Cons a (List a)
+type Map k v := Leaf | Node (Map k v) k v (Map k v)
+
+lists_length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => lists_length t + 1
+lists_is_empty (xs: List a) : bool :=
+  match xs:
+    Nil => true
+    Cons h t => false
+lists_append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (lists_append t ys)
+lists_rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => lists_rev_onto t (Cons h acc)
+lists_rev (xs: List a) : List a := lists_rev_onto xs Nil
+lists_map (f: a -> b, xs: List a) : List b :=
+  match xs:
+    Nil => Nil
+    Cons h t => Cons (f h) (lists_map f t)
+lists_filter (p: a -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if p h then Cons h (lists_filter p t) else lists_filter p t
+lists_fold (f: (b, a) -> b, init: b, xs: List a) : b :=
+  match xs:
+    Nil => init
+    Cons h t => lists_fold f (f init h) t
+lists_fold_right (f: (a, b) -> b, init: b, xs: List a) : b :=
+  match xs:
+    Nil => init
+    Cons h t => f h (lists_fold_right f init t)
+lists_concat (xss: List (List a)) : List a :=
+  match xss:
+    Nil => Nil
+    Cons h t => lists_append h (lists_concat t)
+lists_any (p: a -> bool, xs: List a) : bool :=
+  match xs:
+    Nil => false
+    Cons h t => if p h then true else lists_any p t
+lists_all (p: a -> bool, xs: List a) : bool :=
+  match xs:
+    Nil => true
+    Cons h t => if p h then lists_all p t else false
+lists_find (p: a -> bool, xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => if p h then Some h else lists_find p t
+lists_head (xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => Some h
+lists_tail (xs: List a) : Option (List a) :=
+  match xs:
+    Nil => None
+    Cons h t => Some t
+lists_last (xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t =>
+      match t:
+        Nil => Some h
+        Cons _ _ => lists_last t
+lists_nth (i: nat, xs: List a) : Option a :=
+  match xs:
+    Nil => None
+    Cons h t => if i == 0 then Some h else lists_nth (i - 1) t
+lists_take (n: nat, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if n == 0 then Nil else Cons h (lists_take (n - 1) t)
+lists_drop (n: nat, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => if n == 0 then xs else lists_drop (n - 1) t
+lists_zip (xs: List a, ys: List b) : List (a, b) :=
+  match xs:
+    Nil => Nil
+    Cons x xt =>
+      match ys:
+        Nil => Nil
+        Cons y yt => Cons (x, y) (lists_zip xt yt)
+lists_range_from (n: nat, lo: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons lo (lists_range_from k (lo + 1))
+lists_range (lo: nat, hi: nat) : List nat := lists_range_from (hi - lo) lo
+lists_repeat (n: nat, x: a) : List a :=
+  match n:
+    0 => Nil
+    k + 1 => Cons x (lists_repeat k x)
+lists_member (eq: (a, a) -> bool, x: a, xs: List a) : bool :=
+  match xs:
+    Nil => false
+    Cons h t => if eq x h then true else lists_member eq x t
+lists_insert_sorted (lt: (a, a) -> bool, x: a, xs: List a) : List a :=
+  match xs:
+    Nil => Cons x Nil
+    Cons h t => if lt h x then Cons h (lists_insert_sorted lt x t) else Cons x xs
+lists_sort (lt: (a, a) -> bool, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => lists_insert_sorted lt h (lists_sort lt t)
+
+options_or_else (d: a, o: Option a) : a :=
+  match o:
+    Some x => x
+    None => d
+options_map (f: a -> b, o: Option a) : Option b :=
+  match o:
+    Some x => Some (f x)
+    None => None
+options_and_then (f: a -> Option b, o: Option a) : Option b :=
+  match o:
+    Some x => f x
+    None => None
+options_is_some (o: Option a) : bool :=
+  match o:
+    Some x => true
+    None => false
+options_is_none (o: Option a) : bool :=
+  match o:
+    Some x => false
+    None => true
+
+results_or_else (d: a, r: Result e a) : a :=
+  match r:
+    Ok x => x
+    Err _ => d
+results_map (f: a -> b, r: Result e a) : Result e b :=
+  match r:
+    Ok x => Ok (f x)
+    Err er => Err er
+results_map_err (f: e -> g, r: Result e a) : Result g a :=
+  match r:
+    Ok x => Ok x
+    Err er => Err (f er)
+results_and_then (f: a -> Result e b, r: Result e a) : Result e b :=
+  match r:
+    Ok x => f x
+    Err er => Err er
+results_is_ok (r: Result e a) : bool :=
+  match r:
+    Ok _ => true
+    Err _ => false
+results_is_err (r: Result e a) : bool :=
+  match r:
+    Ok _ => false
+    Err _ => true
+results_ok (r: Result e a) : Option a :=
+  match r:
+    Ok x => Some x
+    Err _ => None
+
+strings_concat (xs: List str) : str :=
+  match xs:
+    Nil => ""
+    Cons h t => prim.append_str h (strings_concat t)
+strings_join (sep: str, xs: List str) : str :=
+  match xs:
+    Nil => ""
+    Cons h t =>
+      match t:
+        Nil => h
+        Cons _ _ => prim.append_str h (prim.append_str sep (strings_join sep t))
+strings_repeat (n: nat, s: str) : str :=
+  match n:
+    0 => ""
+    k + 1 => prim.append_str s (strings_repeat k s)
+
+maps_empty : Map k v := Leaf
+maps_insert (lt: (k, k) -> bool, key: k, value: v, m: Map k v) : Map k v :=
+  match m:
+    Leaf => Node Leaf key value Leaf
+    Node l k2 v2 r =>
+      if lt key k2 then Node (maps_insert lt key value l) k2 v2 r
+      else if lt k2 key then Node l k2 v2 (maps_insert lt key value r)
+      else Node l key value r
+maps_get (lt: (k, k) -> bool, key: k, m: Map k v) : Option v :=
+  match m:
+    Leaf => None
+    Node l k2 v2 r =>
+      if lt key k2 then maps_get lt key l
+      else if lt k2 key then maps_get lt key r
+      else Some v2
+maps_has (lt: (k, k) -> bool, key: k, m: Map k v) : bool :=
+  match maps_get lt key m:
+    Some _ => true
+    None => false
+maps_min (m: Map k v) : Option (k, v) :=
+  match m:
+    Leaf => None
+    Node l k2 v2 r =>
+      match l:
+        Leaf => Some (k2, v2)
+        Node _ _ _ _ => maps_min l
+maps_remove_min (m: Map k v) : Map k v :=
+  match m:
+    Leaf => Leaf
+    Node l k2 v2 r =>
+      match l:
+        Leaf => r
+        Node _ _ _ _ => Node (maps_remove_min l) k2 v2 r
+maps_remove (lt: (k, k) -> bool, key: k, m: Map k v) : Map k v :=
+  match m:
+    Leaf => Leaf
+    Node l k2 v2 r =>
+      if lt key k2 then Node (maps_remove lt key l) k2 v2 r
+      else if lt k2 key then Node l k2 v2 (maps_remove lt key r)
+      else
+        match l:
+          Leaf => r
+          Node _ _ _ _ =>
+            match maps_min r:
+              None => l
+              Some (mk, mv) => Node l mk mv (maps_remove_min r)
+maps_size (m: Map k v) : nat :=
+  match m:
+    Leaf => 0
+    Node l _ _ r => maps_size l + 1 + maps_size r
+maps_is_empty (m: Map k v) : bool :=
+  match m:
+    Leaf => true
+    Node _ _ _ _ => false
+maps_to_list_onto (m: Map k v, acc: List (k, v)) : List (k, v) :=
+  match m:
+    Leaf => acc
+    Node l k2 v2 r => maps_to_list_onto l (Cons (k2, v2) (maps_to_list_onto r acc))
+maps_to_list (m: Map k v) : List (k, v) := maps_to_list_onto m Nil
+maps_keys_of (xs: List (k, v)) : List k :=
+  match xs:
+    Nil => Nil
+    Cons (a, _) t => Cons a (maps_keys_of t)
+maps_values_of (xs: List (k, v)) : List v :=
+  match xs:
+    Nil => Nil
+    Cons (_, b) t => Cons b (maps_values_of t)
+maps_keys (m: Map k v) : List k := maps_keys_of (maps_to_list m)
+maps_values (m: Map k v) : List v := maps_values_of (maps_to_list m)
+maps_from_list_onto (lt: (k, k) -> bool, xs: List (k, v), acc: Map k v) : Map k v :=
+  match xs:
+    Nil => acc
+    Cons (a, b) t => maps_from_list_onto lt t (maps_insert lt a b acc)
+maps_from_list (lt: (k, k) -> bool, xs: List (k, v)) : Map k v := maps_from_list_onto lt xs Leaf
+maps_fold_over (f: (b, k, v) -> b, init: b, xs: List (k, v)) : b :=
+  match xs:
+    Nil => init
+    Cons (a, c) t => maps_fold_over f (f init a c) t
+maps_fold (f: (b, k, v) -> b, init: b, m: Map k v) : b := maps_fold_over f init (maps_to_list m)

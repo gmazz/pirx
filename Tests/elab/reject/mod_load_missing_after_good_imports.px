@@ -1,0 +1,5 @@
+-- reject: one missing import among good ones
+use modlib.arith
+use modlib.nowhere
+use modgeo.shapes
+t : inc 1 = 2 := refl

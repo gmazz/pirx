@@ -1,0 +1,1 @@
+(Cons ("apple", 4) (Cons ("fig", 3) (Cons ("pear", 1) Nil)), Some 4, None, Cons 5 (Cons 0 (Cons (-1) Nil)), Cons "c" (Cons "a" Nil), 0, Nil)

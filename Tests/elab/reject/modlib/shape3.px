@@ -1,0 +1,6 @@
+-- helper: a type called Shape, written like the one in modlib.shape2
+pub type Shape := Dot | Line (len: i64)
+pub shape_len3 (s: Shape) : i64 :=
+  match s:
+    Dot => 0
+    Line n => n

@@ -1,0 +1,2 @@
+-- lists.repeat with a string count
+x := lists.repeat "3" 3

@@ -1,0 +1,6 @@
+-- accept: holes with other operators in statements
+apply (f: i64 -> i64, x: i64) := f x
+t1 : apply (_ + 1) 4 = 5 := refl
+t2 : apply (_ % 3) 10 = 1 := refl
+t3 : apply (_ / 3) (-10) = -3 := refl
+t4 : apply (3 * _) 5 = 15 := refl

@@ -1,0 +1,4 @@
+-- run reject: a name from two imports, used
+use modlib.arith
+use modlib.arith2
+main := inc 1

@@ -1,0 +1,3 @@
+-- repeat 0 evaluates its element argument first
+partial spin_n (x: nat) : nat := spin_n x
+main := lists.repeat 0 (spin_n 0)

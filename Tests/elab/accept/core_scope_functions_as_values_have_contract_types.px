@@ -1,0 +1,12 @@
+-- core functions used as values at the types of the contract
+f1 : List nat -> nat := lists.length
+f2 : (List nat, List nat) -> List nat := lists.append
+f3 : (nat, List nat) -> List nat := lists.take
+f4 : (nat, nat) -> List nat := lists.range
+f5 : (nat -> nat, List nat) -> List nat := lists.map
+f6 : ((nat, nat) -> bool, List nat) -> List nat := lists.sort
+f7 : (nat, List nat) -> Option nat := lists.nth
+f8 : ((nat, nat) -> bool, nat, nat, Map nat nat) -> Map nat nat := maps.insert
+f9 : (nat, Option nat) -> nat := options.or_else
+f10 : (nat, Result str nat) -> nat := results.or_else
+t1 : f1 (Cons 1 Nil) = 1 := refl

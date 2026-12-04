@@ -1,0 +1,3 @@
+-- is_empty on the empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.is_empty em_ns = true := refl

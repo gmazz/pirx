@@ -1,0 +1,4 @@
+-- results.map_err on Ok never calls f
+partial spin (x: nat) : nat := spin x
+r : Result str nat := Ok 1
+main := results.map_err (fn e: spin 0) r

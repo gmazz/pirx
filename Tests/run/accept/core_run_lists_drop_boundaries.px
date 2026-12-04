@@ -1,0 +1,4 @@
+-- drop at 0, below, at and above the length, on a list and on the empty list
+nil_n : List nat := Nil
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+main := (lists.drop 0 xs, lists.drop 2 xs, lists.drop 3 xs, lists.drop 4 xs, lists.drop 100 xs, lists.drop 5 nil_n)

@@ -1,0 +1,3 @@
+-- length and is_empty on the empty, one-element and a longer list
+nil_s : List str := Nil
+main := (lists.length nil_s, lists.is_empty nil_s, lists.length (lists.repeat 1 "a"), lists.is_empty (lists.repeat 1 "a"), lists.length (lists.range 0 1234))

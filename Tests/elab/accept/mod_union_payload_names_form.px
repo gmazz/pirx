@@ -1,0 +1,4 @@
+-- accept: names list with the type and one constructor
+use modgeo.shapes (Shape, Circle, area)
+t : area (Circle 1) = 3 := refl
+f (s: Shape) : i64 := area s

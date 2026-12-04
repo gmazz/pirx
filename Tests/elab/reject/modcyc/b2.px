@@ -1,0 +1,2 @@
+use modcyc.a2
+pub fb : i64 := 2

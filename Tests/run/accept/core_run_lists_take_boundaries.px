@@ -1,0 +1,4 @@
+-- take at 0, below, at and above the length, on a list and on the empty list
+nil_n : List nat := Nil
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+main := (lists.take 0 xs, lists.take 2 xs, lists.take 3 xs, lists.take 4 xs, lists.take 100 xs, lists.take 5 nil_n)

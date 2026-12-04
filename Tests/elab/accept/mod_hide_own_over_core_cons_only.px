@@ -1,0 +1,3 @@
+-- accept: a root constructor Cons hides the core one
+type Pair2 := Cons (a: i64, b: i64) | Empty2
+x : Pair2 := Cons 1 2

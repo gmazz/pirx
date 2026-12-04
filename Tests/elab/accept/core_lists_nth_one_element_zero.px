@@ -1,0 +1,2 @@
+-- nth 0 of a one-element list
+t1 : lists.nth 0 (Cons 9 Nil) = Some 9 := refl

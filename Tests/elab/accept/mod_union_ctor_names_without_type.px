@@ -1,0 +1,4 @@
+-- accept: constructors in a names list, the type name itself not imported
+use modlib.types (Red, Green, color_code)
+t1 : color_code Red = 0 := refl
+t2 : color_code Green = 1 := refl

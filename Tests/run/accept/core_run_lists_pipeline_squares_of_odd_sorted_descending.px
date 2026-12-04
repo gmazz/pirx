@@ -1,0 +1,2 @@
+-- a pipeline of filter, map, sort
+main := lists.sort (_ > _) (lists.map (fn x: x * x) (lists.filter (fn x: x % 2 == 1) (lists.range 0 12)))

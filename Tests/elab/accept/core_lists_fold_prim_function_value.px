@@ -1,0 +1,2 @@
+-- fold with prim.add_nat as the function value
+t1 : lists.fold prim.add_nat 0 (lists.range 1 5) = 10 := refl

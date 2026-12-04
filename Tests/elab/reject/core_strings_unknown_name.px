@@ -1,0 +1,2 @@
+-- strings.nope is not a public name of core.strings
+x := strings.nope 1

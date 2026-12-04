@@ -1,0 +1,11 @@
+-- accept: a type Shape in the root and in two imports
+use modgeo.shapes as g
+use modlib.shape2 as h
+type Shape := Sq (s: i64) | Tri (b: i64, ht: i64)
+f (x: Shape) : i64 :=
+  match x:
+    Sq s => s * s
+    Tri b ht => b * ht
+t1 : f (Sq 3) = 9 := refl
+t2 : g.area (g.Circle 1) = 3 := refl
+t3 : h.shape_len (h.Line 4) = 4 := refl

@@ -1,0 +1,2 @@
+-- wrong value: map keeps positions, not values
+t1 : lists.map (_ % 3) (Cons 5 (Cons 4 (Cons 3 (Cons 2 Nil)))) = Cons 0 (Cons 1 (Cons 2 (Cons 2 Nil))) := refl

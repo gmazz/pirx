@@ -1,0 +1,3 @@
+-- wrong value: a list holding an empty list is not empty
+nil_n : List nat := Nil
+t1 : lists.is_empty (Cons nil_n Nil) = true := refl

@@ -1,0 +1,3 @@
+-- is_some on Some and None
+none_n : Option nat := None
+t1 : (options.is_some (Some 1), options.is_some none_n) = (true, false) := refl

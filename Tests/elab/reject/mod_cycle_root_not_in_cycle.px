@@ -1,0 +1,4 @@
+-- reject: the root is outside the cycle p and q
+use modcyc.p
+use modcyc.ok
+t : 1 = 1 := refl

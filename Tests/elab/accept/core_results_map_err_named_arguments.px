@@ -1,0 +1,4 @@
+-- map_err with named arguments in reverse order
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.map_err r:=r_err f:=(fn s: 1) = Err 1 := refl

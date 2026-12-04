@@ -1,0 +1,4 @@
+-- accept: a root length does not touch the namespace lists
+length (x: i64) : i64 := x + 1
+t1 : length 1 = 2 := refl
+t2 : lists.length (Cons 1 Nil) = 1 := refl

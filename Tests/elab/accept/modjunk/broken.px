@@ -1,0 +1,2 @@
+-- never imported: has an error
+bad : i64 := true

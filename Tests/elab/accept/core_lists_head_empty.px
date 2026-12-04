@@ -1,0 +1,3 @@
+-- head of the empty list
+nil_n : List nat := Nil
+t1 : lists.head nil_n = None := refl

@@ -1,0 +1,2 @@
+-- sort of a long sorted list
+main := lists.fold (fn acc x: acc * 3 + x) 0 (lists.sort (_ < _) (lists.range 0 12))

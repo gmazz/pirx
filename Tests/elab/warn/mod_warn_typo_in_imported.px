@@ -1,0 +1,3 @@
+-- warn: a typo warning of name resolution in a loaded module
+use modwarn.typo
+t : g2 (Some 1) (Some 2) = 1 := refl

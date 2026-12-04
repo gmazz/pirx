@@ -1,0 +1,4 @@
+-- run accept: the three use forms and a full path in one program
+use modlib.arith (inc)
+use modlib.arith2 as b
+main := (inc 1, b.inc 1, modlib.arith.twice 1, b.dec 5)

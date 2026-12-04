@@ -1,0 +1,3 @@
+-- sort f64 numbers
+xs : List f64 := Cons 2.5 (Cons (-1.0) (Cons 0.25 (Cons 100.0 (Cons (-0.5) Nil))))
+main := lists.sort (_ < _) xs

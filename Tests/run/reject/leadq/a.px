@@ -1,0 +1,2 @@
+use leadq.b
+pub fa (x: i64) : i64 := x

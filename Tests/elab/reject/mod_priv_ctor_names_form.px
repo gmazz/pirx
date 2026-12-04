@@ -1,0 +1,3 @@
+-- reject: a private constructor in a names list
+use modlib.hidden (Mk, reveal)
+x : i64 := 1

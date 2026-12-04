@@ -1,0 +1,3 @@
+-- insert with all arguments named, in another order
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.insert m:=em_ns value:="x" key:=3 lt:=(_ < _)) = Cons (3, "x") Nil := refl

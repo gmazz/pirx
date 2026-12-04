@@ -1,0 +1,3 @@
+-- reject: the root itself has the error; the helpers are fine
+use modbad.ok1
+bad : i64 := true

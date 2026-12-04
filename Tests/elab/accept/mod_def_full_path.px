@@ -1,0 +1,3 @@
+-- accept: call a pub definition by the full module path after use M
+use modlib.arith
+t : modlib.arith.twice 2 = 4 := refl

@@ -1,0 +1,3 @@
+-- append of two empty lists
+nil_n : List nat := Nil
+t1 : lists.append nil_n nil_n = Nil := refl

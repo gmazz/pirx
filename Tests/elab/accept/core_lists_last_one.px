@@ -1,0 +1,2 @@
+-- last of a one-element list
+t1 : lists.last (Cons 4 Nil) = Some 4 := refl

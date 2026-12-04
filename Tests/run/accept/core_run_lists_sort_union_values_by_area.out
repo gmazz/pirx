@@ -1,0 +1,1 @@
+Cons (Rect 1 4) (Cons (Sq 3) (Cons (Rect 3 3) (Cons (Rect 2 8) (Cons (Sq 4) Nil))))

@@ -1,0 +1,4 @@
+-- accept: record type by the full path
+use modlib.types
+p : modlib.types.Point := {x := 5}
+t : p.x = 5 := refl

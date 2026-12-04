@@ -1,0 +1,3 @@
+-- wrong value: get finds a key equal under the order, not under =
+em_ns : Map nat str := maps.empty
+t1 : maps.get (fn a b: a % 10 < b % 10) 31 (maps.insert (fn a b: a % 10 < b % 10) 1 "a" em_ns) = None := refl

@@ -1,0 +1,3 @@
+-- results.ok gives an Option
+r : Result str nat := Ok 1
+x : nat := results.ok r

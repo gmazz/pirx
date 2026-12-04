@@ -1,0 +1,3 @@
+-- reject (UNCERTAIN, see NOTES.md): a private record is not among the records whose field names resolve a value
+use modlib.hidden
+q := {a := 1}

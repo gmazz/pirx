@@ -1,0 +1,11 @@
+-- any, all, find, member, nth stop at the element that decides: `spin` never
+-- stops, and the predicates call it on every element after the deciding one.
+partial spin (x: nat) : bool := spin x
+xs : List nat := range 0 1000
+p_any (x: nat) : bool := if x == 5 then true else if x > 5 then spin x else false
+p_all (x: nat) : bool := if x == 5 then false else if x > 5 then spin x else true
+eq_m (x: nat, y: nat) : bool := if y == x then true else if y > x then spin y else false
+-- nth: the elements after position 5 are never looked at; a map that would
+-- spin on them is not involved, so check through a list whose tail is built
+-- by a function that is only reached by walking
+main := (any p_any xs, all p_all xs, find p_any xs, member eq_m 5 xs, nth 5 xs, any p_any (Cons 5 Nil), find (fn (x: nat): x > 990) xs)

@@ -1,0 +1,5 @@
+-- accept: use core.maps as mm
+lt (a: nat, b: nat) : bool := a < b
+use core.maps as mm
+m : Map nat str := mm.insert lt 1 "a" mm.empty
+t1 : mm.get lt 1 m = maps.get lt 1 m := refl

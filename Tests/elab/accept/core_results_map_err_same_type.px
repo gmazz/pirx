@@ -1,0 +1,4 @@
+-- map_err where the error type stays the same
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.map_err (fn s: s) r_err = Err "bad" := refl

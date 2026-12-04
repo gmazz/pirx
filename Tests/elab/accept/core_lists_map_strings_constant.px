@@ -1,0 +1,2 @@
+-- map every element to the same string
+t1 : lists.map (fn x: "k") (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons "k" (Cons "k" (Cons "k" Nil)) := refl

@@ -1,0 +1,2 @@
+-- lists.range with three arguments
+x := lists.range 0 5 1

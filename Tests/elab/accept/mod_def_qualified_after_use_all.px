@@ -1,0 +1,3 @@
+-- accept: M.name after use M, and the namespace name of the last part is not needed
+use modlib.arith
+t1 : modlib.arith.inc 1 = inc 1 := refl

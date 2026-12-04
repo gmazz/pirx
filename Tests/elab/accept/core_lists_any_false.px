@@ -1,0 +1,2 @@
+-- any with no satisfying element
+t1 : lists.any (_ > 3) (Cons 1 (Cons 2 (Cons 3 Nil))) = false := refl

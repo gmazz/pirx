@@ -1,0 +1,3 @@
+-- accept (UNCERTAIN, see NOTES.md): a pub theorem of a module with a hole in its statement, used as a proof
+use modlib.holes
+u : apply (_ * 2) 21 = 42 := t_double

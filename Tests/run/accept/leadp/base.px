@@ -1,0 +1,8 @@
+pub type Color := Red | Green | Blue
+pub Point := record { x: i64, y: i64 := 0 }
+pub Id := distinct nat
+helper (x: i64) : i64 := x * 2
+pub twice (x: i64) : i64 := helper x
+pub origin : Point := {x := 0}
+pub partial count (n: i64, acc: i64) : i64 := if n == 0 then acc else count (n - 1) (acc + 1)
+pub big : nat := lists.fold (_ + _) 0 (lists.range 0 200000)

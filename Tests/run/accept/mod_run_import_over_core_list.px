@@ -1,0 +1,3 @@
+-- run accept: an imported List hides the core one; its values print the same way
+use modlib.mylist
+main := (mylen (Cons 1 (Cons 2 Nil)), Cons 1 Nil)

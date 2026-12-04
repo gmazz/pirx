@@ -1,0 +1,3 @@
+-- run accept: a pub partial definition through a namespace
+use modlib.part as p
+main := p.sum_to 10

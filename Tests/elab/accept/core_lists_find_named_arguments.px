@@ -1,0 +1,2 @@
+-- find with named arguments
+t1 : lists.find xs:=(Cons 1 (Cons 2 (Cons 3 Nil))) p:=(_ >= 2) = Some 2 := refl

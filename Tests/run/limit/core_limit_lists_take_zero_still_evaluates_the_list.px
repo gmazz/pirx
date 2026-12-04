@@ -1,0 +1,3 @@
+-- take 0 evaluates its list argument first
+partial spin_n (x: nat) : nat := spin_n x
+main := lists.take 0 (Cons (spin_n 0) Nil)

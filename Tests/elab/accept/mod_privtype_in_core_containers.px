@@ -1,0 +1,4 @@
+-- accept: values of a private type inside Option and List
+use modlib.hidden
+t1 : options.map reveal (Some (mk 1)) = Some 1 := refl
+t2 : lists.map reveal (Cons (mk 1) (Cons (mk 2) Nil)) = Cons 1 (Cons 2 Nil) := refl

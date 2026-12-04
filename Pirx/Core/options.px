@@ -1,7 +1,26 @@
--- core.options (docs/core.md). Placeholder for the modules mechanism; the
--- library itself replaces this file.
+-- core.options: helpers for `Option`.
 
 pub or_else (d: a, o: Option a) : a :=
   match o:
     Some x => x
     None => d
+
+pub map (f: a -> b, o: Option a) : Option b :=
+  match o:
+    Some x => Some (f x)
+    None => None
+
+pub and_then (f: a -> Option b, o: Option a) : Option b :=
+  match o:
+    Some x => f x
+    None => None
+
+pub is_some (o: Option a) : bool :=
+  match o:
+    Some x => true
+    None => false
+
+pub is_none (o: Option a) : bool :=
+  match o:
+    Some x => false
+    None => true

@@ -1,0 +1,6 @@
+-- accept: an imported alias and the type it names are interchangeable
+use modlib.types
+f (p: Pair) : (i64, i64) := p
+g (p: (i64, i64)) : Pair := p
+t1 : swap (1, 2) = (2, 1) := refl
+t2 : f (g (3, 4)) = (3, 4) := refl

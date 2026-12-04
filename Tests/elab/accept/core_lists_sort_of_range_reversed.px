@@ -1,0 +1,2 @@
+-- sort of a reversed range
+t1 : lists.sort (_ < _) (lists.rev (lists.range 0 8)) = Cons 0 (Cons 1 (Cons 2 (Cons 3 (Cons 4 (Cons 5 (Cons 6 (Cons 7 Nil))))))) := refl

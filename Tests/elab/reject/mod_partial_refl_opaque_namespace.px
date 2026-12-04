@@ -1,0 +1,3 @@
+-- reject: the same, through a namespace
+use modlib.part as p
+t : p.countdown 0 = 0 := refl

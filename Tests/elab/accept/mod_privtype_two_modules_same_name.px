@@ -1,0 +1,5 @@
+-- accept: two modules each with a private type Secret and a constructor Mk
+use modlib.hidden
+use modlib.hidden_b
+t1 : reveal (mk 3) = 3 := refl
+t2 : reveal_b (mk_b 3) = 103 := refl

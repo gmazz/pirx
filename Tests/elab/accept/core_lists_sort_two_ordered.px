@@ -1,0 +1,2 @@
+-- sort of two ordered elements
+t1 : lists.sort (_ < _) (Cons 1 (Cons 2 Nil)) = Cons 1 (Cons 2 Nil) := refl

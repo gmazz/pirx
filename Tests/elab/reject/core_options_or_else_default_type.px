@@ -1,0 +1,2 @@
+-- options.or_else with a default of the wrong type
+x := options.or_else "a" (Some 1)

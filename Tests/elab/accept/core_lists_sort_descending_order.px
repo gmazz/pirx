@@ -1,0 +1,2 @@
+-- sort with a descending order
+t1 : lists.sort (_ > _) (Cons 3 (Cons 1 (Cons 2 (Cons 5 (Cons 4 Nil))))) = Cons 5 (Cons 4 (Cons 3 (Cons 2 (Cons 1 Nil)))) := refl

@@ -1,0 +1,6 @@
+-- lead probe: list functions on 300,000 elements
+xs : List nat := lists.range 0 300000
+ys : List nat := lists.map (fn x: (x * 7919) % 300007) xs
+main := (lists.length (lists.append xs ys), lists.fold (_ + _) 0 (lists.rev xs), lists.length (lists.filter (fn x: x % 2 == 0) ys),
+  lists.fold_right (fn x acc: x + acc) 0 xs, lists.last xs, lists.nth 299999 xs, lists.length (lists.zip xs ys), lists.length (lists.drop 100 (lists.take 200000 xs)),
+  lists.length (lists.concat (Cons xs (Cons ys Nil))), lists.all (_ < 300007) ys, lists.length (lists.repeat 300000 true), lists.member (_ == _) 299999 xs)

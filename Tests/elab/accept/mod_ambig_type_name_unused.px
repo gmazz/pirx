@@ -1,0 +1,4 @@
+-- accept: two types called Shape, neither named
+use modgeo.shapes
+use modlib.shape2
+t : area (Circle 1) + shape_len Dot = 3 := refl

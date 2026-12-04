@@ -1,0 +1,2 @@
+-- sorting a sorted list changes nothing
+t1 : lists.sort (_ < _) (lists.sort (_ < _) (Cons 3 (Cons 1 (Cons 2 Nil)))) = Cons 1 (Cons 2 (Cons 3 Nil)) := refl

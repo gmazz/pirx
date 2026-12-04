@@ -1,0 +1,7 @@
+-- helper: the base of a diamond
+pub type D := DA | DB (n: i64)
+pub dmk (n: i64) : D := DB n
+pub dval (d: D) : i64 :=
+  match d:
+    DA => 0
+    DB n => n

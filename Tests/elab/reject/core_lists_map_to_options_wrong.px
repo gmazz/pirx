@@ -1,0 +1,2 @@
+-- wrong value: map each element to an option
+t1 : lists.map (fn x: if x > 1 then Some x else None) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons (Some 1) (Cons (Some 2) (Cons (Some 3) Nil)) := refl

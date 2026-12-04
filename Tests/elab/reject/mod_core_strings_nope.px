@@ -1,0 +1,2 @@
+-- reject: strings.nope is not public in core.strings
+x := strings.nope 1

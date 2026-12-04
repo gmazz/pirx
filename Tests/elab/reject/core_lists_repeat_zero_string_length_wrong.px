@@ -1,0 +1,2 @@
+-- wrong value: repeat 0 of a string has length 0
+t1 : lists.length (lists.repeat 0 "x") = 1 := refl

@@ -1,0 +1,2 @@
+-- main uses a name that is not in core.lists
+main := lists.nope 1

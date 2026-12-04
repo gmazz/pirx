@@ -1,0 +1,2 @@
+-- fold with named arguments
+t1 : lists.fold xs:=(Cons 1 (Cons 2 (Cons 3 Nil))) init:=10 f:=(_ * _) = 60 := refl

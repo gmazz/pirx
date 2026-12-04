@@ -1,0 +1,4 @@
+-- run accept: two imported types called Shape side by side
+use modgeo.shapes as g
+use modlib.shape2 as h
+main := (g.area (g.Circle 2), h.shape_len (h.Line 4), h.Dot)

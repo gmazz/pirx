@@ -1,0 +1,5 @@
+-- sort of an empty and a one-element list does not call the order
+nil_n : List nat := Nil
+partial spin (x: nat) : bool := spin x
+looping (a: nat, b: nat) : bool := spin a
+main := (lists.sort looping nil_n, lists.sort looping (Cons 4 Nil))

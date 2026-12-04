@@ -1,0 +1,2 @@
+-- any on a one-element list
+t1 : lists.any (_ == 4) (Cons 4 Nil) = true := refl

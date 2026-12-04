@@ -1,0 +1,4 @@
+-- results.map on Err never calls f
+partial spin (x: nat) : nat := spin x
+r : Result str nat := Err "e"
+main := results.map (fn x: spin x) r

@@ -1,0 +1,3 @@
+-- all on the empty list is true
+nil_n : List nat := Nil
+t1 : lists.all (_ > 1) nil_n = true := refl

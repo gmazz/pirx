@@ -1,0 +1,4 @@
+-- fold over the empty list never calls f
+nil_n : List nat := Nil
+partial spin (x: nat) : nat := spin x
+main := lists.fold (fn acc x: spin acc) 5 nil_n

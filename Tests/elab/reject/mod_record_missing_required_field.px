@@ -1,0 +1,3 @@
+-- reject: an imported record value without a required field
+use modlib.rec
+v : Vec := {x := 1}

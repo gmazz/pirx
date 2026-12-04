@@ -1,0 +1,7 @@
+-- accept: a module that uses lists and maps
+lt (a: nat, b: nat) : bool := a < b
+m : Map nat nat := maps.from_list lt (lists.map (fn k: (k, k * k)) (lists.range 0 5))
+t1 : maps.size m = 5 := refl
+t2 : maps.get lt 3 m = Some 9 := refl
+t3 : lists.length (maps.keys m) = 5 := refl
+t4 : options.or_else 0 (maps.get lt 7 m) = 0 := refl

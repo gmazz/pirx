@@ -1,0 +1,159 @@
+PASSES  mod_alias_not_listed 
+rejects mod_alias_wrong_tuple :24:13: error: type mismatch: expected `(i64, i64)`, got `(?, ?, ?)`
+rejects mod_ambig_ctor_used_expression :24:18: error: `Red` is defined twice (first at 2:19)
+rejects mod_ambig_ctor_used_pattern :24:18: error: `Red` is defined twice (first at 2:19)
+rejects mod_ambig_def_names_and_all :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_def_names_lists :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_def_used :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_def_used_as_value :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_def_used_in_a_helper_def :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_def_used_in_theorem :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_ambig_type_used :14:10: error: `Shape` is defined twice (first at 2:10)
+rejects mod_core_ambiguous_lists_maps_is_empty :2:13: error: unknown name `is_empty`
+rejects mod_core_ambiguous_map_lists_options :2:6: error: not supported yet: `map`
+rejects mod_core_ambiguous_or_else :2:12: error: not supported yet: `or_else`
+rejects mod_core_helper_core_names_not_exported :2:35: error: unknown name `lists`
+rejects mod_core_helper_use_not_visible_in_root :2:35: error: unknown name `lists`
+rejects mod_core_lists_has_no_empty :72:6: error: unknown name `lists_empty`
+rejects mod_core_lists_map_wrong_function :72:36: error: the number `1` cannot have type `bool`
+rejects mod_core_lists_nope :72:6: error: unknown name `lists_nope`
+rejects mod_core_options_has_no_length :72:6: error: unknown name `options_length`
+rejects mod_core_options_nope :72:6: error: unknown name `options_nope`
+rejects mod_core_own_list_to_imported_function :2:35: error: unknown name `lists`
+rejects mod_core_results_nope :72:6: error: unknown name `results_nope`
+rejects mod_core_too_many_arguments :72:33: error: too many arguments: `lists_length` takes 1 argument
+rejects mod_core_unqualified_function_without_use :2:6: error: unknown name `length`
+rejects mod_core_unqualified_maps_empty_without_use :2:20: error: unknown name `empty`
+rejects mod_core_unqualified_or_else_without_use :2:12: error: not supported yet: `or_else`
+rejects mod_core_unqualified_rev_without_use :2:11: error: unknown name `Cons`
+rejects mod_core_use_as_does_not_import_unqualified :2:6: error: unknown name `length`
+PASSES  mod_core_use_lists_names_nope 
+PASSES  mod_core_use_lists_names_one_nope 
+rejects mod_core_use_lists_unqualified_other_module :2:20: error: unknown name `empty`
+rejects mod_core_use_lists_vs_imported_list_ambiguous :9:12: error: type mismatch: expected `i64`, got `nat`
+PASSES  mod_core_use_module_not_found 
+rejects mod_core_use_names_does_not_import_others :2:11: error: unknown name `Cons`
+rejects mod_core_wrong_argument_type :72:19: error: the number `3` cannot have type `List ?`
+PASSES  mod_cycle_as_form 
+PASSES  mod_cycle_both_modules_imported_by_root 
+rejects mod_cycle_example_shapes_imports_more :16:1: error: `helper` is defined twice (first at 3:1)
+PASSES  mod_cycle_names_form 
+PASSES  mod_cycle_reached_through_other_module 
+PASSES  mod_cycle_root_not_in_cycle 
+PASSES  mod_cycle_self 
+PASSES  mod_cycle_tail_of_chain 
+PASSES  mod_cycle_three 
+PASSES  mod_cycle_two 
+PASSES  mod_cycle_two_import_other_first 
+rejects mod_distinct_cast_wrong_underlying :15:12: error: type mismatch: expected `f32`, got `i64`
+rejects mod_distinct_literal_has_no_distinct_type :14:15: error: the number `5` cannot have type `Meters` (use `cast`)
+rejects mod_distinct_not_i64 :24:12: error: type mismatch: expected `i64`, got `Id`
+rejects mod_distinct_two_types_not_interchangeable :24:5: error: `Id` is defined twice (first at 4:5)
+PASSES  mod_distinct_type_not_listed 
+rejects mod_example_rej_cycle :86:1: error: `helper` is defined twice (first at 73:1)
+rejects mod_example_rej_error_in_module :86:1: error: `helper` is defined twice (first at 81:1)
+rejects mod_example_rej_lists_nope :85:1: error: `helper` is defined twice (first at 81:1)
+LOADERR mod_example_rej_module_not_found.px
+rejects mod_example_rej_more_helper :85:1: error: `helper` is defined twice (first at 81:1)
+rejects mod_example_rej_private_helper :85:1: error: `helper` is defined twice (first at 81:1)
+rejects mod_example_rej_private_scale :85:1: error: `helper` is defined twice (first at 81:1)
+rejects mod_example_rej_total_unqualified :85:1: error: `helper` is defined twice (first at 81:1)
+PASSES  mod_hide_core_list_not_imported_list 
+rejects mod_hide_import_over_core_type_mismatch :72:10: error: `List` is defined twice (first at 1:6)
+rejects mod_hide_namespace_over_core_lists_nope :81:32: error: `length (Cons 1 Nil)` and `1` are not equal by computation
+rejects mod_hide_own_list_type_not_core_list :72:6: error: `List` is defined twice (first at 1:6)
+rejects mod_hide_own_list_vs_core_list_mismatch :72:6: error: `List` is defined twice (first at 1:6)
+PASSES  mod_hide_own_lists_hides_namespace 
+rejects mod_hole_theorem_false_statement :3:12: error: not supported yet: `*` on values of type `i64 -> i64` (until trait
+rejects mod_hole_theorem_false_with_import :3:23: error: not supported yet: `*` on values of type `i64 -> i64` (until trait
+rejects mod_kernel_own_type_not_imported_type :14:6: error: `Shape` is defined twice (first at 2:10)
+rejects mod_kernel_same_shape_ctor_not_equal :9:10: error: `Shape` is defined twice (first at 2:10)
+rejects mod_kernel_same_shape_distinct_types :9:10: error: `Shape` is defined twice (first at 2:10)
+rejects mod_kernel_two_incs_differ :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_load_error_deep :1:26: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_defined_twice :2:1: error: `a` is defined twice (first at 1:1)
+rejects mod_load_error_false_refl :5:1: error: `t` is defined twice (first at 2:1)
+rejects mod_load_error_helper_ambiguous_use :11:5: error: `inc` is defined twice (first at 2:5)
+rejects mod_load_error_helper_hole_false :6:1: error: `t` is defined twice (first at 2:1)
+LOADERR mod_load_error_helper_missing_import.px
+PASSES  mod_load_error_helper_names_missing_member 
+PASSES  mod_load_error_helper_private_ctor 
+rejects mod_load_error_helper_refl_partial :10:1: error: `t` is defined twice (first at 6:1)
+PASSES  mod_load_error_helper_uses_private_of_other 
+rejects mod_load_error_in_private_unused_def :2:17: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_nonexhaustive :3:3: error: this match does not cover every value: `B` is missing
+rejects mod_load_error_pub_untyped_constant :1:5: error: a public definition must state its result type
+rejects mod_load_error_pub_without_result :1:5: error: a public definition must state its result type
+rejects mod_load_error_root_with_good_helpers :4:14: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_syntax :1:7: error: unclosed '('
+rejects mod_load_error_type :2:14: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_type_only_form :2:14: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_type_unused :2:14: error: type mismatch: expected `i64`, got `bool`
+rejects mod_load_error_unknown_name :1:29: error: unknown name `y`
+LOADERR mod_load_import_not_relative.px
+LOADERR mod_load_missing_after_good_imports.px
+LOADERR mod_load_missing_as_form.px
+LOADERR mod_load_missing_dir_is_not_module.px
+LOADERR mod_load_missing_in_helper.px
+LOADERR mod_load_missing_module.px
+LOADERR mod_load_missing_nested.px
+LOADERR mod_load_missing_only_form.px
+LOADERR mod_load_missing_top.px
+rejects mod_partial_refl_opaque :7:24: error: `countdown 0` and `0` are not equal by computation
+rejects mod_partial_refl_opaque_default :7:21: error: `sum_to 0` and `0` are not equal by computation
+rejects mod_partial_refl_opaque_fullpath :7:24: error: `countdown 0` and `0` are not equal by computation
+rejects mod_partial_refl_opaque_namespace :7:24: error: `countdown 0` and `0` are not equal by computation
+rejects mod_partial_refl_opaque_spin :7:19: error: `spin 3` and `3` are not equal by computation
+rejects mod_partial_refl_opaque_through_root_def :8:16: error: `f 0` and `0` are not equal by computation
+PASSES  mod_priv_alias 
+PASSES  mod_priv_constant 
+PASSES  mod_priv_constant_in_proof 
+PASSES  mod_priv_constant_namespace 
+PASSES  mod_priv_ctor_expression 
+PASSES  mod_priv_ctor_names_form 
+PASSES  mod_priv_ctor_namespace 
+PASSES  mod_priv_ctor_of_other_private_union 
+PASSES  mod_priv_ctor_pattern 
+PASSES  mod_priv_ctor_pattern_namespace 
+PASSES  mod_priv_def_fullpath 
+PASSES  mod_priv_def_names 
+PASSES  mod_priv_def_names_use 
+PASSES  mod_priv_def_namespace 
+PASSES  mod_priv_def_use_all 
+PASSES  mod_priv_distinct 
+PASSES  mod_priv_import_of_import_deep_name 
+rejects mod_priv_import_of_import_fullpath :16:12: error: unknown name `modlib`
+PASSES  mod_priv_import_of_import_names_form 
+PASSES  mod_priv_import_of_import_namespace 
+PASSES  mod_priv_import_of_import_not_visible 
+PASSES  mod_priv_partial 
+PASSES  mod_priv_private_constant_of_pub_function 
+PASSES  mod_priv_record_type 
+PASSES  mod_priv_record_value_by_field_names 
+PASSES  mod_priv_type_annotation 
+PASSES  mod_priv_type_names_form 
+PASSES  mod_priv_type_namespace 
+PASSES  mod_priv_unused_names_not_leaked_ctor 
+PASSES  mod_priv_unused_names_not_leaked_type 
+rejects mod_privtype_partial_behind_pub_is_opaque :30:24: error: `call_spin 0` and `0` are not equal by computation
+rejects mod_privtype_two_modules_not_interchangeable :30:6: error: `Secret` is defined twice (first at 2:6)
+rejects mod_privtype_two_modules_not_interchangeable_back :30:6: error: `Secret` is defined twice (first at 2:6)
+rejects mod_privtype_value_not_i64 :30:12: error: type mismatch: expected `i64`, got `Secret`
+rejects mod_record_ambiguous_own_and_imported :25:6: error: several record types have the fields `x`; give the type
+rejects mod_record_ambiguous_two_imported :29:6: error: several record types have the fields `x`, `y`; give the type
+rejects mod_record_default_not_visible_wrong_value :15:16: error: `s.h` and `2` are not equal by computation
+rejects mod_record_field_wrong_type :24:20: error: type mismatch: expected `i64`, got `bool`
+rejects mod_record_missing_required_field :7:12: error: the field `y` of `Vec` is missing
+PASSES  mod_record_resolved_by_field_names_as_form 
+PASSES  mod_record_type_not_listed 
+rejects mod_record_unknown_field_in_value :24:23: error: `Point` has no field `z`
+rejects mod_record_unknown_field_read :25:7: error: `Point` has no field `z`
+PASSES  mod_union_ctor_not_listed 
+PASSES  mod_union_ctor_unqualified_after_as 
+rejects mod_union_ctor_wrong_arity :14:14: error: missing argument `h` of `Rect`
+rejects mod_union_missing_arm :25:3: error: this match does not cover every value: `Blue` is missing
+rejects mod_union_pattern_unknown_ctor :27:5: error: unknown constructor `Purple`
+PASSES  mod_union_type_not_listed 
+PASSES  mod_union_type_unqualified_after_as 
+rejects mod_union_unknown_qualified_ctor :24:14: error: unknown name `Purple`
+rejects mod_union_wrong_type_in_match :39:5: error: the constructor `Circle` makes a `Shape`, but the subject has type

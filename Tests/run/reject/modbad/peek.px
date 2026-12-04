@@ -1,0 +1,2 @@
+use modlib.arith
+pub peek (x: i64) : i64 := secret x

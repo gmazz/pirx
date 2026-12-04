@@ -1,0 +1,1 @@
+Cons ("a", 1) (Cons ("b\n", 2) Nil)

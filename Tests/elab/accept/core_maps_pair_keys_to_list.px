@@ -1,0 +1,8 @@
+-- pairs as keys under a lexicographic order
+em_pn : Map (nat, nat) nat := maps.empty
+lt2 (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  if a < c then true else if a == c then b < d else false
+m : Map (nat, nat) nat := maps.insert lt2 (0, 9) 50 (maps.insert lt2 (1, 2) 40 (maps.insert lt2 (2, 0) 30 (maps.insert lt2 (1, 5) 20 (maps.insert lt2 (2, 1) 10 em_pn))))
+t1 : maps.to_list m = Cons ((0, 9), 50) (Cons ((1, 2), 40) (Cons ((1, 5), 20) (Cons ((2, 0), 30) (Cons ((2, 1), 10) Nil)))) := refl

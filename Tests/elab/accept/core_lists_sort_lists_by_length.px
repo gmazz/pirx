@@ -1,0 +1,2 @@
+-- sort of lists by length is stable
+t1 : lists.sort (fn a b: lists.length a < lists.length b) (Cons (Cons 1 (Cons 2 (Cons 3 Nil))) (Cons (Cons 4 Nil) (Cons (Cons 5 (Cons 6 Nil)) (Cons Nil (Cons (Cons 7 Nil) Nil))))) = Cons Nil (Cons (Cons 4 Nil) (Cons (Cons 7 Nil) (Cons (Cons 5 (Cons 6 Nil)) (Cons (Cons 1 (Cons 2 (Cons 3 Nil))) Nil)))) := refl

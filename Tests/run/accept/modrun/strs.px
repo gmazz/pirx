@@ -1,0 +1,2 @@
+-- helper: strings built with core
+pub greeting (name: str) : str := strings.join " " (Cons "hello" (Cons name Nil))

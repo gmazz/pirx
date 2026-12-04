@@ -1,0 +1,6 @@
+-- remove 100,000 keys in ascending order, in two halves
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := lists.fold (fn acc i: maps.insert (_ < _) i i acc) em_nn (lists.range 0 100000)
+half : Map nat nat := lists.fold (fn acc i: maps.remove (_ < _) i acc) m (lists.range 0 50000)
+none_left : Map nat nat := lists.fold (fn acc i: maps.remove (_ < _) i acc) half (lists.range 50000 100000)
+main := (maps.size m, maps.size half, lists.head (maps.keys half), maps.size none_left, maps.is_empty none_left)

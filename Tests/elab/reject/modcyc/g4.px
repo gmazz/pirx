@@ -1,0 +1,2 @@
+use modcyc.g2
+pub g4 : i64 := 0

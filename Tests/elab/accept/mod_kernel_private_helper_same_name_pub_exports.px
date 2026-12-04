@@ -1,0 +1,6 @@
+-- accept: the root uses both modules and has its own helper with another type
+use modgeo.shapes
+use modgeo.more
+helper (b: bool) : bool := not b
+t1 : helper true = false := refl
+t2 : bump 5 = 6 := refl

@@ -1,0 +1,6 @@
+-- helper: its own List, with the constructors Nil and Cons
+pub type List a := Nil | Cons a (List a)
+pub mylen (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => 1 + mylen t

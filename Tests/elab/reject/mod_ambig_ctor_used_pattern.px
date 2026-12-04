@@ -1,0 +1,7 @@
+-- reject: a constructor of two modules, used in a pattern
+use modlib.types
+use modlib.color2
+f (c: Color) : i64 :=
+  match c:
+    Red => 1
+    _ => 2

@@ -1,0 +1,3 @@
+-- reject: a root List is not the List of a core function
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : List i64 := lists.rev xs

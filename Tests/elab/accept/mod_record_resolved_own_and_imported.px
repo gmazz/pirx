@@ -1,0 +1,7 @@
+-- accept: a root record and an imported one with different field names
+use modlib.types
+Local := record { z: i64 }
+a := {z := 1}
+b := {x := 1, y := 2}
+t1 : a.z = 1 := refl
+t2 : b.y = 2 := refl

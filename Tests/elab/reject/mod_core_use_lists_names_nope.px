@@ -1,0 +1,3 @@
+-- reject: use core.lists (nope): not public
+use core.lists (nope)
+x : i64 := 1

@@ -1,0 +1,8 @@
+-- accept: constructors by full path in patterns
+use modlib.types
+name (c: Color) : i64 :=
+  match c:
+    modlib.types.Red => 10
+    modlib.types.Green => 20
+    modlib.types.Blue => 30
+t : name Blue = 30 := refl

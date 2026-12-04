@@ -1,0 +1,3 @@
+-- reject: the module path of an import of an import is not in scope
+use modlib.chain_a
+x : i64 := modlib.nested.deep.deep_value 1

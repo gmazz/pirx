@@ -1,0 +1,5 @@
+-- accept: two types called Shape, named by full path
+use modgeo.shapes
+use modlib.shape2
+f (a: modgeo.shapes.Shape, b: modlib.shape2.Shape) : i64 := area a + shape_len b
+t : f (Circle 1) (Line 4) = 7 := refl

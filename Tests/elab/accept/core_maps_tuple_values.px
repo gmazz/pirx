@@ -1,0 +1,3 @@
+-- a map whose values are pairs
+m : Map nat (nat, bool) := maps.insert (_ < _) 2 (2, false) (maps.insert (_ < _) 1 (1, true) maps.empty)
+t1 : maps.values m = Cons (1, true) (Cons (2, false) Nil) := refl

@@ -1,0 +1,2 @@
+use leadq.priv as p
+main := p.secret 1

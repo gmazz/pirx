@@ -1,0 +1,2 @@
+-- range 0 5
+t1 : lists.range 0 5 = Cons 0 (Cons 1 (Cons 2 (Cons 3 (Cons 4 Nil)))) := refl

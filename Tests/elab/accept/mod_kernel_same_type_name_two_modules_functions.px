@@ -1,0 +1,5 @@
+-- accept: a function over each of two types called Shape
+use modgeo.shapes as g
+use modlib.shape2 as h
+f (a: g.Shape, b: h.Shape) : i64 := g.area a + h.shape_len b
+t : f (g.Rect 2 3) (h.Line 1) = 7 := refl

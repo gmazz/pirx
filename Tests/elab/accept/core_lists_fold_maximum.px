@@ -1,0 +1,2 @@
+-- fold computing the maximum
+t1 : lists.fold (fn m x: if x > m then x else m) 0 (Cons 3 (Cons 9 (Cons 2 (Cons 7 Nil)))) = 9 := refl

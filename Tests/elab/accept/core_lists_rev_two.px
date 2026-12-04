@@ -1,0 +1,2 @@
+-- rev of two elements
+t1 : lists.rev (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 1 Nil) := refl

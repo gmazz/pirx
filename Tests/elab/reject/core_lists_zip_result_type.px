@@ -1,0 +1,4 @@
+-- lists.zip result used at the wrong type
+xs : List nat := Cons 1 (Cons 2 Nil)
+ss : List str := Cons "a" Nil
+x : List (str, nat) := lists.zip xs ss

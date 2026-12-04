@@ -1,0 +1,3 @@
+-- run reject: module not found
+use modlib.nothing
+main := 1

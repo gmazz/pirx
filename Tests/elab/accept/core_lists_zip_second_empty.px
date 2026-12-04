@@ -1,0 +1,3 @@
+-- zip with an empty second list
+nil_s : List str := Nil
+t1 : lists.zip (Cons 1 Nil) nil_s = Nil := refl

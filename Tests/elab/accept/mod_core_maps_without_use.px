@@ -1,0 +1,8 @@
+-- accept: maps.NAME and Map with no use row
+lt (a: nat, b: nat) : bool := a < b
+m : Map nat str := maps.insert lt 1 "one" maps.empty
+t1 : maps.get lt 1 m = Some "one" := refl
+t2 : maps.get lt 2 m = None := refl
+t3 : maps.size m = 1 := refl
+f (x: Map nat str) : nat := maps.size x
+t4 : f m = 1 := refl

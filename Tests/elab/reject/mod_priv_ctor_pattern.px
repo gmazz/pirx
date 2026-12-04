@@ -1,0 +1,5 @@
+-- reject: a private constructor in a pattern
+use modlib.hidden
+f (n: i64) : i64 :=
+  match mk n:
+    Mk k => k

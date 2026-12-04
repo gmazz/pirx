@@ -1,0 +1,4 @@
+-- has with all arguments named
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 3 "e" (maps.insert (_ < _) 2 "d" (maps.insert (_ < _) 5 "c" (maps.insert (_ < _) 1 "b" (maps.insert (_ < _) 4 "a" em_ns))))
+t1 : maps.has m:=m key:=2 lt:=(_ < _) = true := refl

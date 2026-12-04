@@ -1,0 +1,3 @@
+-- accept: a pub partial definition as a function value
+use modlib.part
+g : i64 -> i64 := countdown

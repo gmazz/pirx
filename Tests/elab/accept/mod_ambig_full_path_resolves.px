@@ -1,0 +1,5 @@
+-- accept: two use M, one name: the full path says which
+use modlib.arith
+use modlib.arith2
+t1 : modlib.arith.inc 1 = 2 := refl
+t2 : modlib.arith2.inc 1 = 11 := refl

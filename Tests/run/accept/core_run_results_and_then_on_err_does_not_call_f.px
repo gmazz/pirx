@@ -1,0 +1,4 @@
+-- results.and_then on Err never calls f
+partial spin (x: nat) : nat := spin x
+r : Result str nat := Err "e"
+main := results.and_then (fn x: Ok (spin x)) r

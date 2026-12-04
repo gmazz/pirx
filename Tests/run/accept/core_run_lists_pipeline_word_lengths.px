@@ -1,0 +1,3 @@
+-- lengths of strings and their total
+ws : List str := Cons "one" (Cons "three" (Cons "" Nil))
+main := (lists.map (fn s: prim.len_str s) ws, lists.fold (fn n s: n + prim.len_str s) 0 ws)

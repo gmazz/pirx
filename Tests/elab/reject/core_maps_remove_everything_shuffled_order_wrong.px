@@ -1,0 +1,4 @@
+-- wrong value: removing every key in shuffled_order leaves an empty map
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 7 "g" (maps.insert (_ < _) 5 "f" (maps.insert (_ < _) 3 "e" (maps.insert (_ < _) 1 "d" (maps.insert (_ < _) 6 "c" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 4 "a" em_ns))))))
+t1 : maps.to_list (lists.fold (fn acc k: maps.remove (_ < _) k acc) m (Cons 5 (Cons 2 (Cons 7 (Cons 4 (Cons 1 (Cons 6 (Cons 3 Nil)))))))) = Cons (1, "d") (Cons (2, "b") (Cons (3, "e") (Cons (4, "a") (Cons (5, "f") (Cons (6, "c") (Cons (7, "g") Nil)))))) := refl

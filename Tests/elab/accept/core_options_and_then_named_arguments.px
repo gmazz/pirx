@@ -1,0 +1,2 @@
+-- and_then with named arguments
+t1 : options.and_then o:=(Some 1) f:=(fn x: Some (x + 10)) = Some 11 := refl

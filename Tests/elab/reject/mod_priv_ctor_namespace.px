@@ -1,0 +1,3 @@
+-- reject: a private constructor through a namespace
+use modlib.hidden as h
+x : i64 := h.reveal (h.Mk 1)

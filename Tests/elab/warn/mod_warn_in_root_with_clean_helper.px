@@ -1,0 +1,7 @@
+-- warn: the warning is in the root, the helper is clean
+use modwarn.clean
+f (b: bool) : i64 :=
+  match b:
+    true => c 1
+    false => 2
+    _ => 3

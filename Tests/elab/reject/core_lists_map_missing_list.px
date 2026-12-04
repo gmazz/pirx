@@ -1,0 +1,2 @@
+-- lists.map without its list
+x := lists.map (_ + 1)

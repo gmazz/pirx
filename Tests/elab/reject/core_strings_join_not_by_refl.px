@@ -1,0 +1,3 @@
+-- strings.join has no value by refl
+ss : List str := Cons "a" (Cons "b" Nil)
+t : strings.join ", " ss = "a, b" := refl

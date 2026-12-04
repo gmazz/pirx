@@ -1,0 +1,1 @@
+Cons ("", 5) (Cons ("Zed", 7) (Cons ("ap", 6) (Cons ("apple", 1) (Cons ("banana", 3) (Cons ("fig", 100) (Cons ("kiwi", 4) (Cons ("pear", 0) (Cons ("été", 8) Nil))))))))

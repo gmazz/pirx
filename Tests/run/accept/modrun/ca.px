@@ -1,0 +1,2 @@
+-- helper: a constant
+pub ca : i64 := 10

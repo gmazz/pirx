@@ -1,0 +1,3 @@
+-- fold on the empty map returns the initial value
+em_ns : Map nat str := maps.empty
+t1 : maps.fold (fn acc k v: acc + k) 42 em_ns = 42 := refl

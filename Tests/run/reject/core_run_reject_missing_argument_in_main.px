@@ -1,0 +1,2 @@
+-- main calls lists.take with one argument
+main := lists.take 2

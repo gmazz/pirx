@@ -1,0 +1,5 @@
+-- accept: a pub parameterized union
+use modlib.types
+tr : Tree i64 := Node (Node Leaf 1 Leaf) 2 Leaf
+t1 : depth tr = 2 := refl
+t2 : depth Leaf = 0 := refl

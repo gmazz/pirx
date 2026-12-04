@@ -1,0 +1,4 @@
+-- reject: is_empty of core.lists and core.maps, used
+use core.lists
+use core.maps
+x : bool := is_empty (Cons 1 Nil)

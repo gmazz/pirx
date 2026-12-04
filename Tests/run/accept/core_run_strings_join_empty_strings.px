@@ -1,0 +1,2 @@
+-- join of empty strings leaves only the separators
+main := strings.join "-" (Cons "" (Cons "" (Cons "" Nil)))

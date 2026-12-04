@@ -1,0 +1,3 @@
+-- results with option values keep the layers
+ro : Result str (Option nat) := Ok None
+t1 : results.ok ro = Some None := refl

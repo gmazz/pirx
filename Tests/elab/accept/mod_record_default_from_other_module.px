@@ -1,0 +1,5 @@
+-- accept: the default of a field comes from the declaring module
+use modgeo.shapes
+s : Size := {w := 3}
+t1 : s.w = 3 := refl
+t2 : s.h = 1 := refl

@@ -1,0 +1,2 @@
+-- repeat 300,000 copies and fold them
+main := lists.fold (_ + _) 0 (lists.repeat 300000 3)

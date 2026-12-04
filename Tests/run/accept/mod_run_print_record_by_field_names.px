@@ -1,0 +1,4 @@
+-- run accept: a record value resolved by its field names, printed
+use modlib.types
+q := {x := 1, y := 2}
+main := q

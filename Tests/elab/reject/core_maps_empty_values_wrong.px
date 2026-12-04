@@ -1,0 +1,3 @@
+-- wrong value: values of the empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.values em_ns = Cons "a" Nil := refl

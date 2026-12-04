@@ -1,0 +1,2 @@
+-- or_else of Some gives the value
+t1 : options.or_else 0 (Some 5) = 5 := refl

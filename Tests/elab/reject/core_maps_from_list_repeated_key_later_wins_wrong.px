@@ -1,0 +1,2 @@
+-- wrong value: from_list: a later entry replaces an earlier one with the same key
+t1 : maps.to_list (maps.from_list (_ < _) (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))) = Cons (1, "one") (Cons (2, "two") Nil) := refl

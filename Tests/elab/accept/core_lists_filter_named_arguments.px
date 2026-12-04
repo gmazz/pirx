@@ -1,0 +1,2 @@
+-- filter with named arguments
+t1 : lists.filter xs:=(Cons 1 (Cons 2 (Cons 3 (Cons 4 Nil)))) p:=(_ <= 2) = Cons 1 (Cons 2 Nil) := refl

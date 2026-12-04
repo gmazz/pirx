@@ -1,0 +1,4 @@
+-- maps.fold with a two-argument function
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x := maps.fold (fn acc k: acc) 0 m

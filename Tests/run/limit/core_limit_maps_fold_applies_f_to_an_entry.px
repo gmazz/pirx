@@ -1,0 +1,5 @@
+-- maps.fold applies f to the entries
+em_nn : Map nat nat := maps.empty
+partial spin_n (x: nat) : nat := spin_n x
+m : Map nat nat := maps.insert (_ < _) 1 1 em_nn
+main := maps.fold (fn acc k v: spin_n k) 0 m

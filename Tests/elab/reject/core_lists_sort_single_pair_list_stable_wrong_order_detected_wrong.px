@@ -1,0 +1,6 @@
+-- wrong value: sort of two pairs with equal keys keeps the first one first
+by_fst (p: (nat, str), q: (nat, str)) : bool :=
+  (a, _) := p
+  (b, _) := q
+  a < b
+t1 : lists.sort by_fst (Cons (1, "a") (Cons (1, "b") Nil)) = Cons (1, "b") (Cons (1, "a") Nil) := refl

@@ -1,0 +1,3 @@
+-- reject: a private partial definition
+use modlib.hidden
+x : i64 := pspin 1

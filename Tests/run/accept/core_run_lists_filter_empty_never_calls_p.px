@@ -1,0 +1,4 @@
+-- filter on the empty list never calls p
+nil_n : List nat := Nil
+partial spin (x: nat) : bool := spin x
+main := lists.filter spin nil_n

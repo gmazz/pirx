@@ -1,0 +1,9 @@
+-- accept: qualified and unqualified constructors in one match
+use modlib.types
+use modlib.types as t
+name (c: Color) : i64 :=
+  match c:
+    Red => 10
+    t.Green => 20
+    modlib.types.Blue => 30
+u : name Green = 20 := refl

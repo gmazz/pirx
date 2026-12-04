@@ -1,0 +1,3 @@
+-- accept: an import inside a nested module is looked up from the root directory
+use modlib.chain_a
+t : a_val 1 = 5 := refl

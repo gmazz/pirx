@@ -1,0 +1,15 @@
+use leadp.base as b
+use leadp.left (shift)
+helper (x: i64) : i64 := x - 1
+type Color := Cyan | Magenta
+pick (c: Color) : str :=
+  match c:
+    Cyan => "cyan"
+    Magenta => "magenta"
+pub flip (p: b.Point) : b.Point := shift {x := helper p.y, y := p.x}
+pub name (c: b.Color) : str :=
+  match c:
+    b.Red => "red"
+    b.Green => "green"
+    b.Blue => "blue"
+pub mine : str := pick Cyan

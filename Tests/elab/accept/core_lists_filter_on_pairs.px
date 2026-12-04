@@ -1,0 +1,5 @@
+-- filter on pairs by their first component
+big (p: (nat, str)) : bool :=
+  (n, _) := p
+  n > 2
+t1 : lists.filter big (Cons (1, "a") (Cons (5, "b") (Cons (3, "c") Nil))) = Cons (5, "b") (Cons (3, "c") Nil) := refl

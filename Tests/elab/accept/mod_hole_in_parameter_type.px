@@ -1,0 +1,3 @@
+-- accept: a hole in the type of a parameter
+apply (f: i64 -> i64, x: i64) : i64 := f x
+use_proof (h: apply (_ * 2) 21 = 42) : i64 := 1

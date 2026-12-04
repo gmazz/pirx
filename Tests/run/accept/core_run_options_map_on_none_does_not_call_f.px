@@ -1,0 +1,5 @@
+-- options.map on None never calls f
+none_n : Option nat := None
+partial spin (x: nat) : bool := spin x
+f (x: nat) : nat := if spin x then 1 else 2
+main := options.map f none_n

@@ -1,0 +1,3 @@
+-- maps.get on a list
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := maps.get (_ < _) 1 xs

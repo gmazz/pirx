@@ -1,0 +1,3 @@
+-- reject: the import of an imported module is not visible
+use modlib.chain_a
+x : i64 := b_val 1

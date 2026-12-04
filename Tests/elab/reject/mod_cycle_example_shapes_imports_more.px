@@ -1,0 +1,5 @@
+-- reject: the contract: geo/shapes.px gets use geo.more
+use modgeo_cyc.shapes
+use modgeo_cyc.more as more
+t1 : area (Rect 2 3) = 6 := refl
+t2 : more.total (Circle 1) (Rect 1 1) = 4 := refl

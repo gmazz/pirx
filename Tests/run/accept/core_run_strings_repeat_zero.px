@@ -1,0 +1,2 @@
+-- repeat 0 is the empty string
+main := strings.repeat 0 "ab"

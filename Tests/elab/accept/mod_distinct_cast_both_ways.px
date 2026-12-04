@@ -1,0 +1,5 @@
+-- accept: cast into and out of an imported distinct type
+use modgeo.shapes
+m : Meters := cast Meters 5
+t1 : cast i64 m = 5 := refl
+t2 : cast i64 (cast Meters 7) = 7 := refl

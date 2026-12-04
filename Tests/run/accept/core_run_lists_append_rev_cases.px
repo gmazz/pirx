@@ -1,0 +1,3 @@
+-- append and rev on empty and ordinary lists
+nil_n : List nat := Nil
+main := (lists.append nil_n nil_n, lists.append (lists.range 0 2) nil_n, lists.rev nil_n, lists.rev (lists.range 0 4))

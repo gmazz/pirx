@@ -1,0 +1,3 @@
+-- reject: a literal never has a distinct type, imported or not
+use modgeo.shapes
+x : Meters := 5

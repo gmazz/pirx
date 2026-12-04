@@ -1,0 +1,2 @@
+-- from_list sorts the entries by key
+t1 : maps.to_list (maps.from_list (_ < _) (Cons (3, "c") (Cons (1, "a") (Cons (2, "b") Nil)))) = Cons (1, "a") (Cons (2, "b") (Cons (3, "c") Nil)) := refl

@@ -1,0 +1,2 @@
+-- filter keeps the elements that satisfy the predicate, in order
+t1 : lists.filter (_ > 2) (Cons 5 (Cons 1 (Cons 4 (Cons 2 (Cons 3 Nil))))) = Cons 5 (Cons 4 (Cons 3 Nil)) := refl

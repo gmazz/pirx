@@ -1,0 +1,106 @@
+FAIL /elab/accept/mod_ambig_ctor_one_side_listed.px flat:24:18: error: `Red` is defined twice (first at 2:19)
+FAIL /elab/accept/mod_ambig_ctor_qualified.px flat:24:18: error: `Red` is defined twice (first at 2:19)
+FAIL /elab/accept/mod_ambig_ctor_unused.px flat:24:18: error: `Red` is defined twice (first at 2:19)
+FAIL /elab/accept/mod_ambig_full_path_resolves.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_ambig_namespace_resolves.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_ambig_one_names_list_resolves.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_ambig_own_ctor_resolves.px flat:24:18: error: `Red` is defined twice (first at 2:19)
+FAIL /elab/accept/mod_ambig_two_namespaces.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_ambig_type_name_qualified.px flat:14:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_ambig_type_name_unused.px flat:14:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_ambig_unused.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_ambig_unused_names_lists.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_core_ambiguous_but_unused_lists_maps.px flat:2:14: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_full_path.px flat:2:24: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_helper_unaffected_by_root_own_list_type.px flat:2:35: error: unknown name `lists`
+FAIL /elab/accept/mod_core_helper_unaffected_by_root_own_lists.px flat:3:36: error: unknown name `l`
+FAIL /elab/accept/mod_core_in_imported_module.px flat:2:35: error: unknown name `lists`
+FAIL /elab/accept/mod_core_in_imported_module_same_list_type.px flat:2:35: error: unknown name `lists`
+FAIL /elab/accept/mod_core_list_type_and_ctors.px flat:2:18: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_lists_without_use.px flat:2:20: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_maps_and_lists_together.px flat:3:20: error: unknown name `maps`
+FAIL /elab/accept/mod_core_maps_from_list_keys.px flat:3:20: error: unknown name `maps`
+FAIL /elab/accept/mod_core_maps_without_use.px flat:3:20: error: unknown name `maps`
+FAIL /elab/accept/mod_core_options_without_use.px flat:2:6: error: a value of type `?` has no field `or_else`
+FAIL /elab/accept/mod_core_qualified_types.px flat:2:23: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_refl_through_two_modules.px flat:2:35: error: unknown name `lists`
+FAIL /elab/accept/mod_core_results_without_use.px flat:4:6: error: a value of type `?` has no field `or_else`
+FAIL /elab/accept/mod_core_strings_without_use.px flat:2:12: error: unknown name `strings`
+FAIL /elab/accept/mod_core_use_lists_as.px flat:2:16: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_lists_as_lists.px flat:2:19: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_lists_names.px flat:2:14: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_lists_plain.px flat:2:14: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_lists_type_names.px flat:2:17: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_lists_vs_imported_list_namespace.px flat:9:33: error: `length (Cons 1 Nil)` and `1` are not equal by computation
+FAIL /elab/accept/mod_core_use_maps_as.px flat:3:20: error: unknown name `mm`
+FAIL /elab/accept/mod_core_use_maps_plain.px flat:3:20: error: unknown name `insert`
+FAIL /elab/accept/mod_core_use_options_plain.px flat:2:6: error: not supported yet: `or_else`
+FAIL /elab/accept/mod_core_use_results_plain.px flat:3:6: error: not supported yet: `or_else`
+FAIL /elab/accept/mod_core_use_strings_plain.px flat:2:12: error: unknown name `join`
+FAIL /elab/accept/mod_core_use_two_modules_namespaces.px flat:3:31: error: unknown name `Cons`
+FAIL /elab/accept/mod_core_use_two_modules_unused_clash.px flat:2:33: error: `is_some (Some 1)` and `true` are not equal by computation
+FAIL /elab/accept/mod_def_from_two_modules.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_def_passed_to_core_map.px flat:11:20: error: unknown name `Cons`
+FAIL /elab/accept/mod_distinct_two_with_same_name.px flat:24:5: error: `Id` is defined twice (first at 4:5)
+FAIL /elab/accept/mod_example_main.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /elab/accept/mod_hide_core_still_through_namespace.px flat:9:6: error: a value of type `?` has no field `length`
+FAIL /elab/accept/mod_hide_core_with_namespace_import_of_list.px flat:9:6: error: a value of type `?` has no field `length`
+FAIL /elab/accept/mod_hide_own_alias_over_import.px flat:24:1: error: `Pair` is defined twice (first at 5:5)
+FAIL /elab/accept/mod_hide_own_constant_over_import.px flat:11:1: error: `limit` is defined twice (first at 4:5)
+FAIL /elab/accept/mod_hide_own_ctor_over_import.px flat:24:15: error: `Red` is defined twice (first at 2:19)
+FAIL /elab/accept/mod_hide_own_def_fullpath_still_import.px flat:11:1: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_hide_own_def_namespace_still_import.px flat:11:1: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_hide_own_def_over_import.px flat:11:1: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_hide_own_def_over_names_import.px flat:11:1: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_hide_own_def_over_two_imports.px flat:11:5: error: `inc` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_hide_own_distinct_over_import.px flat:24:1: error: `Id` is defined twice (first at 4:5)
+FAIL /elab/accept/mod_hide_own_name_over_use_core_as.px flat:4:20: error: unknown name `Cons`
+FAIL /elab/accept/mod_hide_own_name_over_use_core_name.px flat:4:11: error: unknown name `Cons`
+FAIL /elab/accept/mod_hide_own_over_core_nil_only.px flat:5:5: error: a value of type `?` has no field `length`
+FAIL /elab/accept/mod_hide_own_type_import_by_fullpath.px flat:24:1: error: `Point` is defined twice (first at 3:5)
+FAIL /elab/accept/mod_hide_own_type_import_by_namespace.px flat:24:1: error: `Point` is defined twice (first at 3:5)
+FAIL /elab/accept/mod_hide_own_type_over_import.px flat:24:1: error: `Point` is defined twice (first at 3:5)
+FAIL /elab/accept/mod_hide_own_union_over_import.px flat:14:6: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_hole_hole_in_argument_of_hole_call.px flat:4:18: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_in_parameter_type.px flat:3:22: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_nested_parentheses.px flat:3:13: error: not supported yet: `+` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_pub_theorem.px flat:3:16: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_theorem_reuses_proof_of_module.px flat:3:23: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_theorem_statement.px flat:3:12: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_theorem_statement_other_ops.px flat:3:13: error: not supported yet: `+` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_hole_theorem_two_holes.px flat:3:13: error: not supported yet: `+` on values of type `(i64, i64) -> i64` (until traits exist, operators work on nu
+FAIL /elab/accept/mod_hole_theorem_with_core.px flat:2:25: error: unknown name `Cons`
+FAIL /elab/accept/mod_hole_theorem_with_import.px flat:3:23: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /elab/accept/mod_kernel_example_own_helper_and_scale.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /elab/accept/mod_kernel_private_constant_same_name.px flat:14:1: error: `scale` is defined twice (first at 9:1)
+FAIL /elab/accept/mod_kernel_private_helper_same_name.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /elab/accept/mod_kernel_private_helper_same_name_pub_exports.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /elab/accept/mod_kernel_same_shape_both_usable.px flat:9:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_kernel_same_type_name_three_modules.px flat:14:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_kernel_same_type_name_two_modules_functions.px flat:14:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /elab/accept/mod_load_helper_main_imported_hidden_by_own.px flat:6:1: error: `main` is defined twice (first at 2:5)
+FAIL /elab/accept/mod_privtype_in_core_containers.px flat:31:24: error: unknown name `Cons`
+FAIL /elab/accept/mod_privtype_two_modules_same_name.px flat:30:6: error: `Secret` is defined twice (first at 2:6)
+FAIL /elab/accept/mod_union_match_on_call_result.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /run/accept/mod_run_closure_over_import.px flat:11:9: error: unknown name `lists`
+FAIL /run/accept/mod_run_core_list_functions.px flat:2:7: error: unknown name `lists`
+FAIL /run/accept/mod_run_core_maps_to_list.px flat:3:20: error: unknown name `maps`
+FAIL /run/accept/mod_run_core_maps_values_joined.px flat:3:20: error: unknown name `maps`
+FAIL /run/accept/mod_run_core_options_results.px flat:2:17: error: unknown name `Nil`
+FAIL /run/accept/mod_run_core_strings_join.px flat:2:15: error: unknown name `strings`
+FAIL /run/accept/mod_run_core_strings_repeat_concat.px flat:2:15: error: unknown name `strings`
+FAIL /run/accept/mod_run_example.px flat:15:1: error: `helper` is defined twice (first at 11:1)
+FAIL /run/accept/mod_run_function_values_core.px flat:11:9: error: unknown name `lists`
+FAIL /run/accept/mod_run_helper_uses_core.px flat:2:35: error: unknown name `lists`
+FAIL /run/accept/mod_run_hole_theorem_and_value.px flat:3:12: error: not supported yet: `*` on values of type `i64 -> i64` (until traits exist, operators work on numbers, 
+FAIL /run/accept/mod_run_long_list_from_module.px flat:2:27: error: unknown name `lists`
+FAIL /run/accept/mod_run_main_of_helper_untouched.px flat:6:1: error: `main` is defined twice (first at 2:5)
+FAIL /run/accept/mod_run_main_of_root_not_helper.px flat:6:1: error: `main` is defined twice (first at 2:5)
+FAIL /run/accept/mod_run_own_list_and_core_namespace.px flat:7:37: error: unknown name `lists`
+FAIL /run/accept/mod_run_own_over_import.px flat:11:1: error: `inc` is defined twice (first at 2:5)
+FAIL /run/accept/mod_run_same_type_name_two_modules.px flat:14:10: error: `Shape` is defined twice (first at 2:10)
+FAIL /run/accept/mod_run_str_from_helper.px flat:2:35: error: unknown name `strings`
+FAIL /run/accept/mod_run_str_from_helper_in_tuple.px flat:2:35: error: unknown name `strings`
+FAIL /run/accept/mod_run_two_secrets.px flat:30:6: error: `Secret` is defined twice (first at 2:6)
+FAIL /run/accept/mod_run_use_core_lists_plain.px flat:2:10: error: unknown name `length`
+FAIL /run/accept/mod_run_use_forms.px flat:11:5: error: `inc` is defined twice (first at 2:5)

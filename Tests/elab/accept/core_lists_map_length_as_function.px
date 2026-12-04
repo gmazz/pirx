@@ -1,0 +1,2 @@
+-- map with lists.length as the function
+t1 : lists.map lists.length (Cons (Cons 1 (Cons 2 Nil)) (Cons Nil (Cons (Cons 3 Nil) Nil))) = Cons 2 (Cons 0 (Cons 1 Nil)) := refl

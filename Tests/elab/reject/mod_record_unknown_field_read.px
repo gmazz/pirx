@@ -1,0 +1,4 @@
+-- reject: read a field that the imported record does not have
+use modlib.types
+p : Point := {x := 1}
+t : p.z = 1 := refl

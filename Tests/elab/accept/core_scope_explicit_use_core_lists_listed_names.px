@@ -1,0 +1,5 @@
+-- use core.lists (length, rev) imports the listed names
+use core.lists (length, rev)
+xs : List nat := Cons 1 (Cons 2 Nil)
+t1 : length xs = 2 := refl
+t2 : rev xs = Cons 2 (Cons 1 Nil) := refl

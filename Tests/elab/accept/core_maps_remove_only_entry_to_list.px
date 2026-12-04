@@ -1,0 +1,3 @@
+-- removing the only entry gives the empty list
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.remove (_ < _) 5 (maps.insert (_ < _) 5 "e" em_ns)) = Nil := refl

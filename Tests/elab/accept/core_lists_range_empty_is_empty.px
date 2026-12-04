@@ -1,0 +1,2 @@
+-- a range with hi <= lo is empty
+t1 : lists.is_empty (lists.range 5 2) = true := refl

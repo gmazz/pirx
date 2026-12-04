@@ -1,0 +1,6 @@
+-- wrong value: a descending sort of pairs on one component is stable
+by_fst (p: (nat, str), q: (nat, str)) : bool :=
+  (a, _) := p
+  (b, _) := q
+  a > b
+t1 : lists.sort by_fst (Cons (2, "a") (Cons (1, "b") (Cons (2, "c") (Cons (1, "d") (Cons (3, "e") (Cons (2, "f") Nil)))))) = Cons (3, "e") (Cons (2, "f") (Cons (2, "c") (Cons (2, "a") (Cons (1, "d") (Cons (1, "b") Nil))))) := refl

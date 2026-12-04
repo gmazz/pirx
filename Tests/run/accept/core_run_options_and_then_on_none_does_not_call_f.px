@@ -1,0 +1,5 @@
+-- options.and_then on None never calls f
+none_n : Option nat := None
+partial spin (x: nat) : nat := spin x
+f (x: nat) : Option nat := Some (spin x)
+main := options.and_then f none_n

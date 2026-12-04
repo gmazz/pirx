@@ -1,0 +1,2 @@
+-- nth at the length is None
+t1 : lists.nth 5 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) = None := refl

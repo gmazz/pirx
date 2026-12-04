@@ -1,0 +1,4 @@
+-- reject: or_else of core.options and core.results, used
+use core.options
+use core.results
+x : i64 := or_else 0 (Some 1)

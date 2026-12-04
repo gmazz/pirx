@@ -1,0 +1,2 @@
+-- tail of several elements
+t1 : lists.tail (Cons 1 (Cons 2 (Cons 3 Nil))) = Some (Cons 2 (Cons 3 Nil)) := refl

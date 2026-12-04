@@ -1,0 +1,2 @@
+-- all where every element satisfies
+t1 : lists.all (_ > 0) (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

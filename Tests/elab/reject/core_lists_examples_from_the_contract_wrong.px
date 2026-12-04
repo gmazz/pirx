@@ -1,0 +1,2 @@
+-- wrong value: the examples of the contract that use only lists
+t1 : (lists.fold (fn acc x: acc + x) 0 (lists.map (fn x: x * x) (lists.range 0 5)), lists.nth 1 (lists.map (fn x: x * x) (lists.range 0 5)), lists.find (_ > 5) (lists.map (fn x: x * x) (lists.range 0 5))) = (30, Some 1, Some 4) := refl

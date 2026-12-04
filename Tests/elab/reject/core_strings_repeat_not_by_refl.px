@@ -1,0 +1,2 @@
+-- strings.repeat has no value by refl
+t : strings.repeat 2 "ab" = "abab" := refl

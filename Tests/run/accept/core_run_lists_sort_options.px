@@ -1,0 +1,10 @@
+-- sort a list of options with None first
+os : List (Option nat) := Cons (Some 3) (Cons None (Cons (Some 1) (Cons None Nil)))
+less (a: Option nat, b: Option nat) : bool :=
+  match a:
+    None => options.is_some b
+    Some x =>
+      match b:
+        None => false
+        Some y => x < y
+main := lists.sort less os

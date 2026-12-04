@@ -1,0 +1,3 @@
+-- reject: the constructors are listed, the type name is not
+use modlib.types (Red, color_code)
+f (c: Color) : i64 := color_code c

@@ -1,0 +1,2 @@
+-- join with a quote and a backslash in the separator
+main := strings.join "\"\\" (Cons "a" (Cons "b" Nil))

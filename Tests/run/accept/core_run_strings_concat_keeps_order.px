@@ -1,0 +1,2 @@
+-- concat keeps the order of the list
+main := strings.concat (Cons "3" (Cons "1" (Cons "2" Nil)))

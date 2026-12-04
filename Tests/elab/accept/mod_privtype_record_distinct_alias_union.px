@@ -1,0 +1,6 @@
+-- accept (UNCERTAIN, see NOTES.md): private record, distinct, alias and union behind pub functions
+use modlib.hidden
+t1 : reca (mkrec 5) = 5 := refl
+t2 : und (mkd 5) = 5 := refl
+t3 : swapal (1, 2) = (2, 1) := refl
+t4 : is_fast fast = true := refl

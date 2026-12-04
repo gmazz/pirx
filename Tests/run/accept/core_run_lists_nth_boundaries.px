@@ -1,0 +1,4 @@
+-- nth at 0, in the middle, at the last position, at the length and beyond
+nil_s : List str := Nil
+xs : List str := Cons "a" (Cons "b" (Cons "c" Nil))
+main := (lists.nth 0 xs, lists.nth 1 xs, lists.nth 2 xs, lists.nth 3 xs, lists.nth 9 xs, lists.nth 0 nil_s)

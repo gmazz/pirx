@@ -1,0 +1,3 @@
+-- find an absent string
+ss : List str := Cons "apple" Nil
+main := lists.find (_ == "fig") ss

@@ -1,0 +1,3 @@
+-- reject: the use core.lists as l of a helper is not in scope in the root
+use modlib.coreuse
+x := l.length (Cons 1 Nil)

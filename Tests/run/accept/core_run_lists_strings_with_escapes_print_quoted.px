@@ -1,0 +1,2 @@
+-- strings inside a list print quoted with escapes
+main := Cons "tab\there" (Cons "quote\"s" (Cons "back\\slash" Nil))

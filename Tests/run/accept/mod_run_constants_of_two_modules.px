@@ -1,0 +1,4 @@
+-- run accept: a constant built from the constant of another module
+use modrun.ca
+use modrun.cb
+main := cb + ca

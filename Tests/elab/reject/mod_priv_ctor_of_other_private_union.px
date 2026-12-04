@@ -1,0 +1,3 @@
+-- reject: the constructors of a private union with no payload
+use modlib.hidden
+x := Fast

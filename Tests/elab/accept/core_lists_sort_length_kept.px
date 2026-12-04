@@ -1,0 +1,2 @@
+-- sort keeps the length
+t1 : lists.length (lists.sort (_ < _) (Cons 3 (Cons 1 (Cons 3 (Cons 1 Nil))))) = 4 := refl

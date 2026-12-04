@@ -1,0 +1,6 @@
+-- accept: the same module imported in all three forms
+use modlib.arith (inc)
+use modlib.arith as a
+use modlib.arith as b
+t1 : inc 1 = a.inc 1 := refl
+t2 : b.twice 1 = a.twice 1 := refl

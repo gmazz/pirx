@@ -1,0 +1,2 @@
+-- maps.remove without the map
+x := maps.remove (_ < _) 1

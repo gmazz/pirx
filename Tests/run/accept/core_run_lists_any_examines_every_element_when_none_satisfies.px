@@ -1,0 +1,3 @@
+-- any applies the predicate to all elements when none satisfies it (no looping element here)
+p (x: nat) : bool := x > 100
+main := lists.any p (lists.range 0 50)

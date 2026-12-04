@@ -1,0 +1,2 @@
+-- reject: empty is not in scope unqualified
+x : Map nat str := empty

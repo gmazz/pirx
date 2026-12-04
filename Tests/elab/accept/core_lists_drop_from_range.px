@@ -1,0 +1,2 @@
+-- drop from a range
+t1 : lists.drop 97 (lists.range 0 100) = Cons 97 (Cons 98 (Cons 99 Nil)) := refl

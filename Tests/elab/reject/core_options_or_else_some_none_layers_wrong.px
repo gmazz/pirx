@@ -1,0 +1,3 @@
+-- wrong value: or_else on an option of option unwraps one layer
+none_n : Option nat := None
+t1 : options.or_else none_n (Some (Some 3)) = None := refl

@@ -1,0 +1,2 @@
+-- length of a range of 300,000 elements
+main := lists.length (lists.range 0 300000)

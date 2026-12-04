@@ -1,0 +1,2 @@
+-- string results inside a tuple print in quotes
+main := (strings.concat (Cons "a" (Cons "b" Nil)), strings.join "," (Cons "x" (Cons "y" Nil)), strings.repeat 2 "z")

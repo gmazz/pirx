@@ -1,0 +1,3 @@
+-- sort strings with a descending order
+ws : List str := Cons "pear" (Cons "apple" (Cons "fig" (Cons "banana" (Cons "apple" (Cons "Zed" (Cons "" (Cons "ap" (Cons "été" (Cons "z" Nil)))))))))
+main := lists.sort (_ > _) ws

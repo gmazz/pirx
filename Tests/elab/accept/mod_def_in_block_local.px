@@ -1,0 +1,7 @@
+-- accept: imported definitions in a block
+use modlib.arith
+f (x: i64) : i64 :=
+  y := inc x
+  z := twice y
+  z + limit
+t : f 1 = 104 := refl

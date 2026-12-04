@@ -1,0 +1,13 @@
+-- lead probe: map operations against a Python model
+type Op := Ins nat nat | Del nat
+step (m: Map nat nat, op: Op) : Map nat nat :=
+  match op:
+    Ins k v => maps.insert (_ < _) k v m
+    Del k => maps.remove (_ < _) k m
+ops : List Op := Nil
+start : Map nat nat := maps.empty
+m : Map nat nat := lists.fold step start ops
+main := (maps.size m, maps.is_empty m, maps.to_list m, maps.keys m, maps.values m,
+  (maps.get (_ < _) 2 m, maps.get (_ < _) 5 m, maps.get (_ < _) 3 m, maps.get (_ < _) 5 m, maps.get (_ < _) 2 m, maps.get (_ < _) 3 m),
+  (maps.has (_ < _) 2 m, maps.has (_ < _) 5 m, maps.has (_ < _) 3 m, maps.has (_ < _) 5 m, maps.has (_ < _) 2 m, maps.has (_ < _) 3 m),
+  maps.fold (fn acc k v: acc * 31 + k * 7 + v) 1 m)

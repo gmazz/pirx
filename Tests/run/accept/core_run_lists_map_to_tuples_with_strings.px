@@ -1,0 +1,3 @@
+-- map to pairs holding strings and numbers
+ws : List str := Cons "a" (Cons "b\n" Nil)
+main := lists.zip ws (lists.range 1 3)

@@ -1,0 +1,3 @@
+-- insert one entry into the empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.insert (_ < _) 5 "e" em_ns) = Cons (5, "e") Nil := refl

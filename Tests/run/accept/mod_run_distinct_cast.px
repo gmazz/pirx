@@ -1,0 +1,4 @@
+-- run accept: cast with an imported distinct type at run time
+use modgeo.shapes
+m : Meters := cast Meters 5
+main := (m, cast i64 m + 1)

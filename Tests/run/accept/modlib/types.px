@@ -1,0 +1,21 @@
+-- helper: one public type of each kind
+pub type Color := Red | Green | Blue
+pub Point := record { x: i64, y: i64 := 0 }
+pub Id := distinct i64
+pub Pair := (i64, i64)
+pub type Tree a := Leaf | Node (Tree a) a (Tree a)
+pub color_code (c: Color) : i64 :=
+  match c:
+    Red => 0
+    Green => 1
+    Blue => 2
+pub mkpoint (a: i64, b: i64) : Point := {x := a, y := b}
+pub swap (p: Pair) : Pair :=
+  match p:
+    (a, b) => (b, a)
+pub depth (t: Tree i64) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => 1 + depth l + depth r
+pub mkid (n: i64) : Id := cast Id n
+pub unid (d: Id) : i64 := cast i64 d

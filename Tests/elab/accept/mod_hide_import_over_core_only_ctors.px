@@ -1,0 +1,3 @@
+-- accept: imported Nil and Cons hide those of core even when List is not listed
+use modlib.mylist (Nil, Cons, mylen)
+t : mylen (Cons 1 (Cons 2 Nil)) = 2 := refl

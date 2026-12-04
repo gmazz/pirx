@@ -1,0 +1,2 @@
+-- take from a list of strings
+t1 : lists.take 2 (Cons "a" (Cons "b" (Cons "c" Nil))) = Cons "a" (Cons "b" Nil) := refl

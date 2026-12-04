@@ -1,0 +1,8 @@
+-- accept: the base module through a namespace, the sides unqualified
+use modlib.dbase as b
+use modlib.dleft
+use modlib.dright
+x : b.D := left 1
+t1 : b.dval x = 2 := refl
+t2 : left 1 = right 1 := refl
+t3 : x = b.DB 2 := refl

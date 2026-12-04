@@ -1,0 +1,2 @@
+-- repeat a list as an element
+t1 : lists.repeat 2 (Cons 1 (Cons 2 Nil)) = Cons (Cons 1 (Cons 2 Nil)) (Cons (Cons 1 (Cons 2 Nil)) Nil) := refl

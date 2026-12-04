@@ -1,0 +1,3 @@
+-- reject: a private constant
+use modlib.arith
+x : i64 := hidden_k

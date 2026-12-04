@@ -1,0 +1,2 @@
+-- and_then flattens one layer
+t1 : options.and_then (fn x: x) (Some (Some 3)) = Some 3 := refl

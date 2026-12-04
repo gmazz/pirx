@@ -1,0 +1,3 @@
+-- inserts in middle_last order give the entries in ascending key order
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.insert (_ < _) 1 "a" (maps.insert (_ < _) 3 "c" (maps.insert (_ < _) 2 "b" em_ns))) = Cons (1, "a") (Cons (2, "b") (Cons (3, "c") Nil)) := refl

@@ -1,0 +1,2 @@
+-- and_then where f gives Some
+t1 : options.and_then (fn x: Some (x + 1)) (Some 1) = Some 2 := refl

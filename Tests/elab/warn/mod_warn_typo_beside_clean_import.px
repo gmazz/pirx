@@ -1,0 +1,4 @@
+-- warn: a typo warning in one of two imports
+use modwarn.clean
+use modwarn.typo as t
+u : c 1 = 1 := refl

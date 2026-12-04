@@ -1,0 +1,2 @@
+-- reject: rev is not in scope unqualified without a use row
+x := rev (Cons 1 Nil)

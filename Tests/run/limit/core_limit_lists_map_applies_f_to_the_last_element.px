@@ -1,0 +1,4 @@
+-- map applies f to every element, here a looping last one
+partial spin_n (x: nat) : nat := spin_n x
+f (x: nat) : nat := if x == 3 then spin_n x else x
+main := lists.map f (Cons 1 (Cons 2 (Cons 3 Nil)))

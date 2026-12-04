@@ -1,0 +1,3 @@
+-- a lists function is not in the maps namespace
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := maps.length xs

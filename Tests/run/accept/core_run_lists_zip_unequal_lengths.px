@@ -1,0 +1,3 @@
+-- zip of lists of unequal lengths, both ways
+nil_n : List nat := Nil
+main := (lists.zip (lists.range 0 4) (lists.repeat 2 "x"), lists.zip (lists.repeat 2 "x") (lists.range 0 4), lists.zip nil_n (lists.range 0 3))

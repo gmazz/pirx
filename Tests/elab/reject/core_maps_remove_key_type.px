@@ -1,0 +1,4 @@
+-- maps.remove with a key of the wrong type
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x := maps.remove (_ < _) "a" m

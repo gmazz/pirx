@@ -1,0 +1,2 @@
+-- the head of a sorted list is the minimum
+t1 : lists.head (lists.sort (_ < _) (Cons 4 (Cons 2 (Cons 9 (Cons 1 (Cons 7 Nil)))))) = Some 1 := refl

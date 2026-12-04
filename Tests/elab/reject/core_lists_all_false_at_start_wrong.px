@@ -1,0 +1,2 @@
+-- wrong value: all where the first element fails
+t1 : lists.all (_ > 1) (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

@@ -1,0 +1,28 @@
+-- 400 generated inserts, removes and gets over 8 keys: size, entries and the number of gets
+type Op := Ins (k: nat, v: nat) | Del (k: nat) | Get (k: nat)
+St := (Map nat nat, List (Option nat))
+init : St := (maps.empty, Nil)
+step (st: St, op: Op) : St :=
+  (m, log) := st
+  match op:
+    Ins k v => (maps.insert (_ < _) k v m, log)
+    Del k => (maps.remove (_ < _) k m, log)
+    Get k => (m, Cons (maps.get (_ < _) k m) log)
+map_of (st: St) : Map nat nat :=
+  (m, _) := st
+  m
+log_of (st: St) : List (Option nat) :=
+  (_, log) := st
+  lists.rev log
+gen (n: nat, s: nat, acc: List Op) : List Op :=
+  match n:
+    0 => acc
+    c + 1 =>
+      s1 := (s * 1103515245 + 12345) % 2147483648
+      s2 := (s1 * 1103515245 + 12345) % 2147483648
+      k := (s1 / 65536) % 8
+      kind := (s2 / 65536) % 5
+      op := if kind < 2 then Ins k c else if kind < 4 then Del k else Get k
+      gen c s2 (Cons op acc)
+final : St := lists.fold step init (gen 400 9 Nil)
+main := (maps.size (map_of final), maps.to_list (map_of final), lists.length (log_of final))

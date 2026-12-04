@@ -1,0 +1,6 @@
+-- accept: imported definition in a match subject
+use modlib.arith
+f (x: i64) : i64 :=
+  match inc x:
+    0 => 100
+    _ => 200

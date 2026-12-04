@@ -1,0 +1,4 @@
+-- accept: a hole in a statement with an imported function
+use modlib.holes
+t1 : apply (_ * 2) 21 = 42 := refl
+t2 : apply (_ - 1) 1 = 0 := refl

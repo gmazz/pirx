@@ -1,0 +1,4 @@
+-- results print as Ok 1 and Err "x"
+ok1 : Result str nat := Ok 1
+bad : Result str nat := Err "x"
+main := (ok1, bad, results.ok ok1, results.ok bad)

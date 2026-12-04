@@ -1,0 +1,3 @@
+-- reject: a distinct value is not an i64
+use modlib.types
+x : i64 := mkid 1

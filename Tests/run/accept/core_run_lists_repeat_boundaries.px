@@ -1,0 +1,2 @@
+-- repeat 0, 1 and 4
+main := (lists.repeat 0 "a", lists.repeat 1 "a", lists.repeat 4 "ab")

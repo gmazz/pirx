@@ -1,0 +1,4 @@
+-- any with no satisfying element reaches the looping last element
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 3 then spin x else false
+main := lists.any p (Cons 1 (Cons 2 (Cons 3 Nil)))

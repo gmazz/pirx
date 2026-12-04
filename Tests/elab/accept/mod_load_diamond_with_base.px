@@ -1,0 +1,11 @@
+-- accept: the base of a diamond imported as well: D, DB and the functions are the same
+use modlib.dbase
+use modlib.dleft
+use modlib.dright
+x : D := left 1
+y : D := right 5
+t1 : dval x = 2 := refl
+t2 : dval y = 10 := refl
+t3 : left 0 = DB 1 := refl
+t4 : right 2 = dmk 4 := refl
+t5 : rdval x = 2 := refl

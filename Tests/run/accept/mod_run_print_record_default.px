@@ -1,0 +1,3 @@
+-- run accept: a default of an imported record
+use modgeo.shapes
+main : Size := {w := 3}

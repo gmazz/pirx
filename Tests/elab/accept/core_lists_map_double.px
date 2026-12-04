@@ -1,0 +1,2 @@
+-- map doubling each element
+t1 : lists.map (_ * 2) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons 2 (Cons 4 (Cons 6 Nil)) := refl

@@ -1,0 +1,4 @@
+-- accept: a root main hides the imported main of a helper
+use modmain.h
+main : i64 := 7
+t : main = 7 := refl

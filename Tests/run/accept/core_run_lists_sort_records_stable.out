@@ -1,0 +1,1 @@
+Cons {name := "bob", age := 25} (Cons {name := "di", age := 25} (Cons {name := "ann", age := 30} (Cons {name := "cy", age := 30} Nil)))

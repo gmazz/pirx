@@ -1,0 +1,8 @@
+-- accept: match on the result of an imported function returning an imported union
+use modgeo.shapes
+use modgeo.more
+f (a: i64) : i64 :=
+  match Circle a:
+    Circle r => r
+    Rect w h => w + h
+t : f 3 = 3 := refl

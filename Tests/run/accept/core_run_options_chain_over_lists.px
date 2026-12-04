@@ -1,0 +1,3 @@
+-- head of the tail of a list through and_then, with a default
+nil_n : List nat := Nil
+main := (options.or_else 0 (options.and_then lists.head (lists.tail (lists.range 5 9))), options.or_else 0 (options.and_then lists.head (lists.tail nil_n)))

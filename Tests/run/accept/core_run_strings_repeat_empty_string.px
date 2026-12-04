@@ -1,0 +1,2 @@
+-- repeat of the empty string
+main := strings.repeat 5 ""

@@ -1,0 +1,3 @@
+-- a map whose values are functions, applied after get
+fm : Map str (nat -> nat) := maps.insert (_ < _) "dbl" (_ * 2) (maps.insert (_ < _) "inc" (_ + 1) maps.empty)
+main := (options.map (fn f: f 20) (maps.get (_ < _) "dbl" fm), options.map (fn f: f 20) (maps.get (_ < _) "inc" fm), options.map (fn f: f 20) (maps.get (_ < _) "neg" fm))

@@ -1,0 +1,4 @@
+-- reject: cast to a type that is not the one it was made from
+use modgeo.shapes
+m : Meters := cast Meters 5
+x : f32 := cast f32 m

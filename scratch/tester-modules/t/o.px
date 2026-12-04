@@ -1,0 +1,6 @@
+g (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+t : g (Some 3) = 3 := refl
+main := g None

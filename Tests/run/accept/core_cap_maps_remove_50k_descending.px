@@ -1,0 +1,5 @@
+-- remove 50,000 keys in descending order
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := lists.fold (fn acc i: maps.insert (_ < _) i i acc) em_nn (lists.range 0 50000)
+none_left : Map nat nat := lists.fold (fn acc i: maps.remove (_ < _) i acc) m (lists.rev (lists.range 0 50000))
+main := (maps.size m, maps.size none_left)

@@ -1,0 +1,3 @@
+-- reject: with a root List, lists.length does not take it
+type List a := Nil | Cons a (List a)
+x : nat := lists.length (Cons 1 Nil)

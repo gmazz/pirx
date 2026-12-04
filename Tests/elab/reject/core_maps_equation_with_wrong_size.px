@@ -1,0 +1,4 @@
+-- a wrong size by refl
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+t : maps.size m = 2 := refl

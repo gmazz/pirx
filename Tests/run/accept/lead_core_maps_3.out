@@ -1,0 +1,1 @@
+(6, false, Cons (1, 535) (Cons (4, 776) (Cons (5, 87) (Cons (6, 563) (Cons (7, 409) (Cons (8, 210) Nil))))), Cons 1 (Cons 4 (Cons 5 (Cons 6 (Cons 7 (Cons 8 Nil))))), Cons 535 (Cons 776 (Cons 87 (Cons 563 (Cons 409 (Cons 210 Nil))))), (Some 535, Some 535, Some 535, Some 87, Some 210, Some 563), (true, true, true, true, true, true), 17151244778)

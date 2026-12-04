@@ -1,0 +1,3 @@
+-- i64 keys with negative values print in parentheses
+m : Map i64 str := maps.insert (_ < _) 0 "z" (maps.insert (_ < _) (-5) "n" (maps.insert (_ < _) 7 "p" maps.empty))
+main := maps.to_list m

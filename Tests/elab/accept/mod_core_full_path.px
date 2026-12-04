@@ -1,0 +1,2 @@
+-- accept: core.lists.length by the full module path (UNCERTAIN: depends on the implicit rows counting as use)
+t : core.lists.length (Cons 1 Nil) = 1 := refl

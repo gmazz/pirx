@@ -1,0 +1,3 @@
+-- reject: the private constant behind a pub definition
+use modlib.hidden
+x : i64 := secret_k

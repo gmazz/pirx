@@ -1,0 +1,3 @@
+-- is_some and is_none on both shapes
+none_n : Option nat := None
+main := (options.is_some none_n, options.is_none none_n, options.is_some (Some 0), options.is_none (Some 0))

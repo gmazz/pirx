@@ -1,0 +1,3 @@
+-- run reject: a private name of an imported module
+use modgeo.shapes
+main := helper 1

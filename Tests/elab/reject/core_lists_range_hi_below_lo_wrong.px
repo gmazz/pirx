@@ -1,0 +1,2 @@
+-- wrong value: range 9 3
+t1 : lists.range 9 3 = Cons 9 Nil := refl

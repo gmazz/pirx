@@ -1,0 +1,2 @@
+-- append of two lists of strings
+t1 : lists.append (Cons "a" Nil) (Cons "b" (Cons "c" Nil)) = Cons "a" (Cons "b" (Cons "c" Nil)) := refl

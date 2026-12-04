@@ -1,0 +1,2 @@
+-- rev (append xs ys) is append (rev ys) (rev xs)
+t1 : lists.rev (lists.append (Cons 1 (Cons 2 Nil)) (Cons 3 (Cons 4 (Cons 5 Nil)))) = Cons 5 (Cons 4 (Cons 3 (Cons 2 (Cons 1 Nil)))) := refl

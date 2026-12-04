@@ -1,0 +1,4 @@
+-- zip of two empty lists
+nil_n : List nat := Nil
+nil_s : List str := Nil
+t1 : lists.zip nil_n nil_s = Nil := refl

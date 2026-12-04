@@ -1,0 +1,3 @@
+-- reject: with an imported List, core lists.length does not take it
+use modlib.mylist
+x : nat := lists.length (Cons 1 Nil)

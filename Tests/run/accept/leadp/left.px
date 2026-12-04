@@ -1,0 +1,7 @@
+use leadp.base
+helper (x: i64) : i64 := x + 100
+pub shift (p: Point) : Point := {x := helper p.x, y := p.y}
+pub warm (c: Color) : bool :=
+  match c:
+    Red => true
+    _ => false

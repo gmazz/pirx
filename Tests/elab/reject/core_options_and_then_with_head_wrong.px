@@ -1,0 +1,2 @@
+-- wrong value: and_then with lists.head as the function
+t1 : options.and_then lists.head (lists.head (Cons (Cons 4 (Cons 5 Nil)) Nil)) = Some 5 := refl

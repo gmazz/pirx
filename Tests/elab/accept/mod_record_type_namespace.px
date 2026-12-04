@@ -1,0 +1,5 @@
+-- accept: record type and value through a namespace
+use modlib.types as t
+p : t.Point := {x := 1}
+t1 : p.x = 1 := refl
+t2 : (t.mkpoint 1 2).y = 2 := refl

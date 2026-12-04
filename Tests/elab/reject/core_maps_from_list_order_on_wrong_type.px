@@ -1,0 +1,3 @@
+-- maps.from_list with an order on bool keys
+ps : List (bool, str) := Cons (true, "a") Nil
+x := maps.from_list (_ < _) ps

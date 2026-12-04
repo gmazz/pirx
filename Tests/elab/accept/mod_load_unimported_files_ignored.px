@@ -1,0 +1,3 @@
+-- accept: files that are never imported are never loaded, even broken ones
+use modlib.arith
+t : inc 1 = 2 := refl

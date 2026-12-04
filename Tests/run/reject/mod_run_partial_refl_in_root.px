@@ -1,0 +1,4 @@
+-- run reject: refl through a pub partial definition fails, so the program is rejected
+use modlib.part
+t : countdown 0 = 0 := refl
+main := 1

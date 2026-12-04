@@ -1,0 +1,3 @@
+-- any on the empty list is false
+nil_n : List nat := Nil
+t1 : lists.any (_ > 1) nil_n = false := refl

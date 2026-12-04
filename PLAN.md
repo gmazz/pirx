@@ -70,10 +70,12 @@ prints one tree per top-level form.
    Round 3 done: the operators `+ - * / % == != < <= > >=` and unary `-` on
    the built-in number types, `bool` and `str`, resolved to `prim` functions
    until traits exist; untyped constants built by arithmetic.
-   1357 cases in Tests/elab. Not done: `^`, recursion more than one step
-   deep or on a measure, definitions that call each other, proofs by
-   induction (a branch does not learn its case), string patterns, rebinding,
-   imports between modules.
+   Round 4 done: imports between modules (loaded once, from the root file's
+   directory; `pub` names only), `core` reached through implicit `use` rows,
+   holes in a type position. 2403 cases in Tests/elab. Not done: `^`,
+   recursion more than one step deep or on a measure, definitions that call
+   each other, proofs by induction (a branch does not learn its case),
+   string patterns, rebinding.
 7. [ ] Traits: declaration, `impl`, resolution with the coherence rules,
    pointwise lifting over arrays and functions.
 8. [ ] Arrays: index sets (`Fin`, `Range`, enums, products), `tabulate`, index,
@@ -87,10 +89,13 @@ prints one tree per top-level form.
 13. [~] Interpreter (contract `docs/run.md`, `pirx run`, runner
     `Tests/run_interp.sh`). Round 1 done: `pirx run FILE` evaluates `main`
     on the checked kernel terms (types and proofs erased, native numbers and
-    strings, an explicit stack) and prints its value. 767 cases in Tests/run.
+    strings, an explicit stack) and prints its value, across modules.
+    1054 cases in Tests/run.
     Not done: effects (`IO`, `do`), the REPL, faster fixed-width integers.
-14. [ ] `core` prelude subset in Pirx, enough for the section 20 examples
-    without `grad`.
+14. [~] `core` in Pirx (contract `docs/core.md`, sources `Pirx/Core/*.px`,
+    embedded in the compiler). Part 1 done: `lists`, `maps` (a balanced
+    ordered map), `options`, `results`, `strings`, all total. Not done:
+    everything that needs traits or arrays; the section 20 examples.
 
 Done when: section 20 examples (except `forces`) type-check and run in the
 interpreter; shape errors are reported with source positions.
@@ -177,7 +182,8 @@ Steps:
    b. [x] a minimal interpreter (M1 step 13): `pirx run`, native
       arithmetic, strings, printing through the value of `main`; with it,
       operators on the built-in number types (M1 step 6, round 3);
-   c. a minimal `core`: lists, `Option`, `Result`, a map;
+   c. [x] a minimal `core`: lists, `Option`, `Result`, a map (M1 step 14,
+      part 1), with imports between modules (M1 step 6, round 4);
    d. kernel terms as Pirx data, and the gate as a built-in function.
    Traits (M1 step 7) are not needed for this and move after it.
 4. [ ] The system in Pirx, stage 1, on trees: term type, shelf, size-ordered
@@ -234,3 +240,7 @@ for a ruling are listed at the end of `docs/reader.md` and in
   implemented, each against an independent corpus. Corpora: read 180,
   desugar 53, resolve 154, kernel 367, elab 1357, shelf 14, export 392,
   run 767.
+- 2026-12-04: imports between modules and the first part of `core` in Pirx
+  implemented, each against an independent corpus. Corpora: read 180,
+  desugar 53, resolve 154, kernel 367, elab 2403, shelf 14, export 392,
+  run 1054.

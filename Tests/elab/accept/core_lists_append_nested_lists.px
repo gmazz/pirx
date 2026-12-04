@@ -1,0 +1,2 @@
+-- append of lists of lists keeps inner lists
+t1 : lists.append (Cons (Cons 1 Nil) (Cons Nil Nil)) (Cons (Cons 2 (Cons 3 Nil)) Nil) = Cons (Cons 1 Nil) (Cons Nil (Cons (Cons 2 (Cons 3 Nil)) Nil)) := refl

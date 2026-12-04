@@ -1,0 +1,3 @@
+-- helper: left side of a diamond
+use modlib.dbase
+pub left (n: i64) : D := dmk (n + 1)

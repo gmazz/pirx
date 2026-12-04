@@ -1,0 +1,8 @@
+-- accept: qualified constructors in patterns
+use modlib.types as t
+name (c: t.Color) : i64 :=
+  match c:
+    t.Red => 10
+    t.Green => 20
+    t.Blue => 30
+u : name t.Green = 20 := refl

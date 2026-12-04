@@ -1,0 +1,3 @@
+-- run accept: a list of 300000 elements built in a module
+use modrun.big
+main := lists.length biglist

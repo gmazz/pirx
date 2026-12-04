@@ -1,0 +1,3 @@
+-- filter on the empty list
+nil_n : List nat := Nil
+t1 : lists.filter (_ > 1) nil_n = Nil := refl

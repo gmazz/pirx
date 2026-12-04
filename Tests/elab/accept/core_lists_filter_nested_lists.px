@@ -1,0 +1,2 @@
+-- filter on lists of lists by emptiness
+t1 : lists.filter (fn l: not (lists.is_empty l)) (Cons (Cons 1 Nil) (Cons Nil (Cons (Cons 2 (Cons 3 Nil)) (Cons Nil Nil)))) = Cons (Cons 1 Nil) (Cons (Cons 2 (Cons 3 Nil)) Nil) := refl

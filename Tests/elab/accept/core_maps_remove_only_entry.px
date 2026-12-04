@@ -1,0 +1,3 @@
+-- removing the only entry leaves an empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.is_empty (maps.remove (_ < _) 5 (maps.insert (_ < _) 5 "e" em_ns)) = true := refl

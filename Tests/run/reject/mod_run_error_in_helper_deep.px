@@ -1,0 +1,3 @@
+-- run reject: an error in a module three steps down
+use modbad.c1
+main := 1

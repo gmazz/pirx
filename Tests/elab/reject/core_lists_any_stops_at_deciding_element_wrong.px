@@ -1,0 +1,4 @@
+-- wrong value: any never applies the predicate after the first element that satisfies it
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x > 1 then spin x else x == 1
+t1 : lists.any p (Cons 1 (Cons 5 (Cons 6 Nil))) = false := refl

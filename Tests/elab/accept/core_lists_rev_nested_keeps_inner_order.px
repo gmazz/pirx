@@ -1,0 +1,2 @@
+-- rev reverses the outer list only
+t1 : lists.rev (Cons (Cons 1 (Cons 2 Nil)) (Cons (Cons 3 (Cons 4 Nil)) Nil)) = Cons (Cons 3 (Cons 4 Nil)) (Cons (Cons 1 (Cons 2 Nil)) Nil) := refl

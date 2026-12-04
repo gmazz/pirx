@@ -1,0 +1,5 @@
+-- accept: options.NAME with no use row
+t1 : options.or_else 0 (lists.head (lists.range 0 3)) = 0 := refl
+t2 : options.or_else 5 (lists.head (lists.range 3 3)) = 5 := refl
+t3 : options.is_some (Some 1) = true := refl
+t4 : options.map (fn x: x + 1) (Some 1) = Some 2 := refl

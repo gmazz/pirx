@@ -1,0 +1,2 @@
+-- fold_right adding the elements
+t1 : lists.fold_right (_ + _) 0 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) = 150 := refl

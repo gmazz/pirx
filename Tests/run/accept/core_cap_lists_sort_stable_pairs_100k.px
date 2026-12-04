@@ -1,0 +1,18 @@
+-- stable sort of 100,000 pairs with ten distinct keys
+stable_ok (xs: List (nat, nat)) : bool :=
+  match xs:
+    Nil => true
+    Cons p t =>
+      match t:
+        Nil => true
+        Cons q _ =>
+          (a, i) := p
+          (b, j) := q
+          if b < a then false else if a == b and j < i then false else stable_ok t
+by_key (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, _) := p
+  (b, _) := q
+  a < b
+ps : List (nat, nat) := lists.map (fn i: ((i * 7919 + 13) % 10, i)) (lists.range 0 100000)
+sorted : List (nat, nat) := lists.sort by_key ps
+main := (lists.length sorted, lists.head sorted, lists.last sorted, stable_ok sorted)

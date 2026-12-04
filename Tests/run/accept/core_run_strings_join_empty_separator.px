@@ -1,0 +1,2 @@
+-- join with the empty separator is concat
+main := strings.join "" (Cons "a" (Cons "b" (Cons "c" Nil)))

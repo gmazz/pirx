@@ -1,0 +1,2 @@
+-- wrong value: rev of a list of strings
+t1 : lists.rev (Cons "x" (Cons "y" (Cons "z" Nil))) = Cons "x" (Cons "y" (Cons "z" Nil)) := refl

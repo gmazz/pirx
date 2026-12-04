@@ -1,0 +1,3 @@
+-- or_else with named arguments in reverse order
+none_n : Option nat := None
+t1 : options.or_else o:=none_n d:=9 = 9 := refl

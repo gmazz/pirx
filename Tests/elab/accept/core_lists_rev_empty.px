@@ -1,0 +1,3 @@
+-- rev of the empty list
+nil_n : List nat := Nil
+t1 : lists.rev nil_n = Nil := refl

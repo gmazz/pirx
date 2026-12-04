@@ -1,0 +1,3 @@
+-- accept: a names list with one name
+use modlib.arith (twice)
+t : twice 5 = 7 := refl

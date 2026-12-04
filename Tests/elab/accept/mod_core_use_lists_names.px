@@ -1,0 +1,5 @@
+-- accept: use core.lists (length, rev)
+use core.lists (length, rev)
+t1 : length (Cons 1 (Cons 2 Nil)) = 2 := refl
+t2 : rev (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 1 Nil) := refl
+t3 : lists.append (Cons 1 Nil) Nil = Cons 1 Nil := refl

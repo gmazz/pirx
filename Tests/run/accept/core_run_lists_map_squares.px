@@ -1,0 +1,2 @@
+-- map squares over a range
+main := lists.map (fn x: x * x) (lists.range 0 10)

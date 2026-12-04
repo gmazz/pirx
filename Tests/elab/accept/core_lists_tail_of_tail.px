@@ -1,0 +1,2 @@
+-- tail of the tail through and_then
+t1 : options.and_then lists.tail (lists.tail (Cons 1 (Cons 2 (Cons 3 Nil)))) = Some (Cons 3 Nil) := refl

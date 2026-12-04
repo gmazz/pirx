@@ -1,0 +1,3 @@
+-- accept: a pub definition that calls a private partial one
+use modlib.hidden
+f (n: i64) : i64 := call_spin n

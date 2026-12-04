@@ -1,0 +1,4 @@
+-- warn: warnings in two loaded modules
+use modwarn.arm
+use modwarn.arm2
+t : h true = 10 := refl

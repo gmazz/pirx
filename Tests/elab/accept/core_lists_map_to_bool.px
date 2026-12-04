@@ -1,0 +1,2 @@
+-- map to a different element type
+t1 : lists.map (_ > 1) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons false (Cons true (Cons true Nil)) := refl

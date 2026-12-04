@@ -1,0 +1,4 @@
+-- run accept: the example of docs/core.md without the holes
+lt (a: nat, b: nat) : bool := a < b
+m : Map nat str := maps.from_list lt (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+main : str := strings.join ", " (maps.values m)

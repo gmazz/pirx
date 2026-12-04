@@ -1,0 +1,4 @@
+-- lead probe: sorting 300,000 elements in pseudo-random order
+ys : List nat := lists.map (fn x: (x * 7919) % 300007) (lists.range 0 300000)
+s : List nat := lists.sort (_ < _) ys
+main := (lists.take 5 s, lists.nth 150000 s, lists.last s, lists.length s)

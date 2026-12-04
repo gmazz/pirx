@@ -1,0 +1,2 @@
+-- concat of several strings
+main := strings.concat (Cons "ab" (Cons "" (Cons "cd" (Cons "e" Nil))))

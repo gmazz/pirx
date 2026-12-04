@@ -1,0 +1,4 @@
+-- maps.insert evaluates the value argument first
+em_nn : Map nat nat := maps.empty
+partial spin_n (x: nat) : nat := spin_n x
+main := maps.size (maps.insert (_ < _) 1 (spin_n 0) em_nn)

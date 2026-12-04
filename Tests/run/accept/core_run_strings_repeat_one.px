@@ -1,0 +1,2 @@
+-- repeat 1 is the string
+main := strings.repeat 1 "ab"

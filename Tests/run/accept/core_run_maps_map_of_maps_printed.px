@@ -1,0 +1,5 @@
+-- a map of maps printed by folding over the outer map
+inner (k: nat) : Map nat str := maps.insert (_ < _) k "v" (maps.insert (_ < _) (k + 1) "w" maps.empty)
+outer : Map nat (Map nat str) := maps.insert (_ < _) 2 (inner 20) (maps.insert (_ < _) 1 (inner 10) maps.empty)
+nil_x : List (nat, List (nat, str)) := Nil
+main := maps.fold (fn acc k m2: Cons (k, maps.to_list m2) acc) nil_x outer

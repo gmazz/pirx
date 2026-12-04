@@ -1,0 +1,2 @@
+-- length with its argument named
+t1 : lists.length xs:=(Cons 1 (Cons 2 (Cons 3 Nil))) = 3 := refl

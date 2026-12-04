@@ -1,0 +1,3 @@
+-- reject: the type name is not unqualified after the as form
+use modlib.types as t
+f (c: Color) : i64 := 1

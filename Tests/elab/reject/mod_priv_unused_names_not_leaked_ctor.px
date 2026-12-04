@@ -1,0 +1,3 @@
+-- reject: a constructor of an imported module reached through another module
+use modlib.dleft
+x : D := DB 1

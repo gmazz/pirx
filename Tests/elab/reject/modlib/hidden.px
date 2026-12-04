@@ -1,0 +1,27 @@
+-- helper: public definitions that mention private types
+type Secret := Mk (n: i64)
+PRec := record { a: i64 }
+Dist := distinct i64
+Al := (i64, i64)
+type Mode := Fast | Slow
+partial pspin (x: i64) : i64 := pspin x
+secret_k : i64 := 7
+pub mk (n: i64) : Secret := Mk n
+pub reveal (s: Secret) : i64 :=
+  match s:
+    Mk n => n
+pub bump (s: Secret) : Secret := Mk (reveal s + 1)
+pub mkrec (a: i64) : PRec := {a := a}
+pub reca (r: PRec) : i64 := r.a
+pub mkd (n: i64) : Dist := cast Dist n
+pub und (d: Dist) : i64 := cast i64 d
+pub swapal (p: Al) : Al :=
+  match p:
+    (a, b) => (b, a)
+pub fast : Mode := Fast
+pub is_fast (m: Mode) : bool :=
+  match m:
+    Fast => true
+    Slow => false
+pub call_spin (x: i64) : i64 := pspin x
+pub get_k : i64 := secret_k

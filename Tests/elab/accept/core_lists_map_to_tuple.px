@@ -1,0 +1,2 @@
+-- map each element to a pair
+t1 : lists.map (fn x: (x, x * x)) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons (1, 1) (Cons (2, 4) (Cons (3, 9) Nil)) := refl

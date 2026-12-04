@@ -1,0 +1,447 @@
+READ FAIL /elab/reject/modbad/syntax.px /Users/gio/Projects/pirx/Tests/modules-r4/elab/reject/modbad/syntax.px:1:7: error: unclosed '('
+READ FAIL /run/reject/modbad/syntax.px /Users/gio/Projects/pirx/Tests/modules-r4/run/reject/modbad/syntax.px:1:7: error: unclosed '('
+read done 2
+acc OK  mod_alias_fullpath 
+acc OK  mod_alias_interchangeable 
+acc OK  mod_alias_names_form 
+acc OK  mod_alias_namespace 
+acc OK  mod_ambig_ctor_one_side_listed 
+acc OK  mod_ambig_ctor_qualified 
+acc OK  mod_ambig_ctor_unused 
+acc OK  mod_ambig_full_path_resolves 
+acc OK  mod_ambig_namespace_resolves 
+acc OK  mod_ambig_one_names_list_resolves 
+acc OK  mod_ambig_own_ctor_resolves 
+acc OK  mod_ambig_two_namespaces 
+acc OK  mod_ambig_type_name_qualified 
+acc OK  mod_ambig_type_name_unused 
+acc OK  mod_ambig_unused 
+acc OK  mod_ambig_unused_names_lists 
+acc ERR mod_core_ambiguous_but_unused_lists_maps :4:14: error: unknown name `Cons`
+acc ERR mod_core_full_path :2:24: error: unknown name `Cons`
+acc OK  mod_core_helper_unaffected_by_root_own_list_type 
+acc ERR mod_core_helper_unaffected_by_root_own_lists :4:13: error: unknown name `Cons`
+acc ERR mod_core_in_imported_module :3:13: error: unknown name `Cons`
+acc ERR mod_core_in_imported_module_same_list_type :3:18: error: unknown name `lists`
+acc ERR mod_core_list_type_and_ctors :2:18: error: unknown name `Cons`
+acc ERR mod_core_lists_without_use :2:20: error: unknown name `Cons`
+acc ERR mod_core_maps_and_lists_together :3:20: error: unknown name `maps`
+acc ERR mod_core_maps_from_list_keys :3:20: error: unknown name `maps`
+acc ERR mod_core_maps_without_use :3:20: error: unknown name `maps`
+acc OK  mod_core_options_without_use 
+acc ERR mod_core_qualified_types :2:23: error: unknown name `Cons`
+acc ERR mod_core_refl_through_two_modules :4:30: error: unknown name `Cons`
+acc OK  mod_core_results_without_use 
+acc OK  mod_core_round1_option_result_names 
+acc ERR mod_core_strings_without_use :2:12: error: unknown name `strings`
+acc ERR mod_core_use_lists_as :3:16: error: unknown name `Cons`
+acc ERR mod_core_use_lists_as_lists :3:19: error: unknown name `Cons`
+acc ERR mod_core_use_lists_names :3:14: error: unknown name `Cons`
+acc ERR mod_core_use_lists_plain :3:14: error: unknown name `Cons`
+acc ERR mod_core_use_lists_type_names :3:17: error: unknown name `Cons`
+acc ERR mod_core_use_lists_vs_imported_list_namespace :4:14: error: unknown name `Cons`
+acc ERR mod_core_use_maps_as :4:20: error: unknown name `mm`
+acc ERR mod_core_use_maps_plain :4:20: error: unknown name `insert`
+acc OK  mod_core_use_options_plain 
+acc OK  mod_core_use_results_plain 
+acc ERR mod_core_use_strings_plain :3:12: error: unknown name `join`
+acc ERR mod_core_use_two_modules_namespaces :3:31: error: unknown name `Cons`
+acc OK  mod_core_use_two_modules_unused_clash 
+acc OK  mod_def_as_value 
+acc OK  mod_def_as_value_qualified 
+acc OK  mod_def_constant 
+acc OK  mod_def_from_two_modules 
+acc OK  mod_def_full_path 
+acc OK  mod_def_full_path_as_form 
+acc OK  mod_def_full_path_names_form 
+acc OK  mod_def_in_block_local 
+acc OK  mod_def_in_default_argument 
+acc OK  mod_def_nested_calls 
+acc ERR mod_def_passed_to_core_map :3:20: error: unknown name `Cons`
+acc OK  mod_def_pub_theorem_is_a_proof 
+acc OK  mod_def_pub_theorem_qualified 
+acc OK  mod_def_qualified_after_use_all 
+acc OK  mod_def_types_helpers_in_match 
+acc OK  mod_def_unfolds_through_private 
+acc OK  mod_def_use_all 
+acc OK  mod_def_use_as 
+acc OK  mod_def_use_names 
+acc OK  mod_def_use_names_one 
+acc OK  mod_def_used_in_root_definition 
+acc OK  mod_distinct_cast_both_ways 
+acc OK  mod_distinct_fullpath 
+acc OK  mod_distinct_functions_of_module 
+acc OK  mod_distinct_names_form 
+acc OK  mod_distinct_namespace 
+acc OK  mod_distinct_roundtrip_law 
+acc OK  mod_distinct_two_with_same_name 
+acc ERR mod_example_main :10:20: error: unknown name `Cons`
+acc OK  mod_hide_block_local_over_import 
+acc OK  mod_hide_core_still_through_namespace 
+acc ERR mod_hide_core_with_namespace_import_of_list :3:20: error: unknown name `Cons`
+acc OK  mod_hide_import_over_core_names_form 
+acc OK  mod_hide_import_over_core_only_ctors 
+acc OK  mod_hide_import_over_core_type 
+acc OK  mod_hide_namespace_over_core_lists 
+acc OK  mod_hide_namespace_over_core_maps 
+acc OK  mod_hide_namespace_over_core_options 
+acc OK  mod_hide_namespace_over_core_results 
+acc OK  mod_hide_namespace_over_core_strings 
+acc OK  mod_hide_own_alias_over_import 
+acc OK  mod_hide_own_constant_over_import 
+acc OK  mod_hide_own_ctor_over_import 
+acc OK  mod_hide_own_def_fullpath_still_import 
+acc OK  mod_hide_own_def_namespace_still_import 
+acc OK  mod_hide_own_def_over_import 
+acc OK  mod_hide_own_def_over_names_import 
+acc OK  mod_hide_own_def_over_two_imports 
+acc OK  mod_hide_own_distinct_over_import 
+acc OK  mod_hide_own_list_type_other_shape 
+acc OK  mod_hide_own_lists_constant 
+acc OK  mod_hide_own_lists_value 
+acc OK  mod_hide_own_map_type 
+acc OK  mod_hide_own_map_union 
+acc OK  mod_hide_own_maps_value 
+acc ERR mod_hide_own_name_over_use_core_as :4:20: error: unknown name `Cons`
+acc ERR mod_hide_own_name_over_use_core_name :5:11: error: unknown name `Cons`
+acc OK  mod_hide_own_options_value 
+acc OK  mod_hide_own_over_core_cons_only 
+acc OK  mod_hide_own_over_core_list 
+acc OK  mod_hide_own_over_core_nil_only 
+acc OK  mod_hide_own_results_value 
+acc OK  mod_hide_own_strings_value 
+acc OK  mod_hide_own_type_import_by_fullpath 
+acc OK  mod_hide_own_type_import_by_namespace 
+acc OK  mod_hide_own_type_over_import 
+acc OK  mod_hide_own_union_over_import 
+acc OK  mod_hide_param_over_import 
+acc OK  mod_hide_param_over_namespace 
+acc OK  mod_hole_hole_in_argument_of_hole_call 
+acc OK  mod_hole_in_parameter_type 
+acc OK  mod_hole_nested_parentheses 
+acc OK  mod_hole_pub_theorem 
+acc OK  mod_hole_theorem_reuses_proof_of_module 
+acc OK  mod_hole_theorem_statement 
+acc OK  mod_hole_theorem_statement_other_ops 
+acc OK  mod_hole_theorem_two_holes 
+acc ERR mod_hole_theorem_with_core :2:25: error: unknown name `Cons`
+acc OK  mod_hole_theorem_with_import 
+acc OK  mod_kernel_example_own_helper_and_scale 
+acc OK  mod_kernel_private_constant_same_name 
+acc OK  mod_kernel_private_helper_same_name 
+acc OK  mod_kernel_private_helper_same_name_pub_exports 
+acc OK  mod_kernel_same_shape_both_usable 
+acc OK  mod_kernel_same_type_name_three_modules 
+acc OK  mod_kernel_same_type_name_two_modules_functions 
+acc OK  mod_load_basic 
+acc OK  mod_load_chain_full_path 
+acc OK  mod_load_chain_lookup_from_root 
+acc OK  mod_load_diamond_base_namespace 
+acc OK  mod_load_diamond_one_type 
+acc OK  mod_load_diamond_with_base 
+acc OK  mod_load_helper_main_ignored 
+acc OK  mod_load_helper_main_imported_hidden_by_own 
+acc OK  mod_load_import_helper_then_its_import 
+acc OK  mod_load_nested_dir 
+acc OK  mod_load_one_module_three_forms 
+acc OK  mod_load_one_module_two_forms 
+acc OK  mod_load_private_only_module 
+acc OK  mod_load_private_only_module_as 
+acc OK  mod_load_two_namespaces_one_module 
+acc OK  mod_load_two_trees_siblings 
+acc OK  mod_load_unimported_files_ignored 
+acc OK  mod_load_use_after_definitions 
+acc OK  mod_partial_as_value 
+acc OK  mod_partial_call 
+acc OK  mod_partial_call_default_arg 
+acc OK  mod_partial_in_constant 
+acc OK  mod_partial_names_form 
+acc OK  mod_partial_through_namespace 
+acc ERR mod_privtype_in_core_containers :4:24: error: unknown name `Cons`
+acc OK  mod_privtype_inferred_result_type 
+acc OK  mod_privtype_namespace 
+acc OK  mod_privtype_pass_around 
+acc OK  mod_privtype_pub_constant_of_private_constant 
+acc OK  mod_privtype_pub_function_uses_private_partial 
+acc OK  mod_privtype_record_distinct_alias_union 
+acc OK  mod_privtype_through_polymorphic_root_function 
+acc OK  mod_privtype_two_modules_same_name 
+acc OK  mod_privtype_unfolds_to_private_ctor 
+acc OK  mod_privtype_value_bound_to_constant 
+acc OK  mod_record_all_fields 
+acc OK  mod_record_default_from_other_module 
+acc OK  mod_record_expected_type_default 
+acc OK  mod_record_field_read_of_call 
+acc OK  mod_record_imported_value_projection 
+acc OK  mod_record_pattern_fields 
+acc OK  mod_record_pattern_shorthand 
+acc OK  mod_record_resolved_by_field_names_default 
+acc OK  mod_record_resolved_by_field_names_names_form 
+acc OK  mod_record_resolved_by_field_names_use_all 
+acc OK  mod_record_resolved_by_name_in_arg 
+acc OK  mod_record_resolved_own_and_imported 
+acc OK  mod_record_type_fullpath 
+acc OK  mod_record_type_namespace 
+acc OK  mod_record_value_given_expected_type_two_modules 
+acc OK  mod_union_ctor_as_function_value 
+acc OK  mod_union_ctor_fullpath 
+acc OK  mod_union_ctor_names 
+acc OK  mod_union_ctor_names_without_type 
+acc OK  mod_union_ctor_namespace 
+acc OK  mod_union_ctor_use_all 
+acc OK  mod_union_generic_namespace 
+acc OK  mod_union_generic_other_param 
+acc OK  mod_union_generic_pattern_in_root 
+acc OK  mod_union_generic_use_all 
+acc OK  mod_union_match_on_call_result 
+acc OK  mod_union_pattern_fullpath 
+acc OK  mod_union_pattern_mixed_qualified 
+acc OK  mod_union_pattern_names 
+acc OK  mod_union_pattern_namespace 
+acc OK  mod_union_pattern_use_all 
+acc OK  mod_union_payload_fullpath 
+acc OK  mod_union_payload_named_args 
+acc OK  mod_union_payload_names_form 
+acc OK  mod_union_payload_namespace 
+acc OK  mod_union_payload_use_all 
+acc OK  mod_union_type_in_signature 
+war OK  mod_warn_diamond_once 
+war OK  mod_warn_in_imported 
+war OK  mod_warn_in_imported_as_form 
+war OK  mod_warn_in_imported_names_form 
+war OK  mod_warn_in_imported_names_unused 
+war OK  mod_warn_in_nested_import 
+war OK  mod_warn_in_root_with_clean_helper 
+war OK  mod_warn_root_and_helper 
+war OK  mod_warn_two_modules 
+acc OK  mod_run_chain_nested 
+acc ERR mod_run_closure_over_import :3:9: error: unknown name `lists`
+acc OK  mod_run_const_once_heavy 
+acc OK  mod_run_constant_through_namespace 
+acc OK  mod_run_constants_of_two_modules 
+acc ERR mod_run_core_list_functions :2:7: error: unknown name `lists`
+acc ERR mod_run_core_maps_to_list :3:20: error: unknown name `maps`
+acc ERR mod_run_core_maps_values_joined :3:20: error: unknown name `maps`
+acc ERR mod_run_core_options_results :2:17: error: unknown name `Nil`
+acc ERR mod_run_core_strings_join :2:15: error: unknown name `strings`
+acc ERR mod_run_core_strings_repeat_concat :2:15: error: unknown name `strings`
+acc OK  mod_run_default_argument_from_import 
+acc OK  mod_run_diamond 
+acc OK  mod_run_distinct_cast 
+acc OK  mod_run_distinct_functions 
+acc ERR mod_run_example :10:20: error: unknown name `Cons`
+acc ERR mod_run_function_values_core :3:9: error: unknown name `lists`
+acc OK  mod_run_generic_recursion_over_import 
+acc ERR mod_run_helper_uses_core :3:17: error: unknown name `Cons`
+acc OK  mod_run_hole_theorem_and_value 
+acc OK  mod_run_import_over_core_list 
+acc OK  mod_run_lazy_constant_not_evaluated 
+acc ERR mod_run_long_list_from_module :3:9: error: unknown name `lists`
+acc OK  mod_run_main_of_helper_untouched 
+acc OK  mod_run_main_of_root_not_helper 
+acc OK  mod_run_namespace_ctor_pattern 
+acc OK  mod_run_nested_dir_values 
+acc ERR mod_run_own_list_and_core_namespace :7:37: error: unknown name `lists`
+acc OK  mod_run_own_over_import 
+acc OK  mod_run_partial_loop_through_namespace 
+acc OK  mod_run_partial_loops_imported 
+acc OK  mod_run_print_alias 
+acc OK  mod_run_print_distinct 
+acc OK  mod_run_print_generic_union 
+acc OK  mod_run_print_generic_union_negative 
+acc OK  mod_run_print_private_types 
+acc OK  mod_run_print_record 
+acc OK  mod_run_print_record_by_field_names 
+acc OK  mod_run_print_record_default 
+acc OK  mod_run_print_unions 
+acc OK  mod_run_private_unfold 
+acc OK  mod_run_root_constant_untyped_uses_import 
+acc OK  mod_run_same_type_name_two_modules 
+acc OK  mod_run_str_from_helper 
+acc OK  mod_run_str_from_helper_in_tuple 
+acc OK  mod_run_two_secrets 
+acc ERR mod_run_use_core_lists_plain :3:10: error: unknown name `length`
+acc OK  mod_run_use_forms 
+lim OK  mod_run_limit_argument_before_call 
+lim OK  mod_run_limit_constant_in_tuple 
+lim OK  mod_run_limit_imported_constant 
+lim OK  mod_run_limit_imported_spin 
+lim OK  mod_run_limit_imported_spin_namespace 
+lim OK  mod_run_limit_loop_called_from_module 
+rej ERR mod_alias_not_listed :3:5: error: unknown name `Pair`
+rej OK  mod_alias_wrong_tuple 
+rej ERR mod_ambig_ctor_used_expression :4:6: error: `Red` is ambiguous: it comes from `modlib.types` and `modlib.color2`
+rej ERR mod_ambig_ctor_used_pattern :6:5: error: `Red` is ambiguous: it comes from `modlib.types` and `modlib.color2`
+rej ERR mod_ambig_def_names_and_all :4:12: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_def_names_lists :4:12: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_def_used :4:12: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_def_used_as_value :4:19: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_def_used_in_a_helper_def :4:26: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_def_used_in_theorem :4:5: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej ERR mod_ambig_type_used :4:7: error: `Shape` is ambiguous: it comes from `modgeo.shapes` and `modlib.shape2`
+rej ERR mod_core_ambiguous_lists_maps_is_empty :4:13: error: unknown name `is_empty`
+rej OK  mod_core_ambiguous_map_lists_options 
+rej OK  mod_core_ambiguous_or_else 
+rej ERR mod_core_helper_core_names_not_exported :3:8: error: `lists` is not public in `modlib.coreuse`
+rej ERR mod_core_helper_use_not_visible_in_root :3:6: error: unknown name `l`
+rej ERR mod_core_lists_has_no_empty :2:6: error: unknown name `lists`
+rej ERR mod_core_lists_map_wrong_function :2:6: error: unknown name `lists`
+rej ERR mod_core_lists_nope :2:6: error: unknown name `lists`
+rej ERR mod_core_maps_nope :2:6: error: unknown name `maps`
+rej ERR mod_core_options_has_no_length :2:6: error: unknown name `options`
+rej ERR mod_core_options_nope :2:6: error: unknown name `options`
+rej OK  mod_core_own_list_to_imported_function 
+rej ERR mod_core_results_nope :2:6: error: unknown name `results`
+rej ERR mod_core_strings_no_computation :2:21: error: unknown name `Cons`
+rej ERR mod_core_strings_nope :2:6: error: unknown name `strings`
+rej ERR mod_core_too_many_arguments :2:6: error: unknown name `lists`
+rej ERR mod_core_unqualified_function_without_use :2:6: error: unknown name `length`
+rej ERR mod_core_unqualified_maps_empty_without_use :2:20: error: unknown name `empty`
+rej OK  mod_core_unqualified_or_else_without_use 
+rej ERR mod_core_unqualified_rev_without_use :2:11: error: unknown name `Cons`
+rej ERR mod_core_use_as_does_not_import_unqualified :3:6: error: unknown name `length`
+rej OK  mod_core_use_lists_names_nope 
+rej OK  mod_core_use_lists_names_one_nope 
+rej ERR mod_core_use_lists_unqualified_other_module :3:20: error: unknown name `empty`
+rej OK  mod_core_use_lists_vs_imported_list_ambiguous 
+rej OK  mod_core_use_module_not_found 
+rej ERR mod_core_use_names_does_not_import_others :3:11: error: unknown name `Cons`
+rej ERR mod_core_wrong_argument_type :2:6: error: unknown name `lists`
+rej OK  mod_cycle_as_form 
+rej OK  mod_cycle_both_modules_imported_by_root 
+rej OK  mod_cycle_example_shapes_imports_more 
+rej OK  mod_cycle_names_form 
+rej OK  mod_cycle_reached_through_other_module 
+rej OK  mod_cycle_root_not_in_cycle 
+rej OK  mod_cycle_self 
+rej OK  mod_cycle_tail_of_chain 
+rej OK  mod_cycle_three 
+rej OK  mod_cycle_two 
+rej OK  mod_cycle_two_import_other_first 
+rej OK  mod_distinct_cast_wrong_underlying 
+rej OK  mod_distinct_literal_has_no_distinct_type 
+rej OK  mod_distinct_not_i64 
+rej OK  mod_distinct_two_types_not_interchangeable 
+rej ERR mod_distinct_type_not_listed :3:5: error: unknown name `Id`
+rej ERR mod_example_rej_cycle :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_error_in_module :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_lists_nope :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_module_not_found :2:1: error: module `modgeo.nothing` not found (looked for /elab/reject/modgeo/nothing.px)
+rej ERR mod_example_rej_more_helper :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_private_helper :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_private_scale :10:20: error: unknown name `Cons`
+rej ERR mod_example_rej_total_unqualified :10:20: error: unknown name `Cons`
+rej ERR mod_hide_core_list_not_imported_list :3:21: error: unknown name `Cons`
+rej ERR mod_hide_import_over_core_type_mismatch :3:12: error: unknown name `lists`
+rej ERR mod_hide_namespace_over_core_lists_nope :3:11: error: `length` is not public in `modlib.arith`
+rej ERR mod_hide_own_list_type_not_core_list :3:12: error: unknown name `lists`
+rej ERR mod_hide_own_list_vs_core_list_mismatch :3:32: error: unknown name `lists`
+rej ERR mod_hide_own_lists_hides_namespace :3:19: error: unknown name `Cons`
+rej OK  mod_hole_theorem_false_statement 
+rej OK  mod_hole_theorem_false_with_import 
+rej OK  mod_kernel_own_type_not_imported_type 
+rej OK  mod_kernel_same_shape_ctor_not_equal 
+rej OK  mod_kernel_same_shape_distinct_types 
+rej OK  mod_kernel_two_incs_differ 
+rej OK  mod_load_error_deep 
+rej OK  mod_load_error_defined_twice 
+rej OK  mod_load_error_false_refl 
+rej OK  mod_load_error_helper_ambiguous_use 
+rej OK  mod_load_error_helper_hole_false 
+rej OK  mod_load_error_helper_missing_import 
+rej OK  mod_load_error_helper_names_missing_member 
+rej OK  mod_load_error_helper_private_ctor 
+rej OK  mod_load_error_helper_refl_partial 
+rej OK  mod_load_error_helper_uses_private_of_other 
+rej OK  mod_load_error_in_private_unused_def 
+rej OK  mod_load_error_nonexhaustive 
+rej OK  mod_load_error_pub_untyped_constant 
+rej OK  mod_load_error_pub_without_result 
+rej OK  mod_load_error_root_with_good_helpers 
+rej ERR mod_load_error_syntax /elab/reject/modbad/syntax.px:1:7: error: unclosed '('
+rej OK  mod_load_error_type 
+rej OK  mod_load_error_type_only_form 
+rej OK  mod_load_error_type_unused 
+rej OK  mod_load_error_unknown_name 
+rej OK  mod_load_import_not_relative 
+rej ERR mod_load_missing_after_good_imports :3:1: error: module `modlib.nowhere` not found (looked for /elab/reject/modlib/nowhere.px)
+rej ERR mod_load_missing_as_form :2:1: error: module `modlib.nothing` not found (looked for /elab/reject/modlib/nothing.px)
+rej ERR mod_load_missing_dir_is_not_module :2:1: error: module `modlib` not found (looked for /elab/reject/modlib.px)
+rej OK  mod_load_missing_in_helper 
+rej ERR mod_load_missing_module :2:1: error: module `modlib.nothing` not found (looked for /elab/reject/modlib/nothing.px)
+rej ERR mod_load_missing_nested :2:1: error: module `modlib.nested.nothing` not found (looked for /elab/reject/modlib/nested/nothing.px)
+rej ERR mod_load_missing_only_form :2:1: error: module `modlib.nothing` not found (looked for /elab/reject/modlib/nothing.px)
+rej ERR mod_load_missing_top :2:1: error: module `nothing_here` not found (looked for /elab/reject/nothing_here.px)
+rej OK  mod_partial_refl_opaque 
+rej OK  mod_partial_refl_opaque_default 
+rej OK  mod_partial_refl_opaque_fullpath 
+rej OK  mod_partial_refl_opaque_namespace 
+rej OK  mod_partial_refl_opaque_spin 
+rej OK  mod_partial_refl_opaque_through_root_def 
+rej ERR mod_priv_alias :3:5: error: unknown name `Al`
+rej ERR mod_priv_constant :3:12: error: unknown name `hidden_k`
+rej OK  mod_priv_constant_in_proof 
+rej ERR mod_priv_constant_namespace :3:14: error: `hidden_k` is not public in `modlib.arith`
+rej ERR mod_priv_ctor_expression :3:20: error: unknown name `Mk`
+rej ERR mod_priv_ctor_names_form :2:20: error: `Mk` is not public in `modlib.hidden`
+rej ERR mod_priv_ctor_namespace :3:24: error: `Mk` is not public in `modlib.hidden`
+rej ERR mod_priv_ctor_of_other_private_union :3:6: error: unknown name `Fast`
+rej ERR mod_priv_ctor_pattern :5:5: error: unknown constructor `Mk`
+rej ERR mod_priv_ctor_pattern_namespace :5:7: error: `Mk` is not public in `modlib.hidden`
+rej ERR mod_priv_def_fullpath :3:25: error: `secret` is not public in `modlib.arith`
+rej ERR mod_priv_def_names :2:19: error: `secret` is not public in `modlib.arith`
+rej ERR mod_priv_def_names_use :3:12: error: unknown name `secret`
+rej ERR mod_priv_def_namespace :3:14: error: `secret` is not public in `modlib.arith`
+rej ERR mod_priv_def_use_all :3:12: error: unknown name `secret`
+rej ERR mod_priv_distinct :3:11: error: unknown name `Dist`
+rej ERR mod_priv_import_of_import_deep_name :3:12: error: unknown name `deep_value`
+rej ERR mod_priv_import_of_import_fullpath :3:12: error: unknown name `modlib`
+rej ERR mod_priv_import_of_import_names_form :2:28: error: `b_val` is not public in `modlib.chain_a`
+rej ERR mod_priv_import_of_import_namespace :3:14: error: `b_val` is not public in `modlib.chain_a`
+rej ERR mod_priv_import_of_import_not_visible :3:12: error: unknown name `b_val`
+rej ERR mod_priv_partial :3:12: error: unknown name `pspin`
+rej ERR mod_priv_private_constant_of_pub_function :3:12: error: unknown name `secret_k`
+rej ERR mod_priv_record_type :3:7: error: unknown name `PRec`
+rej OK  mod_priv_record_value_by_field_names 
+rej ERR mod_priv_type_annotation :3:7: error: unknown name `Secret`
+rej ERR mod_priv_type_names_form :2:20: error: `Secret` is not public in `modlib.hidden`
+rej ERR mod_priv_type_namespace :3:9: error: `Secret` is not public in `modlib.hidden`
+rej ERR mod_priv_unused_names_not_leaked_ctor :3:5: error: unknown name `D`
+rej ERR mod_priv_unused_names_not_leaked_type :3:7: error: unknown name `D`
+rej OK  mod_privtype_partial_behind_pub_is_opaque 
+rej OK  mod_privtype_two_modules_not_interchangeable 
+rej OK  mod_privtype_two_modules_not_interchangeable_back 
+rej OK  mod_privtype_value_not_i64 
+rej OK  mod_record_ambiguous_own_and_imported 
+rej OK  mod_record_ambiguous_two_imported 
+rej OK  mod_record_default_not_visible_wrong_value 
+rej OK  mod_record_field_wrong_type 
+rej OK  mod_record_missing_required_field 
+rej OK  mod_record_resolved_by_field_names_as_form 
+rej ERR mod_record_type_not_listed :3:5: error: unknown name `Point`
+rej OK  mod_record_unknown_field_in_value 
+rej OK  mod_record_unknown_field_read 
+rej ERR mod_union_ctor_not_listed :3:14: error: unknown name `Red`
+rej ERR mod_union_ctor_unqualified_after_as :3:16: error: unknown name `Red`
+rej OK  mod_union_ctor_wrong_arity 
+rej OK  mod_union_missing_arm 
+rej ERR mod_union_pattern_unknown_ctor :6:7: error: `Purple` is not public in `modlib.types`
+rej ERR mod_union_type_not_listed :3:7: error: unknown name `Color`
+rej ERR mod_union_type_unqualified_after_as :3:7: error: unknown name `Color`
+rej ERR mod_union_unknown_qualified_ctor :3:18: error: `Purple` is not public in `modlib.types`
+rej OK  mod_union_wrong_type_in_match 
+rej ERR mod_run_ambiguous_name_used :4:9: error: `inc` is ambiguous: it comes from `modlib.arith` and `modlib.arith2`
+rej OK  mod_run_cycle 
+rej OK  mod_run_error_in_helper 
+rej OK  mod_run_error_in_helper_deep 
+rej ERR mod_run_example_error_in_module :10:20: error: unknown name `Cons`
+rej ERR mod_run_example_total_unqualified :10:20: error: unknown name `Cons`
+rej ERR mod_run_lists_nope :2:9: error: unknown name `lists`
+rej OK  mod_run_main_with_parameter_imported_types 
+rej ERR mod_run_missing_module :2:1: error: module `modlib.nothing` not found (looked for /run/reject/modlib/nothing.px)
+rej OK  mod_run_no_main_helper_has_main 
+rej OK  mod_run_no_main_helper_main_imported 
+rej OK  mod_run_no_main_plain 
+rej OK  mod_run_partial_refl_in_root 
+rej ERR mod_run_private_name :3:9: error: unknown name `helper`
+rej ERR mod_run_private_name_through_namespace :3:11: error: `scale` is not public in `modgeo.shapes`

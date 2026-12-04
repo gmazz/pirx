@@ -1,0 +1,3 @@
+-- size after removing half of twenty keys
+em_nn : Map nat nat := maps.empty
+t1 : maps.size (lists.fold (fn acc k: maps.remove (_ < _) k acc) (maps.insert (_ < _) 5 5 (maps.insert (_ < _) 10 10 (maps.insert (_ < _) 16 16 (maps.insert (_ < _) 3 3 (maps.insert (_ < _) 14 14 (maps.insert (_ < _) 7 7 (maps.insert (_ < _) 12 12 (maps.insert (_ < _) 0 0 (maps.insert (_ < _) 18 18 (maps.insert (_ < _) 9 9 (maps.insert (_ < _) 2 2 (maps.insert (_ < _) 15 15 (maps.insert (_ < _) 11 11 (maps.insert (_ < _) 6 6 (maps.insert (_ < _) 19 19 (maps.insert (_ < _) 1 1 (maps.insert (_ < _) 8 8 (maps.insert (_ < _) 17 17 (maps.insert (_ < _) 4 4 (maps.insert (_ < _) 13 13 em_nn)))))))))))))))))))) (lists.range 5 15)) = 10 := refl

@@ -1,0 +1,3 @@
+-- main inserts a string key into a map of number keys
+em_ns : Map nat str := maps.empty
+main := maps.insert (_ < _) "k" 1 em_ns

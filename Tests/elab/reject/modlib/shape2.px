@@ -1,0 +1,6 @@
+-- helper: another type called Shape
+pub type Shape := Dot | Line (len: i64)
+pub shape_len (s: Shape) : i64 :=
+  match s:
+    Dot => 0
+    Line n => n

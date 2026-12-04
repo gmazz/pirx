@@ -1,0 +1,3 @@
+-- accept: use M as strings hides the core namespace strings
+use modlib.arith as strings
+t : strings.inc 1 = 2 := refl

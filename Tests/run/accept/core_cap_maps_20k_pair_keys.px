@@ -1,0 +1,8 @@
+-- 20,000 inserts with pair keys
+em_pn : Map (nat, nat) nat := maps.empty
+lt2 (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  if a < c then true else if a == c then b < d else false
+m : Map (nat, nat) nat := lists.fold (fn acc i: maps.insert lt2 (i % 100, i / 100) i acc) em_pn (lists.range 0 20000)
+main := (maps.size m, maps.get lt2 (7, 3) m, maps.has lt2 (7, 1000) m)

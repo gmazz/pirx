@@ -1,0 +1,4 @@
+-- accept: two aliases of one module name the same definitions
+use modlib.dleft as l1
+use modlib.dleft as l2
+t : l1.left 1 = l2.left 1 := refl

@@ -1,0 +1,4 @@
+-- reject: the two private types Secret are different types, the other way
+use modlib.hidden
+use modlib.hidden_b
+x : i64 := reveal_b (mk 3)

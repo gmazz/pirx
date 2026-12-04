@@ -1,0 +1,4 @@
+-- keys with its argument named
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 15 "i" (maps.insert (_ < _) 11 "h" (maps.insert (_ < _) 6 "g" (maps.insert (_ < _) 19 "f" (maps.insert (_ < _) 1 "e" (maps.insert (_ < _) 8 "d" (maps.insert (_ < _) 17 "c" (maps.insert (_ < _) 4 "b" (maps.insert (_ < _) 13 "a" em_ns))))))))
+t1 : maps.keys m:=m = Cons 1 (Cons 4 (Cons 6 (Cons 8 (Cons 11 (Cons 13 (Cons 15 (Cons 17 (Cons 19 Nil)))))))) := refl

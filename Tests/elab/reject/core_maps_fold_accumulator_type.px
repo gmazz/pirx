@@ -1,0 +1,4 @@
+-- maps.fold with a step that returns a string for a number accumulator
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x : nat := maps.fold (fn acc k v: v) 0 m

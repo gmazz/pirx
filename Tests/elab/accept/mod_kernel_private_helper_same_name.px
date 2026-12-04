@@ -1,0 +1,8 @@
+-- accept: three modules each with a helper: the root and both modules of the example
+use modgeo.shapes
+use modgeo.more as more
+helper (x: i64) : i64 := x + 100
+t1 : helper 1 = 101 := refl
+t2 : more.bump 1 = 2 := refl
+t3 : more.total (Circle 1) (Rect 1 1) = 4 := refl
+t4 : double 3 = 6 := refl

@@ -1,0 +1,5 @@
+-- insert into a non-empty map calls the order
+em_ns : Map nat str := maps.empty
+partial spin (x: nat) : bool := spin x
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+main := maps.insert (fn a b: spin a) 2 "b" m

@@ -1,0 +1,3 @@
+-- a map with an entry is not empty
+em_ns : Map nat str := maps.empty
+t1 : maps.is_empty (maps.insert (_ < _) 5 "e" em_ns) = false := refl

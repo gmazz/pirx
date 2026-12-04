@@ -1,0 +1,3 @@
+-- sort i64 numbers: negatives print in parentheses
+xs : List i64 := Cons 3 (Cons (-7) (Cons 0 (Cons (-1) (Cons 12 (Cons (-7) (Cons 5 Nil))))))
+main := lists.sort (_ < _) xs

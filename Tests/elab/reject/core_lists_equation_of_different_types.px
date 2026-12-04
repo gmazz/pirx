@@ -1,0 +1,3 @@
+-- an equation between a list and a number
+xs : List nat := Cons 1 (Cons 2 Nil)
+t : lists.length xs = xs := refl

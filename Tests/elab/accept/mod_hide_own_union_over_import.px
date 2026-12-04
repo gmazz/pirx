@@ -1,0 +1,9 @@
+-- accept: a root union hides an imported union of the same name
+use modgeo.shapes
+type Shape := Sq (s: i64) | Tri (b: i64, ht: i64)
+f (x: Shape) : i64 :=
+  match x:
+    Sq s => s * s
+    Tri b ht => b * ht
+t1 : f (Sq 3) = 9 := refl
+t2 : area (Circle 1) = 3 := refl

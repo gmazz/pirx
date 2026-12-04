@@ -1,0 +1,2 @@
+-- sort of twelve elements with repeats
+t1 : lists.sort (_ < _) (Cons 8 (Cons 3 (Cons 11 (Cons 5 (Cons 3 (Cons 9 (Cons 1 (Cons 12 (Cons 7 (Cons 5 (Cons 2 (Cons 10 Nil)))))))))))) = Cons 1 (Cons 2 (Cons 3 (Cons 3 (Cons 5 (Cons 5 (Cons 7 (Cons 8 (Cons 9 (Cons 10 (Cons 11 (Cons 12 Nil))))))))))) := refl

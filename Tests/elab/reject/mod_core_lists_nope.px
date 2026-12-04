@@ -1,0 +1,2 @@
+-- reject: lists.nope is not public in core.lists
+x := lists.nope 1

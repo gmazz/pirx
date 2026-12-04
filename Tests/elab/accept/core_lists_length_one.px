@@ -1,0 +1,2 @@
+-- length of a one-element list
+t1 : lists.length (Cons 7 Nil) = 1 := refl

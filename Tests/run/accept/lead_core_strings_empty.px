@@ -1,0 +1,3 @@
+-- lead probe: joining nothing
+e : List str := Nil
+main := (strings.join ", " e, strings.concat e)

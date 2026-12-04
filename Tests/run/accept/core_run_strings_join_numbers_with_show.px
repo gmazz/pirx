@@ -1,0 +1,2 @@
+-- join of numbers shown with prim.show_nat
+main := strings.join ", " (lists.map prim.show_nat (lists.range 1 6))

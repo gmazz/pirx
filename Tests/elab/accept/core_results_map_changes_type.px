@@ -1,0 +1,4 @@
+-- map to another value type
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.map (_ > 3) r_ok = Ok true := refl

@@ -1,0 +1,4 @@
+-- reject: the default of an imported field is the declared one
+use modgeo.shapes
+s : Size := {w := 3}
+t : s.h = 2 := refl

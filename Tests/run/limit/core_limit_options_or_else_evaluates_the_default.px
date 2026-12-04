@@ -1,0 +1,3 @@
+-- or_else evaluates its default even for Some
+partial spin_n (x: nat) : nat := spin_n x
+main := options.or_else (spin_n 0) (Some 1)

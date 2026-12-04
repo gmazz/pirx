@@ -1,0 +1,5 @@
+-- accept: an imported alias by the full path
+use modlib.types
+x : modlib.types.Pair := (5, 6)
+y : (i64, i64) := x
+t : swap y = (6, 5) := refl

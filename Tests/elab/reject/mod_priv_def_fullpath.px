@@ -1,0 +1,3 @@
+-- reject: a private definition by the full path
+use modlib.arith
+x : i64 := modlib.arith.secret 1

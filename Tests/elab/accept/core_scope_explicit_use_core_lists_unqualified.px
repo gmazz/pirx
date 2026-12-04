@@ -1,0 +1,6 @@
+-- use core.lists brings every public name of lists in unqualified
+use core.lists
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+t1 : length xs = 3 := refl
+t2 : rev xs = Cons 3 (Cons 2 (Cons 1 Nil)) := refl
+t3 : lists.length xs = 3 := refl

@@ -1,0 +1,3 @@
+-- size counts distinct keys
+em_ns : Map nat str := maps.empty
+t1 : maps.size (maps.insert (_ < _) 2 "e" (maps.insert (_ < _) 3 "d" (maps.insert (_ < _) 1 "c" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" em_ns))))) = 3 := refl

@@ -1,0 +1,2 @@
+-- lists.range with one argument
+x : List nat := lists.range 5

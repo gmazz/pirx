@@ -1,0 +1,2 @@
+-- the last element of range 0 n is n - 1
+t1 : lists.last (lists.range 0 1000) = Some 999 := refl

@@ -1,0 +1,11 @@
+-- sort 300000 pseudo-random numbers
+sorted_ok (xs: List nat) : bool :=
+  match xs:
+    Nil => true
+    Cons a t =>
+      match t:
+        Nil => true
+        Cons b _ => if b < a then false else sorted_ok t
+xs : List nat := lists.map (fn i: (i * 7919 + 13) % 100003) (lists.range 0 300000)
+sorted : List nat := lists.sort (_ < _) xs
+main := (lists.length sorted, lists.head sorted, lists.last sorted, sorted_ok sorted, lists.fold (_ + _) 0 sorted)

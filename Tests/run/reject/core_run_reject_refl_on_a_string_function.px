@@ -1,0 +1,3 @@
+-- a refl theorem about strings.repeat rejects the program although main is fine
+t : strings.repeat 2 "a" = "aa" := refl
+main := 1

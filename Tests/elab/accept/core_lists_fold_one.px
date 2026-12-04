@@ -1,0 +1,2 @@
+-- fold on one element applies f once to init and the element
+t1 : lists.fold (fn acc x: acc * 10 + x) 7 (Cons 5 Nil) = 75 := refl

@@ -1,0 +1,3 @@
+-- concat of no strings is the empty string (prints an empty line)
+nil_s : List str := Nil
+main := strings.concat nil_s

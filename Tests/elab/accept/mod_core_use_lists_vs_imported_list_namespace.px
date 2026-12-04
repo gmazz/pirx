@@ -1,0 +1,5 @@
+-- accept: use core.lists and an imported List through a namespace
+use core.lists
+use modlib.mylist as m
+t1 : length (Cons 1 Nil) = 1 := refl
+t2 : m.mylen (m.Cons 1 m.Nil) = 1 := refl

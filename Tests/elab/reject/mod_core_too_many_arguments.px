@@ -1,0 +1,2 @@
+-- reject: a core function called with too many arguments
+x := lists.length (Cons 1 Nil) (Cons 2 Nil)

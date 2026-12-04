@@ -1,12 +1,171 @@
--- core.maps (docs/core.md). Placeholder for the modules mechanism; the
--- library itself replaces this file.
-use core.lists
+-- core.maps: ordered maps, as weight-balanced binary search trees.
+--
+-- A node stores the number of entries below it, itself included. The trees
+-- follow Adams' scheme with the parameters of Haskell's Data.Map (delta 3,
+-- ratio 2): for every node with subtrees `l` and `r`, either both together
+-- hold at most one entry, or neither holds more than three times the entries
+-- of the other. So a subtree holds at most 3/4 of its parent's entries, and
+-- the depth is at most log base 4/3 of the size, about 2.4 log2 of it. Insert
+-- and remove change one path and rebalance each node on the way back up with
+-- at most one single or double rotation.
+--
+-- Every recursion is structural on a tree: insert, get, has and remove go down
+-- one subtree; the walks over the entries go down both.
 
-pub type Map k v := Leaf | Node (Map k v) k v (Map k v)
+use core.lists (List, Nil, Cons)
 
-pub empty : Map k v := Leaf
+pub type Map k v := MapLeaf | MapNode nat k v (Map k v) (Map k v)
+
+pub empty : Map k v := MapLeaf
 
 pub size (m: Map k v) : nat :=
   match m:
-    Leaf => 0
-    Node l _ _ r => size l + 1 + size r
+    MapLeaf => 0
+    MapNode n nk x l r => n
+
+pub is_empty (m: Map k v) : bool :=
+  match m:
+    MapLeaf => true
+    MapNode n nk x l r => false
+
+-- Rebalancing. Each function builds the node `nk x l r` from subtrees that
+-- were balanced with each other before one entry was added to one side or
+-- removed from the other, so at most one side can be too heavy, by little; one
+-- single or double rotation restores the balance (Adams; Data.Map).
+
+-- `r` may be too heavy for `l`: rotate to the left.
+balance_r (nk: k, x: v, l: Map k v, r: Map k v) : Map k v :=
+  match r:
+    MapLeaf => MapNode (size l + 1) nk x l r
+    MapNode rn rk rx rl rr =>
+      sl := size l
+      if rn > 3 * sl and sl + rn > 1 then
+        srl := size rl
+        srr := rn - srl - 1
+        if srl < 2 * srr then MapNode (sl + rn + 1) rk rx (MapNode (sl + srl + 1) nk x l rl) rr
+        else
+          match rl:
+            MapLeaf => MapNode (sl + rn + 1) rk rx (MapNode (sl + 1) nk x l rl) rr
+            MapNode rln rlk rlx rll rlr =>
+              srll := size rll
+              srlr := rln - srll - 1
+              MapNode (sl + rn + 1) rlk rlx (MapNode (sl + srll + 1) nk x l rll) (MapNode (srlr + srr + 1) rk rx rlr rr)
+      else MapNode (sl + rn + 1) nk x l r
+
+-- `l` may be too heavy for `r`: rotate to the right.
+balance_l (nk: k, x: v, l: Map k v, r: Map k v) : Map k v :=
+  match l:
+    MapLeaf => MapNode (size r + 1) nk x l r
+    MapNode ln lk lx ll lr =>
+      sr := size r
+      if ln > 3 * sr and ln + sr > 1 then
+        sll := size ll
+        slr := ln - sll - 1
+        if slr < 2 * sll then MapNode (ln + sr + 1) lk lx ll (MapNode (slr + sr + 1) nk x lr r)
+        else
+          match lr:
+            MapLeaf => MapNode (ln + sr + 1) lk lx ll (MapNode (sr + 1) nk x lr r)
+            MapNode lrn lrk lrx lrl lrr =>
+              slrl := size lrl
+              slrr := lrn - slrl - 1
+              MapNode (ln + sr + 1) lrk lrx (MapNode (sll + slrl + 1) lk lx ll lrl) (MapNode (slrr + sr + 1) nk x lrr r)
+      else MapNode (ln + sr + 1) nk x l r
+
+pub insert (lt: (k, k) -> bool, key: k, value: v, m: Map k v) : Map k v :=
+  match m:
+    MapLeaf => MapNode 1 key value MapLeaf MapLeaf
+    MapNode n nk x l r =>
+      if lt key nk then balance_l nk x (insert lt key value l) r
+      else if lt nk key then balance_r nk x l (insert lt key value r)
+      else MapNode n key value l r
+
+pub get (lt: (k, k) -> bool, key: k, m: Map k v) : Option v :=
+  match m:
+    MapLeaf => None
+    MapNode n nk x l r =>
+      if lt key nk then get lt key l
+      else if lt nk key then get lt key r
+      else Some x
+
+pub has (lt: (k, k) -> bool, key: k, m: Map k v) : bool :=
+  match m:
+    MapLeaf => false
+    MapNode n nk x l r =>
+      if lt key nk then has lt key l
+      else if lt nk key then has lt key r
+      else true
+
+-- The least entry of the node `nk x l r`, and the node without it.
+min_view (nk: k, x: v, l: Map k v, r: Map k v) : (k, v, Map k v) :=
+  match l:
+    MapLeaf => (nk, x, r)
+    MapNode ln lk lx ll lr =>
+      (km, xm, l2) := min_view lk lx ll lr
+      (km, xm, balance_r nk x l2 r)
+
+-- The greatest entry of the node `nk x l r`, and the node without it.
+max_view (nk: k, x: v, l: Map k v, r: Map k v) : (k, v, Map k v) :=
+  match r:
+    MapLeaf => (nk, x, l)
+    MapNode rn rk rx rl rr =>
+      (km, xm, r2) := max_view rk rx rl rr
+      (km, xm, balance_l nk x l r2)
+
+-- The entries of `l` and then of `r`, all of `l` below all of `r`, as one
+-- tree; the two were balanced with each other.
+glue (l: Map k v, r: Map k v) : Map k v :=
+  match l:
+    MapLeaf => r
+    MapNode ln lk lx ll lr =>
+      match r:
+        MapLeaf => l
+        MapNode rn rk rx rl rr =>
+          if ln > rn then
+            (km, xm, l2) := max_view lk lx ll lr
+            balance_r km xm l2 r
+          else
+            (km, xm, r2) := min_view rk rx rl rr
+            balance_l km xm l r2
+
+pub remove (lt: (k, k) -> bool, key: k, m: Map k v) : Map k v :=
+  match m:
+    MapLeaf => MapLeaf
+    MapNode n nk x l r =>
+      if lt key nk then balance_r nk x (remove lt key l) r
+      else if lt nk key then balance_l nk x l (remove lt key r)
+      else glue l r
+
+-- the entries of `m`, in ascending key order, in front of `acc`
+to_list_onto (m: Map k v, acc: List (k, v)) : List (k, v) :=
+  match m:
+    MapLeaf => acc
+    MapNode n nk x l r => to_list_onto l (Cons (nk, x) (to_list_onto r acc))
+
+pub to_list (m: Map k v) : List (k, v) := to_list_onto m Nil
+
+keys_onto (m: Map k v, acc: List k) : List k :=
+  match m:
+    MapLeaf => acc
+    MapNode n nk x l r => keys_onto l (Cons nk (keys_onto r acc))
+
+pub keys (m: Map k v) : List k := keys_onto m Nil
+
+values_onto (m: Map k v, acc: List v) : List v :=
+  match m:
+    MapLeaf => acc
+    MapNode n nk x l r => values_onto l (Cons x (values_onto r acc))
+
+pub values (m: Map k v) : List v := values_onto m Nil
+
+-- the entries of `xs` inserted into `m`, in order
+insert_all (lt: (k, k) -> bool, xs: List (k, v), m: Map k v) : Map k v :=
+  match xs:
+    Nil => m
+    Cons (nk, x) t => insert_all lt t (insert lt nk x m)
+
+pub from_list (lt: (k, k) -> bool, xs: List (k, v)) : Map k v := insert_all lt xs MapLeaf
+
+pub fold (f: (b, k, v) -> b, init: b, m: Map k v) : b :=
+  match m:
+    MapLeaf => init
+    MapNode n nk x l r => fold f (f (fold f init l) nk x) r

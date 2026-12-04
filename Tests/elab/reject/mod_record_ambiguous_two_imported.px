@@ -1,0 +1,4 @@
+-- reject: two imported records fit the field names
+use modlib.types
+use modlib.rec
+q := {x := 1, y := 2}

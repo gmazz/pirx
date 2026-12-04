@@ -1,0 +1,4 @@
+-- 100,000 inserts over only 1,000 keys: the map stays small and keeps the last values
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := lists.fold (fn acc i: maps.insert (_ < _) (i % 1000) i acc) em_nn (lists.range 0 100000)
+main := (maps.size m, maps.fold (fn acc k v: acc + v) 0 m)

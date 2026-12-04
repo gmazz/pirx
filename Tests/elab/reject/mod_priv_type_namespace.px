@@ -1,0 +1,3 @@
+-- reject: a private type through a namespace
+use modlib.hidden as h
+f (s: h.Secret) : i64 := h.reveal s

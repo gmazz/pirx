@@ -1,0 +1,2 @@
+-- zip of two one-element lists
+t1 : lists.zip (Cons 1 Nil) (Cons true Nil) = Cons (1, true) Nil := refl

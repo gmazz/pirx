@@ -1,0 +1,3 @@
+-- reject: the record type is not in the names list
+use modlib.types (mkpoint)
+p : Point := mkpoint 1 2

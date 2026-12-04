@@ -1,0 +1,5 @@
+-- accept: an imported List, Nil and Cons hide those of core
+use modlib.mylist
+x : List i64 := Cons 1 Nil
+t1 : mylen x = 1 := refl
+t2 : mylen (Cons 1 (Cons 2 Nil)) = 2 := refl

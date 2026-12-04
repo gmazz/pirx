@@ -1,0 +1,7 @@
+-- accept: constructors and type through a namespace
+use modlib.types as t
+c : t.Color := t.Red
+d : t.Color := t.Blue
+x : i64 := t.color_code c
+t1 : t.color_code t.Green = 1 := refl
+t2 : t.color_code d = 2 := refl

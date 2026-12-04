@@ -1,0 +1,4 @@
+-- head, tail and last on the empty, one-element and longer list
+nil_n : List nat := Nil
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+main := (lists.head nil_n, lists.tail nil_n, lists.last nil_n, lists.head (Cons 9 Nil), lists.tail (Cons 9 Nil), lists.last (Cons 9 Nil), lists.head xs, lists.tail xs, lists.last xs)

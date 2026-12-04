@@ -1,0 +1,3 @@
+-- reject: a core List is not an imported List
+use modlib.mylist as m
+x : nat := m.mylen (Cons 1 Nil)

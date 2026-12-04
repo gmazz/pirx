@@ -1,0 +1,3 @@
+-- is_empty on the empty list
+nil_n : List nat := Nil
+t1 : lists.is_empty nil_n = true := refl

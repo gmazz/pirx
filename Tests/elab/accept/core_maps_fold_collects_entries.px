@@ -1,0 +1,5 @@
+-- fold collecting entries gives to_list reversed
+nil_np : List (nat, nat) := Nil
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := maps.insert (_ < _) 2 20 (maps.insert (_ < _) 1 10 (maps.insert (_ < _) 3 30 em_nn))
+t1 : maps.fold (fn acc k v: Cons (k, v) acc) nil_np m = Cons (3, 30) (Cons (2, 20) (Cons (1, 10) Nil)) := refl

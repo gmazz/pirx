@@ -1,0 +1,5 @@
+-- a map of maps: the sizes of the inner maps by fold
+inner1 : Map nat str := maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" maps.empty)
+inner2 : Map nat str := maps.insert (_ < _) 7 "g" maps.empty
+outer : Map nat (Map nat str) := maps.insert (_ < _) 2 inner2 (maps.insert (_ < _) 1 inner1 maps.empty)
+t1 : maps.fold (fn acc k inner: acc * 10 + maps.size inner) 0 outer = 21 := refl

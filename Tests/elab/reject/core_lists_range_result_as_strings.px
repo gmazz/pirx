@@ -1,0 +1,2 @@
+-- lists.range gives numbers, not strings
+x : List str := lists.range 0 5

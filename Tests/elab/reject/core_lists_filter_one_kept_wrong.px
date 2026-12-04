@@ -1,0 +1,2 @@
+-- wrong value: filter on a one-element list keeps it
+t1 : lists.filter (_ == 7) (Cons 7 Nil) = Nil := refl

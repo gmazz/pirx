@@ -54,8 +54,9 @@ Rules:
 - These `_` are not holes and are left alone: in a pattern (the left operand of
   a match arm `(=> P e)`), in a parameter list (`(params ...)`, a definition
   head), on the left side of `:=`, `+=`, `-=`, `*=`, `/=` (so `(_, atoms) := e`
-  keeps its wildcard), and inside a type (the second operand of `(: x T)`, the
-  first operand of `cast`).
+  keeps its wildcard), and a bare `_` inside a type (the second operand of
+  `(: x T)`, the first operand of `cast`). A `(paren e)` inside a type is a
+  boundary like any other and becomes a function (elaborator round 4).
 - Nothing inside `(quote ...)`, `(macro ...)`, `(extern ...)`, `(trait ...)` or
   `(by ...)` is changed by this pass; a `paren` node there stays. Everywhere
   else no `paren` node remains.

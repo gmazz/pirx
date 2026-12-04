@@ -1,0 +1,4 @@
+-- any applies p to the first element, which loops, before it can decide
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 1 then spin x else false
+main := lists.any p (Cons 1 (Cons 2 Nil))

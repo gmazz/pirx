@@ -1,0 +1,3 @@
+-- run accept: a negative field of an imported union gets parentheses
+use modlib.types
+main : Tree i64 := Node Leaf (-1) (Node Leaf 3 Leaf)

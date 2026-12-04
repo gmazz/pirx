@@ -1,0 +1,4 @@
+-- reject: a root Shape is not an imported Shape
+use modgeo.shapes as g
+type Shape := Circle (r: i64) | Rect (w: i64, h: i64)
+x : Shape := g.Circle 1

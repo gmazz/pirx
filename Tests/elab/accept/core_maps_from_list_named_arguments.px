@@ -1,0 +1,2 @@
+-- from_list with named arguments in reverse order
+t1 : maps.to_list (maps.from_list xs:=(Cons (3, "c") (Cons (1, "a") (Cons (2, "b") Nil))) lt:=(_ < _)) = Cons (1, "a") (Cons (2, "b") (Cons (3, "c") Nil)) := refl

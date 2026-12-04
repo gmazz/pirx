@@ -1,0 +1,2 @@
+-- run accept: strings.join through the implicit row
+main : str := strings.join ", " (Cons "a" (Cons "b" (Cons "c" Nil)))

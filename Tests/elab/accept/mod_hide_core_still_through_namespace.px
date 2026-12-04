@@ -1,0 +1,4 @@
+-- accept: core lists is still there under lists. when an imported List hides it
+use modlib.mylist
+t1 : lists.length (lists.Cons 1 lists.Nil) = 1 := refl
+t2 : mylen (Cons 1 Nil) = 1 := refl

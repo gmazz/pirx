@@ -1,0 +1,3 @@
+-- insert with prim.lt_nat as the order
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.insert prim.lt_nat 2 "b" (maps.insert prim.lt_nat 1 "a" em_ns)) = Cons (1, "a") (Cons (2, "b") Nil) := refl

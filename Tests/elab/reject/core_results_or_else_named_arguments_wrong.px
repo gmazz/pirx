@@ -1,0 +1,4 @@
+-- wrong value: or_else with named arguments in reverse order
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.or_else r:=r_err d:=9 = 0 := refl

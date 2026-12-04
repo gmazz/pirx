@@ -1,0 +1,2 @@
+-- find with no matching element is None
+t1 : lists.find (_ > 9) (Cons 1 (Cons 2 (Cons 3 Nil))) = None := refl

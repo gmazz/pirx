@@ -1,0 +1,2 @@
+-- and_then where f gives None
+t1 : options.and_then (fn x: if x > 5 then Some x else None) (Some 1) = None := refl

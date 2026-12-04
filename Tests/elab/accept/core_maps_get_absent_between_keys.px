@@ -1,0 +1,3 @@
+-- get of a key that falls between two present keys
+em_ns : Map nat str := maps.empty
+t1 : maps.get (_ < _) 6 (maps.insert (_ < _) 7 "g" (maps.insert (_ < _) 5 "e" em_ns)) = None := refl

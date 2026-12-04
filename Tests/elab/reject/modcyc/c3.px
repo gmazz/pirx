@@ -1,0 +1,2 @@
+use modcyc.a3
+pub fc : i64 := 3

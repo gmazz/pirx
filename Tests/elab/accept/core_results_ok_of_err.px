@@ -1,0 +1,4 @@
+-- ok of Err is None
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.ok r_err = None := refl

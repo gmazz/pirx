@@ -1,0 +1,3 @@
+use modlib.part
+t : countdown 0 = 0 := refl
+pub z : i64 := 1

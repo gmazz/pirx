@@ -1,0 +1,3 @@
+-- run limit: a loop in one module called from another module
+use modrun.loop_wrap
+main := wrap 0

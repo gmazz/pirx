@@ -1,0 +1,2 @@
+-- zip of lists of lists
+t1 : lists.zip (Cons (Cons 1 Nil) (Cons (Cons 2 Nil) Nil)) (Cons (Cons 3 Nil) (Cons Nil Nil)) = Cons (Cons 1 Nil, Cons 3 Nil) (Cons (Cons 2 Nil, Nil) Nil) := refl

@@ -1,0 +1,4 @@
+-- reject: a root record and an imported record both fit the field names
+use modlib.types
+Own := record { x: i64, y: i64 := 0 }
+q := {x := 1}

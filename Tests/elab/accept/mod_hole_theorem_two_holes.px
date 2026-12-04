@@ -1,0 +1,3 @@
+-- accept: two holes in one statement
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+t : apply2 (_ + _) 3 4 = 7 := refl

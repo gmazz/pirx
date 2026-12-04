@@ -1,0 +1,3 @@
+-- reject: the distinct type is not in the names list
+use modlib.types (mkid)
+x : Id := mkid 1

@@ -1,0 +1,4 @@
+-- accept: UNCERTAIN: a definition whose inferred result type is a private type of another module
+use modlib.hidden
+f (n: i64) := mk n
+t : reveal (f 3) = 3 := refl

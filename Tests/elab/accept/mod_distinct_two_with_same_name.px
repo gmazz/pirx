@@ -1,0 +1,7 @@
+-- accept: two imported distinct types, both called Id, kept apart by namespaces
+use modlib.types as a
+use modlib.idother as b
+x : a.Id := a.mkid 1
+y : b.Id := b.mkid2 2
+t1 : cast i64 x = 1 := refl
+t2 : cast i64 y = 2 := refl

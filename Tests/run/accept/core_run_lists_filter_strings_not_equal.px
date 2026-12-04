@@ -1,0 +1,3 @@
+-- filter on strings with !=
+ss : List str := Cons "a" (Cons "b" (Cons "a" (Cons "c" Nil)))
+main := lists.filter (_ != "a") ss

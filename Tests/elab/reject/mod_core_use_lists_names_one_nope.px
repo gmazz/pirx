@@ -1,0 +1,3 @@
+-- reject: use core.lists (length, nope)
+use core.lists (length, nope)
+x : i64 := 1

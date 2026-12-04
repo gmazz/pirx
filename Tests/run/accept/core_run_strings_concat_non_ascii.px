@@ -1,0 +1,2 @@
+-- concat of non-ASCII text
+main := strings.concat (Cons "é" (Cons "→" (Cons "日本" Nil)))

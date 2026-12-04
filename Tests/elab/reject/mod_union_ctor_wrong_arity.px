@@ -1,0 +1,3 @@
+-- reject: a constructor of an imported union with too few arguments
+use modgeo.shapes
+x : Shape := Rect 1

@@ -1,0 +1,4 @@
+-- maps.size with two arguments
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x := maps.size m m

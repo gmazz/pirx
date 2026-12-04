@@ -1,0 +1,7 @@
+-- accept: a root List with its own Nil and Cons
+type List a := Nil | Cons a (List a)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons _ t => 1 + len t
+t : len (Cons 1 (Cons 2 Nil)) = 2 := refl

@@ -1,0 +1,2 @@
+use modcyc.b2
+pub fa : i64 := 1

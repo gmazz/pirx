@@ -1,0 +1,3 @@
+-- options.map on Some calls f
+partial spin_n (x: nat) : nat := spin_n x
+main := options.map (fn x: spin_n x) (Some 1)

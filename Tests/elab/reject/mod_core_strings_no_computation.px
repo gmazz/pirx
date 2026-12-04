@@ -1,0 +1,2 @@
+-- reject (UNCERTAIN, see NOTES.md): strings functions have no computation rule, so refl fails
+t : strings.concat (Cons "a" (Cons "b" Nil)) = "ab" := refl

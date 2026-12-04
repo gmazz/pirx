@@ -1,0 +1,2 @@
+-- from_list of one entry
+t1 : maps.to_list (maps.from_list (_ < _) (Cons (3, "c") Nil)) = Cons (3, "c") Nil := refl

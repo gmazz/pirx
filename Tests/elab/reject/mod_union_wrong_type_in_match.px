@@ -1,0 +1,8 @@
+-- reject: constructors of two different imported unions in one match
+use modlib.types
+use modgeo.shapes
+f (c: Color) : i64 :=
+  match c:
+    Red => 1
+    Circle r => r
+    _ => 3

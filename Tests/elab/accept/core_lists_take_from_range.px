@@ -1,0 +1,2 @@
+-- take from a range
+t1 : lists.take 3 (lists.range 5 100) = Cons 5 (Cons 6 (Cons 7 Nil)) := refl

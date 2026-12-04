@@ -1,0 +1,4 @@
+-- reject: a root definition that calls it does not unfold it either
+use modlib.part
+f (n: i64) : i64 := countdown n
+t : f 0 = 0 := refl

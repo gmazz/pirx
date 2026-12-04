@@ -1,0 +1,2 @@
+-- fold_right on one element applies f once to the element and init
+t1 : lists.fold_right (fn x acc: x * 10 + acc) 7 (Cons 5 Nil) = 57 := refl

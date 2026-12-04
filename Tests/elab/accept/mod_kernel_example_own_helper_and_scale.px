@@ -1,0 +1,9 @@
+-- accept: the example plus a root helper and scale
+use modgeo.shapes
+use modgeo.more as more
+helper (x: i64) : i64 := x * 10
+scale : i64 := 3
+t1 : helper 2 = 20 := refl
+t2 : scale = 3 := refl
+t3 : double 4 = 8 := refl
+t4 : more.bump 1 = 2 := refl

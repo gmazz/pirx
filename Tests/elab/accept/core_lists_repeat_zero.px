@@ -1,0 +1,2 @@
+-- repeat 0 gives the empty list
+t1 : lists.repeat 0 7 = Nil := refl

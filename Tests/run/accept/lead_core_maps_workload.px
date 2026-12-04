@@ -1,0 +1,12 @@
+-- lead probe: 20,000 mixed inserts and removals driven by a generator, checked against a Python model
+next (x: nat) : nat := (x * 1103515245 + 12345) % 2147483648
+work (n: nat, x: nat, m: Map nat nat) : Map nat nat :=
+  match n:
+    0 => m
+    j + 1 =>
+      a := next x
+      c := next a
+      work j c (if c % 4 == 0 then maps.remove (_ < _) (a % 5000) m else maps.insert (_ < _) (a % 5000) (c % 1000) m)
+start : Map nat nat := maps.empty
+m : Map nat nat := work 20000 1 start
+main := (maps.size m, maps.fold (fn acc k v: (acc * 31 + k + v) % 1000000007) 0 m, lists.take 5 (maps.to_list m), lists.length (maps.keys m))

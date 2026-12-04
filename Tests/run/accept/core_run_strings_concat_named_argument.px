@@ -1,0 +1,2 @@
+-- concat with its argument named
+main := strings.concat xs:=(Cons "a" (Cons "b" Nil))

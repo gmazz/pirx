@@ -1,0 +1,2 @@
+-- join with a separator longer than the strings
+main := strings.join " and then " (Cons "x" (Cons "y" Nil))

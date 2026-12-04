@@ -1,0 +1,2 @@
+-- concat of lists of strings
+t1 : lists.concat (Cons (Cons "a" Nil) (Cons (Cons "b" (Cons "c" Nil)) Nil)) = Cons "a" (Cons "b" (Cons "c" Nil)) := refl

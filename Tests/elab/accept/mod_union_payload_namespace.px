@@ -1,0 +1,9 @@
+-- accept: qualified constructors with payloads, as expression and as pattern
+use modgeo.shapes as s
+w (x: s.Shape) : i64 :=
+  match x:
+    s.Circle r => r
+    s.Rect a b => a * b
+t1 : w (s.Circle 4) = 4 := refl
+t2 : w (s.Rect 2 5) = 10 := refl
+t3 : s.area (s.Circle 1) = 3 := refl

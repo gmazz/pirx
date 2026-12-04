@@ -1,0 +1,4 @@
+-- lists.append of a list of numbers and a list of strings
+xs : List nat := Cons 1 (Cons 2 Nil)
+ss : List str := Cons "a" Nil
+x := lists.append xs ss

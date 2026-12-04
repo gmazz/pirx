@@ -1,0 +1,3 @@
+-- lists.tail gives an Option of a list
+xs : List nat := Cons 1 (Cons 2 Nil)
+x : List nat := lists.tail xs

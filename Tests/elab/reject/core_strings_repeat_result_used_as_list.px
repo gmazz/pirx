@@ -1,0 +1,2 @@
+-- strings.repeat gives a string
+x : List str := strings.repeat 2 "ab"

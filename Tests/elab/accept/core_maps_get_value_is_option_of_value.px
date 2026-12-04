@@ -1,0 +1,3 @@
+-- get on a map whose values are options keeps the layers apart
+m : Map nat (Option nat) := maps.insert (_ < _) 2 None (maps.insert (_ < _) 1 (Some 5) maps.empty)
+t1 : (maps.get (_ < _) 1 m, maps.get (_ < _) 2 m, maps.get (_ < _) 3 m) = (Some (Some 5), Some None, None) := refl

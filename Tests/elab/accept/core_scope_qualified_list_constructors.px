@@ -1,0 +1,4 @@
+-- the constructors of List are also reachable as lists.Nil and lists.Cons
+xs : List nat := lists.Cons 1 (lists.Cons 2 lists.Nil)
+t1 : lists.length xs = 2 := refl
+t2 : xs = Cons 1 (Cons 2 Nil) := refl

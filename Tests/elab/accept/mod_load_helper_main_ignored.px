@@ -1,0 +1,4 @@
+-- accept: main in a helper is not looked for; elab does not need a main at all
+use modmain.h as h
+x : i64 := h.main + h.other
+t : x = 11 := refl

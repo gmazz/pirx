@@ -1,0 +1,2 @@
+-- the length of range lo hi is hi - lo
+t1 : lists.length (lists.range 20 70) = 50 := refl

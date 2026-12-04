@@ -1,0 +1,3 @@
+-- maps.from_list without the order function
+ps : List (nat, str) := Cons (1, "a") Nil
+x := maps.from_list ps

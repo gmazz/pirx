@@ -1,0 +1,4 @@
+-- reject: Dot of one module is not equal to Dot of another
+use modlib.shape2 as h
+use modlib.shape3 as k
+t : h.Dot = k.Dot := refl

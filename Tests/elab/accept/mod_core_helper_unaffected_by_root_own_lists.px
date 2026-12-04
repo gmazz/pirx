@@ -1,0 +1,5 @@
+-- accept: a root definition called lists does not change what an imported module means by lists
+use modlib.coreuse
+lists (x: i64) : i64 := x + 1
+t1 : count (Cons 1 Nil) = 1 := refl
+t2 : lists 1 = 2 := refl

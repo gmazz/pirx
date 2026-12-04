@@ -1,0 +1,4 @@
+-- run accept: a default that is an imported constant
+use modlib.arith
+f (x: i64, k: i64 := limit) : i64 := x + k
+main := (f 1, f 1 2)

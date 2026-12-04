@@ -1,0 +1,6 @@
+-- accept: maps.from_list and maps.keys
+lt (a: nat, b: nat) : bool := a < b
+m : Map nat str := maps.from_list lt (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+t1 : maps.size m = 2 := refl
+t2 : maps.keys m = Cons 1 (Cons 2 Nil) := refl
+t3 : maps.has lt 2 m = true := refl

@@ -1,0 +1,3 @@
+-- reject: a private type in a names list
+use modlib.hidden (Secret, reveal)
+x : i64 := 1

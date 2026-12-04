@@ -1,0 +1,3 @@
+-- warn: a warning in a module imported with as
+use modwarn.arm as a
+t : a.g 1 = 2 := refl

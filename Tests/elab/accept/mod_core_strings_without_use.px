@@ -1,0 +1,4 @@
+-- accept: strings.NAME with no use row
+a : str := strings.concat (Cons "a" (Cons "b" Nil))
+b : str := strings.join ", " (Cons "a" (Cons "b" Nil))
+c : str := strings.repeat 2 "ab"

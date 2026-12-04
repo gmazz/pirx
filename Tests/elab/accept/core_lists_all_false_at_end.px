@@ -1,0 +1,2 @@
+-- all where only the last element fails
+t1 : lists.all (_ < 3) (Cons 1 (Cons 2 (Cons 3 Nil))) = false := refl

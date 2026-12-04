@@ -1,0 +1,1 @@
+Cons Nil (Cons (Cons 0 Nil) (Cons (Cons 0 (Cons 1 Nil)) (Cons (Cons 0 (Cons 1 (Cons 2 Nil))) Nil)))

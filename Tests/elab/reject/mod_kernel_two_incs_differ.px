@@ -1,0 +1,4 @@
+-- reject: two functions called inc give different values
+use modlib.arith as a
+use modlib.arith2 as b
+t : a.inc 1 = b.inc 1 := refl

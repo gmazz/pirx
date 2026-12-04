@@ -1,0 +1,3 @@
+-- warn: a warning two modules down
+use modwarn.outer
+t : k 1 = 3 := refl

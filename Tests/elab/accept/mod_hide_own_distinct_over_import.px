@@ -1,0 +1,5 @@
+-- accept: a root distinct type hides an imported one
+use modlib.types
+Id := distinct bool
+x : Id := cast Id true
+t : cast bool x = true := refl

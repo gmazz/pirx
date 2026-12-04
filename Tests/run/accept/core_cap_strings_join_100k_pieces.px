@@ -1,0 +1,2 @@
+-- join of 100,000 strings
+main := prim.len_str (strings.join ", " (lists.repeat 100000 "xy"))

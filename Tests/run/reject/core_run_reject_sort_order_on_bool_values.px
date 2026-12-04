@@ -1,0 +1,3 @@
+-- main sorts bools with <
+bs : List bool := Cons true (Cons false Nil)
+main := lists.sort (_ < _) bs

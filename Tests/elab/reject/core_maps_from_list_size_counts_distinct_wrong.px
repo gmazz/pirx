@@ -1,0 +1,2 @@
+-- wrong value: from_list size counts distinct keys
+t1 : maps.size (maps.from_list (_ < _) (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))) = 3 := refl

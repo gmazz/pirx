@@ -1,0 +1,2 @@
+-- range with hi above, at and below lo
+main := (lists.range 3 6, lists.range 3 4, lists.range 3 3, lists.range 3 2, lists.range 3 0, lists.range 0 0)

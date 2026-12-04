@@ -1,0 +1,2 @@
+-- wrong value: take 5 of five elements
+t1 : lists.take 5 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) = Cons 10 (Cons 20 (Cons 30 (Cons 40 Nil))) := refl

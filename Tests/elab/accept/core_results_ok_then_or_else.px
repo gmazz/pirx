@@ -1,0 +1,4 @@
+-- or_else of the option made by ok
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : options.or_else 0 (results.ok r_err) = 0 := refl

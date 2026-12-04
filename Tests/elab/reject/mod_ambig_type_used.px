@@ -1,0 +1,4 @@
+-- reject: two imported types called Shape, used unqualified
+use modgeo.shapes
+use modlib.shape2
+f (s: Shape) : i64 := 1

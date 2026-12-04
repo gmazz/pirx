@@ -1,0 +1,3 @@
+-- wrong value: tail of the empty list is None
+nil_n : List nat := Nil
+t1 : lists.tail nil_n = Some Nil := refl

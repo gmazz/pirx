@@ -1,0 +1,3 @@
+-- run accept: imported functions over a distinct type
+use modlib.types
+main := (unid (mkid 3), mkid 4)

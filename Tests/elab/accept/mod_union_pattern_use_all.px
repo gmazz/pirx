@@ -1,0 +1,9 @@
+-- accept: constructors in patterns after use M
+use modlib.types
+name (c: Color) : i64 :=
+  match c:
+    Red => 10
+    Green => 20
+    Blue => 30
+t1 : name Red = 10 := refl
+t2 : name Blue = 30 := refl

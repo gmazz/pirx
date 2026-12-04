@@ -1,0 +1,2 @@
+-- run accept: strings.repeat and strings.concat
+main : str := strings.concat (Cons (strings.repeat 3 "ab") (Cons "!" Nil))

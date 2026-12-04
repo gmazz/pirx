@@ -1,0 +1,2 @@
+-- member with prim.eq_nat as the equality
+t1 : lists.member prim.eq_nat 2 (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

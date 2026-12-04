@@ -1,0 +1,6 @@
+-- helper: a constructor named Red, as in modlib.types
+pub type Warm := Red | Orange
+pub warm_code (w: Warm) : i64 :=
+  match w:
+    Red => 10
+    Orange => 11

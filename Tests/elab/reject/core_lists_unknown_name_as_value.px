@@ -1,0 +1,2 @@
+-- lists.nope used as a value
+f := lists.nope

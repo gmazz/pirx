@@ -1,0 +1,2 @@
+-- options helpers used together
+main := options.and_then (fn x: if x > 3 then Some (x - 3) else None) (options.map (_ * 2) (lists.nth 2 (lists.range 1 5)))

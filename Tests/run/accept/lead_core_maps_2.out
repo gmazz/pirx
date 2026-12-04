@@ -1,0 +1,1 @@
+(3, false, Cons (1, 475) (Cons (2, 61) (Cons (4, 413) Nil)), Cons 1 (Cons 2 (Cons 4 Nil)), Cons 475 (Cons 61 (Cons 413 Nil)), (None, Some 475, None, Some 475, Some 475, None), (false, true, false, true, true, false), 495759)

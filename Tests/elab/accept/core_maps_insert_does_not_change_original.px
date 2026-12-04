@@ -1,0 +1,4 @@
+-- insert gives a new map, the old one is unchanged
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 1 "a" em_ns)
+t1 : (maps.size m, maps.size (maps.insert (_ < _) 9 "z" m)) = (2, 3) := refl

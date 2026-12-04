@@ -1,0 +1,15 @@
+-- lead probe: list functions against a Python model
+xs : List nat := Cons 25 (Cons 41 (Cons 12 (Cons 7 (Cons 90 (Cons 29 (Cons 35 (Cons 97 (Cons 74 (Cons 78 (Cons 30 (Cons 15 (Cons 42 (Cons 22 (Cons 37 (Cons 58 (Cons 3 (Cons 5 (Cons 45 (Cons 89 (Cons 10 (Cons 36 (Cons 94 (Cons 86 (Cons 41 (Cons 2 (Cons 41 (Cons 36 (Cons 41 (Cons 19 Nil)))))))))))))))))))))))))))))
+ys : List nat := Cons 79 (Cons 87 (Cons 9 (Cons 37 (Cons 79 (Cons 24 (Cons 56 (Cons 37 (Cons 17 (Cons 32 (Cons 48 (Cons 76 (Cons 20 (Cons 42 (Cons 73 (Cons 1 (Cons 46 (Cons 5 (Cons 58 (Cons 21 (Cons 46 (Cons 46 (Cons 37 (Cons 73 (Cons 12 (Cons 56 (Cons 26 (Cons 54 (Cons 26 (Cons 14 (Cons 7 (Cons 7 (Cons 7 Nil))))))))))))))))))))))))))))))))
+lt1 (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  a < c
+ps : List (nat, nat) := Cons (1, 0) (Cons (1, 1) (Cons (0, 2) (Cons (3, 3) (Cons (2, 4) (Cons (1, 5) (Cons (3, 6) (Cons (1, 7) (Cons (2, 8) (Cons (2, 9) (Cons (2, 10) (Cons (3, 11) (Cons (2, 12) (Cons (2, 13) (Cons (1, 14) (Cons (2, 15) (Cons (3, 16) (Cons (1, 17) (Cons (1, 18) (Cons (1, 19) (Cons (2, 20) (Cons (0, 21) (Cons (2, 22) (Cons (2, 23) (Cons (1, 24) (Cons (2, 25) (Cons (1, 26) (Cons (0, 27) (Cons (1, 28) (Cons (3, 29) Nil)))))))))))))))))))))))))))))
+main := (
+  (lists.length xs, lists.is_empty xs, lists.append xs ys, lists.rev xs),
+  (lists.map (fn x: x * 2 + 1) xs, lists.filter (fn x: x % 3 == 0) xs, lists.fold (fn acc x: acc * 3 + x) 7 xs, lists.fold_right (fn x acc: acc * 3 + x) 7 xs),
+  (lists.concat (Cons xs (Cons ys (Cons xs Nil))), lists.any (_ > 50) xs, lists.all (_ < 90) xs, lists.find (fn x: x % 7 == 3) xs),
+  (lists.head xs, lists.tail xs, lists.last xs, lists.nth 10 xs),
+  (lists.take 10 xs, lists.drop 10 xs, lists.zip xs ys, lists.range 4 10),
+  (lists.repeat 2 9, lists.member (_ == _) 5 xs, lists.sort (_ < _) xs, lists.sort (_ > _) xs, lists.sort lt1 ps))

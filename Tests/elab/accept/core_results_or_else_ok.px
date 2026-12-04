@@ -1,0 +1,4 @@
+-- or_else of Ok gives the value
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.or_else 0 r_ok = 5 := refl

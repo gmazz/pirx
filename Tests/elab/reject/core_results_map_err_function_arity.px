@@ -1,0 +1,3 @@
+-- results.map_err with a two-argument function
+r : Result str nat := Err "e"
+x := results.map_err (fn a b: a) r

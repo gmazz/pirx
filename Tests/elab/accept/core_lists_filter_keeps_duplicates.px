@@ -1,0 +1,2 @@
+-- filter keeps repeated elements
+t1 : lists.filter (_ != 2) (Cons 1 (Cons 2 (Cons 1 (Cons 2 (Cons 3 (Cons 1 Nil)))))) = Cons 1 (Cons 1 (Cons 3 (Cons 1 Nil))) := refl

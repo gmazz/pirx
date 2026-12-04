@@ -1,0 +1,4 @@
+-- sort of two elements must compare them
+partial spin (x: nat) : bool := spin x
+looping (a: nat, b: nat) : bool := spin a
+main := lists.sort looping (Cons 2 (Cons 1 Nil))

@@ -1,0 +1,3 @@
+-- lists.sort with < on bool elements
+bs : List bool := Cons true (Cons false Nil)
+x := lists.sort (_ < _) bs

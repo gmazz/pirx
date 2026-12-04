@@ -1,0 +1,4 @@
+-- accept: the imported definition is still there by its full path
+use modlib.arith
+inc (x: i64) : i64 := x + 5
+t : modlib.arith.inc 1 = 2 := refl

@@ -1,0 +1,2 @@
+-- range with named arguments in reverse order
+t1 : lists.range hi:=5 lo:=2 = Cons 2 (Cons 3 (Cons 4 Nil)) := refl

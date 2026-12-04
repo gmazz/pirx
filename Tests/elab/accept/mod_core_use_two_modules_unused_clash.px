@@ -1,0 +1,6 @@
+-- accept: use core.options and use core.results both give or_else; unused is fine
+use core.options
+use core.results
+t1 : is_some (Some 1) = true := refl
+r : Result str nat := Ok 1
+t2 : is_ok r = true := refl

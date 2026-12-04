@@ -1,0 +1,7 @@
+-- warn: warnings in the root and in a helper
+use modwarn.arm
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 2
+    _ => 3

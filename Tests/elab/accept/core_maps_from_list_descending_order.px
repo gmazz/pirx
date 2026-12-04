@@ -1,0 +1,2 @@
+-- from_list with a descending order
+t1 : maps.keys (maps.from_list (_ > _) (Cons (3, "c") (Cons (1, "a") (Cons (2, "b") Nil)))) = Cons 3 (Cons 2 (Cons 1 Nil)) := refl

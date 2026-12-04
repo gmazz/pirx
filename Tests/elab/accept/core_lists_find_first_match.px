@@ -1,0 +1,2 @@
+-- find returns the first matching element, not a later one
+t1 : lists.find (_ > 2) (Cons 1 (Cons 5 (Cons 3 (Cons 7 Nil)))) = Some 5 := refl

@@ -1,0 +1,3 @@
+-- lists.drop with a float literal count
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := lists.drop 1.5 xs

@@ -1,0 +1,6 @@
+-- accept: a module imported along two paths is one module with one type D
+use modlib.dleft
+use modlib.dright
+t1 : left 1 = right 1 := refl
+t2 : rdval (left 3) = 4 := refl
+t3 : rdval (right 3) = 6 := refl

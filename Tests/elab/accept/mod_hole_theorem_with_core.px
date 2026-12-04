@@ -1,0 +1,3 @@
+-- accept (UNCERTAIN, see NOTES.md): a hole in a statement about a core function
+t1 : lists.map (_ + 1) (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 3 Nil) := refl
+t2 : lists.fold (_ + _) 0 (Cons 1 (Cons 2 Nil)) = 3 := refl

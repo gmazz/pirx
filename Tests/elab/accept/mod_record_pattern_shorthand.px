@@ -1,0 +1,6 @@
+-- accept: match on an imported record with a bare field name
+use modlib.types
+f (p: Point) : i64 :=
+  match p:
+    {x} => x
+t : f (mkpoint 3 4) = 3 := refl

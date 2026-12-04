@@ -1,0 +1,3 @@
+-- run accept: values of a module two directories deep
+use modlib.nested.deep
+main := (deep_value 2, On, flag_code Off)

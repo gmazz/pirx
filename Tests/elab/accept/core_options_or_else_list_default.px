@@ -1,0 +1,3 @@
+-- or_else with a list default
+none_ln : Option (List nat) := None
+t1 : options.or_else (Cons 0 Nil) none_ln = Cons 0 Nil := refl

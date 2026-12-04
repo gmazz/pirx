@@ -1,0 +1,6 @@
+-- accept: use core.maps brings its names in unqualified
+lt (a: nat, b: nat) : bool := a < b
+use core.maps
+m : Map nat str := insert lt 1 "a" empty
+t1 : get lt 1 m = Some "a" := refl
+t2 : size m = 1 := refl

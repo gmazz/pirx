@@ -1,0 +1,2 @@
+-- options.map with a two-argument function
+x := options.map (_ + _) (Some 1)

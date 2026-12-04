@@ -1,0 +1,4 @@
+-- accept: an imported definition as a function value
+use modlib.arith
+f : i64 -> i64 := inc
+t : f 1 = 2 := refl

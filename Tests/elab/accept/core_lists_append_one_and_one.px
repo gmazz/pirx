@@ -1,0 +1,2 @@
+-- append of two one-element lists
+t1 : lists.append (Cons 1 Nil) (Cons 2 Nil) = Cons 1 (Cons 2 Nil) := refl

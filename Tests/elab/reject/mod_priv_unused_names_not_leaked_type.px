@@ -1,0 +1,3 @@
+-- reject: a type of an import of an import is not nameable
+use modlib.dleft
+f (d: D) : i64 := 1

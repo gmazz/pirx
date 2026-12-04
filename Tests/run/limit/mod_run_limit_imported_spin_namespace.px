@@ -1,0 +1,3 @@
+-- run limit: an imported partial loop through a namespace
+use modlib.part as p
+main := p.spin 0

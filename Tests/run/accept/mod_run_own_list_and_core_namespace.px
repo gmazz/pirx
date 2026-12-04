@@ -1,0 +1,7 @@
+-- run accept: a root List and the core namespace lists side by side
+type List a := Nil | Cons a (List a)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons _ t => 1 + len t
+main := (len (Cons 1 (Cons 2 Nil)), lists.length (lists.Cons 1 lists.Nil))

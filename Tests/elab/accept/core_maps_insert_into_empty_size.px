@@ -1,0 +1,3 @@
+-- size after one insert
+em_ns : Map nat str := maps.empty
+t1 : maps.size (maps.insert (_ < _) 5 "e" em_ns) = 1 := refl

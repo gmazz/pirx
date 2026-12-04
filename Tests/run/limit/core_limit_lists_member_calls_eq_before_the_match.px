@@ -1,0 +1,4 @@
+-- member calls eq on a looping element that comes before the match
+partial spin (x: nat) : bool := spin x
+eq (a: nat, b: nat) : bool := if b == 1 then spin b else a == b
+main := lists.member eq 2 (Cons 1 (Cons 2 Nil))

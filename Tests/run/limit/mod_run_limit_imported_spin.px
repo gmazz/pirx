@@ -1,0 +1,3 @@
+-- run limit: an imported partial loop that never stops
+use modlib.part
+main := spin 0

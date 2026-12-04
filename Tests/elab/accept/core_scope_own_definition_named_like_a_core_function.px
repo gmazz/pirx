@@ -1,0 +1,6 @@
+-- a module may define its own length and map without clashing with lists.length
+length (x: nat) : nat := x + 100
+map (x: nat) : nat := x * 3
+t1 : length 1 = 101 := refl
+t2 : lists.length (Cons 1 Nil) = 1 := refl
+t3 : map 2 = 6 := refl

@@ -1,0 +1,3 @@
+-- has on the empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.has (_ < _) 1 em_ns = false := refl

@@ -1,0 +1,8 @@
+-- run accept: recursion in the root over an imported union
+use modlib.types
+total (t: Tree i64) : i64 :=
+  match t:
+    Leaf => 0
+    Node l v r => total l + v + total r
+tr : Tree i64 := Node (Node Leaf 1 Leaf) 2 (Node Leaf 4 Leaf)
+main := (total tr, depth tr)

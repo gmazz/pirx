@@ -1,0 +1,2 @@
+-- find where only the last element matches
+t1 : lists.find (_ == 3) (Cons 1 (Cons 2 (Cons 3 Nil))) = Some 3 := refl

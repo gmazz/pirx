@@ -1,0 +1,4 @@
+-- accept: refl computes through a pub definition that uses a private constant of its module
+use modlib.arith
+t1 : addk 1 = 8 := refl
+t2 : use_secret 1 = 1001 := refl

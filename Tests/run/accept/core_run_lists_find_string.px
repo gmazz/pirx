@@ -1,0 +1,3 @@
+-- find a string
+ss : List str := Cons "apple" (Cons "fig" (Cons "kiwi" Nil))
+main := lists.find (_ == "fig") ss

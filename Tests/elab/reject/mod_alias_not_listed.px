@@ -1,0 +1,3 @@
+-- reject: the alias is not in the names list
+use modlib.types (swap)
+x : Pair := (5, 6)

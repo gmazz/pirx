@@ -1,0 +1,3 @@
+-- from_list with repeated string keys, later wins
+ps : List (str, str) := Cons ("k", "first") (Cons ("j", "other") (Cons ("k", "second") Nil))
+main := maps.to_list (maps.from_list (_ < _) ps)

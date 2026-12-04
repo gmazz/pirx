@@ -1,0 +1,5 @@
+-- zip two lists then add the pairs
+add_pair (p: (nat, nat)) : nat :=
+  (a, b) := p
+  a + b
+t1 : lists.map add_pair (lists.zip (Cons 1 (Cons 2 (Cons 3 Nil))) (Cons 10 (Cons 20 (Cons 30 Nil)))) = Cons 11 (Cons 22 (Cons 33 Nil)) := refl

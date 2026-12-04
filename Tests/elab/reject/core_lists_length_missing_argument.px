@@ -1,0 +1,2 @@
+-- lists.length with no argument used as a number
+x : nat := lists.length

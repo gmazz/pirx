@@ -1,0 +1,4 @@
+-- accept: imported List, Nil and Cons in a names list hide those of core
+use modlib.mylist (List, Nil, Cons, mylen)
+x : List i64 := Cons 1 Nil
+t : mylen x = 1 := refl

@@ -1,0 +1,3 @@
+-- options.is_some on a Result
+r : Result str nat := Ok 1
+x := options.is_some r

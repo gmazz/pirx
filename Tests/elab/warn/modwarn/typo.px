@@ -1,0 +1,2 @@
+-- helper: a likely typo among auto-bound names
+pub g2 (a: Option natoms, b: Option natom) : i64 := 1

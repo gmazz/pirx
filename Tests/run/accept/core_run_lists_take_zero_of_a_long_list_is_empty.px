@@ -1,0 +1,2 @@
+-- take 0 and drop of everything on a long list
+main := (lists.take 0 (lists.range 0 100000), lists.drop 100000 (lists.range 0 100000))

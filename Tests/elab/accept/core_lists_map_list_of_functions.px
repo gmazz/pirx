@@ -1,0 +1,3 @@
+-- map applying each function of a list to a number
+fs : List (nat -> nat) := Cons (_ + 1) (Cons (_ * 2) Nil)
+t1 : lists.map (fn f: f 10) fs = Cons 11 (Cons 20 Nil) := refl

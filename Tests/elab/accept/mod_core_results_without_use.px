@@ -1,0 +1,7 @@
+-- accept: results.NAME with no use row
+r : Result str nat := Ok 3
+e : Result str nat := Err "x"
+t1 : results.or_else 0 r = 3 := refl
+t2 : results.or_else 9 e = 9 := refl
+t3 : results.ok r = Some 3 := refl
+t4 : results.is_err e = true := refl

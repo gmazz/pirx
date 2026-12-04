@@ -1,0 +1,4 @@
+-- reject: a root List is not the List of an imported function
+use modlib.coreuse
+type List a := Nil | Cons a (List a)
+x : nat := count (Cons 1 Nil)

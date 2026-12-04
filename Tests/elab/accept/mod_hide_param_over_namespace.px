@@ -1,0 +1,4 @@
+-- accept: a parameter named like a namespace
+use modlib.arith as a
+f (a: i64) : i64 := a + 1
+t : f 1 = 2 := refl

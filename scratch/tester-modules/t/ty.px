@@ -1,0 +1,1 @@
+f (xs: [natoms] f32, ys: [natom] f32) : f32 := 1.0

@@ -1,0 +1,4 @@
+-- maps.to_list result used as a map
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 1 "a" em_ns
+x : Map nat str := maps.to_list m

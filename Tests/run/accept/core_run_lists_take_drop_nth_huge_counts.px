@@ -1,0 +1,3 @@
+-- take, drop and nth with counts far above the length
+xs : List nat := Cons 1 (Cons 2 (Cons 3 Nil))
+main := (lists.take 1000000 xs, lists.drop 1000000 xs, lists.nth 1000000 xs, lists.take 100000000000000000000 xs, lists.nth 100000000000000000000 xs)

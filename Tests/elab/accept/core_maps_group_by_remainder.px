@@ -1,0 +1,5 @@
+-- building a map of lists with insert and get
+add (m: Map nat (List nat), x: nat) : Map nat (List nat) :=
+  old := options.or_else Nil (maps.get (_ < _) (x % 3) m)
+  maps.insert (_ < _) (x % 3) (Cons x old) m
+t1 : maps.to_list (lists.fold add maps.empty (lists.range 0 7)) = Cons (0, Cons 6 (Cons 3 (Cons 0 Nil))) (Cons (1, Cons 4 (Cons 1 Nil)) (Cons (2, Cons 5 (Cons 2 Nil)) Nil)) := refl

@@ -1,0 +1,3 @@
+-- fold on a map with a descending order visits keys descending
+em_nn : Map nat nat := maps.empty
+t1 : maps.fold (fn acc k v: acc * 10 + k) 0 (maps.insert (_ > _) 3 0 (maps.insert (_ > _) 2 0 (maps.insert (_ > _) 1 0 em_nn))) = 321 := refl

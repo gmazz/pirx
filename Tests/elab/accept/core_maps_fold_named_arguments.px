@@ -1,0 +1,4 @@
+-- fold with named arguments in reverse order
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := maps.insert (_ < _) 2 20 (maps.insert (_ < _) 1 10 (maps.insert (_ < _) 3 30 em_nn))
+t1 : maps.fold m:=m init:=1000 f:=(fn acc k v: acc + v) = 1060 := refl

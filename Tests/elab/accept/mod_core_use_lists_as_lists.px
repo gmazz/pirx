@@ -1,0 +1,3 @@
+-- accept: use core.lists as lists repeats the implicit row
+use core.lists as lists
+t : lists.length (Cons 1 Nil) = 1 := refl

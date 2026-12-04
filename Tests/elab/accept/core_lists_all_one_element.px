@@ -1,0 +1,2 @@
+-- all on a one-element list
+t1 : lists.all (_ == 4) (Cons 5 Nil) = false := refl

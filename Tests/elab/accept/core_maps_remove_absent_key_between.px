@@ -1,0 +1,3 @@
+-- remove of an absent key between present keys
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.remove (_ < _) 8 (maps.insert (_ < _) 9 "i" (maps.insert (_ < _) 7 "g" em_ns))) = Cons (7, "g") (Cons (9, "i") Nil) := refl

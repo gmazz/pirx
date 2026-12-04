@@ -1,0 +1,3 @@
+-- reject: a name of an import of an import through a namespace
+use modlib.chain_a as c
+x : i64 := c.b_val 1

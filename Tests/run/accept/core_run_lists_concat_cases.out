@@ -1,0 +1,1 @@
+(Nil, Nil, Cons 0 (Cons 1 (Cons 5 (Cons 6 Nil))))

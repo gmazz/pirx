@@ -1,0 +1,3 @@
+-- lists.find gives an Option
+xs : List nat := Cons 1 (Cons 2 Nil)
+x : nat := lists.find (_ > 1) xs

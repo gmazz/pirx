@@ -1,0 +1,2 @@
+-- sort with prim.lt_nat as the order
+t1 : lists.sort prim.lt_nat (Cons 3 (Cons 1 (Cons 2 Nil))) = Cons 1 (Cons 2 (Cons 3 Nil)) := refl

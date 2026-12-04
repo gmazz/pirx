@@ -1,0 +1,3 @@
+-- reject: a false statement with a hole and an imported function
+use modlib.holes
+t : apply (_ * 2) 21 = 41 := refl

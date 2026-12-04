@@ -1,0 +1,2 @@
+-- wrong value: append with both arguments named, in reverse order
+t1 : lists.append ys:=(Cons 3 Nil) xs:=(Cons 1 (Cons 2 Nil)) = Cons 3 (Cons 1 (Cons 2 Nil)) := refl

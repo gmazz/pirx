@@ -1,0 +1,2 @@
+-- concat of repeats
+main := strings.concat (lists.map (fn n: strings.repeat n "*") (lists.range 1 4))

@@ -1,0 +1,4 @@
+-- accept: a root constant hides an imported constant
+use modlib.arith
+limit : i64 := 5
+t : limit = 5 := refl

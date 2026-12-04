@@ -1,0 +1,3 @@
+-- accept: constructor with payload by the full path
+use modgeo.shapes
+t : area (modgeo.shapes.Circle 1) = 3 := refl

@@ -1,0 +1,3 @@
+-- two keys are the same key when neither is less: the second insert replaces the first (size and value)
+m : Map nat str := maps.insert (fn a b: a % 10 < b % 10) 21 "b" (maps.insert (fn a b: a % 10 < b % 10) 11 "a" maps.empty)
+t1 : (maps.size m, maps.values m) = (1, Cons "b" Nil) := refl

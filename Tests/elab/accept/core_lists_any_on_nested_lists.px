@@ -1,0 +1,2 @@
+-- any on lists of lists: some inner list is empty
+t1 : lists.any lists.is_empty (Cons (Cons 1 Nil) (Cons Nil (Cons (Cons 2 Nil) Nil))) = true := refl

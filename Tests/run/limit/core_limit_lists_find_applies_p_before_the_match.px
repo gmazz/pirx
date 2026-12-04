@@ -1,0 +1,4 @@
+-- find applies p to a looping element that comes before the match
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 1 then spin x else x == 2
+main := lists.find p (Cons 1 (Cons 2 Nil))

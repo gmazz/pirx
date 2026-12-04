@@ -1,0 +1,3 @@
+-- wrong value: map over the empty list
+nil_n : List nat := Nil
+t1 : lists.map (_ + 1) nil_n = Cons 1 Nil := refl

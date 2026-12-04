@@ -1,0 +1,3 @@
+-- append with an empty second list
+nil_n : List nat := Nil
+t1 : lists.append (Cons 1 (Cons 2 (Cons 3 Nil))) nil_n = Cons 1 (Cons 2 (Cons 3 Nil)) := refl

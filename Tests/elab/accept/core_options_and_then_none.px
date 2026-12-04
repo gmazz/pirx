@@ -1,0 +1,3 @@
+-- and_then on None
+none_n : Option nat := None
+t1 : options.and_then (fn x: Some (x + 1)) none_n = None := refl

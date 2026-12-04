@@ -1,0 +1,5 @@
+-- accept: use core.options
+use core.options
+t1 : or_else 0 (Some 3) = 3 := refl
+t2 : is_some (Some 1) = true := refl
+t3 : is_none (Some 1) = false := refl

@@ -1,0 +1,3 @@
+-- run reject: two modules that import each other
+use modcyc.a2
+main := 1

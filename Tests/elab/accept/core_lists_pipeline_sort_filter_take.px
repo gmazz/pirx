@@ -1,0 +1,2 @@
+-- take the three smallest of the elements above 2
+t1 : lists.take 3 (lists.sort (_ < _) (lists.filter (_ > 2) (Cons 9 (Cons 1 (Cons 7 (Cons 3 (Cons 8 (Cons 2 (Cons 5 Nil))))))))) = Cons 3 (Cons 5 (Cons 7 Nil)) := refl

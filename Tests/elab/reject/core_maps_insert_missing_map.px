@@ -1,0 +1,2 @@
+-- maps.insert without the map
+x := maps.insert (_ < _) 1 "a"

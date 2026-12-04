@@ -1,0 +1,2 @@
+-- map with named arguments in reverse order
+t1 : options.map o:=(Some 4) f:=(_ + 1) = Some 5 := refl

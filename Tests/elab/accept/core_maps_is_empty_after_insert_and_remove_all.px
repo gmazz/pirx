@@ -1,0 +1,3 @@
+-- is_empty after insert then remove
+em_ns : Map nat str := maps.empty
+t1 : maps.is_empty (maps.remove (_ < _) 2 (maps.insert (_ < _) 2 "b" em_ns)) = true := refl

@@ -1,0 +1,4 @@
+-- reject: a name from two imports is used in a theorem
+use modlib.arith
+use modlib.arith2
+t : inc 1 = 2 := refl

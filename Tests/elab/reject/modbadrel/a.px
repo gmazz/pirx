@@ -1,0 +1,3 @@
+-- sibling import written relative to this directory
+use b
+pub fa : i64 := 1

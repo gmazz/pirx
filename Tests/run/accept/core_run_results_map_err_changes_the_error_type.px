@@ -1,0 +1,3 @@
+-- map_err from str to nat
+bad : Result str nat := Err "four"
+main := results.map_err (fn s: prim.len_str s) bad

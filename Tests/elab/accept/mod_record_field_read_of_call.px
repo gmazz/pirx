@@ -1,0 +1,4 @@
+-- accept: read a field of the result of an imported function
+use modlib.types
+t1 : (mkpoint 3 4).x = 3 := refl
+t2 : (mkpoint 3 4).y = 4 := refl

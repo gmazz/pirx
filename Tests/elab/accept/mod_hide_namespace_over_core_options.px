@@ -1,0 +1,3 @@
+-- accept: use M as options hides the core namespace options
+use modlib.arith as options
+t : options.inc 1 = 2 := refl

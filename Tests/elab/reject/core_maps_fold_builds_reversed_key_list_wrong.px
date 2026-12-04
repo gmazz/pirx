@@ -1,0 +1,5 @@
+-- wrong value: fold with Cons builds the keys in descending order
+nil_n : List nat := Nil
+em_nn : Map nat nat := maps.empty
+m : Map nat nat := maps.insert (_ < _) 2 20 (maps.insert (_ < _) 1 10 (maps.insert (_ < _) 3 30 em_nn))
+t1 : maps.fold (fn acc k v: Cons k acc) nil_n m = Cons 1 (Cons 2 (Cons 3 Nil)) := refl

@@ -1,0 +1,2 @@
+pub f (x: i64) : i64 := x
+bad : i64 := true

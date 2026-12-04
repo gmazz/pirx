@@ -1,0 +1,4 @@
+-- accept: the public types of core modules through their namespaces
+x : lists.List i64 := Cons 1 Nil
+m : maps.Map nat str := maps.empty
+t : lists.length x = 1 := refl

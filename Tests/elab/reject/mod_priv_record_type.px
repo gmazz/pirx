@@ -1,0 +1,3 @@
+-- reject: a private record type
+use modlib.hidden
+f (r: PRec) : i64 := reca r

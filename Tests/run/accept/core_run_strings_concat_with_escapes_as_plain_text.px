@@ -1,0 +1,2 @@
+-- a main of type str prints its bytes: a tab and a newline survive
+main := strings.concat (Cons "a\t" (Cons "b\n" (Cons "c" Nil)))

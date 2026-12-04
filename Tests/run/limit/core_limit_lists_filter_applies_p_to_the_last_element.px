@@ -1,0 +1,4 @@
+-- filter applies p to every element, here a looping last one
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 3 then spin x else x > 1
+main := lists.filter p (Cons 1 (Cons 2 (Cons 3 Nil)))

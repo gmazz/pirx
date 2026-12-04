@@ -1,0 +1,12 @@
+-- reject: geo.more was imported with as, so total is not in scope
+use modgeo.shapes
+use modgeo.more as more
+t1 : area (Rect 2 3) = 6 := refl
+t2 : more.total (Circle 1) (Rect 1 1) = 4 := refl
+t3 : double 4 = 8 := refl
+t4 : more.bump 1 = 2 := refl
+s : Size := {w := 3}
+m : Meters := cast Meters 5
+t5 : lists.length (Cons 1 (Cons 2 Nil)) = 2 := refl
+main := (area (Circle 2), s, more.total (Circle 1) (Rect 2 2), lists.rev (lists.range 0 3))
+x := total (Circle 1) (Circle 1)

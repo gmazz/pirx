@@ -1,0 +1,2 @@
+use modlib.hidden
+pub f (n: i64) : i64 := reveal (Mk n)

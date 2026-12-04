@@ -1,0 +1,2 @@
+-- wrong value: member does not find a missing element
+t1 : lists.member (_ == _) 9 (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

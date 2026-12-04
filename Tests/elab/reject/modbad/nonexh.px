@@ -1,0 +1,4 @@
+type T := A | B
+pub f (t: T) : i64 :=
+  match t:
+    A => 1

@@ -1,0 +1,2 @@
+-- wrong value: fold over strings without inspecting them
+t1 : lists.fold (fn n s: n + 1) 0 (Cons "p" (Cons "q" (Cons "r" Nil))) = 2 := refl

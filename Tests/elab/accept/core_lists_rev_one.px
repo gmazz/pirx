@@ -1,0 +1,2 @@
+-- rev of a one-element list
+t1 : lists.rev (Cons 5 Nil) = Cons 5 Nil := refl

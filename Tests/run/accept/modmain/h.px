@@ -1,0 +1,3 @@
+-- helper: has a main of its own
+pub main : i64 := 5
+pub other : i64 := 6

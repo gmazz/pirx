@@ -1,0 +1,4 @@
+-- wrong value: insert with a named order function
+em_ns : Map nat str := maps.empty
+less (a: nat, b: nat) : bool := a < b
+t1 : maps.to_list (maps.insert less 2 "b" (maps.insert less 1 "a" em_ns)) = Cons (2, "b") (Cons (1, "a") Nil) := refl

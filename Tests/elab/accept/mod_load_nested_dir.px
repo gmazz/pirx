@@ -1,0 +1,5 @@
+-- accept: a module two directories deep
+use modlib.nested.deep
+t1 : deep_value 2 = 6 := refl
+t2 : flag_code On = 1 := refl
+t3 : flag_code Off = 0 := refl

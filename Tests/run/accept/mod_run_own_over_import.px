@@ -1,0 +1,4 @@
+-- run accept: a root definition hides an imported one; the module keeps its own
+use modlib.arith
+inc (x: i64) : i64 := x + 5
+main := (inc 1, twice 1)

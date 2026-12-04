@@ -1,0 +1,1 @@
+g (a: Option natoms, b: Option natom) : i64 := 1

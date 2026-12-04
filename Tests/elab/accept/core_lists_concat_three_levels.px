@@ -1,0 +1,2 @@
+-- concat of a list of lists of lists flattens one level
+t1 : lists.concat (Cons (Cons (Cons 1 Nil) (Cons (Cons 2 Nil) Nil)) (Cons (Cons (Cons 3 Nil) Nil) Nil)) = Cons (Cons 1 Nil) (Cons (Cons 2 Nil) (Cons (Cons 3 Nil) Nil)) := refl

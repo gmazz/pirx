@@ -1,0 +1,2 @@
+-- wrong value: fold and fold_right differ on a non-commutative step
+t1 : (lists.fold (fn a x: a - x) 0 (Cons 1 (Cons 2 (Cons 3 Nil))), lists.fold_right (fn x a: x - a) 0 (Cons 1 (Cons 2 (Cons 3 Nil)))) = (-6, -6) := refl

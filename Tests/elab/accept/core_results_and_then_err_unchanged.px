@@ -1,0 +1,4 @@
+-- and_then on an Err gives the same error
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.and_then (fn x: Ok (x + 1)) r_err = Err "bad" := refl

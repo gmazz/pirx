@@ -1,0 +1,4 @@
+-- remove of a negative i64 key
+em_is : Map i64 str := maps.empty
+m : Map i64 str := maps.insert (_ < _) 2 "e" (maps.insert (_ < _) (-10) "d" (maps.insert (_ < _) 0 "c" (maps.insert (_ < _) 5 "b" (maps.insert (_ < _) (-3) "a" em_is))))
+t1 : maps.keys (maps.remove (_ < _) (-3) m) = Cons (-10) (Cons 0 (Cons 2 (Cons 5 Nil))) := refl

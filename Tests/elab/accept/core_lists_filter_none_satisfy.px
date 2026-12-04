@@ -1,0 +1,2 @@
+-- filter where nothing satisfies the predicate
+t1 : lists.filter (_ > 10) (Cons 1 (Cons 2 (Cons 3 Nil))) = Nil := refl

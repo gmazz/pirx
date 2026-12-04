@@ -1,0 +1,3 @@
+-- run accept: an import of an import of a module two directories deep
+use modlib.chain_a
+main := a_val 10

@@ -1,0 +1,4 @@
+-- reject: two names lists name inc and it is used
+use modlib.arith (inc)
+use modlib.arith2 (inc)
+x : i64 := inc 1

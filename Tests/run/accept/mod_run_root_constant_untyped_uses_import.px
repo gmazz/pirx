@@ -1,0 +1,4 @@
+-- run accept: an untyped constant of the root that uses an import, and main that uses it
+use modlib.arith
+c := twice 3
+main := c + limit

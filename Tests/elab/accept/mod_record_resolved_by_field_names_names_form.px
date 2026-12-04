@@ -1,0 +1,4 @@
+-- accept (UNCERTAIN, see NOTES.md): the same after a names list that names the record
+use modlib.types (Point, mkpoint)
+q := {x := 1, y := 2}
+t : q.y = 2 := refl

@@ -1,0 +1,3 @@
+-- fold with Cons as the step reverses the list
+nil_n : List nat := Nil
+t1 : lists.fold (fn acc x: Cons x acc) nil_n (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons 3 (Cons 2 (Cons 1 Nil)) := refl

@@ -1,0 +1,2 @@
+-- zip of a range with a longer list
+t1 : lists.zip (lists.range 0 3) (Cons 10 (Cons 20 (Cons 30 (Cons 40 Nil)))) = Cons (0, 10) (Cons (1, 20) (Cons (2, 30) Nil)) := refl

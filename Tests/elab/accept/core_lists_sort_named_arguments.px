@@ -1,0 +1,2 @@
+-- sort with named arguments in reverse order
+t1 : lists.sort xs:=(Cons 3 (Cons 1 (Cons 2 Nil))) lt:=(_ < _) = Cons 1 (Cons 2 (Cons 3 Nil)) := refl

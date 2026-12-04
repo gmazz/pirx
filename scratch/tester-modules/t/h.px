@@ -1,0 +1,2 @@
+apply (f: i64 -> i64, x: i64) := f x
+t : apply (_ * 2) 21 = 42 := refl

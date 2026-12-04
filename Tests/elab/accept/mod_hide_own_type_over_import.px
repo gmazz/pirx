@@ -1,0 +1,6 @@
+-- accept: a root record hides an imported record of the same name
+use modlib.types
+Point := record { z: i64 }
+p : Point := {z := 1}
+t1 : p.z = 1 := refl
+t2 : (mkpoint 1 2).x = 1 := refl

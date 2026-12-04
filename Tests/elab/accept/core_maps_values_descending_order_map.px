@@ -1,0 +1,3 @@
+-- values of a map built with a descending order
+em_ns : Map nat str := maps.empty
+t1 : maps.values (maps.insert (_ > _) 2 "b" (maps.insert (_ > _) 3 "c" (maps.insert (_ > _) 1 "a" em_ns))) = Cons "c" (Cons "b" (Cons "a" Nil)) := refl

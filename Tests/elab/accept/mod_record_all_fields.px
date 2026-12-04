@@ -1,0 +1,4 @@
+-- accept: a record value with every field
+use modlib.types
+p : Point := {x := 1, y := 2}
+t : p.y = 2 := refl

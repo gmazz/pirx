@@ -1,0 +1,2 @@
+-- lists.length of a number
+x := lists.length 5

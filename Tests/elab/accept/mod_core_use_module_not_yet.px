@@ -1,0 +1,3 @@
+-- accept: a core module that does not exist yet adds nothing (core is not complete)
+use core.nothing
+x : i64 := 1

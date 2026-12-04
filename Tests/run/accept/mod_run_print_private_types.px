@@ -1,0 +1,3 @@
+-- run accept: values of types the module cannot name
+use modlib.hidden
+main := (mk 3, mkrec 2, mkd 9, fast, swapal (1, 2))

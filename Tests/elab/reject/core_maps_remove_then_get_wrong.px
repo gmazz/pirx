@@ -1,0 +1,4 @@
+-- wrong value: get of a removed key is None
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 7 "g" (maps.insert (_ < _) 5 "f" (maps.insert (_ < _) 3 "e" (maps.insert (_ < _) 1 "d" (maps.insert (_ < _) 6 "c" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 4 "a" em_ns))))))
+t1 : maps.get (_ < _) 3 (maps.remove (_ < _) 3 m) = Some "e" := refl

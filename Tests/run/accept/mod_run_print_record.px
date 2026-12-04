@@ -1,0 +1,3 @@
+-- run accept: printing values of an imported record type
+use modlib.types
+main : (Point, Point) := (mkpoint 3 4, {x := 1})

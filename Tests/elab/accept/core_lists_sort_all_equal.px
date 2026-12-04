@@ -1,0 +1,2 @@
+-- sort of a list of equal elements
+t1 : lists.sort (_ < _) (Cons 4 (Cons 4 (Cons 4 (Cons 4 Nil)))) = Cons 4 (Cons 4 (Cons 4 (Cons 4 Nil))) := refl

@@ -1,0 +1,4 @@
+-- accept: values of a private type are passed to and from imported functions
+use modlib.hidden
+t1 : reveal (mk 3) = 3 := refl
+t2 : reveal (bump (bump (mk 1))) = 3 := refl

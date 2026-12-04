@@ -1,0 +1,3 @@
+-- lists.is_empty gives a bool
+xs : List nat := Cons 1 (Cons 2 Nil)
+x : nat := lists.is_empty xs

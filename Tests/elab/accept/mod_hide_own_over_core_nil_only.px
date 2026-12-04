@@ -1,0 +1,5 @@
+-- accept: a root constructor Nil hides the core one
+type Stack := Nil | Push (n: i64, rest: Stack)
+x : Stack := Nil
+y : Stack := Push 1 Nil
+t : lists.length (lists.Cons 1 lists.Nil) = 1 := refl

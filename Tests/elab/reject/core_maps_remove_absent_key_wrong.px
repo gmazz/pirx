@@ -1,0 +1,4 @@
+-- wrong value: remove of an absent key leaves the entries as they are
+em_ns : Map nat str := maps.empty
+m : Map nat str := maps.insert (_ < _) 7 "g" (maps.insert (_ < _) 5 "f" (maps.insert (_ < _) 3 "e" (maps.insert (_ < _) 1 "d" (maps.insert (_ < _) 6 "c" (maps.insert (_ < _) 2 "b" (maps.insert (_ < _) 4 "a" em_ns))))))
+t1 : maps.to_list (maps.remove (_ < _) 9 m) = Cons (1, "d") (Cons (2, "b") (Cons (3, "e") (Cons (5, "f") (Cons (6, "c") (Cons (7, "g") Nil))))) := refl

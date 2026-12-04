@@ -1,0 +1,4 @@
+-- and_then with named arguments
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.and_then r:=r_ok f:=(fn x: Ok (x * 3)) = Ok 15 := refl

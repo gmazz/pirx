@@ -1,0 +1,2 @@
+-- member of lists with a list equality
+t1 : lists.member (fn a b: lists.length a == lists.length b) (Cons 1 (Cons 2 Nil)) (Cons (Cons 3 Nil) (Cons (Cons 4 (Cons 5 Nil)) Nil)) = true := refl

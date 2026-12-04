@@ -1,0 +1,3 @@
+-- wrong value: concat of several empty lists
+nil_n : List nat := Nil
+t1 : lists.concat (Cons nil_n (Cons nil_n Nil)) = Cons 0 Nil := refl

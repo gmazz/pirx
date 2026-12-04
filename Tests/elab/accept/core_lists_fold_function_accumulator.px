@@ -1,0 +1,3 @@
+-- fold with a list of functions as the elements, applying each in order
+fs : List (nat -> nat) := Cons (_ + 1) (Cons (_ * 2) Nil)
+t1 : lists.fold (fn acc f: f acc) 1 fs = 4 := refl

@@ -1,0 +1,3 @@
+-- wrong value: drop 0 from the empty list
+nil_n : List nat := Nil
+t1 : lists.drop 0 nil_n = Cons 1 Nil := refl

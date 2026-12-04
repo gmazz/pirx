@@ -1,0 +1,3 @@
+-- run accept: the root main hides the main of an imported module
+use modmain.h
+main := 7

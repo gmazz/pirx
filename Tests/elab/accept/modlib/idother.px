@@ -1,0 +1,3 @@
+-- helper: another distinct type called Id
+pub Id := distinct i64
+pub mkid2 (n: i64) : Id := cast Id n

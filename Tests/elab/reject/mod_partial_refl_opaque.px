@@ -1,0 +1,3 @@
+-- reject: refl does not compute through a pub partial definition
+use modlib.part
+t : countdown 0 = 0 := refl

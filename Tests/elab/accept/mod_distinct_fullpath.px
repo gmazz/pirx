@@ -1,0 +1,4 @@
+-- accept: cast with a distinct type named by the full path
+use modgeo.shapes
+m : modgeo.shapes.Meters := cast modgeo.shapes.Meters 5
+t : cast i64 m = 5 := refl

@@ -1,0 +1,4 @@
+-- accept: a pub constant of a record type
+use modlib.rec
+t1 : origin.x = 0 := refl
+t2 : vlen origin = 0 := refl

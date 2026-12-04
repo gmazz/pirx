@@ -1,0 +1,3 @@
+-- run accept: a closure that calls an imported function
+use modlib.arith
+main := lists.map (fn (x: i64): inc (inc x)) (Cons 1 Nil)

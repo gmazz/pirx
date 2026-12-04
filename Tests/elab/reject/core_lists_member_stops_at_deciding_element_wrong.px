@@ -1,0 +1,4 @@
+-- wrong value: member never calls eq on elements after the first match
+partial spin (x: nat) : bool := spin x
+eq (a: nat, b: nat) : bool := if b > 1 then spin b else a == b
+t1 : lists.member eq 1 (Cons 1 (Cons 5 Nil)) = false := refl

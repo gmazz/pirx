@@ -1,0 +1,8 @@
+-- the string functions have the types of the contract (no values by refl)
+s1 : str := strings.concat (Cons "a" (Cons "b" Nil))
+s2 : str := strings.join ", " (Cons "a" Nil)
+s3 : str := strings.repeat 3 "x"
+sf : List str -> str := strings.concat
+sj : (str, List str) -> str := strings.join
+sr : (nat, str) -> str := strings.repeat
+t1 : sf = sf := refl

@@ -1,0 +1,4 @@
+-- or_else of Err gives the default
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.or_else 7 r_err = 7 := refl

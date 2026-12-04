@@ -1,0 +1,2 @@
+-- from_list of one key repeated: the last value remains
+t1 : maps.to_list (maps.from_list (_ < _) (Cons (1, "a") (Cons (1, "b") (Cons (1, "c") (Cons (1, "d") Nil))))) = Cons (1, "d") Nil := refl

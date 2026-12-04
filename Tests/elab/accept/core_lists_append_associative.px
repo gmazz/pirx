@@ -1,0 +1,2 @@
+-- append is associative on a concrete case
+t1 : lists.append (lists.append (Cons 1 Nil) (Cons 2 Nil)) (Cons 3 Nil) = lists.append (Cons 1 Nil) (lists.append (Cons 2 Nil) (Cons 3 Nil)) := refl

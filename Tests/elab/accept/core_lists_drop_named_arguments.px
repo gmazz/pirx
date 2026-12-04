@@ -1,0 +1,2 @@
+-- drop with named arguments in reverse order
+t1 : lists.drop xs:=(Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) n:=2 = Cons 30 (Cons 40 (Cons 50 Nil)) := refl

@@ -1,0 +1,21 @@
+lt (a: nat, b: nat) : bool := a < b
+ins (n: nat, i: nat, m: Map nat nat) : Map nat nat :=
+  match n:
+    0 => m
+    k + 1 => ins k (i + 1) (insert lt i (i * 2) m)
+look (n: nat, i: nat, m: Map nat nat, hits: nat) : nat :=
+  match n:
+    0 => hits
+    k + 1 =>
+      match get lt i m:
+        Some v => look k (i + 1) m (if v == i * 2 then hits + 1 else hits)
+        None => look k (i + 1) m hits
+depth (m: Map nat nat) : nat :=
+  match m:
+    MapLeaf => 0
+    MapNode n k x l r =>
+      dl := depth l
+      dr := depth r
+      1 + (if dl < dr then dr else dl)
+big := ins 100000 0 MapLeaf
+main := (size big, look 100000 0 big 0, depth big)

@@ -1,0 +1,3 @@
+-- reject: a constructor that the union does not have
+use modlib.types as t
+c : t.Color := t.Purple

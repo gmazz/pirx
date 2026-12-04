@@ -1,0 +1,2 @@
+-- wrong value: zip of a list with itself
+t1 : lists.zip (Cons 1 (Cons 2 (Cons 3 Nil))) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons (1, 1) (Cons (2, 2) (Cons (3, 2) Nil)) := refl

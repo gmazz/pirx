@@ -1,0 +1,2 @@
+-- fold_right nests to the right: f x0 (f x1 (f x2 init)), here the digits 321
+t1 : lists.fold_right (fn x acc: acc * 10 + x) 0 (Cons 1 (Cons 2 (Cons 3 Nil))) = 321 := refl

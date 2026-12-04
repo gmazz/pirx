@@ -1,0 +1,2 @@
+-- maps.empty alone has no key and value types
+x := maps.empty

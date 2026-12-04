@@ -1,0 +1,3 @@
+-- helper: uses the heavy constant
+use modrun.heavy
+pub ha : nat := big + 1

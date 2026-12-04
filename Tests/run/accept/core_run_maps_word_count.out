@@ -1,0 +1,1 @@
+Cons ("a", 3) (Cons ("b", 2) (Cons ("c", 1) Nil))

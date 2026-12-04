@@ -1,0 +1,5 @@
+-- accept: the same module imported with use and with as
+use modlib.arith
+use modlib.arith as a
+t1 : a.inc 1 = inc 1 := refl
+t2 : a.twice 2 = twice 2 := refl

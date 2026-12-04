@@ -1,0 +1,2 @@
+-- wrong value: length of a list of lists counts the outer list only
+t1 : lists.length (Cons (Cons 1 (Cons 2 Nil)) (Cons (Cons 3 Nil) (Cons Nil Nil))) = 5 := refl

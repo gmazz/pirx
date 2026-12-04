@@ -1,0 +1,2 @@
+-- repeat 100,000 copies of a string
+main := prim.len_str (strings.repeat 100000 "ab")

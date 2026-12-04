@@ -1,0 +1,2 @@
+-- reject: options.nope is not public in core.options
+x := options.nope 1

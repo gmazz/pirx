@@ -1,0 +1,2 @@
+-- a maps function is not in the lists namespace
+x := lists.insert 1 2

@@ -1,0 +1,4 @@
+-- accept: a root function passes a value of a private type
+use modlib.hidden
+ident (x: a) : a := x
+t : reveal (ident (mk 4)) = 4 := refl

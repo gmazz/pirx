@@ -1,0 +1,4 @@
+-- accept: a record value without an expected type: the fields name an imported record
+use modlib.types
+q := {x := 1, y := 2}
+t : q.x = 1 := refl

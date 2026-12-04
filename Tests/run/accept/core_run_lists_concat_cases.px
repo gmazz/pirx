@@ -1,0 +1,4 @@
+-- concat of nothing, empty lists, and ordinary lists
+nil_n : List nat := Nil
+nil_nn : List (List nat) := Nil
+main := (lists.concat nil_nn, lists.concat (Cons nil_n (Cons nil_n Nil)), lists.concat (Cons (lists.range 0 2) (Cons nil_n (Cons (lists.range 5 7) Nil))))

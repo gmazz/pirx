@@ -1,0 +1,2 @@
+-- the length of repeat n x is n
+t1 : lists.length (lists.repeat 200 true) = 200 := refl

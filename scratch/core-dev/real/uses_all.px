@@ -1,0 +1,3 @@
+r : Result str nat := Ok 1
+none_s : List str := Nil
+main := (lists.length (lists.range 0 3), maps.size (maps.insert (_ < _) 1 2 maps.empty), options.is_some (Some 1), results.is_ok r, strings.concat none_s)

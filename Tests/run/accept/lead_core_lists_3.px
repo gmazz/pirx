@@ -1,0 +1,15 @@
+-- lead probe: list functions against a Python model
+xs : List nat := Cons 46 (Cons 35 (Cons 99 Nil))
+ys : List nat := Cons 13 Nil
+lt1 (p: (nat, nat), q: (nat, nat)) : bool :=
+  (a, b) := p
+  (c, d) := q
+  a < c
+ps : List (nat, nat) := Cons (2, 0) (Cons (3, 1) (Cons (3, 2) Nil))
+main := (
+  (lists.length xs, lists.is_empty xs, lists.append xs ys, lists.rev xs),
+  (lists.map (fn x: x * 2 + 1) xs, lists.filter (fn x: x % 3 == 0) xs, lists.fold (fn acc x: acc * 3 + x) 7 xs, lists.fold_right (fn x acc: acc * 3 + x) 7 xs),
+  (lists.concat (Cons xs (Cons ys (Cons xs Nil))), lists.any (_ > 50) xs, lists.all (_ < 90) xs, lists.find (fn x: x % 7 == 3) xs),
+  (lists.head xs, lists.tail xs, lists.last xs, lists.nth 2 xs),
+  (lists.take 2 xs, lists.drop 2 xs, lists.zip xs ys, lists.range 1 0),
+  (lists.repeat 2 9, lists.member (_ == _) 5 xs, lists.sort (_ < _) xs, lists.sort (_ > _) xs, lists.sort lt1 ps))

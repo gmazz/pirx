@@ -1,0 +1,2 @@
+-- concat of 20,000 numbers shown as strings
+main := prim.len_str (strings.concat (lists.map prim.show_nat (lists.range 0 20000)))

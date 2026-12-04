@@ -1,0 +1,3 @@
+-- maps.insert with a one-argument order
+em_ns : Map nat str := maps.empty
+x := maps.insert (fn k: true) 1 "a" em_ns

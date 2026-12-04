@@ -1,0 +1,2 @@
+-- lists.range with a negative literal bound
+x := lists.range (-1) 5

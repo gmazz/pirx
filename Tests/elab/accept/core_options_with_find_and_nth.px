@@ -1,0 +1,2 @@
+-- options with the results of find and nth
+t1 : (options.is_some (lists.find (_ > 2) (lists.range 0 5)), options.is_none (lists.nth 9 (lists.range 0 5))) = (true, true) := refl

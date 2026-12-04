@@ -1,0 +1,3 @@
+-- run accept: a helper with a main of its own does not matter when imported with as
+use modmain.h as h
+main := h.other

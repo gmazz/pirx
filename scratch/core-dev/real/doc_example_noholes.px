@@ -1,0 +1,13 @@
+xs := lists.range 0 5
+sq := lists.map (fn x: x * x) xs
+t1 : lists.fold (fn acc x: acc + x) 0 sq = 30 := refl
+t2 : lists.sort (fn (a: nat, b: nat): a < b) (Cons 3 (Cons 1 (Cons 2 Nil))) = Cons 1 (Cons 2 (Cons 3 Nil)) := refl
+t3 : lists.nth 1 sq = Some 1 := refl
+t4 : lists.find (fn (x: nat): x > 5) sq = Some 9 := refl
+
+m : Map nat str := maps.from_list (_ < _) (Cons (2, "two") (Cons (1, "one") (Cons (2, "deux") Nil)))
+t5 : maps.size m = 2 := refl
+t6 : maps.keys m = Cons 1 (Cons 2 Nil) := refl
+t7 : options.or_else 0 (lists.head sq) = 0 := refl
+
+main : str := strings.join ", " (maps.values m)

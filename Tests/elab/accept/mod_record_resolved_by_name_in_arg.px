@@ -1,0 +1,4 @@
+-- accept: a record value in an argument position of an imported function
+use modgeo.shapes
+f (s: Size) : i64 := s.w + s.h
+t : f {w := 2} = 3 := refl

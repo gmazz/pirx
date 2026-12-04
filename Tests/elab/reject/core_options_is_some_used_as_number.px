@@ -1,0 +1,2 @@
+-- options.is_some gives a bool
+x : nat := options.is_some (Some 1)

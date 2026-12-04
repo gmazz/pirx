@@ -1,0 +1,4 @@
+-- reject: a Shape of one module is not the same-looking Shape of another
+use modlib.shape2 as h
+use modlib.shape3 as k
+x : i64 := h.shape_len (k.Line 3)

@@ -1,0 +1,12 @@
+-- lead probe: 100,000 ascending inserts, then 100,000 lookups
+build (n: nat, i: nat, m: Map nat nat) : Map nat nat :=
+  match n:
+    0 => m
+    j + 1 => build j (i + 1) (maps.insert (_ < _) i (i * 2) m)
+look (n: nat, i: nat, m: Map nat nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    j + 1 => look j (i + 1) m (acc + options.or_else 0 (maps.get (_ < _) i m))
+start : Map nat nat := maps.empty
+m : Map nat nat := build 100000 0 start
+main := (maps.size m, look 100000 0 m 0, maps.get (_ < _) 100000 m)

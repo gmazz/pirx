@@ -1,0 +1,2 @@
+-- reject: or_else is not in scope unqualified
+x : i64 := or_else 0 (Some 1)

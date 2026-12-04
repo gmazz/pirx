@@ -1,0 +1,5 @@
+-- accept: a root constructor Red hides the clash
+use modlib.types
+use modlib.color2
+type Mine := Red | Black
+x : Mine := Red

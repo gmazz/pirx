@@ -349,7 +349,10 @@ further blocks.
 - Parentheses and braces read their items the same way: `x: T` is `(: x T)`,
   `a b: T` is `(: (names a b) T)`, `x := v` is `(:= x v)` and `a b: T := d` is
   `(:= (: (names a b) T) d)`, in every position.
-- A hole in a pattern, a parameter list or a type is not counted as a hole.
+- A hole in a pattern or a parameter list is not counted as a hole. In a type
+  position, parentheses that own a hole are written as `(paren e)` like
+  anywhere else (elaborator round 4), so a theorem statement may use
+  `(_ * 2)`; a bare `_` in a type outside parentheses is left alone.
   Quote parentheses are a boundary but are never written as `paren`.
 - `..` directly before `]`, `,` or `)` has `()` as its upper bound; `..` with
   no lower bound is read only at the start of an index or shape entry.

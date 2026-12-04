@@ -1,0 +1,4 @@
+-- reject: a name from two imports is used as a function value
+use modlib.arith
+use modlib.arith2
+f : i64 -> i64 := inc

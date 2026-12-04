@@ -1,0 +1,3 @@
+-- any and all with string equality
+ss : List str := Cons "x" (Cons "y" Nil)
+main := (lists.any (_ == "y") ss, lists.all (_ == "y") ss)

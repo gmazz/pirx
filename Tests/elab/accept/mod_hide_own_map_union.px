@@ -1,0 +1,3 @@
+-- accept: a root union called Map
+type Map := Leafy | Branchy (l: Map, r: Map)
+x : Map := Branchy Leafy Leafy

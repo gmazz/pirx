@@ -1,0 +1,3 @@
+-- reject: use core.lists as l imports nothing unqualified
+use core.lists as l
+x := length (Cons 1 Nil)

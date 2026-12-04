@@ -1,0 +1,3 @@
+-- sort words, then join them
+ws : List str := Cons "pear" (Cons "apple" (Cons "fig" Nil))
+main := strings.join " " (lists.sort (_ < _) ws)

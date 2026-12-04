@@ -1,0 +1,2 @@
+-- repeat a string element
+t1 : lists.repeat 2 "ab" = Cons "ab" (Cons "ab" Nil) := refl

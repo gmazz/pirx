@@ -1,0 +1,2 @@
+-- map with prim.add_nat partly applied through a lambda
+t1 : lists.map (fn x: prim.add_nat x 5) (Cons 1 (Cons 2 (Cons 3 Nil))) = Cons 6 (Cons 7 (Cons 8 Nil)) := refl

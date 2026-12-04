@@ -1,0 +1,2 @@
+-- any where only the last element satisfies
+t1 : lists.any (_ == 3) (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

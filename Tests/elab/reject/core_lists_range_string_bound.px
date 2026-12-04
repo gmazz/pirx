@@ -1,0 +1,2 @@
+-- lists.range with a string bound
+x := lists.range "a" 5

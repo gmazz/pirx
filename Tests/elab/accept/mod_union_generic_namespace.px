@@ -1,0 +1,4 @@
+-- accept: a pub parameterized union through a namespace
+use modlib.types as t
+tr : t.Tree i64 := t.Node t.Leaf 3 t.Leaf
+u : t.depth tr = 1 := refl

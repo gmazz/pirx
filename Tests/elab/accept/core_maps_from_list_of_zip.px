@@ -1,0 +1,2 @@
+-- from_list of a zip of keys and values
+t1 : maps.to_list (maps.from_list (_ < _) (lists.zip (lists.range 0 3) (lists.rev (lists.range 10 13)))) = Cons (0, 12) (Cons (1, 11) (Cons (2, 10) Nil)) := refl

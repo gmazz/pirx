@@ -1,0 +1,3 @@
+-- accept: an imported function passed to lists.map
+use modlib.arith
+t : lists.map inc (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 3 Nil) := refl

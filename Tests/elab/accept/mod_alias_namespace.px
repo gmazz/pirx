@@ -1,0 +1,5 @@
+-- accept: an imported alias through a namespace
+use modlib.types as t
+f (p: t.Pair) : (i64, i64) := p
+x : t.Pair := (1, 2)
+t1 : t.swap x = (2, 1) := refl

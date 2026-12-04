@@ -1,0 +1,3 @@
+-- reject (UNCERTAIN, see NOTES.md): a namespace import does not put the record among those the module can name
+use modlib.types as t
+q := {x := 1, y := 2}

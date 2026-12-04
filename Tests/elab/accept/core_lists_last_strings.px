@@ -1,0 +1,2 @@
+-- last of a list of strings
+t1 : lists.last (Cons "a" (Cons "b" Nil)) = Some "b" := refl

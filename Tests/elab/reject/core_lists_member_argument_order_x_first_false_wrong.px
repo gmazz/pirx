@@ -1,0 +1,2 @@
+-- wrong value: member calls eq with the searched element first (false)
+t1 : lists.member (_ < _) 3 (Cons 1 (Cons 2 Nil)) = true := refl

@@ -1,0 +1,3 @@
+-- strings.concat has no value by refl
+ss : List str := Cons "a" (Cons "b" Nil)
+t : strings.concat ss = "ab" := refl

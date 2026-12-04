@@ -1,0 +1,2 @@
+-- drop 100 of five elements
+t1 : lists.drop 100 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil))))) = Nil := refl

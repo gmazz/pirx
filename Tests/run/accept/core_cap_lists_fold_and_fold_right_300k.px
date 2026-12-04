@@ -1,0 +1,3 @@
+-- fold and fold_right over 300,000 elements
+xs : List nat := lists.range 0 300000
+main := (lists.fold (_ + _) 0 xs, lists.fold_right (fn x acc: x + acc) 0 xs, lists.fold (fn acc x: x) 0 xs, lists.fold_right (fn x acc: x) 0 xs)

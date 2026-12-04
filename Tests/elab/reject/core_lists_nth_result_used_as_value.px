@@ -1,0 +1,3 @@
+-- lists.nth gives an Option, not the element
+xs : List nat := Cons 1 (Cons 2 Nil)
+x : nat := lists.nth 0 xs

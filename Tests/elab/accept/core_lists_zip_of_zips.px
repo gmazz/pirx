@@ -1,0 +1,2 @@
+-- zip of a zip result with a list
+t1 : lists.zip (lists.zip (Cons 1 (Cons 2 Nil)) (Cons 3 (Cons 4 Nil))) (Cons "a" (Cons "b" Nil)) = Cons ((1, 3), "a") (Cons ((2, 4), "b") Nil) := refl

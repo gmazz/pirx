@@ -1,0 +1,2 @@
+-- wrong value: map of a map
+t1 : lists.map (_ * 2) (lists.map (_ + 1) (Cons 1 (Cons 2 (Cons 3 Nil)))) = Cons 3 (Cons 5 (Cons 7 Nil)) := refl

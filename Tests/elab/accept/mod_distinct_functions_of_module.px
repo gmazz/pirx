@@ -1,0 +1,5 @@
+-- accept: an imported function over a distinct type
+use modlib.types
+t1 : unid (mkid 3) = 3 := refl
+t2 : unid (cast Id 4) = 4 := refl
+t3 : cast i64 (mkid 5) = 5 := refl

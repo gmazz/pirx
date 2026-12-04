@@ -148,3 +148,27 @@ main : str := strings.join ", " (maps.values m)
 
 `core` is tested through programs: `refl` cases in `Tests/elab` and output
 cases in `Tests/run`, like any other Pirx code.
+
+## Clarifications added after the first round
+
+- **How it is built.** List functions are tail recursions with an
+  accumulator. `sort` is a bottom-up merge sort that starts from the runs
+  already in order, so sorted input costs one pass. `Map` is a
+  weight-balanced tree that stores its size at each node; its constructors
+  are `maps.MapLeaf` and `maps.MapNode`. String `concat` joins neighbours in
+  passes, so it is not quadratic.
+- `maps.insert` on an existing key also stores the new key. `maps.remove` of
+  an absent key gives a map equal to `m`.
+- **Limits of `refl`.** The kernel evaluates without sharing, so large
+  library computations exceed its budget ("too large for the checker",
+  status 1): a sort of 100 elements and 80 map inserts are fine; 20 inserts
+  followed by 10 removals through `lists.fold` are not. At run time there is
+  no such limit.
+- `any`, `all`, `find` and `member` stop at the deciding element. For `nth`
+  this shows only in cost, since the list is built before the call.
+- `take`, `drop`, `nth` with a count far above the length, and `range` near
+  very large numbers, cost by the length of the list, not by the number.
+- Measured on the development machine: every list function on 300,000
+  elements under 1 second except `concat` (2 s) and `sort` (7 to 9 s);
+  100,000 ascending map inserts and 100,000 lookups 8 s; map depth 22 for
+  100,000 entries.

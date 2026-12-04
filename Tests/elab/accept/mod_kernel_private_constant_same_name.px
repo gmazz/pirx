@@ -1,0 +1,5 @@
+-- accept: a root constant scale and the private scale of shapes
+use modgeo.shapes
+scale : i64 := 10
+t1 : scale = 10 := refl
+t2 : double 4 = 8 := refl

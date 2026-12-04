@@ -1,0 +1,4 @@
+-- accept: the cast identity law on an imported distinct type
+use modlib.types
+f (x: i64) : i64 := cast i64 (cast Id x)
+t : f 12 = 12 := refl

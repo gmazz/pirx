@@ -1,0 +1,3 @@
+-- remove on the empty map leaves it empty
+em_ns : Map nat str := maps.empty
+t1 : maps.to_list (maps.remove (_ < _) 1 em_ns) = Nil := refl

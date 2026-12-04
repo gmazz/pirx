@@ -1,0 +1,3 @@
+-- run accept: printing a value of an imported parameterized union
+use modlib.types
+main : Tree i64 := Node (Node Leaf 1 Leaf) 2 Leaf

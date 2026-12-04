@@ -1,0 +1,2 @@
+-- range 1000 1003
+t1 : lists.range 1000 1003 = Cons 1000 (Cons 1001 (Cons 1002 Nil)) := refl

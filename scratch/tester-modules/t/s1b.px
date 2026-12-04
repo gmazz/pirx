@@ -1,0 +1,23 @@
+Point := record { x: i64, y: i64 := 0 }
+mkpoint (a: i64, b: i64) : Point := {x := a, y := b}
+t1 : (mkpoint 3 4).x = 3 := refl
+f (p: Point) : i64 :=
+  match p:
+    {x := a, y := b} => a + b
+g (p: Point) : i64 :=
+  match p:
+    {x} => x
+t2 : f (mkpoint 3 4) = 7 := refl
+q := {x := 1, y := 2}
+t3 : q.x = 1 := refl
+add2 (f: (i64, i64) -> i64) := f 1 2
+type Tree a := Leaf | Node (Tree a) a (Tree a)
+size (t: Tree i64) : nat :=
+  match t:
+    Leaf => 0
+    Node l _ r => size l + 1 + size r
+t4 : size (Node Leaf 3 Leaf) = 1 := refl
+ff : i64 -> i64 := fn x: x + 1
+t5 : ff 1 = 2 := refl
+type Shape := Circle (r: i64) | Rect (w: i64, h: i64)
+sh := Rect (w := 2) (h := 3)

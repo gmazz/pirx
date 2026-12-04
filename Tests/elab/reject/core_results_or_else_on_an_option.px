@@ -1,0 +1,2 @@
+-- results.or_else on an Option
+x := results.or_else 0 (Some 1)

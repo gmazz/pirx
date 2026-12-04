@@ -1,0 +1,6 @@
+-- accept: a local binding hides an imported name
+use modlib.arith
+f (x: i64) : i64 :=
+  inc := 10
+  inc + x
+t : f 1 = 11 := refl

@@ -1,0 +1,3 @@
+-- values of the empty map
+em_ns : Map nat str := maps.empty
+t1 : maps.values em_ns = Nil := refl

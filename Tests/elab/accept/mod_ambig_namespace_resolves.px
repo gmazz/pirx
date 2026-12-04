@@ -1,0 +1,5 @@
+-- accept: the second import is a namespace; nothing is ambiguous
+use modlib.arith
+use modlib.arith2 as b
+t1 : inc 1 = 2 := refl
+t2 : b.inc 1 = 11 := refl

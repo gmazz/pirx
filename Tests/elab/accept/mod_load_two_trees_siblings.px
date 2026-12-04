@@ -1,0 +1,5 @@
+-- accept: modules from two different directories
+use modlib.arith
+use modgeo.shapes
+t1 : inc (double 2) = 5 := refl
+t2 : area (Rect 2 2) = 4 := refl

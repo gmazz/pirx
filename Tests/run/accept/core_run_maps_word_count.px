@@ -1,0 +1,7 @@
+-- count the words of a text with a map of counts
+em_sn : Map str nat := maps.empty
+text : List str := Cons "a" (Cons "b" (Cons "a" (Cons "c" (Cons "b" (Cons "a" Nil)))))
+bump (m: Map str nat, w: str) : Map str nat :=
+  n := options.or_else 0 (maps.get (_ < _) w m)
+  maps.insert (_ < _) w (n + 1) m
+main := maps.to_list (lists.fold bump em_sn text)

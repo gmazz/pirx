@@ -1,0 +1,2 @@
+-- concat of 300,000 strings
+main := prim.len_str (strings.concat (lists.repeat 300000 "ab"))

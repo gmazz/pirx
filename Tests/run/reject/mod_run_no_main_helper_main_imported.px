@@ -1,0 +1,3 @@
+-- run reject: the root has no main; the main of a helper is imported unqualified
+use modmain.h
+x : i64 := other

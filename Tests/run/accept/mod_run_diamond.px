@@ -1,0 +1,4 @@
+-- run accept: a diamond of imports
+use modlib.dleft
+use modlib.dright
+main := (rdval (left 3), rdval (right 3), rdval (left 0))

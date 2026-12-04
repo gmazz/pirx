@@ -1,0 +1,3 @@
+-- fold nests to the left, shown with parentheses
+ss : List str := Cons "a" (Cons "b" (Cons "c" Nil))
+main := lists.fold (fn acc s: prim.append_str "(" (prim.append_str acc (prim.append_str " " (prim.append_str s ")")))) "." ss

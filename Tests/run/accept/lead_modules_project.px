@@ -1,0 +1,14 @@
+-- lead probe: a project of four modules; the base module is reached along three paths
+use leadp.base
+use leadp.left
+use leadp.deep.right as r
+helper (x: i64) : i64 := x
+t1 : twice 4 = 8 := refl
+t2 : shift origin = {x := 100, y := 0} := refl
+t3 : (r.flip {x := 1, y := 5}).x = 104 := refl
+p : Point := r.flip (shift {x := 1, y := 2})
+rep (n: nat, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => rep k (acc + big)
+main := (p, warm Red, warm Blue, r.name Green, r.mine, helper 1, twice (helper 1), count 100000 0, cast Id 5, rep 2000 0, leadp.base.twice 3)

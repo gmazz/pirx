@@ -1,0 +1,3 @@
+-- run accept: a value of an imported alias
+use modlib.types
+main := swap (swap (1, 2))

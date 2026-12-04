@@ -1,0 +1,3 @@
+-- accept: the full module path works after the names form as well
+use modlib.arith (inc)
+t : modlib.arith.twice 2 = 4 := refl

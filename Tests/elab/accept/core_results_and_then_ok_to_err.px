@@ -1,0 +1,4 @@
+-- and_then where f gives an Err
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.and_then (fn x: if x > 3 then Err "big" else Ok x) r_ok = Err "big" := refl

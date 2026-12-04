@@ -1,0 +1,2 @@
+-- zip stops at the shorter first list
+t1 : lists.zip (Cons 1 (Cons 2 Nil)) (Cons "a" (Cons "b" (Cons "c" Nil))) = Cons (1, "a") (Cons (2, "b") Nil) := refl

@@ -1,0 +1,3 @@
+-- rev, append, take, drop, nth and last on 300,000 elements
+xs : List nat := lists.range 0 300000
+main := (lists.length (lists.append xs (lists.rev xs)), lists.head (lists.rev xs), lists.nth 299999 xs, lists.last xs, lists.length (lists.take 150000 xs), lists.length (lists.drop 150000 xs))

@@ -1,0 +1,6 @@
+-- accept: two modules with the same Shape declaration, both usable
+use modlib.shape2 as h
+use modlib.shape3 as k
+t1 : h.shape_len (h.Line 3) = 3 := refl
+t2 : k.shape_len3 (k.Line 4) = 4 := refl
+t3 : h.shape_len h.Dot = k.shape_len3 k.Dot := refl

@@ -1,0 +1,2 @@
+pub ok : i64 := 1
+unused : i64 := true

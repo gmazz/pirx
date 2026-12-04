@@ -1,0 +1,2 @@
+-- find returns an inner list
+t1 : lists.find (fn l: lists.length l > 1) (Cons (Cons 1 Nil) (Cons (Cons 2 (Cons 3 Nil)) (Cons (Cons 4 (Cons 5 Nil)) Nil))) = Some (Cons 2 (Cons 3 Nil)) := refl

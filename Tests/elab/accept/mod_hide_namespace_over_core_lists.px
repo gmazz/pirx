@@ -1,0 +1,3 @@
+-- accept: use M as lists hides the core namespace lists
+use modlib.arith as lists
+t : lists.inc 1 = 2 := refl

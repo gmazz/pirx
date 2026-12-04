@@ -1,0 +1,7 @@
+-- helper: an arm that is never reached
+pub f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => 2
+    _ => 3
+pub g (x: i64) : i64 := x + 1

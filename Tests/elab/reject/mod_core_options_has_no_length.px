@@ -1,0 +1,2 @@
+-- reject: length is in core.lists, not in core.options
+x := options.length (Some 1)

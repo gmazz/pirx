@@ -1,0 +1,5 @@
+-- helper: the contract example, geo/more.px
+use modgeo_bad.shapes
+pub total (a: Shape, b: Shape) : i64 := area a + area b
+helper (x: i64) : i64 := x + 1
+pub bump (x: i64) : i64 := helper x

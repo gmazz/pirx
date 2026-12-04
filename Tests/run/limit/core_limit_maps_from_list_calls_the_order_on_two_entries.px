@@ -1,0 +1,4 @@
+-- from_list of two entries calls the order
+partial spin (x: nat) : bool := spin x
+ps : List (nat, nat) := Cons (1, 1) (Cons (2, 2) Nil)
+main := maps.from_list (fn a b: spin a) ps

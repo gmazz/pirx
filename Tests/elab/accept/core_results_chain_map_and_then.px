@@ -1,0 +1,4 @@
+-- map then and_then on one result
+r_ok : Result str nat := Ok 5
+r_err : Result str nat := Err "bad"
+t1 : results.and_then (fn x: Ok (x + 1)) (results.map (_ * 2) r_ok) = Ok 11 := refl

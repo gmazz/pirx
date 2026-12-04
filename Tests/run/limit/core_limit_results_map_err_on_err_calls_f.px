@@ -1,0 +1,4 @@
+-- results.map_err on Err calls f
+partial spin_n (x: nat) : nat := spin_n x
+r : Result str nat := Err "e"
+main := results.map_err (fn e: spin_n 0) r

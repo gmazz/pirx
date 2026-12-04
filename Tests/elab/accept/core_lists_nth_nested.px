@@ -1,0 +1,2 @@
+-- nth of a list of lists
+t1 : lists.nth 1 (Cons (Cons 1 Nil) (Cons (Cons 2 (Cons 3 Nil)) (Cons Nil Nil))) = Some (Cons 2 (Cons 3 Nil)) := refl

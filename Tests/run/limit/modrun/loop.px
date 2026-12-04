@@ -1,0 +1,2 @@
+-- helper: a partial loop in its own module
+pub partial forever (x: i64) : i64 := forever (x + 1)

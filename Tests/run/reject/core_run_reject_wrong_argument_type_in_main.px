@@ -1,0 +1,2 @@
+-- main calls lists.length on a number
+main := lists.length 5

@@ -1,0 +1,3 @@
+-- run accept: pub partial definitions run
+use modlib.part
+main := (countdown 300000, sum_to 100000, sum_to 4)

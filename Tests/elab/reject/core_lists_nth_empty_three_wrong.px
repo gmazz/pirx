@@ -1,0 +1,3 @@
+-- wrong value: nth 3 of the empty list is None
+nil_n : List nat := Nil
+t1 : lists.nth 3 nil_n = Some 3 := refl

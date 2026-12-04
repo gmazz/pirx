@@ -1,0 +1,5 @@
+-- accept: a record value of an imported type, a default used
+use modlib.types
+p : Point := {x := 1}
+t1 : p.x = 1 := refl
+t2 : p.y = 0 := refl

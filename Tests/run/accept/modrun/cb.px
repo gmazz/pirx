@@ -1,0 +1,3 @@
+-- helper: a constant built from another module's constant
+use modrun.ca
+pub cb : i64 := ca * 2

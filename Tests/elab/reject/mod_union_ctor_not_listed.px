@@ -1,0 +1,3 @@
+-- reject: the type is listed, its constructors are not
+use modlib.types (Color, color_code)
+c : Color := Red

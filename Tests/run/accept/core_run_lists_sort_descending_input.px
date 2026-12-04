@@ -1,0 +1,2 @@
+-- sort of a long descending list
+main := lists.take 5 (lists.sort (_ < _) (lists.rev (lists.range 0 500)))

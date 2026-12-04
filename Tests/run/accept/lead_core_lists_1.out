@@ -1,0 +1,1 @@
+((1, false, Cons 61 (Cons 11 Nil), Cons 61 Nil), (Cons 123 Nil, Nil, 82, 82), (Cons 61 (Cons 11 (Cons 61 Nil)), true, true, None), (Some 61, Some Nil, Some 61, Some 61), (Nil, Cons 61 Nil, Cons (61, 11) Nil, Cons 0 (Cons 1 (Cons 2 (Cons 3 (Cons 4 (Cons 5 Nil)))))), (Nil, false, Cons 61 Nil, Cons 61 Nil, Cons (1, 0) Nil))

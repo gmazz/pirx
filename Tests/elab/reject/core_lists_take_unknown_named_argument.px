@@ -1,0 +1,3 @@
+-- lists.take with a named argument that is not a parameter
+xs : List nat := Cons 1 (Cons 2 Nil)
+x := lists.take count:=1 xs:=xs

@@ -1,0 +1,3 @@
+-- fold_right with acc ++ x gives the reverse
+ss : List str := Cons "a" (Cons "b" (Cons "c" Nil))
+main := lists.fold_right (fn s acc: prim.append_str acc s) "" ss

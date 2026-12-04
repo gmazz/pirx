@@ -1,0 +1,5 @@
+-- run accept (UNCERTAIN, see NOTES.md): a constant of another module is evaluated once, however often it is used
+use modrun.heavy
+use modrun.heavy_a
+use modrun.heavy_b
+main := bigs 50 + ha + hb

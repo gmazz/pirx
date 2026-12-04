@@ -1,0 +1,3 @@
+-- run limit: an imported constant that never stops, used by main
+use modrun.lazy
+main := forever

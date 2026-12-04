@@ -1,0 +1,4 @@
+-- from_list of 100,000 entries, then size, to_list, keys, values and fold
+ps : List (nat, nat) := lists.map (fn i: (i, i * 3)) (lists.range 0 100000)
+m : Map nat nat := maps.from_list (_ < _) ps
+main := (maps.size m, lists.length (maps.to_list m), lists.fold (_ + _) 0 (maps.keys m), lists.fold (_ + _) 0 (maps.values m), maps.fold (fn acc k v: acc + k + v) 0 m)

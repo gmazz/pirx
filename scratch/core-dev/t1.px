@@ -1,0 +1,7 @@
+xs := range 0 5
+sq := map (fn x: x * x) xs
+t1 : fold (fn acc x: acc + x) 0 sq = 30 := refl
+t2 : sort (fn (a: nat, b: nat): a < b) (Cons 3 (Cons 1 (Cons 2 Nil))) = Cons 1 (Cons 2 (Cons 3 Nil)) := refl
+t3 : nth 1 sq = Some 1 := refl
+t4 : find (fn x: x > 5) sq = Some 9 := refl
+main := (sq, sort (_ < _) (Cons 5 (Cons 3 (Cons 1 (Cons 2 (Cons 4 Nil))))))

@@ -1,0 +1,4 @@
+-- accept: lists.NAME with no use row
+t1 : lists.length (Cons 1 (Cons 2 Nil)) = 2 := refl
+t2 : lists.rev (lists.range 0 3) = Cons 2 (Cons 1 (Cons 0 Nil)) := refl
+t3 : lists.map (fn x: x * 2) (Cons 1 (Cons 2 Nil)) = Cons 2 (Cons 4 Nil) := refl

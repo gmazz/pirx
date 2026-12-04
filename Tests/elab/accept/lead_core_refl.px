@@ -1,0 +1,17 @@
+-- lead probe: core functions compute in the kernel
+xs : List nat := Cons 3 (Cons 1 (Cons 2 Nil))
+t1 : lists.sort (_ < _) xs = Cons 1 (Cons 2 (Cons 3 Nil)) := refl
+t2 : lists.rev (lists.append xs xs) = Cons 2 (Cons 1 (Cons 3 (Cons 2 (Cons 1 (Cons 3 Nil))))) := refl
+t3 : lists.fold (fn acc x: acc * 10 + x) 0 xs = 312 := refl
+t4 : lists.fold_right (fn x acc: acc * 10 + x) 0 xs = 213 := refl
+t5 : lists.zip xs (lists.range 5 7) = Cons (3, 5) (Cons (1, 6) Nil) := refl
+t6 : lists.nth 2 xs = Some 2 := refl
+t7 : lists.take 2 (lists.drop 1 xs) = Cons 1 (Cons 2 Nil) := refl
+m : Map nat nat := maps.insert (_ < _) 2 20 (maps.insert (_ < _) 9 90 (maps.insert (_ < _) 2 21 (maps.insert (_ < _) 5 50 maps.empty)))
+t8 : maps.to_list m = Cons (2, 20) (Cons (5, 50) (Cons (9, 90) Nil)) := refl
+t9 : maps.get (_ < _) 9 m = Some 90 := refl
+t10 : maps.to_list (maps.remove (_ < _) 5 m) = Cons (2, 20) (Cons (9, 90) Nil) := refl
+t11 : (maps.size m, maps.has (_ < _) 3 m) = (3, false) := refl
+t12 : options.or_else 7 (lists.head (lists.filter (_ > 5) xs)) = 7 := refl
+t13 : results.ok (results.map (_ + 1) (results.and_then (fn x: if x > 2 then Ok x else Err false) (Ok 3))) = Some 4 := refl
+t14 : lists.sort (_ < _) (lists.map (fn x: (x * 37) % 101) (lists.range 0 40)) = lists.sort (_ < _) (lists.rev (lists.map (fn x: (x * 37) % 101) (lists.range 0 40))) := refl

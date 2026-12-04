@@ -1,0 +1,2 @@
+-- nth in a range counts from its first element
+t1 : lists.nth 3 (lists.range 10 20) = Some 13 := refl

@@ -1,0 +1,2 @@
+-- results.ok on an Option
+x := results.ok (Some 1)

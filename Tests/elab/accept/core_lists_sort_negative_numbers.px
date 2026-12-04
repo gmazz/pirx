@@ -1,0 +1,2 @@
+-- sort of negative and positive numbers
+t1 : lists.sort (_ < _) (Cons 3 (Cons (-1) (Cons 0 (Cons (-5) (Cons 2 Nil))))) = Cons (-5) (Cons (-1) (Cons 0 (Cons 2 (Cons 3 Nil)))) := refl

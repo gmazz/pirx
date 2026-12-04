@@ -1,0 +1,3 @@
+-- take from the empty list
+nil_n : List nat := Nil
+t1 : lists.take 3 nil_n = Nil := refl

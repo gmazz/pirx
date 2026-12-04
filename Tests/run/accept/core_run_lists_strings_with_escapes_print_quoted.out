@@ -1,0 +1,1 @@
+Cons "tab\there" (Cons "quote\"s" (Cons "back\\slash" Nil))

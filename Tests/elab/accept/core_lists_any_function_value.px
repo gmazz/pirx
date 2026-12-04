@@ -1,0 +1,3 @@
+-- any with a named predicate
+is_even (n: nat) : bool := n % 2 == 0
+t1 : lists.any is_even (Cons 1 (Cons 3 (Cons 4 Nil))) = true := refl

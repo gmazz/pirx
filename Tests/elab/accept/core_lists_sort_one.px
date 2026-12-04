@@ -1,0 +1,2 @@
+-- sort of a one-element list
+t1 : lists.sort (_ < _) (Cons 4 Nil) = Cons 4 Nil := refl

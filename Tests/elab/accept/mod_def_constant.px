@@ -1,0 +1,5 @@
+-- accept: a pub constant with a stated type
+use modlib.arith
+x : i64 := limit + 1
+t1 : limit = 100 := refl
+t2 : x = 101 := refl

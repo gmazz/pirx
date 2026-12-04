@@ -1,0 +1,2 @@
+-- find in a range
+t1 : lists.find (fn x: x * x > 50) (lists.range 0 20) = Some 8 := refl

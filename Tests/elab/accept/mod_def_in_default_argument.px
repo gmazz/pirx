@@ -1,0 +1,5 @@
+-- accept: an imported constant in a default argument
+use modlib.arith
+f (x: i64, k: i64 := limit) : i64 := x + k
+t1 : f 1 = 101 := refl
+t2 : f 1 2 = 3 := refl

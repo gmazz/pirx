@@ -1,0 +1,2 @@
+-- member finds an element
+t1 : lists.member (_ == _) 2 (Cons 1 (Cons 2 (Cons 3 Nil))) = true := refl

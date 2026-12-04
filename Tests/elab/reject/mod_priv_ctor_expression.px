@@ -1,0 +1,3 @@
+-- reject: a private constructor in an expression
+use modlib.hidden
+x : i64 := reveal (Mk 1)

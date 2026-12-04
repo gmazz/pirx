@@ -1,0 +1,5 @@
+-- accept: a constructor listed from one module only
+use modlib.types (Red, color_code)
+use modlib.color2 (Orange, warm_code)
+t1 : color_code Red = 0 := refl
+t2 : warm_code Orange = 11 := refl

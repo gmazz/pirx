@@ -1,0 +1,3 @@
+-- reject: use core.lists (length) imports length only
+use core.lists (length)
+x := rev (Cons 1 Nil)

@@ -1,0 +1,4 @@
+-- accept: a root type called Map
+Map := record { m: i64 }
+x : Map := {m := 1}
+t : x.m = 1 := refl

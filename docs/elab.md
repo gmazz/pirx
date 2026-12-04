@@ -1119,3 +1119,48 @@ Rejected, each as a change to `main.px`:
     `maps`, `options`, `results`, `strings`. The plural names keep them apart
     from the types (`str`, `Map`) and from the array functions the spec
     reserves (`map`, `filter`, `fold`, `sum`).
+
+## Clarifications added after round 4
+
+Readings chosen by the implementation or the test corpus where the contract
+was silent.
+
+Loading:
+
+- "Module not found" is reported at the `use` row, in the importing file. A
+  cycle is reported at the `use` row that closes it and names the modules.
+- Warnings are printed in load order, imported modules first.
+- An imported module may itself have a `main`; only the root's is run, and
+  the root's own `main` hides an imported one.
+- Kernel names: `m.NAME` in the root module and `PATH:NAME` in a module
+  `PATH` (`geo.shapes:area`, `core.lists:length`).
+
+Names:
+
+- **Record values by field names** look at the module's own record types and
+  at every public record type of a module imported with `use M` or
+  `use M (...)`, whatever names are listed; a module imported only with
+  `use M as f` adds none. Records of `core` are looked at last.
+- A value of a private type of another module can be bound, passed and
+  returned; its type cannot be written. In messages such a type shows as
+  `PATH.NAME`.
+- A public theorem of another module can be used as a proof.
+- A module's own definition named `lists` hides the namespace, so
+  `lists.length` is then a field access on that value.
+
+`core`:
+
+- `core.lists.length` works by its full path without a `use` row;
+  `core.lists.nope` and `lists.nope` are errors.
+- An explicit `use core.lists` puts the module's names in the import layer,
+  so they can be ambiguous with another import's names.
+- `use core.X` for an `X` that is not a `core` module yet (`use core.math`)
+  is accepted and adds nothing, because `core` is not complete. The names of
+  `Pirx/Resolve/Prelude.lean` stay known to name resolution in the same way.
+- A program loads only the `core` modules whose names it mentions.
+- `pirx resolve` on its own still uses the fixed name list and does not check
+  names inside `core` namespaces.
+- No user module can have a path that starts with `core`.
+
+Holes in a type position: only a `_` inside parentheses is a hole; the desugar
+pass now walks result types, parameter types, binding types and `cast` types.

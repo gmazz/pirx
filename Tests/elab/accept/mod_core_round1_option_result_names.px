@@ -1,0 +1,15 @@
+-- accept: Option, Some, None, Result, Ok and Err as in round 1
+x : Option i64 := Some 1
+y : Option i64 := None
+z : Result str i64 := Ok 2
+w : Result str i64 := Err "bad"
+f (o: Option i64) : i64 :=
+  match o:
+    Some v => v
+    None => 0
+g (r: Result str i64) : i64 :=
+  match r:
+    Ok v => v
+    Err _ => 0
+t1 : f x = 1 := refl
+t2 : g w = 0 := refl

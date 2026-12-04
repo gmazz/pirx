@@ -1,0 +1,3 @@
+-- is_none with its argument named
+none_n : Option nat := None
+t1 : options.is_none o:=none_n = true := refl

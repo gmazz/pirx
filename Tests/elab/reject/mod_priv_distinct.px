@@ -1,0 +1,3 @@
+-- reject: cast to a private distinct type
+use modlib.hidden
+d := cast Dist 5

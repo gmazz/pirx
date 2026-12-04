@@ -1,0 +1,5 @@
+-- accept: options.map and lists.map and results.map at once
+t1 : options.map (fn x: x + 1) (Some 1) = Some 2 := refl
+t2 : lists.map (fn x: x + 1) (Cons 1 Nil) = Cons 2 Nil := refl
+r : Result str i64 := Ok 1
+t3 : results.map (fn x: x + 1) r = Ok 2 := refl

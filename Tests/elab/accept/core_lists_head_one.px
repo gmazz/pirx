@@ -1,0 +1,2 @@
+-- head of a one-element list
+t1 : lists.head (Cons 4 Nil) = Some 4 := refl

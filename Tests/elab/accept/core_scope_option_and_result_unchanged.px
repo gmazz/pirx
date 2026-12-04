@@ -1,0 +1,5 @@
+-- Option, Result and their constructors work as before next to core
+oa : Option nat := Some 1
+rb : Result str nat := Err "e"
+t1 : options.is_some oa = true := refl
+t2 : results.is_err rb = true := refl

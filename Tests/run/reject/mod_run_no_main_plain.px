@@ -1,0 +1,3 @@
+-- run reject: the root has no main at all
+use modlib.arith
+x : i64 := inc 1

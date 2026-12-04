@@ -1,0 +1,4 @@
+-- lead probe: an element before the deciding one is examined
+partial spin (x: nat) : bool := spin x
+p (x: nat) : bool := if x == 1 then spin x else true
+main := lists.any p (Cons 1 (Cons 2 Nil))

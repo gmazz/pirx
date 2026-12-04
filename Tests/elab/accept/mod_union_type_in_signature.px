@@ -1,0 +1,4 @@
+-- accept: the type of a pub union in a signature
+use modlib.types
+f (c: Color) : i64 := color_code c
+t : f Red = 0 := refl

@@ -1,0 +1,2 @@
+-- wrong value: repeat a pair
+t1 : lists.repeat 2 (1, "a") = Cons (1, "a") Nil := refl

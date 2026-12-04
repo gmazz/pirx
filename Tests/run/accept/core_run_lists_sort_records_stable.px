@@ -1,0 +1,5 @@
+-- sort records by one field; equal ages keep their order
+Person := record { name: str, age: nat }
+younger (p: Person, q: Person) : bool := p.age < q.age
+ps : List Person := Cons {name := "ann", age := 30} (Cons {name := "bob", age := 25} (Cons {name := "cy", age := 30} (Cons {name := "di", age := 25} Nil)))
+main := lists.sort younger ps

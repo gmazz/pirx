@@ -1,0 +1,3 @@
+-- and_then flattens one layer
+rr : Result str (Result str nat) := Ok (Ok 3)
+t1 : results.and_then (fn x: x) rr = Ok 3 := refl

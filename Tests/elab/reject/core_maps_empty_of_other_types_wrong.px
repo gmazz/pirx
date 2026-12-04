@@ -1,0 +1,5 @@
+-- wrong value: empty maps at other key and value types
+em_is : Map i64 str := maps.empty
+em_pn : Map (nat, nat) nat := maps.empty
+em_nm : Map nat (Map nat str) := maps.empty
+t1 : (maps.size em_is, maps.size em_pn, maps.is_empty em_nm) = (0, 0, false) := refl

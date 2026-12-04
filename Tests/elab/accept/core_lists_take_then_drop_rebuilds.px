@@ -1,0 +1,2 @@
+-- append (take n xs) (drop n xs) is xs
+t1 : lists.append (lists.take 2 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil)))))) (lists.drop 2 (Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil)))))) = Cons 10 (Cons 20 (Cons 30 (Cons 40 (Cons 50 Nil)))) := refl
