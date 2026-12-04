@@ -1,0 +1,235 @@
+# The `core` mechanism of docs/elab.md, round 4. Uses only names that the
+# placeholder modules and docs/core.md both have.
+
+=== core_list_unqualified
+--- main.px
+xs : List i64 := Cons 1 (Cons 2 Nil)
+t : lists.length xs = 2 := refl
+f (ys: List nat) : nat :=
+  match ys:
+    Nil => 0
+    Cons h _ => h
+t2 : f (lists.range 3 5) = 3 := refl
+main := (xs, lists.length xs, lists.rev xs)
+--- expect
+elab 0
+out (Cons 1 (Cons 2 Nil), 2, Cons 2 (Cons 1 Nil))
+
+=== core_own_list_hides
+--- main.px
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons _ t => length t + 1
+t : length (Cons 1 Nil) = 1 := refl
+main := Cons 1 Nil
+--- expect
+elab 0
+noerr warning
+out Cons 1 Nil
+
+=== core_own_list_differs_from_core
+--- main.px
+type List a := Nil | Cons a (List a)
+x := lists.length (Cons 1 Nil)
+--- expect
+elab 1
+err type mismatch
+
+=== core_own_nil_only
+--- main.px
+type Opt := Nil | Has i64
+x : Opt := Nil
+ys : List i64 := Cons 1 lists.empty_list_does_not_exist
+--- expect
+elab 1
+
+=== core_own_lists_namespace_hidden
+--- main.px
+lists : i64 := 3
+t : lists = 3 := refl
+main := lists
+--- expect
+elab 0
+out 3
+
+=== core_own_record_field_named_lists
+--- main.px
+R := record { lists: i64 }
+r : R := {lists := 4}
+main := r.lists
+--- expect
+out 4
+
+=== core_imported_name_hides_namespace
+--- main.px
+use a
+main := lists
+--- a.px
+pub lists : i64 := 5
+--- expect
+elab 0
+out 5
+
+=== core_imported_type_hides_list
+--- main.px
+use a
+x : List := Mk 3
+main := x
+--- a.px
+pub type List := Mk i64
+--- expect
+elab 0
+out Mk 3
+
+=== core_lists_nope
+--- main.px
+x := lists.nope 1
+--- expect
+elab 1
+err `nope` is not public in `core.lists`
+
+=== core_lists_private_name
+--- main.px
+x := lists.rev_onto Nil Nil
+--- expect
+elab 1
+err not public
+
+=== core_use_lists_unqualified
+--- main.px
+use core.lists
+t : length (Cons 1 (Cons 2 Nil)) = 2 := refl
+main := rev (range 0 3)
+--- expect
+elab 0
+out Cons 2 (Cons 1 (Cons 0 Nil))
+
+=== core_use_lists_own_length_wins
+--- main.px
+use core.lists
+length (x: i64) : i64 := x
+main := length 3
+--- expect
+out 3
+
+=== core_use_lists_as
+--- main.px
+use core.lists as l
+main := l.length (Cons 1 Nil)
+--- expect
+out 1
+
+=== core_use_lists_only
+--- main.px
+use core.lists (length)
+main := length (Cons 1 Nil)
+--- expect
+out 1
+
+=== core_qualified_path
+--- main.px
+main := core.lists.length (Cons true Nil)
+--- expect
+out 1
+
+=== core_qualified_path_type
+--- main.px
+xs : core.lists.List i64 := core.lists.Cons 1 core.lists.Nil
+main := xs
+--- expect
+out Cons 1 Nil
+
+=== core_qualified_path_nope
+--- main.px
+x := core.lists.nope
+--- expect
+elab 1
+
+=== core_use_unknown_core_module_ignored
+--- main.px
+use core.math
+x : i64 := 1
+--- expect
+elab 0
+
+=== core_maps
+--- main.px
+m : Map nat str := maps.empty
+t : maps.size m = 0 := refl
+main := maps.size m
+--- expect
+elab 0
+out 0
+
+=== core_options_results
+--- main.px
+t : options.or_else 0 (Some 3) = 3 := refl
+r : Result str i64 := Ok 1
+t2 : results.is_ok r = true := refl
+main := (options.or_else 7 None, results.is_ok r)
+--- expect
+elab 0
+out (7, true)
+
+=== core_strings
+--- main.px
+main : str := strings.concat (Cons "a" (Cons "b" Nil))
+--- expect
+out ab
+
+=== core_option_still_builtin
+--- main.px
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+main := (f (Some 2), Ok 3, Err 4)
+--- expect
+elab 1
+
+=== core_option_still_builtin_ok
+--- main.px
+f (o: Option i64) : i64 :=
+  match o:
+    Some x => x
+    None => 0
+r : Result i64 i64 := Ok 3
+main := (f (Some 2), r)
+--- expect
+out (2, Ok 3)
+
+=== core_list_in_module_and_root_same_type
+--- main.px
+use a
+t : lists.length (a.two 5) = 2 := refl
+xs : List i64 := a.two 1
+main := lists.rev (a.two 3)
+--- a.px
+pub two (x: i64) : List i64 := Cons x (Cons (x + 1) Nil)
+--- expect
+elab 0
+out Cons 4 (Cons 3 Nil)
+
+=== core_list_record_values_unaffected
+--- main.px
+P := record { x: i64 }
+p := {x := 1}
+main := p
+--- expect
+out {x := 1}
+
+=== core_list_type_alias
+--- main.px
+type Ints := List i64
+xs : Ints := Cons 1 Nil
+main := lists.length xs
+--- expect
+out 1
+
+=== core_print_nested_core_list
+--- main.px
+main := Some (Cons (-1) Nil)
+--- expect
+out Some (Cons (-1) Nil)

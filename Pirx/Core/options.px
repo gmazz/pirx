@@ -1,0 +1,7 @@
+-- core.options (docs/core.md). Placeholder for the modules mechanism; the
+-- library itself replaces this file.
+
+pub or_else (d: a, o: Option a) : a :=
+  match o:
+    Some x => x
+    None => d

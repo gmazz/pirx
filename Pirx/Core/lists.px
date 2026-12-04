@@ -1,0 +1,23 @@
+-- core.lists (docs/core.md). Placeholder for the modules mechanism; the
+-- library itself replaces this file.
+
+pub type List a := Nil | Cons a (List a)
+
+pub length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => length t + 1
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+pub rev (xs: List a) : List a := rev_onto xs Nil
+
+count_from (lo: nat, n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons lo (count_from (lo + 1) k)
+
+pub range (lo: nat, hi: nat) : List nat := count_from lo (hi - lo)

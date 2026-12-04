@@ -6,8 +6,11 @@ Loading a program: the root module and every module it imports
 of the root file), for every module of the program. A module is read,
 desugared, resolved and elaborated once, after the modules it imports, in one
 elaboration state, so a type or definition reached along two import paths is
-one kernel constant. `use core...` rows add nothing (round 1): `core` names
-are still the provisional ones of `Pirx/Resolve/Prelude.lean`.
+one kernel constant. `core.X` modules are the embedded sources of
+`Pirx/Core/X.px`; a module that is not a `core` module also imports, in the
+`core` layer, the implicit rows of `Resolve.Prelude.implicitRows`, but only
+for the `core` modules whose names it mentions, so a program that uses nothing
+from `core` does not pay for it.
 
 Kernel names: the root module's definitions are `m.NAME`, those of module
 `PATH` are `PATH:NAME` (a `:` never occurs in a name or a module path, so
@@ -16,6 +19,7 @@ names of different modules never clash).
 import Pirx.Reader
 import Pirx.Desugar
 import Pirx.Elab
+import Pirx.Elab.CoreModules
 
 namespace Pirx.Load
 
@@ -79,8 +83,9 @@ def useRowsOf (trees : Array Tree) : Array (String × ImportForm × Pos) :=
     match Resolve.usePath r with
     | some (parts@(_ :: _), p) =>
       let m := Resolve.joinPath parts
-      -- `use core...` adds nothing, as in round 1
-      if m == "core" || m.startsWith "core." then acc else
+      -- `use core` and `use core.X` for an X that is not a `core` module add
+      -- nothing, as in round 1
+      if (m == "core" || m.startsWith "core.") && !Resolve.Prelude.coreModules.contains m then acc else
       match r with
       | .list _ [_, _] => acc.push (m, .all, p)
       | .list _ [_, _, .list _ (.sym _ "only" :: xs)] =>
@@ -103,7 +108,14 @@ where
 /-- Make sure module `m` is read; `file`, `pos`: the `use` row that names it. -/
 def ensureRead (m : String) (file : String) (pos : Pos) : LM Module := do
   if let some md := (← get).modules[m]? then return md
-  let md ← do
+  let md ← if m.startsWith "core." || m == "core" then
+      match Elab.coreModuleSources.find? (·.1 == m) with
+      | some (_, src) =>
+        match parseModule m s!"core/{(m.drop 5).toString}.px" src true with
+        | .ok md => pure md
+        | .error e => throw { e with internal := true }
+      | none => fail file pos s!"module `{m}` not found (`core` has no such module)"
+    else
       let f := moduleFile (← get).rootDir m
       unless ← f.pathExists do
         fail file pos s!"module `{m}` not found (looked for {f})"
@@ -115,6 +127,17 @@ def ensureRead (m : String) (file : String) (pos : Pos) : LM Module := do
       | .error e => throw e
   modify fun s => { s with modules := s.modules.insert m md }
   return md
+
+/-- The `core` modules a module reaches through its implicit rows: those whose
+names it mentions (and does not define or import itself). -/
+def implicitCore (md : Module) (explicitNames : Std.HashSet String) : List String :=
+  let syms := symbols md.trees
+  let own := Pirx.definedNames md.trees
+  Resolve.Prelude.coreModules.filter fun c =>
+    let tail := (c.drop 5).toString
+    (syms.contains "core" && syms.contains tail) ||
+      (Resolve.Prelude.implicitNames c).any fun n =>
+        syms.contains n && !own.contains n && !explicitNames.contains n
 
 /-- Load, resolve and elaborate module `m` after the modules it imports.
 `stack`: the modules being loaded that import it, innermost first. -/
@@ -137,14 +160,21 @@ def visit : Nat → String → List String → LM Unit
       | .all => for n in dmd.exports do explicitNames := explicitNames.insert n
       | .only ns => for n in ns do explicitNames := explicitNames.insert n
       | .alias a => explicitNames := explicitNames.insert a
-    let _ := explicitNames
+    let cores := if md.isCore then [] else implicitCore md explicitNames
+    for c in cores do
+      let _ ← ensureRead c md.file {}
+      visit fuel c (m :: stack)
     -- name resolution
     let s ← get
     let env : ModuleEnv := rows.foldl (fun e (dep, _, _) =>
       match s.modules[dep]? with
       | some d => e.insert dep d.exports
       | none => e) {}
-    let (resolved, rws) ← match Pirx.resolve md.trees env with
+    let coreEnv : ModuleEnv := cores.foldl (fun e c =>
+      match s.modules[c]? with
+      | some d => e.insert c d.exports
+      | none => e) {}
+    let (resolved, rws) ← match Pirx.resolveModule md.trees env coreEnv with
       | .ok r => pure r
       | .error e => fail md.file e.pos e.msg (internal := md.isCore)
     modify fun s => { s with warnings := s.warnings ++ rws.map (md.file, ·) }
@@ -153,6 +183,14 @@ def visit : Nat → String → List String → LM Unit
     let mut irows : Array (ImportRow × ModuleIface) := #[]
     for (dep, form, _) in rows do
       if let some i := s.ifaces[dep]? then irows := irows.push ({ path := dep, form }, i)
+    for (c, only?, alias?) in Resolve.Prelude.implicitRows do
+      if !cores.contains c then continue
+      let some i := s.ifaces[c]? | continue
+      let form : ImportForm := match only?, alias? with
+        | some ns, _ => .only ns
+        | none, some a => .alias a
+        | none, none => .all
+      irows := irows.push ({ path := c, form, core := true }, i)
     let isRoot := m == s.rootPath && !md.isCore
     let kprefix := if isRoot then "m." else s!"{m}:"
     match Pirx.elabStep s.st s.base m kprefix resolved irows with

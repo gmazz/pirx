@@ -1,0 +1,8 @@
+-- core.strings (docs/core.md). Placeholder for the modules mechanism; the
+-- library itself replaces this file.
+use core.lists (List, Nil, Cons)
+
+pub concat (xs: List str) : str :=
+  match xs:
+    Nil => ""
+    Cons h t => prim.append_str h (concat t)

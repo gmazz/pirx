@@ -1,0 +1,12 @@
+-- core.maps (docs/core.md). Placeholder for the modules mechanism; the
+-- library itself replaces this file.
+use core.lists
+
+pub type Map k v := Leaf | Node (Map k v) k v (Map k v)
+
+pub empty : Map k v := Leaf
+
+pub size (m: Map k v) : nat :=
+  match m:
+    Leaf => 0
+    Node l _ _ r => size l + 1 + size r

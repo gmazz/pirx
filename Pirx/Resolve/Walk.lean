@@ -43,6 +43,10 @@ structure Ctx where
   externs : Array String
   externRoots : Array String
   imp : Imports
+  /-- The `core` layer: the implicit rows of docs/elab.md, round 4, below the
+  module's own names and its imports (empty for `pirx resolve`, which keeps
+  the provisional names, and for a `core` module). -/
+  core : Imports := {}
   /-- Names declared as types anywhere in the file (alias rule). -/
   types : List String
 
@@ -143,6 +147,8 @@ def lookupImported (n : String) : M (Option Ref) := do
   let c ← read
   if let some m := c.imp.aliases.get? n then return some (.alias m)
   if let some ms := c.imp.names.get? n then return some (.imported ms)
+  if let some m := c.core.aliases.get? n then return some (.alias m)
+  if let some ms := c.core.names.get? n then return some (.imported ms)
   return none
 
 def lookup (n : String) : M (Option Ref) := do
@@ -218,7 +224,8 @@ def prefixes (xs : List String) : List String :=
 
 /-- `after` (the parts after a module) must start with a public name of `m`. -/
 def checkPublic (m : String) (after : List (String × Pos)) : M Unit := do
-  let pubs := (← read).imp.pubs.getD m #[]
+  let c ← read
+  let pubs := (c.imp.pubs.get? m).getD (c.core.pubs.getD m #[])
   match after with
   | (n, np) :: _ =>
     unless (prefixes (after.map (·.1))).any pubs.contains do
@@ -263,6 +270,18 @@ def chainRef (rp : Pos) (r : String) (rest : List (String × Pos)) : M Unit := d
     if ms.size > 1 then ambiguous rp r ms
     return
   if c.imp.roots.contains r then unknown rp (".".intercalate parts)
+  -- the `core` layer: a namespace (`lists.length`), a module path
+  -- (`core.lists.length`), an unqualified name
+  if let some m := c.core.aliases.get? r then
+    checkPublic m rest
+    return
+  let cmods := ((List.range parts.length).drop 1).reverse.filterMap fun j =>
+    let m := ".".intercalate (parts.take j)
+    if c.core.modules.contains m then some (m, j) else none
+  if let (m, j) :: _ := cmods then
+    checkPublic m (rest.drop (j - 1))
+    return
+  if c.core.names.contains r then return
   if Prelude.all.contains r then return
   if (← get).auto.isSome && isLower r then autoBind rp r else unknown rp r
 
@@ -835,19 +854,43 @@ def topForm : Nat → Tree → M Tree
 
 /-- The imports of a module, from its `use` rows and the public names of the
 modules they name. -/
-def buildImports (trees : Array Tree) (env : ModuleEnv) : Except ResolveError Imports := do
+def Imports.add (imp : Imports) (n m : String) : Imports :=
+  let ms := imp.names.getD n #[]
+  let imp := if ms.contains m then imp else { imp with names := imp.names.insert n (ms.push m) }
+  match n.splitOn "." with
+  | r :: _ :: _ => if imp.roots.contains r then imp else { imp with roots := imp.roots.push r }
+  | _ => imp
+
+/-- The `core` layer of a module that is not a `core` module: the implicit
+rows whose module is in `coreEnv` (only the `core` modules the module may use
+are loaded). -/
+def coreLayer (coreEnv : ModuleEnv) : Imports := Id.run do
   let mut imp : Imports := {}
-  let add := fun (imp : Imports) (n m : String) =>
-    let ms := imp.names.getD n #[]
-    let imp := if ms.contains m then imp else { imp with names := imp.names.insert n (ms.push m) }
-    match n.splitOn "." with
-    | r :: _ :: _ => if imp.roots.contains r then imp else { imp with roots := imp.roots.push r }
-    | _ => imp
+  for (m, only?, alias?) in Prelude.implicitRows do
+    let some pubs := coreEnv.get? m | continue
+    imp := { imp with pubs := imp.pubs.insert m pubs,
+                      modules := if imp.modules.contains m then imp.modules else imp.modules.push m }
+    if let some ns := only? then
+      for n in ns do
+        if pubs.contains n then imp := imp.add n m
+    if let some a := alias? then
+      imp := { imp with aliases := imp.aliases.insert a m }
+  return imp
+
+/-- `realCore`: a `use core.X` row of a `core` module X is an ordinary import
+(its module is in `env`); otherwise it adds nothing, as `core` names are
+already in scope. -/
+def buildImports (trees : Array Tree) (env : ModuleEnv) (realCore : Bool := false) :
+    Except ResolveError Imports := do
+  let mut imp : Imports := {}
+  let add := Imports.add
   for row in trees.toList.flatMap (useRows fuel0) do
     match usePath row with
     | some (parts@((root, _) :: _), p) =>
-      if root == "core" then continue
       let m := joinPath parts
+      -- `use core` and `use core.X` for an X that is not a `core` module add
+      -- nothing (round 1 of docs/elab.md)
+      if root == "core" && (!realCore || !Prelude.coreModules.contains m) then continue
       match env.get? m with
       | none => throw { pos := p, msg := s!"module `{m}` not found" }
       | some pubs =>
@@ -868,7 +911,12 @@ def buildImports (trees : Array Tree) (env : ModuleEnv) : Except ResolveError Im
     | _ => throw { pos := row.pos, msg := "malformed `use`" }
   return imp
 
-def run (trees : Array Tree) (env : ModuleEnv) : Except ResolveError (Array Tree × Array Warning) := do
+/-- `core`: `none` for `pirx resolve` (the provisional `core` names, `use
+core...` adds nothing); `some coreEnv` when the `core` modules are real
+(docs/elab.md, round 4): `use core.X` is an ordinary import found in `env`,
+and the implicit rows of the modules in `coreEnv` form the `core` layer. -/
+def run (trees : Array Tree) (env : ModuleEnv) (core : Option ModuleEnv := none) :
+    Except ResolveError (Array Tree × Array Warning) := do
   let types := fileTypes trees
   let top := trees.toList.flatMap (formDefs types false fuel0)
   checkDups [] top
@@ -881,13 +929,14 @@ def run (trees : Array Tree) (env : ModuleEnv) : Except ResolveError (Array Tree
         if posLt e.pos d.pos then throw (twice e { d with name := r })
         else throw (twice { d with name := r } e)
   let roots := externs.filterMap fun n => (n.splitOn ".").head?
-  let imp ← buildImports trees env
+  let imp ← buildImports trees env core.isSome
   let ctx : Ctx := {
     mod := top.foldl (fun m d => m.insert d.name d) {}
     modOrder := (top.map (·.name)).toArray
     externs := externs.toArray
     externRoots := roots.eraseDups.toArray
-    imp, types }
+    imp, types
+    core := coreLayer (core.getD {}) }
   let (out, st) ← ((trees.mapM (topForm fuel0)).run ctx).run {}
   return (out, st.warnings)
 

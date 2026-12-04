@@ -1,0 +1,7 @@
+-- core.results (docs/core.md). Placeholder for the modules mechanism; the
+-- library itself replaces this file.
+
+pub is_ok (r: Result e a) : bool :=
+  match r:
+    Ok _ => true
+    Err _ => false

@@ -19,8 +19,21 @@ def resolve (trees : Array Tree) (env : ModuleEnv := {}) :
     Except ResolveError (Array Tree × Array Warning) :=
   Resolve.run trees env
 
+/-- Resolve one module of a program whose `core` modules are real
+(docs/elab.md, round 4): `env` gives the public names of every module it
+imports, `core` ones included; `coreEnv` those of the `core` modules its
+implicit rows reach (empty for a `core` module). -/
+def resolveModule (trees : Array Tree) (env : ModuleEnv) (coreEnv : ModuleEnv) :
+    Except ResolveError (Array Tree × Array Warning) :=
+  Resolve.run trees env (some coreEnv)
+
 /-- The public names of a desugared module. -/
 def exports (trees : Array Tree) : Array String :=
   Resolve.exportsOf trees
+
+/-- Every module-level name of a desugared module, public or not. -/
+def definedNames (trees : Array Tree) : Array String :=
+  let types := Resolve.fileTypes trees
+  (trees.toList.flatMap (Resolve.formDefs types false Resolve.fuel0)).toArray.map (·.name)
 
 end Pirx
