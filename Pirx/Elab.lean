@@ -18,6 +18,9 @@ structure ElabResult where
   env : Pirx.Kernel.Environment
   /-- One line per module-level definition, `NAME : TYPE`. -/
   lines : Array String
+  /-- The elaborator's final state (types, constructors and field names,
+  definitions and their kernel names), for the interpreter. -/
+  state : Elab.St
 
 abbrev ElabError := Elab.ElabError
 
@@ -99,6 +102,6 @@ def «elab» (trees : Array Tree) : Except ElabError (ElabResult × Array Warnin
     | .ok st => pure st
     | .error m => throw { pos := {}, msg := s!"cannot load core: {m}", internal := true }
   let ((), st) ← (Elab.elabModule trees).run st
-  return ({ env := st.env, lines := st.lines }, st.warnings)
+  return ({ env := st.env, lines := st.lines, state := st }, st.warnings)
 
 end Pirx
