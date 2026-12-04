@@ -43,7 +43,7 @@ cases = {
     'sort_sorted': 'main := nth 150000 (sort (_ < _) big)',
     'sort_reversed': 'main := nth 150000 (sort (_ > _) big)',
     'sort_equal': 'main := nth 150000 (sort (fn (a: nat, b: nat): false) big)',
-    'sort_random_pairs': 'main := nth 150000 (sort (fn (p: (nat, nat), q: (nat, nat)): p.0 < q.0) (zip (map (_ % 1000) rnd2) big))',
+    'sort_random_pairs': 'main := nth 150000 (sort lt_fst (zip (map (_ % 1000) rnd2) big))\nlt_fst (p: (nat, nat), q: (nat, nat)) : bool :=\n  (a, b) := p\n  (c, d) := q\n  a < c',
 }
 only = sys.argv[1:]
 for name, body in cases.items():

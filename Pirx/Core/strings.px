@@ -9,17 +9,7 @@
 -- `repeat` doubles: both copy each byte about log n times.
 
 use core.lists (List, Nil, Cons)
-
--- `xs` reversed, in front of `acc`.
-rev_onto (xs: List str, acc: List str) : List str :=
-  match xs:
-    Nil => acc
-    Cons h t => rev_onto t (Cons h acc)
-
-length_go (xs: List str, acc: nat) : nat :=
-  match xs:
-    Nil => acc
-    Cons h t => length_go t (acc + 1)
+use core.lists as lists
 
 -- One pass: neighbouring pieces appended in pairs, onto `acc`, so the order
 -- of the pieces is reversed. With `fwd` the pieces of `xs` are in their
@@ -50,7 +40,7 @@ concat_passes (fuel: nat, fwd: bool, xs: List str) : str :=
             Nil => x
             Cons y u => concat_passes k (not fwd) (pair_pass fwd xs None Nil)
 
-pub concat (xs: List str) : str := concat_passes (length_go xs 0) true xs
+pub concat (xs: List str) : str := concat_passes (lists.length xs) true xs
 
 -- `sep` in front of every element of `xs`, reversed onto `acc`
 sep_onto (sep: str, xs: List str, acc: List str) : List str :=
@@ -61,7 +51,7 @@ sep_onto (sep: str, xs: List str, acc: List str) : List str :=
 pub join (sep: str, xs: List str) : str :=
   match xs:
     Nil => ""
-    Cons h t => concat (rev_onto (sep_onto sep t (Cons h Nil)) Nil)
+    Cons h t => concat (lists.rev (sep_onto sep t (Cons h Nil)))
 
 -- `acc` followed by `m` copies of `s`, with `m` halved at each step; `fuel`
 -- (at first `m`) bounds the number of steps.
