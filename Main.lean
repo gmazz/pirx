@@ -3,6 +3,7 @@ import Pirx.Desugar
 import Pirx.Resolve
 import Pirx.Kernel
 import Pirx.Elab
+import Pirx.Export
 
 open Pirx
 
@@ -11,7 +12,8 @@ def usage : String :=
   "       pirx desugar FILE    print the trees after hole and signature desugaring\n" ++
   "       pirx resolve FILE    print the trees after name resolution (warnings on stderr)\n" ++
   "       pirx kernel FILE     check the kernel declarations and commands of a .pk file\n" ++
-  "       pirx elab FILE       elaborate FILE and check it with the kernel"
+  "       pirx elab FILE       elaborate FILE and check it with the kernel\n" ++
+  "       pirx export-lean FILE  write a Lean 4 script in which Lean's kernel checks the .pk file again"
 
 def printTrees (trees : Array Tree) : IO UInt32 := do
   for t in trees do
@@ -133,6 +135,16 @@ def runKernel (path : String) : IO UInt32 := do
   | some (pos, msg) => fail path pos msg
   | none => return 0
 
+/-- `pirx export-lean FILE` (docs/export-lean.md): the Lean script on stdout,
+or the first error the exporter reports itself on stderr (status 1). -/
+def runExportLean (path : String) : IO UInt32 := do
+  let some src ← readSource path | return 1
+  match Pirx.Export.exportLean src with
+  | .ok script =>
+    IO.print script
+    return 0
+  | .error (pos, msg) => fail path pos msg
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["read", path] => runRead path
@@ -140,6 +152,7 @@ def main (args : List String) : IO UInt32 := do
   | ["resolve", path] => runResolve path
   | ["kernel", path] => runKernel path
   | ["elab", path] => runElab path
+  | ["export-lean", path] => runExportLean path
   | _ =>
     IO.eprintln usage
     return 2

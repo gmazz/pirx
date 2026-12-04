@@ -1,0 +1,3 @@
+(axiom Nat () Type)
+(axiom n () Nat)
+(check-eq () n 5)
