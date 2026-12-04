@@ -1,0 +1,18 @@
+type List a := Nil | Cons a (List a)
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64)
+Atom := record { pos: f64, charge: i64 := 0 }
+Meters := distinct f64
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+sum (xs: List nat) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat h (sum t)
+
+a0 : Atom := {pos := 1.5}
+
+main := (sum (range 5), range 3, Some "a\tb", Rect 2 3, cast Meters 2.5, (), a0, Some (-1), Some (Some 2))

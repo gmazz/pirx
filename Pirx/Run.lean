@@ -32,38 +32,19 @@ def mainPos? (trees : Array Tree) : Option Pos :=
     | .list p (.sym _ "def" :: .sym _ "main" :: _) => some p
     | _ => none
 
-/-- An untyped constant `main` (docs/run.md, "`main`"): elaborated as a
-constant without a stated type, so its literals take their defaults. -/
-def elabUntypedMain (tree : Tree) (pos : Pos) : Elab.M Unit := do
-  let saved ← get
-  modify fun s => { s with mvars := #[], lits := #[], checks := #[], recCtx := none, smaller := {},
-                           deferArms := false, armLog := #[], defStack := #[("main", false)] }
-  let (body, ty) ← Elab.elabExpr Elab.fuel0 [] tree none
-  Elab.finalizeDef
-  let d : Elab.DefParts :=
-    { name := "main", implicits := [], params := [], result := none, requires := [], body := tree, pos }
-  let (fparams, res) ← Elab.fixSig d #[] ty
-  Elab.declareDef d "m.main" fparams res body
-  let sig : Elab.Sig := { params := fparams, result := res, head := .const "m.main" [], what := "main" }
-  modify fun s => { s with mvars := saved.mvars, lits := saved.lits, checks := saved.checks,
-                           defStack := saved.defStack, defs := s.defs.insert "main" (.defn sig) }
-
 /-- Evaluate `main` and return the text to print (without the final
 newline). -/
 def runMain (trees : Array Tree) (res : ElabResult) (limit : Option Nat) : Except RunError String := do
   let pos := (mainPos? trees).getD { line := 1, col := 1 }
-  let mut st := res.state
+  let st := res.state
   match st.defs["main"]? with
   | some (.defn sig) =>
     if !sig.params.isEmpty then throw (.user pos "`main` must not have parameters")
-  | some (.untyped tree) =>
-    -- the elaborator may already have declared it at its default type
+  | some (.untyped _) =>
+    -- the elaborator declares an untyped constant at its default type
+    -- (`i64`, or `Real` with a float literal) when it is valid there
     if (st.env.find? "m.main").isNone then
-      match (elabUntypedMain tree pos).run st with
-      | .ok ((), st') => st := st'
-      | .error e =>
-        if e.internal then throw (.internal e.pos e.msg)
-        throw (.user e.pos s!"`main` is not valid at its default type: {e.msg}")
+      throw (.user pos "`main` is not valid at its default type")
   | some _ => throw (.internal pos "`main` is not elaborated")
   | none => throw (.user { line := 1, col := 1 } "the module has no definition `main`")
   let envv := st.env
