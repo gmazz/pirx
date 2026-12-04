@@ -202,8 +202,9 @@ def Sig.explicits (s : Sig) : Array Param := s.params.filter (!·.implicit)
 inductive LocalKind where
   /-- A variable; `value?` for a `let`. -/
   | var (fvar : Nat) (ty : Ty)
-  /-- An untyped constant: every use is the literal. -/
-  | lit (tree : Tree)
+  /-- An untyped constant: every use is its body (with no names left).
+  `id` records the uses (`St.litUsed`). -/
+  | lit (tree : Tree) (id : Nat)
   /-- A local function bound by `let`, called through its signature. -/
   | fn (fvar : Nat) (ty : Ty) (sig : Sig)
   /-- The local function being defined (recursion is not supported). -/
@@ -417,6 +418,15 @@ structure St where
   collected in `armLog` and reported at the end of the definition. -/
   deferArms : Bool := false
   armLog : Array (Pos × Bool) := #[]
+  /-- Module-level untyped constants: kernel name and position. -/
+  untypedInfo : Std.HashMap String (String × Pos) := {}
+  /-- Module-level untyped constants used by something that is not an
+  untyped constant (a typed definition, a block binding, ...). -/
+  untypedUsed : Std.HashSet String := {}
+  /-- The module-level untyped constants each untyped constant's body names. -/
+  untypedEdges : Std.HashMap String (Array String) := {}
+  /-- Local untyped constants (by id) that something uses. -/
+  litUsed : Std.HashSet Nat := {}
   deriving Inhabited
 
 abbrev M := StateT St (Except ElabError)

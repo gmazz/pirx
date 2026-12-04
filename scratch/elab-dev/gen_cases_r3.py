@@ -105,8 +105,28 @@ for t in FLOATS:
     case("reject", f"op_mod_{t}", f"f (x: {t}, y: {t}) := x % y", "does not work")
 case("reject", "op_mod_float_literals", "f := 3.5 % 2.0\ng : f64 := f", "does not work")
 case("reject", "op_mod_float_literals_default", "f := (3.5 % 2.0, 1)", "does not work")
-# reading: an untyped constant that is never used is not checked (as in round 1)
-case("accept", "untyped_unused_not_checked", "f := 3.5 % 2.0")
+# the lead's rule after round 3: every untyped constant is also elaborated at
+# its default type; an error there counts only when nothing uses it
+case("reject", "untyped_unused_checked", "f := 3.5 % 2.0", "does not work")
+case("reject", "untyped_unused_range", "big := 100000000000000000000", "out of the range")
+case("accept", "untyped_used_range_ok", "big := 100000000000000000000\nx : nat := big")
+case("accept", "untyped_registered_pair", "two := 2\nfour := two * two")
+case("accept", "untyped_neg_default", "m := -(2 * 3)")
+case("accept", "untyped_real_default", "half := 1 / 2.0")
+case("accept", "untyped_used_by_valid", "big := 100000000000000000000\nu := big * 1.5")
+case("reject", "untyped_used_by_invalid_unused", "big := 100000000000000000000\nu := big + 1", "out of the range")
+case("accept", "untyped_used_by_used", "big := 100000000000000000000\nu := big + 1\nx : nat := u")
+case("accept", "untyped_used_by_default_of_field", "big := 100000000000000000000\nR := record { n: u128 := 0 }".replace("u128", "nat").replace(":= 0", ":= big"))
+case("accept", "untyped_used_in_type", "big := 100000000000000000000\nt : prim.add_nat big 0 = 100000000000000000000 := refl")
+case("accept", "untyped_used_by_block_binding", "big := 100000000000000000000\nf : nat :=\n  k := big + 1\n  k")
+case("reject", "untyped_used_by_unused_block_binding", "big := 100000000000000000000\nf : nat :=\n  k := big + 1\n  0", "out of the range")
+case("accept", "untyped_default_value_used", "t := 7 / 2\nc : t = 3 := refl\nh := 7 / 2.0")
+case("reject", "untyped_unused_where", "f : i64 := 3 where k := 1.5 % 2.0", "does not work")
+case("reject", "untyped_unused_block", "f : i64 :=\n  k := 100000000000000000000\n  3", "out of the range")
+case("accept", "untyped_used_block", "f : i64 :=\n  k := 100000000000000000000\n  j : nat := k\n  3")
+case("accept", "untyped_used_block_by_valid", "f : i64 :=\n  k := 100000000000000000000\n  j := k * 1.5\n  3")
+case("reject", "untyped_unused_block_chain", "f : i64 :=\n  k := 100000000000000000000\n  j := k + 1\n  3", "out of the range")
+case("reject", "untyped_unused_local_def", "f : i64 :=\n  def k := 1.5 % 2.0\n  3".replace("def k", "k"), "does not work")
 # unary -
 for t in ["i8", "i16", "i32", "i64"] + FLOATS:
     case("accept", f"op_neg_{t}", f"""
