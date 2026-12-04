@@ -9,7 +9,8 @@
 # Prints one line per failure and a summary; exits 1 if anything failed.
 
 # Usage: Tests/run_pass.sh PASS   (PASS is a pirx subcommand: read, desugar, resolve, kernel, elab; or `shelf`)
-# The Lean export has its own runner, Tests/run_export.sh.
+# The Lean export has its own runner, Tests/run_export.sh, and the interpreter
+# has Tests/run_interp.sh.
 PASS="${1:?usage: Tests/run_pass.sh PASS}"
 PIRX="${PIRX:-.lake/build/bin/pirx}"
 case "$PASS" in read) ROOT="Tests/reader" ;; *) ROOT="Tests/$PASS" ;; esac

@@ -722,3 +722,169 @@ Number patterns:
   constant of that name exists.
 - Limit: `p + N` with `N` of about 10,000 or more exceeds the match size
   limit ("this match is too large to compile", status 1).
+
+# Round 3 contract: operators
+
+Everything from rounds 1 and 2 stays valid except the rules replaced here.
+Spec: section 3 (operator table), section 9 (numerics), section 10 (operators
+are trait operations). Traits do not exist yet (M1 step 7), so in this round
+an operator is resolved from the type of its operands alone, to a `prim`
+function. Programs written now keep their meaning when traits arrive.
+
+Replaced round 1 rules: the operators `+ - * / % == != < <= > >=` and unary
+`-` on any expression are supported. `^`, `@`, `..`, `|>`, `|@` and `?` stay
+"not supported yet". The interpreter (`docs/run.md`) is written in the same
+round and gives the `prim` functions their meaning at run time.
+
+## Operators
+
+| Written | Tree | Types `T` it works on | Meaning |
+| --- | --- | --- | --- |
+| `a + b`, `a - b`, `a * b` | `(+ a b)`, `(- a b)`, `(* a b)` | `nat`, the 8 integer types, `f32`, `f64`, `Real` | `prim.add_T a b`, `prim.sub_T a b`, `prim.mul_T a b` |
+| `a / b` | `(/ a b)` | the same | `prim.div_T a b` |
+| `a % b` | `(% a b)` | `nat`, the 8 integer types | `prim.mod_T a b` |
+| `-a` | `(neg a)` | `i8 i16 i32 i64`, `f32`, `f64`, `Real` | `prim.neg_T a` |
+| `a == b` | `(== a b)` | every type above, `bool`, `str` | `prim.eq_T a b` |
+| `a != b` | `(!= a b)` | the same | `not (a == b)` |
+| `a < b`, `a <= b` | `(< a b)`, `(<= a b)` | every number type, `str` | `prim.lt_T a b`, `prim.le_T a b` |
+| `a > b`, `a >= b` | `(> a b)`, `(>= a b)` | the same | `b < a`, `b <= a` |
+
+- **One type.** Both operands have one type `T`. The result of an arithmetic
+  operator has type `T`; the result of a comparison is a `bool`. Mixed
+  operands (`x_f32 + y_f64`, `n_nat + i_i64`) are an error: nothing converts.
+- **Finding `T`.** `T` comes from the operands and from the expected type,
+  anywhere in the same module-level definition, exactly as for a literal, and
+  the literal defaults apply afterwards: `1 + 2` is an `i64`, `1 + 2.5` is a
+  `Real`, `x + 1` has the type of `x`, and in `f (2 * 3)` the type is that of
+  `f`'s parameter. If `T` is still unknown at the end of the definition, that
+  is an error ("cannot infer the type of ..."), as for `fn x y: x + y` on its
+  own.
+- **Wrong type.** An operator on a type outside its list is an error
+  (status 1; the message may say "not supported yet" where a trait will make
+  it work later). Examples: `true + false`, `x % y` on floats, `-x` on a
+  `nat` or an unsigned integer, `a < b` on `bool`, any operator on a union,
+  record, tuple, distinct type, function or type variable.
+- **Literals** keep their rules: `x + 300` with `x: u8` is an error, and
+  `(neg N)` with a number directly inside is still the negative literal, so
+  `-1` at `u8` is the round 1 error.
+- **Holes.** `(_ + 1)` is already `fn x: x + 1` after the desugar pass.
+- `=` is still the proposition, not a `bool`: `if x = 0 then ...` is an
+  error.
+
+The operator and the `prim` function are the same term. For variables `x`,
+`y` of type `i64` these hold by `refl`: `x + y = prim.add_i64 x y`,
+`(x != y) = not (x == y)`, `(x > y) = (y < x)`.
+
+## New `prim` functions
+
+Added to the round 1 table (`T` as stated in each row):
+
+| Names | Type | Meaning |
+| --- | --- | --- |
+| `div_T`, `mod_T` for `T` in `nat` and the 8 integer types | `(T, T) -> T` | the quotient rounded toward zero, and the remainder that goes with it: `a = (a / b) * b + a % b`, and `a % b` has the sign of `a` |
+| `neg_T` for `i8 i16 i32 i64` | `T -> T` | `0 - a`, wrapping |
+| `neg_T`, `le_T` for `f32`, `f64`, `Real` | `T -> T`, `(T, T) -> bool` | no computation rule |
+| `eq_bool` | `(bool, bool) -> bool` | |
+| `eq_str`, `lt_str`, `le_str` | `(str, str) -> bool` | no computation rule |
+| `append_str` | `(str, str) -> str` | no computation rule |
+| `len_str` | `str -> nat` | no computation rule |
+| `show_T` for `nat`, the 8 integer types, `f32`, `f64`, `Real`, `bool` | `T -> str` | no computation rule |
+
+- **Division by zero** is not an error: `a / 0 = 0` and `a % 0 = a`, on `nat`
+  and on every integer type.
+- **Overflow** wraps as everywhere: for the smallest value `MIN` of a signed
+  type, `MIN / -1 = MIN`, `MIN % -1 = 0` and `-MIN = MIN`.
+- **What computes.** Like the round 1 integer functions, `div_T`, `mod_T`,
+  `neg_T` on integers and `eq_bool` compute on literals, so the kernel
+  accepts by `refl`: `7 / 2 = 3`, `(-7) / 2 = -3`, `(-7) % 2 = -1`,
+  `7 % (-2) = 1`, `7 / 0 = 0`, `7 % 0 = 7`, `(3 < 5) = true`,
+  `(2 + 3 == 5) = true`. Nothing is promised when an argument is a variable.
+- The float and string functions have no computation rule: `1.5 + 2.5 = 4.0`
+  and `("a" == "a") = true` are not proved by `refl`. Their values exist at
+  run time only (`docs/run.md`).
+
+## Untyped constants
+
+The round 1 rule is widened. A definition or a block binding with no
+parameters and no stated type is untyped when its body is built only from
+numbers, names of untyped constants, the operators `+ - * / %`, unary `-` and
+parentheses. Every use behaves as if the body were written there:
+
+```
+two := 2
+four := two * two
+half := 1 / two
+a : f32 := four * 1.5     -- 6.0
+b : i64 := four + 1       -- 5
+c : f32 := half           -- 0.5
+d : i64 := half           -- 0
+```
+
+Used where nothing fixes a type, the body takes the literal defaults. A `pub`
+untyped constant is still an error.
+
+## Examples for round 3
+
+Accepted:
+
+```
+type List a := Nil | Cons a (List a)
+
+sum (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t => h + sum t
+
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+
+abs (x: i64) : i64 := if x < 0 then -x else x
+clamp (x: f32, lo: f32 := 0, hi: f32 := 1) := if x < lo then lo else if x > hi then hi else x
+is_even (n: nat) := n % 2 == 0
+apply (f: i64 -> i64, x: i64) := f x
+doubled := apply (_ * 2) 21
+z : u8 := 0
+
+t1 : sum (Cons 1 (Cons 2 (Cons 3 Nil))) = 6 := refl
+t2 : fact 5 = 120 := refl
+t3 : abs (-4) = 4 := refl
+t4 : is_even 10 = true := refl
+t5 : doubled = 42 := refl
+t6 : z - 1 = 255 := refl
+t7 : 2 + 3 * 4 = 14 := refl
+t8 (x: i64, y: i64) : (x >= y) = (y <= x) := refl
+t9 : (7 / 2, 7 % 2, -7 / 2) = (3, 1, -3) := refl
+```
+
+Rejected, each on its own (with the declarations above):
+
+| Program | Why |
+| --- | --- |
+| `bad (x: f32, y: f64) := x + y` | mixed operand types |
+| `bad (x: nat, y: i64) := x + y` | the same |
+| `bad (a: bool, b: bool) := a + b` | `+` does not work on `bool` |
+| `bad (x: f64, y: f64) := x % y` | `%` does not work on floats |
+| `bad (x: u8) := -x` | unary `-` on an unsigned type |
+| `bad (x: nat) := -x` | the same |
+| `bad (a: bool, b: bool) := a < b` | `<` does not work on `bool` |
+| `bad (o: Option i64) := o == None` | `==` on a union |
+| `bad (x: a, y: a) := x + y` | `+` on a type variable (needs a trait) |
+| `bad (x: i64) := if x = 0 then 1 else 2` | `=` is a proposition, not a `bool` |
+| `bad := fn x y: x + y` | cannot infer the type |
+| `bad (x: u8) := x + 300` | literal out of range |
+| `bad : 1.5 + 2.5 = 4.0 := refl` | float arithmetic does not compute in the kernel |
+| `bad (x: i64) := x ^ 2` | `^` is not supported yet |
+
+## Choices to confirm, round 3
+
+14. Before traits exist, an operator is resolved from the operand type to a
+    `prim` function, on the built-in number types, `bool` and `str` only.
+15. Integer `/` rounds toward zero and `%` has the sign of the dividend (as
+    in C and StableHLO); `a / 0 = 0` and `a % 0 = a` instead of an error.
+16. Unary `-` works on signed integers and floats only; `-x` on a `nat` or an
+    unsigned integer is an error.
+17. `%` is not defined on floats and `^` waits for a later round.
+18. An untyped constant may be arithmetic on numbers and other untyped
+    constants.
