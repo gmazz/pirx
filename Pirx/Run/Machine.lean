@@ -47,9 +47,12 @@ structure Program where
   codes : Array Code
   /-- The closure of each global that is a function. -/
   fnVals : Array (Option Value)
+  /-- Globals whose every use is a call, not a cached constant (a `partial`
+  definition whose parameters are all erased). -/
+  isCall : Array Bool
 
-def Program.ofCodes (codes : Array Code) : Program :=
-  { codes, fnVals := codes.map fun
+def Program.ofCodes (codes : Array Code) (isCall : Array Bool) : Program :=
+  { codes, isCall, fnVals := codes.map fun
       | .lam n b => some (.clo n b [])
       | _ => none }
 
@@ -117,7 +120,8 @@ def enterClo (n : Nat) (body : Code) (cenv : List Value) (args : Array Value) (s
   | none => false
 
 /-- Run `code` to a value. `limit`: the step limit (`--steps`). A step is a
-function entry or a recursor dispatch. -/
+call: entering a function, or reading an induction hypothesis (a recursive
+call of the source). Everything else between two calls is finite. -/
 partial def execute (p : Program) (code : Code) (limit : Option Nat) : Outcome :=
   loop (.eval code []) #[] (p.codes.map fun _ => none) 0
 where
@@ -127,7 +131,11 @@ where
       match c with
       | .var i =>
         match env[i]? with
-        | some (.susp info minors senv major) => loop (.doCase info minors senv major) stack consts steps
+        | some (.susp info minors senv major) =>
+          -- reading an induction hypothesis is a call in the source
+          let steps := steps + 1
+          if overLimit limit steps then .stepLimit else
+          loop (.doCase info minors senv major) stack consts steps
         | some v => loop (.ret v) stack consts steps
         | none => .error "unbound variable"
       | .erased => loop (.ret .erased) stack consts steps
@@ -143,6 +151,13 @@ where
           match consts[id]? with
           | some (some v) => loop (.ret v) stack consts steps
           | _ =>
+            if p.isCall[id]?.getD false then
+              let steps := steps + 1
+              if overLimit limit steps then .stepLimit else
+              match p.codes[id]? with
+              | some code => loop (.eval code []) stack consts steps
+              | none => .error "unknown global"
+            else
             match p.codes[id]? with
             | some code => loop (.eval code []) (stack.push (.setConst id)) consts steps
             | none => .error "unknown global"
@@ -197,8 +212,6 @@ where
       | .erased => .error "an erased value is applied"
       | v => .error s!"{v.kindName} is applied as a function"
     | .doCase info minors env major =>
-      let steps := steps + 1
-      if overLimit limit steps then .stepLimit else
       let sel : Except String (Nat × Array Value) := match info.kind, major with
         | .nat, .nat n => if n == 0 then .ok (0, #[]) else .ok (1, #[.nat (n - 1)])
         | .newtype i, v => .ok (0, (Array.replicate (info.numFields[0]?.getD 1) Value.erased).set! i v)

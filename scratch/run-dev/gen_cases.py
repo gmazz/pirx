@@ -67,6 +67,11 @@ reject["main_generic"] = "type List a := Nil | Cons a (List a)\nmain : List a :=
 reject["main_untyped_invalid"] = "main := 3 % 2.0\n"
 reject["main_untyped_out_of_range"] = "main := 99999999999999999999\n"
 reject["main_partial"] = "partial main (x: i64) : i64 := main x\n"
+reject["main_untyped_invalid_at_default"] = "main := 9223372036854775808\ny : u64 := main\n"
+limit["partial_proof_param"] = "partial f (h: 1 = 1) : i64 := f h\nmain := f refl\n"
+limit["partial_type_param"] = "partial f (t: Type) : i64 := f t\nmain := f i64\n"
+ex("partial_type_param_ok", "partial g (t: Type, x: i64) : i64 := if x == 0 then 5 else g t (x - 1)\nmain := g i64 3", "5", "")
+limit["many_ifs_per_call"] = "partial f (x: i64) : i64 := if x == 0 then f 0 else if x == 1 then f 1 else f x\nmain := f 0\n"
 reject["elab_type_error"] = "main : i64 := true\n"
 
 # --- main ---

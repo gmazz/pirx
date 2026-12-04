@@ -52,7 +52,7 @@ def runMain (trees : Array Tree) (res : ElabResult) (limit : Option Nat) : Excep
   let (rootId, globals) ← match translateAll envv "m.main" with
     | .ok r => pure r
     | .error e => throw (.internal pos s!"cannot translate the program: {e}")
-  let prog := Program.ofCodes (globals.map (·.code))
+  let prog := Program.ofCodes (globals.map (·.code)) (globals.map (·.isPartial))
   let v ← match execute prog (.global rootId) limit with
     | .ok v => pure v
     | .stepLimit => throw .stepLimit

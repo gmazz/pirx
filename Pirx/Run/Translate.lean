@@ -21,6 +21,9 @@ open Pirx.Kernel.TC
 structure GlobalDef where
   name : String
   code : Code := .fail "not translated"
+  /-- A `partial` definition: when all its parameters are erased, each use
+  is a call (it is not cached as a constant). -/
+  isPartial : Bool := false
   deriving Inhabited
 
 structure TrSt where
@@ -345,7 +348,10 @@ def translateAll (envv : Environment) (root : String) : Except String (Nat × Ar
     let name := st.globals[id]!.name
     match TC.run envv [] (fun m => (trConstant m name).run st) (limits := trLimits) with
     | .ok (code, st2) =>
-      st := { st2 with globals := st2.globals.modify id fun g => { g with code } }
+      let isPartial := match envv.find? name with
+        | some (.opaqueInfo _) => true
+        | _ => false
+      st := { st2 with globals := st2.globals.modify id fun g => { g with code, isPartial } }
     | .error e => throw s!"cannot translate `{name}`: {Pirx.Kernel.Text.errorMessage e}"
   return (rootId, st.globals)
 
