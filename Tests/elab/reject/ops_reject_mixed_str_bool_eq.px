@@ -1,0 +1,2 @@
+-- reject: str == bool
+bad (a: str, b: bool) := a == b

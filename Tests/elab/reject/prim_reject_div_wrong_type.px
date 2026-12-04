@@ -1,0 +1,2 @@
+-- reject: prim.div_i8 on an i16 value
+bad (x: i16, y: i16) := prim.div_i8 x y

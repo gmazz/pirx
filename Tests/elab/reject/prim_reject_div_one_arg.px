@@ -1,0 +1,2 @@
+-- reject: prim.div_i64 with one argument
+bad := prim.div_i64 1

@@ -1,0 +1,9 @@
+-- accept: (_ < _) and (_ - _) take their holes left to right
+app2 (f: (i64, i64) -> i64, a: i64, b: i64) := f a b
+cmp (f: (i64, i64) -> bool, a: i64, b: i64) := f a b
+r := cmp (_ < _) 1 2
+s := app2 (_ - _) 10 3
+u := cmp (_ >= _) 1 2
+t1 : r = true := refl
+t2 : s = 7 := refl
+t3 : u = false := refl

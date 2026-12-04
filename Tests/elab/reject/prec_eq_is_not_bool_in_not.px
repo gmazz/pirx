@@ -1,0 +1,2 @@
+-- reject: not (x = 0)
+bad (x: i64) := not (x = 0)

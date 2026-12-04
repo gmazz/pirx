@@ -1,0 +1,4 @@
+-- accept: where function with operators
+f (x: i64) : i64 := g x - 1
+  where g (a: i64) := a * 10
+t : f 2 = 19 := refl

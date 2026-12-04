@@ -1,0 +1,5 @@
+-- reject: / at i64 with a wrong value (div 7 2)
+p7 : i64 := 7
+p2 : i64 := 2
+p4 : i64 := 4
+t1 : p7 / p2 = p4 := refl

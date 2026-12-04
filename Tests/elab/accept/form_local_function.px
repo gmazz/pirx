@@ -1,0 +1,5 @@
+-- accept: a local function body made of operators
+f (x: i64) : i64 :=
+  sq (a: i64) := a * a
+  sq x + sq (x + 1)
+t : f 2 = 13 := refl

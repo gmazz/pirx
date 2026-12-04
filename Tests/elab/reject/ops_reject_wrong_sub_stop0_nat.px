@@ -1,0 +1,5 @@
+-- reject: - at nat with a wrong value (sub 2 5)
+p2 : nat := 2
+p5 : nat := 5
+p1 : nat := 1
+t1 : p2 - p5 = p1 := refl

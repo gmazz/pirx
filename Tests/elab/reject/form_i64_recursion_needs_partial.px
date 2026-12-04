@@ -1,0 +1,2 @@
+-- reject: recursion on an i64 with n - 1 is not structural
+down (n: i64) : i64 := if n == 0 then 0 else down (n - 1)

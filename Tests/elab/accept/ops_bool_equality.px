@@ -1,0 +1,8 @@
+-- accept: bool supports == and !=
+eq (a: bool, b: bool) : bool := a == b
+ne (a: bool, b: bool) : bool := a != b
+t1 : (true == true) = true := refl
+t2 : (true == false) = false := refl
+t3 : (false == false) = true := refl
+t4 : (true != false) = true := refl
+t5 : (false != false) = false := refl

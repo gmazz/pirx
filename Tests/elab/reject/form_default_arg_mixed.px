@@ -1,0 +1,2 @@
+-- reject: a default that mixes an f32 parameter with an i64
+f (x: f32, y: i64 := x) : i64 := y

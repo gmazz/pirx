@@ -1,0 +1,4 @@
+-- reject: f32 addition does not compute
+x : f32 := 1.5
+y : f32 := 2.5
+bad : x + y = 4.0 := refl

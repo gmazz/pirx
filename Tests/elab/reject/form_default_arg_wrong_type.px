@@ -1,0 +1,2 @@
+-- reject: the default 1.5 * 2 cannot be an i64
+f (x: i64, y: i64 := 1.5 * 2) : i64 := x + y

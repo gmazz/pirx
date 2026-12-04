@@ -1,0 +1,2 @@
+-- reject: != on unit is outside the operator table
+bad (x: (), y: ()) := x != y

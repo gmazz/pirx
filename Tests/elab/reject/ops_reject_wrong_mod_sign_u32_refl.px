@@ -1,0 +1,5 @@
+-- reject: % at u32 with a wrong value (mod 6 3)
+p6 : u32 := 6
+p3 : u32 := 3
+p1 : u32 := 1
+t1 : p6 % p3 = p1 := refl

@@ -1,0 +1,2 @@
+-- reject: / on u8 and i8
+bad (x: u8, y: i8) := x / y

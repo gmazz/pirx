@@ -1,0 +1,4 @@
+-- accept: with nothing fixing the type, 1 + 2 style sums are i64 and wrap there
+t1 : 1 + 2 = 3 := refl
+t2 : 9223372036854775807 + 1 = -9223372036854775808 := refl
+t3 : 2 - 5 = -3 := refl

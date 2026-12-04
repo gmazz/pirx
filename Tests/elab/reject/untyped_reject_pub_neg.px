@@ -1,0 +1,2 @@
+-- reject: a pub untyped constant -2
+pub k := -2

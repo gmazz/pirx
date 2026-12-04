@@ -1,0 +1,2 @@
+-- reject: prim.len_str returns a nat
+bad : str := prim.len_str "a"

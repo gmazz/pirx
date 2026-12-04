@@ -1,0 +1,9 @@
+-- accept: sum on a list of i64
+type List a := Nil | Cons a (List a)
+sum (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t => h + sum t
+t1 : sum (Cons 1 (Cons 2 (Cons 3 Nil))) = 6 := refl
+t2 : sum Nil = 0 := refl
+t3 : sum (Cons (-1) (Cons 1 Nil)) = 0 := refl

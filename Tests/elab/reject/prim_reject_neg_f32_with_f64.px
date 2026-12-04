@@ -1,0 +1,2 @@
+-- reject: prim.neg_f32 on an f64
+bad (x: f64) := prim.neg_f32 x

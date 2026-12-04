@@ -1,0 +1,6 @@
+-- accept: (-_) is a function
+apply (f: i8 -> i8, x: i8) := f x
+a := apply (-_) 5
+b := apply (-_) (-128)
+t1 : a = -5 := refl
+t2 : b = -128 := refl

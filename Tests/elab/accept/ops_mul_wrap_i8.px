@@ -1,0 +1,23 @@
+-- accept: * at i8: multiplication wraps
+p127 : i8 := 127
+p2 : i8 := 2
+n2 : i8 := -2
+n128 : i8 := -128
+n1 : i8 := -1
+p0 : i8 := 0
+p1 : i8 := 1
+n3 : i8 := -3
+p5 : i8 := 5
+n15 : i8 := -15
+n5 : i8 := -5
+p15 : i8 := 15
+p7 : i8 := 7
+t1 : p127 * p2 = n2 := refl
+t2 : n128 * n1 = n128 := refl
+t3 : n128 * p2 = p0 := refl
+t4 : p127 * p127 = p1 := refl
+t5 : n128 * n128 = p0 := refl
+t6 : n3 * p5 = n15 := refl
+t7 : n3 * n5 = p15 := refl
+t8 : p0 * n128 = p0 := refl
+t9 : p7 * p0 = p0 := refl

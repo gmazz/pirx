@@ -1,0 +1,2 @@
+-- reject: x == 300 with x: u8
+bad (x: u8) := x == 300

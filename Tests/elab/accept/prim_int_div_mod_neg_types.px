@@ -1,0 +1,23 @@
+-- accept: div, mod and neg prim functions have the stated types
+d_i8 (x: i8, y: i8) : i8 := prim.div_i8 x y
+m_i8 (x: i8, y: i8) : i8 := prim.mod_i8 x y
+d_i16 (x: i16, y: i16) : i16 := prim.div_i16 x y
+m_i16 (x: i16, y: i16) : i16 := prim.mod_i16 x y
+d_i32 (x: i32, y: i32) : i32 := prim.div_i32 x y
+m_i32 (x: i32, y: i32) : i32 := prim.mod_i32 x y
+d_i64 (x: i64, y: i64) : i64 := prim.div_i64 x y
+m_i64 (x: i64, y: i64) : i64 := prim.mod_i64 x y
+d_u8 (x: u8, y: u8) : u8 := prim.div_u8 x y
+m_u8 (x: u8, y: u8) : u8 := prim.mod_u8 x y
+d_u16 (x: u16, y: u16) : u16 := prim.div_u16 x y
+m_u16 (x: u16, y: u16) : u16 := prim.mod_u16 x y
+d_u32 (x: u32, y: u32) : u32 := prim.div_u32 x y
+m_u32 (x: u32, y: u32) : u32 := prim.mod_u32 x y
+d_u64 (x: u64, y: u64) : u64 := prim.div_u64 x y
+m_u64 (x: u64, y: u64) : u64 := prim.mod_u64 x y
+d_nat (x: nat, y: nat) : nat := prim.div_nat x y
+m_nat (x: nat, y: nat) : nat := prim.mod_nat x y
+n_i8 (x: i8) : i8 := prim.neg_i8 x
+n_i16 (x: i16) : i16 := prim.neg_i16 x
+n_i32 (x: i32) : i32 := prim.neg_i32 x
+n_i64 (x: i64) : i64 := prim.neg_i64 x

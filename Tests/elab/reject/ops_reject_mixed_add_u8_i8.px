@@ -1,0 +1,2 @@
+-- reject: u8 + i8: nothing converts
+bad (x: u8, y: i8) := x + y

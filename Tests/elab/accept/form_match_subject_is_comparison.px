@@ -1,0 +1,7 @@
+-- accept: the subject of a match is a comparison
+f (x: i64) : i64 :=
+  match x < 3:
+    true => 1
+    false => 2
+t1 : f 2 = 1 := refl
+t2 : f 3 = 2 := refl

@@ -1,0 +1,2 @@
+-- reject: prim.show_i64 with two arguments
+bad := prim.show_i64 1 2

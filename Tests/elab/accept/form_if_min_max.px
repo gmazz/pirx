@@ -1,0 +1,7 @@
+-- accept: min and max through if and <
+min (a: i64, b: i64) := if a < b then a else b
+max (a: i64, b: i64) := if a > b then a else b
+t1 : min 3 4 = 3 := refl
+t2 : max 3 4 = 4 := refl
+t3 : min (-3) (-4) = -4 := refl
+t4 : max (-3) (-4) = -3 := refl

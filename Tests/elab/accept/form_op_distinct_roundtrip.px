@@ -1,0 +1,3 @@
+-- accept: cast, operator, cast
+Meters := distinct f32
+twice (m: Meters) : Meters := cast Meters ((cast f32 m) * 2)

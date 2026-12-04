@@ -1,0 +1,17 @@
+-- accept: - at i8: subtraction wraps
+n128 : i8 := -128
+p1 : i8 := 1
+p127 : i8 := 127
+n1 : i8 := -1
+p0 : i8 := 0
+p5 : i8 := 5
+p7 : i8 := 7
+n2 : i8 := -2
+t1 : n128 - p1 = p127 := refl
+t2 : p127 - n1 = n128 := refl
+t3 : p0 - n128 = n128 := refl
+t4 : n128 - p127 = p1 := refl
+t5 : p127 - n128 = n1 := refl
+t6 : p5 - p7 = n2 := refl
+t7 : p0 - p1 = n1 := refl
+t8 : n128 - n128 = p0 := refl

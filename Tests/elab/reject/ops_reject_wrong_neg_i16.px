@@ -1,0 +1,5 @@
+-- reject: unary minus at i16: -MIN is not MAX
+n32768 : i16 := -32768
+p0 : i16 := 0
+n32767 : i16 := -32767
+t1 : -n32768 = n32767 := refl

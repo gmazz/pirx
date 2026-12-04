@@ -112,7 +112,7 @@ def litExpr (lit : LitInfo) (ty : Ty) : M Expr := do
       if let some mx := floatMax? k then
         if exceeds m e mx then
           err lit.pos s!"`{lit.text}` is above the largest finite value of `{← displayName k}`"
-      return ExprU.mkApps (.const s!"{k}.lit" []) [boolE (lit.neg && m != 0), .natLit m, boolE (e < 0), .natLit e.natAbs]
+      return ExprU.mkApps (.const s!"{k}.lit" []) [boolE lit.neg, .natLit m, boolE (e < 0), .natLit e.natAbs]
     else bad
   | _ => bad
 

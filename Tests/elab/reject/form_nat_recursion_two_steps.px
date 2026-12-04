@@ -1,0 +1,6 @@
+-- reject: k + 2 is outside the structural rule even with an operator in the call
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 1
+    k + 2 => f k + 1

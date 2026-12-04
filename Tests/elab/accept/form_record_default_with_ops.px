@@ -1,0 +1,5 @@
+-- accept: a record field default built from operators
+V := record { x: i64, y: i64 := 2 * 3 + 1 }
+v : V := {x := 1 + 1}
+t1 : v.y = 7 := refl
+t2 : v.x = 2 := refl

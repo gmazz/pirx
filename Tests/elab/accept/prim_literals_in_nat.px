@@ -1,0 +1,5 @@
+-- accept: div_nat and mod_nat on literals
+t1 : prim.div_nat 7 2 = 3 := refl
+t2 : prim.mod_nat 7 2 = 1 := refl
+t3 : prim.div_nat 7 0 = 0 := refl
+t4 : prim.mod_nat 7 0 = 7 := refl

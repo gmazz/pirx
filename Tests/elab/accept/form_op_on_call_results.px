@@ -1,0 +1,5 @@
+-- accept: operators between calls
+f (x: i64) := x + 1
+g (x: i64) := x * 2
+h (x: i64) := f x + g x
+t : h 3 = 10 := refl

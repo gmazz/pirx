@@ -1,0 +1,2 @@
+-- reject: nat + i64: nothing converts
+bad (x: nat, y: i64) := x + y

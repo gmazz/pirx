@@ -1,0 +1,7 @@
+-- accept: literals at the edges of their types are fine next to an operator
+f (x: u8) := x + 255
+g (x: i8) := x + 127
+h (x: i8) := x + -128
+k (x: i8) := x - 127
+m (x: f32) := x * 1e38
+n (x: i64) := x + -9223372036854775808

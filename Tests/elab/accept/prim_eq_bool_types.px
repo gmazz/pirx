@@ -1,0 +1,3 @@
+-- accept: eq_bool on two bools
+f (a: bool, b: bool) : bool := prim.eq_bool a b
+g := prim.eq_bool true false

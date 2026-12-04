@@ -1,0 +1,8 @@
+-- accept: block bindings are untyped constants too
+f (x: f32) : f32 :=
+  k := 2
+  h := k * 3
+  x * h
+g (a: f32, n: u8) :=
+  k := 2
+  (a * k, n * k)

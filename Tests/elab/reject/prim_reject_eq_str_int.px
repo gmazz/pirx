@@ -1,0 +1,2 @@
+-- reject: prim.eq_str on integers
+bad := prim.eq_str 1 2

@@ -1,0 +1,4 @@
+-- accept: argument of a signed parameter wraps
+inc (x: i8) := x
+k := inc (127 + 1)
+t : k = -128 := refl

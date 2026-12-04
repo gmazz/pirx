@@ -1,0 +1,3 @@
+-- reject: a distinct value plus a literal
+M := distinct f32
+bad (m: M) := m + 1.5

@@ -1,0 +1,3 @@
+-- reject: the default of a float literal sum is Real, not f64
+r2 (u: i64) := 1.5 + 2.5
+bad : f64 := r2 0

@@ -1,0 +1,2 @@
+-- reject: f64 + f32: nothing converts
+bad (x: f64, y: f32) := x + y

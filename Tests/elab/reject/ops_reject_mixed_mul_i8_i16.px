@@ -1,0 +1,2 @@
+-- reject: * on i8 and i16
+bad (x: i8, y: i16) := x * y

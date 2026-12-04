@@ -1,0 +1,17 @@
+-- accept: prim.mod_nat on literal-valued constants
+p7 : nat := 7
+p2 : nat := 2
+p1 : nat := 1
+p6 : nat := 6
+p3 : nat := 3
+p0 : nat := 0
+p5 : nat := 5
+p18446744073709551616 : nat := 18446744073709551616
+t1 : prim.mod_nat p7 p2 = p1 := refl
+t2 : prim.mod_nat p6 p3 = p0 := refl
+t3 : prim.mod_nat p1 p2 = p1 := refl
+t4 : prim.mod_nat p0 p5 = p0 := refl
+t5 : prim.mod_nat p7 p0 = p7 := refl
+t6 : prim.mod_nat p0 p0 = p0 := refl
+t7 : prim.mod_nat p18446744073709551616 p3 = p1 := refl
+t8 : prim.mod_nat p5 p5 = p0 := refl

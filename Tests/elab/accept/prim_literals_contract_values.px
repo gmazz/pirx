@@ -1,0 +1,8 @@
+-- accept: the contract values: 7 / 2, (-7) / 2, (-7) % 2, 7 % (-2), 7 / 0, 7 % 0
+t1 : prim.div_i64 7 2 = 3 := refl
+t2 : prim.div_i64 (-7) 2 = -3 := refl
+t3 : prim.mod_i64 (-7) 2 = -1 := refl
+t4 : prim.mod_i64 7 (-2) = 1 := refl
+t5 : prim.div_i64 7 0 = 0 := refl
+t6 : prim.mod_i64 7 0 = 7 := refl
+t7 : prim.neg_i64 5 = -5 := refl

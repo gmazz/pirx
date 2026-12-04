@@ -1,0 +1,3 @@
+-- accept: mutual partial definitions with comparisons
+partial ev (n: i64) : bool := if n == 0 then true else od (n - 1)
+partial od (n: i64) : bool := if n == 0 then false else ev (n - 1)

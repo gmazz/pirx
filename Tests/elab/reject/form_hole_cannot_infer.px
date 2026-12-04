@@ -1,0 +1,2 @@
+-- reject: a hole function nothing fixes
+bad := (_ + _)

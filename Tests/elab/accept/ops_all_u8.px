@@ -1,0 +1,12 @@
+-- accept: every operator that works on u8, with the result type stated
+add (x: u8, y: u8) : u8 := x + y
+sub (x: u8, y: u8) : u8 := x - y
+mul (x: u8, y: u8) : u8 := x * y
+div (x: u8, y: u8) : u8 := x / y
+rem (x: u8, y: u8) : u8 := x % y
+eq (x: u8, y: u8) : bool := x == y
+ne (x: u8, y: u8) : bool := x != y
+lt (x: u8, y: u8) : bool := x < y
+le (x: u8, y: u8) : bool := x <= y
+gt (x: u8, y: u8) : bool := x > y
+ge (x: u8, y: u8) : bool := x >= y

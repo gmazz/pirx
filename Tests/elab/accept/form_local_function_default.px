@@ -1,0 +1,5 @@
+-- accept: a local function with a default built from an operator
+f (x: i64) : i64 :=
+  add (a: i64, b: i64 := 1 + 1) := a + b
+  add x
+t : f 5 = 7 := refl

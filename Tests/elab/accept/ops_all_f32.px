@@ -1,0 +1,12 @@
+-- accept: every operator that works on f32, with the result type stated
+add (x: f32, y: f32) : f32 := x + y
+sub (x: f32, y: f32) : f32 := x - y
+mul (x: f32, y: f32) : f32 := x * y
+div (x: f32, y: f32) : f32 := x / y
+neg (x: f32) : f32 := -x
+eq (x: f32, y: f32) : bool := x == y
+ne (x: f32, y: f32) : bool := x != y
+lt (x: f32, y: f32) : bool := x < y
+le (x: f32, y: f32) : bool := x <= y
+gt (x: f32, y: f32) : bool := x > y
+ge (x: f32, y: f32) : bool := x >= y

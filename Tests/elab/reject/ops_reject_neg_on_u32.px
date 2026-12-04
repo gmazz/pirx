@@ -1,0 +1,2 @@
+-- reject: unary minus on u32 is outside the operator table
+bad (x: u32) := -x

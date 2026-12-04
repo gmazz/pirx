@@ -1,0 +1,3 @@
+-- accept: the other side of a comparison fixes the type
+f (x: u8) : bool := 250 + 10 == x
+t : f 4 = true := refl

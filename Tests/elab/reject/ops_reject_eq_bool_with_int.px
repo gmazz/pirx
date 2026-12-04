@@ -1,0 +1,2 @@
+-- reject: true == 1
+bad := true == 1

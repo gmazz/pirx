@@ -1,0 +1,3 @@
+-- reject: f64 multiplication does not compute
+x : f64 := 2.0
+bad : x * x = 4.0 := refl

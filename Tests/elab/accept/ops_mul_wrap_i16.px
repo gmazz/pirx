@@ -1,0 +1,23 @@
+-- accept: * at i16: multiplication wraps
+p32767 : i16 := 32767
+p2 : i16 := 2
+n2 : i16 := -2
+n32768 : i16 := -32768
+n1 : i16 := -1
+p0 : i16 := 0
+p1 : i16 := 1
+n3 : i16 := -3
+p5 : i16 := 5
+n15 : i16 := -15
+n5 : i16 := -5
+p15 : i16 := 15
+p7 : i16 := 7
+t1 : p32767 * p2 = n2 := refl
+t2 : n32768 * n1 = n32768 := refl
+t3 : n32768 * p2 = p0 := refl
+t4 : p32767 * p32767 = p1 := refl
+t5 : n32768 * n32768 = p0 := refl
+t6 : n3 * p5 = n15 := refl
+t7 : n3 * n5 = p15 := refl
+t8 : p0 * n32768 = p0 := refl
+t9 : p7 * p0 = p0 := refl

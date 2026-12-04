@@ -1,0 +1,9 @@
+-- accept: new prim functions as function values
+apply2 (f: (i64, i64) -> i64, x: i64, y: i64) := f x y
+apply1 (f: i8 -> i8, x: i8) := f x
+a := apply2 prim.div_i64 7 2
+b := apply2 prim.mod_i64 (-7) 2
+c := apply1 prim.neg_i8 5
+t1 : a = 3 := refl
+t2 : b = -1 := refl
+t3 : c = -5 := refl

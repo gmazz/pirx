@@ -1,0 +1,9 @@
+-- accept: the same chain at u8, f32 and nat
+a := 2
+b := a + 3
+c := b * b
+x : u8 := c
+y : f32 := c
+z : nat := c
+t1 : x = 25 := refl
+t2 : z = 25 := refl

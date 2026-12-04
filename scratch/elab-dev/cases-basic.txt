@@ -589,8 +589,8 @@ t : apply (fn x y: prim.add_i64 x y) = 3 := refl
 === reject fn_param_count: mismatch
 apply (f: (i64, i64) -> i64) : i64 := f 1 2
 bad := apply (fn x: x)
-=== reject op_plus: not supported yet
-f (x: i64) : i64 := x + 1
+=== reject op_pow: not supported yet
+f (x: i64) : i64 := x ^ 2
 === reject trait: not supported yet
 trait Num a:
   zero : a
@@ -600,7 +600,7 @@ f (x: [3] f32) : f32 := 0
 f (x: t) : t where Num t := x
 === reject char_type: not supported yet
 f (c: char) : char := c
-=== reject neg_var: not supported yet
+=== accept neg_var
 f (x: i64) : i64 := -x
 === reject array_lit: not supported yet
 f := [1 2 3]

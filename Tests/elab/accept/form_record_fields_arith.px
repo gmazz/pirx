@@ -1,0 +1,7 @@
+-- accept: field access inside arithmetic
+P := record { x: i64, y: i64 }
+p : P := {x := 3, y := 4}
+t1 : p.x * p.x + p.y * p.y = 25 := refl
+t2 : p.x - p.y = -1 := refl
+n (q: P) : i64 := -q.x + q.y
+t3 : n p = 1 := refl

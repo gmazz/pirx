@@ -1,0 +1,43 @@
+-- accept: / at i16: division truncates toward zero, a / 0 = 0
+p7 : i16 := 7
+p2 : i16 := 2
+p3 : i16 := 3
+n7 : i16 := -7
+n3 : i16 := -3
+n2 : i16 := -2
+p6 : i16 := 6
+n6 : i16 := -6
+p1 : i16 := 1
+p0 : i16 := 0
+n1 : i16 := -1
+p5 : i16 := 5
+n5 : i16 := -5
+n32768 : i16 := -32768
+p32767 : i16 := 32767
+n32767 : i16 := -32767
+n16384 : i16 := -16384
+t1 : p7 / p2 = p3 := refl
+t2 : n7 / p2 = n3 := refl
+t3 : p7 / n2 = n3 := refl
+t4 : n7 / n2 = p3 := refl
+t5 : p6 / p3 = p2 := refl
+t6 : n6 / p3 = n2 := refl
+t7 : p6 / n3 = n2 := refl
+t8 : n6 / n3 = p2 := refl
+t9 : p1 / p2 = p0 := refl
+t10 : n1 / p2 = p0 := refl
+t11 : p1 / n2 = p0 := refl
+t12 : p0 / p5 = p0 := refl
+t13 : p0 / n5 = p0 := refl
+t14 : p7 / p0 = p0 := refl
+t15 : n7 / p0 = p0 := refl
+t16 : p0 / p0 = p0 := refl
+t17 : n32768 / n1 = n32768 := refl
+t18 : n32768 / p1 = n32768 := refl
+t19 : p32767 / n1 = n32767 := refl
+t20 : n32768 / p2 = n16384 := refl
+t21 : p32767 / n32768 = p0 := refl
+t22 : n32768 / p32767 = n1 := refl
+t23 : n32768 / n32768 = p1 := refl
+t24 : p32767 / p32767 = p1 := refl
+t25 : n32768 / p0 = p0 := refl

@@ -1,0 +1,24 @@
+-- accept: prim.div_u16 on literal-valued constants
+p7 : u16 := 7
+p2 : u16 := 2
+p3 : u16 := 3
+p6 : u16 := 6
+p1 : u16 := 1
+p0 : u16 := 0
+p5 : u16 := 5
+p65535 : u16 := 65535
+p32767 : u16 := 32767
+p32768 : u16 := 32768
+p10922 : u16 := 10922
+t1 : prim.div_u16 p7 p2 = p3 := refl
+t2 : prim.div_u16 p6 p3 = p2 := refl
+t3 : prim.div_u16 p1 p2 = p0 := refl
+t4 : prim.div_u16 p0 p5 = p0 := refl
+t5 : prim.div_u16 p7 p0 = p0 := refl
+t6 : prim.div_u16 p0 p0 = p0 := refl
+t7 : prim.div_u16 p65535 p2 = p32767 := refl
+t8 : prim.div_u16 p65535 p65535 = p1 := refl
+t9 : prim.div_u16 p65535 p1 = p65535 := refl
+t10 : prim.div_u16 p32768 p3 = p10922 := refl
+t11 : prim.div_u16 p65535 p0 = p0 := refl
+t12 : prim.div_u16 p3 p7 = p0 := refl

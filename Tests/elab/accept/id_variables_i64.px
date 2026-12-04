@@ -1,0 +1,13 @@
+-- accept: the operator and its prim function are the same term at i64
+i_add (x: i64, y: i64) : x + y = prim.add_i64 x y := refl
+i_sub (x: i64, y: i64) : x - y = prim.sub_i64 x y := refl
+i_mul (x: i64, y: i64) : x * y = prim.mul_i64 x y := refl
+i_div (x: i64, y: i64) : x / y = prim.div_i64 x y := refl
+i_mod (x: i64, y: i64) : x % y = prim.mod_i64 x y := refl
+i_neg (x: i64) : -x = prim.neg_i64 x := refl
+i_eq (x: i64, y: i64) : (x == y) = prim.eq_i64 x y := refl
+i_lt (x: i64, y: i64) : (x < y) = prim.lt_i64 x y := refl
+i_le (x: i64, y: i64) : (x <= y) = prim.le_i64 x y := refl
+i_ne (x: i64, y: i64) : (x != y) = not (x == y) := refl
+i_gt (x: i64, y: i64) : (x > y) = (y < x) := refl
+i_ge (x: i64, y: i64) : (x >= y) = (y <= x) := refl

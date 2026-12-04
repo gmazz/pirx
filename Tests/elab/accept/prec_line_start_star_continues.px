@@ -1,0 +1,4 @@
+-- accept: a line that starts with * continues the previous line
+f (x: i64) : i64 := x
+  * 3
+t : f 4 = 12 := refl

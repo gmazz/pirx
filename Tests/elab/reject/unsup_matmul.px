@@ -1,0 +1,2 @@
+-- reject: a @ b is not supported yet
+bad (a: f32, b: f32) := a @ b

@@ -1,0 +1,2 @@
+-- reject: prim.len_str with two arguments
+bad := prim.len_str "a" "b"

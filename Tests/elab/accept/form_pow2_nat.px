@@ -1,0 +1,7 @@
+-- accept: a power of two on nat
+pow2 (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => 2 * pow2 k
+t1 : pow2 10 = 1024 := refl
+t2 : pow2 20 = 1048576 := refl

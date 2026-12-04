@@ -1,0 +1,2 @@
+-- reject: x + y at u8 is not prim.add_i8
+t (x: u8, y: u8) : x + y = prim.add_i8 x y := refl

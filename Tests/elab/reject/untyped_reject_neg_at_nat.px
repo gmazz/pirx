@@ -1,0 +1,3 @@
+-- reject: the body -2 at nat
+m := -2
+bad : nat := m

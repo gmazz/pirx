@@ -1,0 +1,2 @@
+-- reject: prim.lt_str on a str and an int
+bad := prim.lt_str "a" 1

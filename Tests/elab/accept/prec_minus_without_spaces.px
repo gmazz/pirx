@@ -1,0 +1,5 @@
+-- accept: x-1 and x - 1 are subtraction
+f (x: i64) := x-1
+g (x: i64) := x - 1
+h (x: i64, y: i64) := x-y
+t : f 5 = g 5 := refl

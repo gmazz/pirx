@@ -1,0 +1,7 @@
+-- accept: a fold with wrapping multiplication
+type List a := Nil | Cons a (List a)
+prod (xs: List u8) : u8 :=
+  match xs:
+    Nil => 1
+    Cons h t => h * prod t
+t : prod (Cons 16 (Cons 16 Nil)) = 0 := refl

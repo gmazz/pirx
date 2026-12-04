@@ -1,0 +1,4 @@
+-- accept: a float constant defaults to Real when used with nothing fixing it
+k := 1.5 * 2
+r (u: i64) := k
+ok : Real := r 0

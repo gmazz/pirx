@@ -1,0 +1,2 @@
+-- reject: u32 + u64: nothing converts
+bad (x: u32, y: u64) := x + y

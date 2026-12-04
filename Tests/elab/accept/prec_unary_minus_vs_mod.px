@@ -1,0 +1,3 @@
+-- accept: -m % 3 with m = MIN of i8 is (-m) % 3 = -128 % 3 = -2
+m : i8 := -128
+t : -m % 3 = -2 := refl

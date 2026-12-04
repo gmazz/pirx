@@ -1,0 +1,2 @@
+-- reject: there is no prim.mul_bool
+bad := prim.mul_bool true false

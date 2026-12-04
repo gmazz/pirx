@@ -1,0 +1,55 @@
+-- accept: comparisons at u32 at the boundaries
+p0 : u32 := 0
+p4294967295 : u32 := 4294967295
+p2147483648 : u32 := 2147483648
+p2147483647 : u32 := 2147483647
+p1 : u32 := 1
+p4294967294 : u32 := 4294967294
+t1 : (p0 < p4294967295) = true := refl
+t2 : (p0 <= p4294967295) = true := refl
+t3 : (p0 > p4294967295) = false := refl
+t4 : (p0 >= p4294967295) = false := refl
+t5 : (p0 == p4294967295) = false := refl
+t6 : (p0 != p4294967295) = true := refl
+t7 : (p4294967295 < p0) = false := refl
+t8 : (p4294967295 <= p0) = false := refl
+t9 : (p4294967295 > p0) = true := refl
+t10 : (p4294967295 >= p0) = true := refl
+t11 : (p4294967295 == p0) = false := refl
+t12 : (p4294967295 != p0) = true := refl
+t13 : (p0 < p0) = false := refl
+t14 : (p0 <= p0) = true := refl
+t15 : (p0 > p0) = false := refl
+t16 : (p0 >= p0) = true := refl
+t17 : (p0 == p0) = true := refl
+t18 : (p0 != p0) = false := refl
+t19 : (p4294967295 < p4294967295) = false := refl
+t20 : (p4294967295 <= p4294967295) = true := refl
+t21 : (p4294967295 > p4294967295) = false := refl
+t22 : (p4294967295 >= p4294967295) = true := refl
+t23 : (p4294967295 == p4294967295) = true := refl
+t24 : (p4294967295 != p4294967295) = false := refl
+t25 : (p2147483648 < p2147483647) = false := refl
+t26 : (p2147483648 <= p2147483647) = false := refl
+t27 : (p2147483648 > p2147483647) = true := refl
+t28 : (p2147483648 >= p2147483647) = true := refl
+t29 : (p2147483648 == p2147483647) = false := refl
+t30 : (p2147483648 != p2147483647) = true := refl
+t31 : (p2147483647 < p2147483648) = true := refl
+t32 : (p2147483647 <= p2147483648) = true := refl
+t33 : (p2147483647 > p2147483648) = false := refl
+t34 : (p2147483647 >= p2147483648) = false := refl
+t35 : (p2147483647 == p2147483648) = false := refl
+t36 : (p2147483647 != p2147483648) = true := refl
+t37 : (p1 < p0) = false := refl
+t38 : (p1 <= p0) = false := refl
+t39 : (p1 > p0) = true := refl
+t40 : (p1 >= p0) = true := refl
+t41 : (p1 == p0) = false := refl
+t42 : (p1 != p0) = true := refl
+t43 : (p4294967295 < p4294967294) = false := refl
+t44 : (p4294967295 <= p4294967294) = false := refl
+t45 : (p4294967295 > p4294967294) = true := refl
+t46 : (p4294967295 >= p4294967294) = true := refl
+t47 : (p4294967295 == p4294967294) = false := refl
+t48 : (p4294967295 != p4294967294) = true := refl

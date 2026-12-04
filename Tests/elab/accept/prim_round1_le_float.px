@@ -1,0 +1,2 @@
+-- accept: prim.le_f32 exists from round 3 (rejected before round 3)
+f (x: f32, y: f32) := prim.le_f32 x y

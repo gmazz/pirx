@@ -1,0 +1,2 @@
+-- reject: a..b is not supported yet
+bad (a: i64, b: i64) := a..b

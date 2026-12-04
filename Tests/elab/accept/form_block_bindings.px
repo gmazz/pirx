@@ -1,0 +1,7 @@
+-- accept: block bindings with operators and a final comparison
+f (x: i64) : bool :=
+  a := x * 2
+  b := a + 1
+  b > 10
+t1 : f 5 = true := refl
+t2 : f 4 = false := refl

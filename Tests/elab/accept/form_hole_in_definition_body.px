@@ -1,0 +1,3 @@
+-- accept: a definition that returns a hole function
+sub_from (a: i64) := (_ - a)
+t : (sub_from 3) 10 = 7 := refl

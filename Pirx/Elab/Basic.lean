@@ -237,6 +237,9 @@ inductive MKind where
   | term (ty : Ty)
   /-- The value of a literal, filled once its type is known. -/
   | litHole
+  /-- The `prim` function of an operator, filled once the operand type is
+  known. -/
+  | opHole
   deriving Inhabited
 
 structure MVarDecl where
@@ -256,6 +259,15 @@ structure LitInfo where
   mant : Nat
   exp : Int
   isFloat : Bool
+  ty : Ty
+  hole : Nat
+  deriving Inhabited
+
+/-- An operator whose operand type was not known when it was elaborated. -/
+structure OpInfo where
+  pos : Pos
+  /-- `+`, `==`, ..., or `neg` for unary `-`. -/
+  op : String
   ty : Ty
   hole : Nat
   deriving Inhabited
@@ -388,6 +400,7 @@ structure St where
   -- per definition
   mvars : Array MVarDecl := #[]
   lits : Array LitInfo := #[]
+  ops : Array OpInfo := #[]
   checks : Array DefEqCheck := #[]
   usedArms : Std.HashSet Nat := {}
   /-- Decision-tree nodes built for the current `match`. -/
@@ -610,7 +623,7 @@ def surface : Nat → Tree → String
         | .list _ [.sym _ ":=", a, b] => surface n a ++ " := " ++ surface n b
         | x => surface n x) ++ "}"
     | .list _ [.sym _ op, a, b] =>
-      if ["=", "and", "or", "+", "-", "*", "/", "<", "<=", ">", ">=", "==", "!="].contains op then
+      if ["=", "and", "or", "+", "-", "*", "/", "%", "<", "<=", ">", ">=", "==", "!="].contains op then
         surfaceArg n a ++ " " ++ op ++ " " ++ surfaceArg n b
       else surface n (.list {} [.sym {} "call", .sym {} op, a, b])
     | .list _ [.sym _ "not", a] => "not " ++ surfaceArg n a

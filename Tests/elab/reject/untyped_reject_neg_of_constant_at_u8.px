@@ -1,0 +1,4 @@
+-- reject: the body -two at u8: unary minus on an unsigned type
+two := 2
+m := -two
+bad : u8 := m

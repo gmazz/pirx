@@ -1,0 +1,2 @@
+-- reject: sides of = must have one type: i64 sum against an f64 call
+t (x: i64, y: i64) : x + y = prim.add_f64 x y := refl

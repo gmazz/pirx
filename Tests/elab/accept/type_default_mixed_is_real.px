@@ -1,0 +1,3 @@
+-- accept: an integer and a float literal in one operation give Real
+m (u: i64) := 1 + 2.5
+ok : Real := m 0

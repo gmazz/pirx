@@ -1,0 +1,2 @@
+-- accept: a fn with operator body applied directly
+t1 : (fn a: a * a) 5 = 25 := refl

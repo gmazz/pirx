@@ -1,0 +1,4 @@
+-- accept: float comparison in a condition and float arithmetic in the branches
+clamp (x: f32, lo: f32 := 0, hi: f32 := 1) := if x < lo then lo else if x > hi then hi else x
+f (x: f64) : f64 := if x <= 0 then -x else x * 2
+g (x: Real) : Real := if x == 0 then 1 else 1 / x

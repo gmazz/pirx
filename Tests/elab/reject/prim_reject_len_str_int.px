@@ -1,0 +1,2 @@
+-- reject: prim.len_str on an integer
+bad := prim.len_str 1

@@ -1,0 +1,2 @@
+-- reject: prim.le_f32 returns a bool
+bad (x: f32) : f32 := prim.le_f32 x x

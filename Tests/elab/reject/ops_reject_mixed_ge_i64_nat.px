@@ -1,0 +1,2 @@
+-- reject: >= on i64 and nat
+bad (x: i64, y: nat) := x >= y

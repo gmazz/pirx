@@ -1,0 +1,2 @@
+-- reject: a float literal cannot be an i64
+bad (x: i64) := x + 2.5

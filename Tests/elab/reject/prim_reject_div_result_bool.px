@@ -1,0 +1,2 @@
+-- reject: prim.div_i8 does not return a bool
+bad : bool := prim.div_i8 1 2

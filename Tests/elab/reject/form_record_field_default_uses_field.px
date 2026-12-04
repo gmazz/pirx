@@ -1,0 +1,2 @@
+-- reject: a record default may not use another field
+P := record { x: i64, y: i64 := x + 1 }

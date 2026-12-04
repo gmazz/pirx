@@ -1,0 +1,4 @@
+-- reject: a < comparison at i16 with the wrong answer
+n32768 : i16 := -32768
+p32767 : i16 := 32767
+t1 : (n32768 < p32767) = false := refl

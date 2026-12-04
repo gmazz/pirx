@@ -1,0 +1,4 @@
+-- accept: a hole inside a larger expression
+apply (f: i64 -> i64, x: i64) := f x
+a := apply (2 * _ + 1) 5
+t1 : a = 11 := refl

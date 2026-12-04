@@ -1,0 +1,13 @@
+-- accept: the operator and its prim function are the same term at i8
+i_add (x: i8, y: i8) : x + y = prim.add_i8 x y := refl
+i_sub (x: i8, y: i8) : x - y = prim.sub_i8 x y := refl
+i_mul (x: i8, y: i8) : x * y = prim.mul_i8 x y := refl
+i_div (x: i8, y: i8) : x / y = prim.div_i8 x y := refl
+i_mod (x: i8, y: i8) : x % y = prim.mod_i8 x y := refl
+i_neg (x: i8) : -x = prim.neg_i8 x := refl
+i_eq (x: i8, y: i8) : (x == y) = prim.eq_i8 x y := refl
+i_lt (x: i8, y: i8) : (x < y) = prim.lt_i8 x y := refl
+i_le (x: i8, y: i8) : (x <= y) = prim.le_i8 x y := refl
+i_ne (x: i8, y: i8) : (x != y) = not (x == y) := refl
+i_gt (x: i8, y: i8) : (x > y) = (y < x) := refl
+i_ge (x: i8, y: i8) : (x >= y) = (y <= x) := refl

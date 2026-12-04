@@ -1,0 +1,5 @@
+-- warn: an arm after a catch-all is never reached
+f (x: i64) : i64 :=
+  match x:
+    _ => x + 1
+    0 => x * 2

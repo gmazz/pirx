@@ -1,0 +1,4 @@
+-- reject: a < comparison at i8 with the wrong answer
+n128 : i8 := -128
+p127 : i8 := 127
+t1 : (n128 < p127) = false := refl

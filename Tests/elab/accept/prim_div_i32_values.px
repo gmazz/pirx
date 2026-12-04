@@ -1,0 +1,43 @@
+-- accept: prim.div_i32 on literal-valued constants
+p7 : i32 := 7
+p2 : i32 := 2
+p3 : i32 := 3
+n7 : i32 := -7
+n3 : i32 := -3
+n2 : i32 := -2
+p6 : i32 := 6
+n6 : i32 := -6
+p1 : i32 := 1
+p0 : i32 := 0
+n1 : i32 := -1
+p5 : i32 := 5
+n5 : i32 := -5
+n2147483648 : i32 := -2147483648
+p2147483647 : i32 := 2147483647
+n2147483647 : i32 := -2147483647
+n1073741824 : i32 := -1073741824
+t1 : prim.div_i32 p7 p2 = p3 := refl
+t2 : prim.div_i32 n7 p2 = n3 := refl
+t3 : prim.div_i32 p7 n2 = n3 := refl
+t4 : prim.div_i32 n7 n2 = p3 := refl
+t5 : prim.div_i32 p6 p3 = p2 := refl
+t6 : prim.div_i32 n6 p3 = n2 := refl
+t7 : prim.div_i32 p6 n3 = n2 := refl
+t8 : prim.div_i32 n6 n3 = p2 := refl
+t9 : prim.div_i32 p1 p2 = p0 := refl
+t10 : prim.div_i32 n1 p2 = p0 := refl
+t11 : prim.div_i32 p1 n2 = p0 := refl
+t12 : prim.div_i32 p0 p5 = p0 := refl
+t13 : prim.div_i32 p0 n5 = p0 := refl
+t14 : prim.div_i32 p7 p0 = p0 := refl
+t15 : prim.div_i32 n7 p0 = p0 := refl
+t16 : prim.div_i32 p0 p0 = p0 := refl
+t17 : prim.div_i32 n2147483648 n1 = n2147483648 := refl
+t18 : prim.div_i32 n2147483648 p1 = n2147483648 := refl
+t19 : prim.div_i32 p2147483647 n1 = n2147483647 := refl
+t20 : prim.div_i32 n2147483648 p2 = n1073741824 := refl
+t21 : prim.div_i32 p2147483647 n2147483648 = p0 := refl
+t22 : prim.div_i32 n2147483648 p2147483647 = n1 := refl
+t23 : prim.div_i32 n2147483648 n2147483648 = p1 := refl
+t24 : prim.div_i32 p2147483647 p2147483647 = p1 := refl
+t25 : prim.div_i32 n2147483648 p0 = p0 := refl

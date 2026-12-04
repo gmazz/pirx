@@ -1,0 +1,2 @@
+-- reject: prim.eq_bool returns a bool
+bad : i64 := prim.eq_bool true false

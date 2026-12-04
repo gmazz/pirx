@@ -1,0 +1,2 @@
+-- reject: unary minus on tvar is outside the operator table
+bad (x: a) := -x

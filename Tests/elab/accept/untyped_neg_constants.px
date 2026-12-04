@@ -1,0 +1,7 @@
+-- accept: unary minus on an untyped constant
+m := -3
+n := -m
+a : i8 := n
+b : i64 := m
+t1 : a = 3 := refl
+t2 : b = -3 := refl

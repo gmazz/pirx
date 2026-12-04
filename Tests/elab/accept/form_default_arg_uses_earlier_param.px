@@ -1,0 +1,4 @@
+-- accept: a default that uses an earlier parameter
+f (x: i64, y: i64 := x * 2) : i64 := x + y
+t1 : f 5 = 15 := refl
+t2 : f 5 1 = 6 := refl

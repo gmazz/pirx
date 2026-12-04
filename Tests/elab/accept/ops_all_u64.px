@@ -1,0 +1,12 @@
+-- accept: every operator that works on u64, with the result type stated
+add (x: u64, y: u64) : u64 := x + y
+sub (x: u64, y: u64) : u64 := x - y
+mul (x: u64, y: u64) : u64 := x * y
+div (x: u64, y: u64) : u64 := x / y
+rem (x: u64, y: u64) : u64 := x % y
+eq (x: u64, y: u64) : bool := x == y
+ne (x: u64, y: u64) : bool := x != y
+lt (x: u64, y: u64) : bool := x < y
+le (x: u64, y: u64) : bool := x <= y
+gt (x: u64, y: u64) : bool := x > y
+ge (x: u64, y: u64) : bool := x >= y

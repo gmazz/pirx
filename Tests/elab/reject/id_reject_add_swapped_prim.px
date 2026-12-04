@@ -1,0 +1,2 @@
+-- reject: x + y is not prim.add_i64 y x for variables
+t (x: i64, y: i64) : x + y = prim.add_i64 y x := refl

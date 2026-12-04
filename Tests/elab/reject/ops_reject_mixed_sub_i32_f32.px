@@ -1,0 +1,2 @@
+-- reject: - on i32 and f32
+bad (x: i32, y: f32) := x - y

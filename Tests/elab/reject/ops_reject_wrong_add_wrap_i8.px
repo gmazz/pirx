@@ -1,0 +1,5 @@
+-- reject: + at i8 with a wrong value (add 127 1)
+p127 : i8 := 127
+p1 : i8 := 1
+n127 : i8 := -127
+t1 : p127 + p1 = n127 := refl

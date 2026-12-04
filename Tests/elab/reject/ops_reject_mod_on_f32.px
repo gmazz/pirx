@@ -1,0 +1,2 @@
+-- reject: %% is not defined on floats
+bad (x: f32, y: f32) := x % y

@@ -1,0 +1,2 @@
+-- reject: prim.append_str returns a str
+bad : nat := prim.append_str "a" "b"

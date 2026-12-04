@@ -1,0 +1,4 @@
+-- reject: + at u16 with a wrong value (add 65535 1)
+p65535 : u16 := 65535
+p1 : u16 := 1
+t1 : p65535 + p1 = p1 := refl

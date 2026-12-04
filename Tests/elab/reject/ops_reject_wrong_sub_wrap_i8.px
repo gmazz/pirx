@@ -1,0 +1,4 @@
+-- reject: - at i8 with a wrong value (sub -128 1)
+n128 : i8 := -128
+p1 : i8 := 1
+t1 : n128 - p1 = n128 := refl

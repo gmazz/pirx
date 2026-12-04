@@ -1,0 +1,4 @@
+-- accept: a named argument takes one term
+f (x: i64, y: i64 := 1) : i64 := x * y
+t1 : f 4 y:=(2 + 3) = 20 := refl
+t2 : f 4 y:=2 + 3 = 11 := refl

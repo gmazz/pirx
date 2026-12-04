@@ -1,0 +1,3 @@
+-- reject: the body 7 % 3 at f32 is the float % error
+r := 7 % 3
+bad : f32 := r

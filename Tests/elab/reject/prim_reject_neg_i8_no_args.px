@@ -1,0 +1,2 @@
+-- reject: prim.neg_i8 with no argument
+bad : i8 := prim.neg_i8

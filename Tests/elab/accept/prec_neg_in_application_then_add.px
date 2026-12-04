@@ -1,0 +1,4 @@
+-- accept: f -x + 1 is (f -x) + 1
+g (x: i64) : i64 := x
+h (x: i64) := g -x + 1
+t : h 4 = -3 := refl

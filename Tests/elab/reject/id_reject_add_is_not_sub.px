@@ -1,0 +1,2 @@
+-- reject: x + y is not prim.sub_i64 x y
+t (x: i64, y: i64) : x + y = prim.sub_i64 x y := refl

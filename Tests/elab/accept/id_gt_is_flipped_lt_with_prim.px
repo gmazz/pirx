@@ -1,0 +1,2 @@
+-- accept: > is a flipped prim.lt
+t (x: i64, y: i64) : (x > y) = prim.lt_i64 y x := refl

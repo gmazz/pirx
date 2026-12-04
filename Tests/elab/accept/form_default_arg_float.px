@@ -1,0 +1,2 @@
+-- accept: float defaults with operators
+f (x: f32, lo: f32 := 0, hi: f32 := 1 / 2) := if x < lo then lo else if x > hi then hi else x

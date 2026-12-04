@@ -1,0 +1,3 @@
+-- accept: a function returned that adds its captured argument
+adder (a: i64) := fn b: a + b
+t : (adder 3) 4 = 7 := refl

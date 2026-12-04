@@ -1,0 +1,3 @@
+-- reject: f x ? is not supported yet
+f (x: i64) := x + 1
+bad (x: i64) := f x ?

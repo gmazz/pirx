@@ -1,0 +1,12 @@
+-- accept: every operator that works on u32, with the result type stated
+add (x: u32, y: u32) : u32 := x + y
+sub (x: u32, y: u32) : u32 := x - y
+mul (x: u32, y: u32) : u32 := x * y
+div (x: u32, y: u32) : u32 := x / y
+rem (x: u32, y: u32) : u32 := x % y
+eq (x: u32, y: u32) : bool := x == y
+ne (x: u32, y: u32) : bool := x != y
+lt (x: u32, y: u32) : bool := x < y
+le (x: u32, y: u32) : bool := x <= y
+gt (x: u32, y: u32) : bool := x > y
+ge (x: u32, y: u32) : bool := x >= y

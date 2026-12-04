@@ -1,0 +1,4 @@
+-- accept: an untyped constant on both sides of =
+two := 2
+t1 : two + two = 4 := refl
+t2 : two * two = two + two := refl

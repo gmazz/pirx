@@ -1,0 +1,19 @@
+-- accept: prim.div_nat on literal-valued constants
+p7 : nat := 7
+p2 : nat := 2
+p3 : nat := 3
+p6 : nat := 6
+p1 : nat := 1
+p0 : nat := 0
+p5 : nat := 5
+p18446744073709551616 : nat := 18446744073709551616
+p6148914691236517205 : nat := 6148914691236517205
+p18446744073709551615 : nat := 18446744073709551615
+t1 : prim.div_nat p7 p2 = p3 := refl
+t2 : prim.div_nat p6 p3 = p2 := refl
+t3 : prim.div_nat p1 p2 = p0 := refl
+t4 : prim.div_nat p0 p5 = p0 := refl
+t5 : prim.div_nat p7 p0 = p0 := refl
+t6 : prim.div_nat p0 p0 = p0 := refl
+t7 : prim.div_nat p18446744073709551616 p3 = p6148914691236517205 := refl
+t8 : prim.div_nat p18446744073709551615 p18446744073709551615 = p1 := refl

@@ -1,0 +1,2 @@
+-- reject: a float literal cannot be a nat
+bad (x: nat) := 1.5 + x

@@ -1,0 +1,3 @@
+-- reject: the body 300 - 100 at u8: 300 does not fit
+k := 300 - 100
+bad : u8 := k

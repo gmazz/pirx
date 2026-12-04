@@ -1,0 +1,6 @@
+-- accept: arithmetic has the operand type, comparison is bool
+f (x: u16, y: u16) : u16 := x + y
+g (x: u16, y: u16) : bool := x < y
+h (x: f64, y: f64) : f64 := x / y
+k (x: f64, y: f64) : bool := x <= y
+m (x: str, y: str) : bool := x == y

@@ -1,0 +1,2 @@
+-- reject: and with an integer operand
+bad (x: i64) := x < 1 and x

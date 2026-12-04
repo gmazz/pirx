@@ -1,0 +1,5 @@
+-- warn: a literal after a variable arm
+f (n: nat) : nat :=
+  match n:
+    k => k + 1
+    0 => 0

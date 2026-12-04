@@ -1,0 +1,13 @@
+-- accept: every operator that works on i16, with the result type stated
+add (x: i16, y: i16) : i16 := x + y
+sub (x: i16, y: i16) : i16 := x - y
+mul (x: i16, y: i16) : i16 := x * y
+div (x: i16, y: i16) : i16 := x / y
+rem (x: i16, y: i16) : i16 := x % y
+neg (x: i16) : i16 := -x
+eq (x: i16, y: i16) : bool := x == y
+ne (x: i16, y: i16) : bool := x != y
+lt (x: i16, y: i16) : bool := x < y
+le (x: i16, y: i16) : bool := x <= y
+gt (x: i16, y: i16) : bool := x > y
+ge (x: i16, y: i16) : bool := x >= y

@@ -1,0 +1,12 @@
+-- accept: the operator and its prim function are the same term at nat
+i_add (x: nat, y: nat) : x + y = prim.add_nat x y := refl
+i_sub (x: nat, y: nat) : x - y = prim.sub_nat x y := refl
+i_mul (x: nat, y: nat) : x * y = prim.mul_nat x y := refl
+i_div (x: nat, y: nat) : x / y = prim.div_nat x y := refl
+i_mod (x: nat, y: nat) : x % y = prim.mod_nat x y := refl
+i_eq (x: nat, y: nat) : (x == y) = prim.eq_nat x y := refl
+i_lt (x: nat, y: nat) : (x < y) = prim.lt_nat x y := refl
+i_le (x: nat, y: nat) : (x <= y) = prim.le_nat x y := refl
+i_ne (x: nat, y: nat) : (x != y) = not (x == y) := refl
+i_gt (x: nat, y: nat) : (x > y) = (y < x) := refl
+i_ge (x: nat, y: nat) : (x >= y) = (y <= x) := refl

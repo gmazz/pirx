@@ -1,0 +1,5 @@
+-- accept: destructure a tuple of operators then add
+f (x: i64) : i64 :=
+  (a, b) := (x + 1, x * 2)
+  a + b
+t : f 3 = 10 := refl

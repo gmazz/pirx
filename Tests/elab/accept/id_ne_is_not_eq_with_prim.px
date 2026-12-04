@@ -1,0 +1,2 @@
+-- accept: != is not applied to prim.eq
+t (x: i16, y: i16) : (x != y) = not (prim.eq_i16 x y) := refl

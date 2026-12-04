@@ -1,0 +1,4 @@
+-- accept: a later use as an argument fixes the type
+h (a: u8, b: u8) := a + b
+f (x: u8) := h (1 + 2) x
+t : f 255 = 2 := refl

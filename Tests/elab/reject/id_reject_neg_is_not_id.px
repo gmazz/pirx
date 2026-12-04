@@ -1,0 +1,2 @@
+-- reject: -x is not x for a variable
+t (x: i64) : -x = x := refl

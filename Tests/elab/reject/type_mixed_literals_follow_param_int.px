@@ -1,0 +1,2 @@
+-- reject: x + (1 + 2.5) with x: i64 needs 2.5 at i64
+bad (x: i64) := x + (1 + 2.5)

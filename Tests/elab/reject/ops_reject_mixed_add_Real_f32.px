@@ -1,0 +1,2 @@
+-- reject: Real + f32: nothing converts
+bad (x: Real, y: f32) := x + y

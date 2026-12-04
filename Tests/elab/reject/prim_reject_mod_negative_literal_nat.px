@@ -1,0 +1,2 @@
+-- reject: prim.mod_nat with -1
+bad := prim.mod_nat (-1) 2

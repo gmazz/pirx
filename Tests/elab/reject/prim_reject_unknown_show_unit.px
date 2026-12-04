@@ -1,0 +1,2 @@
+-- reject: there is no prim.show_unit
+bad := prim.show_unit ()

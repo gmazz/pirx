@@ -1,0 +1,4 @@
+-- reject: a bool pattern on an i64 sum
+bad (x: i64) := match x + 1:
+  true => 1
+  _ => 2

@@ -1,0 +1,5 @@
+-- accept: a block binding of a literal sum is used at the type of its use
+f (x: u8) : u8 :=
+  k := 200 + 100
+  x + k
+t : f 1 = 45 := refl

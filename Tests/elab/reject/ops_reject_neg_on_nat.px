@@ -1,0 +1,2 @@
+-- reject: unary minus on nat is outside the operator table
+bad (x: nat) := -x

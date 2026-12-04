@@ -1,0 +1,2 @@
+-- reject: bool + i64: nothing converts
+bad (x: bool, y: i64) := x + y

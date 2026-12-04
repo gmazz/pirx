@@ -1,0 +1,7 @@
+-- accept: half := 1 / two is 0 at an unsigned type
+two := 2
+half := 1 / two
+h : u8 := half
+n : nat := half
+t1 : h = 0 := refl
+t2 : n = 0 := refl

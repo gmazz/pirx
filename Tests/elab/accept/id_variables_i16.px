@@ -1,0 +1,13 @@
+-- accept: the operator and its prim function are the same term at i16
+i_add (x: i16, y: i16) : x + y = prim.add_i16 x y := refl
+i_sub (x: i16, y: i16) : x - y = prim.sub_i16 x y := refl
+i_mul (x: i16, y: i16) : x * y = prim.mul_i16 x y := refl
+i_div (x: i16, y: i16) : x / y = prim.div_i16 x y := refl
+i_mod (x: i16, y: i16) : x % y = prim.mod_i16 x y := refl
+i_neg (x: i16) : -x = prim.neg_i16 x := refl
+i_eq (x: i16, y: i16) : (x == y) = prim.eq_i16 x y := refl
+i_lt (x: i16, y: i16) : (x < y) = prim.lt_i16 x y := refl
+i_le (x: i16, y: i16) : (x <= y) = prim.le_i16 x y := refl
+i_ne (x: i16, y: i16) : (x != y) = not (x == y) := refl
+i_gt (x: i16, y: i16) : (x > y) = (y < x) := refl
+i_ge (x: i16, y: i16) : (x >= y) = (y <= x) := refl

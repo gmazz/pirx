@@ -1,0 +1,5 @@
+-- accept: eq_bool computes on literals
+t1 : prim.eq_bool true true = true := refl
+t2 : prim.eq_bool true false = false := refl
+t3 : prim.eq_bool false true = false := refl
+t4 : prim.eq_bool false false = true := refl

@@ -1,0 +1,42 @@
+-- accept: comparisons at nat at the boundaries
+p0 : nat := 0
+p1 : nat := 1
+p18446744073709551616 : nat := 18446744073709551616
+p18446744073709551615 : nat := 18446744073709551615
+p5 : nat := 5
+t1 : (p0 < p1) = true := refl
+t2 : (p0 <= p1) = true := refl
+t3 : (p0 > p1) = false := refl
+t4 : (p0 >= p1) = false := refl
+t5 : (p0 == p1) = false := refl
+t6 : (p0 != p1) = true := refl
+t7 : (p1 < p0) = false := refl
+t8 : (p1 <= p0) = false := refl
+t9 : (p1 > p0) = true := refl
+t10 : (p1 >= p0) = true := refl
+t11 : (p1 == p0) = false := refl
+t12 : (p1 != p0) = true := refl
+t13 : (p0 < p0) = false := refl
+t14 : (p0 <= p0) = true := refl
+t15 : (p0 > p0) = false := refl
+t16 : (p0 >= p0) = true := refl
+t17 : (p0 == p0) = true := refl
+t18 : (p0 != p0) = false := refl
+t19 : (p18446744073709551616 < p18446744073709551615) = false := refl
+t20 : (p18446744073709551616 <= p18446744073709551615) = false := refl
+t21 : (p18446744073709551616 > p18446744073709551615) = true := refl
+t22 : (p18446744073709551616 >= p18446744073709551615) = true := refl
+t23 : (p18446744073709551616 == p18446744073709551615) = false := refl
+t24 : (p18446744073709551616 != p18446744073709551615) = true := refl
+t25 : (p18446744073709551615 < p18446744073709551616) = true := refl
+t26 : (p18446744073709551615 <= p18446744073709551616) = true := refl
+t27 : (p18446744073709551615 > p18446744073709551616) = false := refl
+t28 : (p18446744073709551615 >= p18446744073709551616) = false := refl
+t29 : (p18446744073709551615 == p18446744073709551616) = false := refl
+t30 : (p18446744073709551615 != p18446744073709551616) = true := refl
+t31 : (p5 < p5) = false := refl
+t32 : (p5 <= p5) = true := refl
+t33 : (p5 > p5) = false := refl
+t34 : (p5 >= p5) = true := refl
+t35 : (p5 == p5) = true := refl
+t36 : (p5 != p5) = false := refl

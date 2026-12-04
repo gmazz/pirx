@@ -1,0 +1,2 @@
+-- reject: eq_bool true false is false
+t : prim.eq_bool true false = true := refl

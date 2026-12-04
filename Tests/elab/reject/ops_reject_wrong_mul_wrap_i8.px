@@ -1,0 +1,5 @@
+-- reject: * at i8 with a wrong value (mul 127 2)
+p127 : i8 := 127
+p2 : i8 := 2
+n1 : i8 := -1
+t1 : p127 * p2 = n1 := refl

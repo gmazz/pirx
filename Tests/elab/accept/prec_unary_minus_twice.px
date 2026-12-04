@@ -1,0 +1,4 @@
+-- accept: double negation
+f (x: i8) : i8 := -(-x)
+t1 : f (-128) = -128 := refl
+t2 : f 5 = 5 := refl

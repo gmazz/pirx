@@ -1,0 +1,2 @@
+-- accept: x - y - 1 is (x - y) - 1 as prim calls
+t (x: i8, y: i8) : x - y - 1 = prim.sub_i8 (prim.sub_i8 x y) 1 := refl

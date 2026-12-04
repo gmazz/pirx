@@ -1,0 +1,9 @@
+-- accept: both literals fit u8; the result wraps
+a : u8 := 200 + 100
+b : i8 := 100 + 100
+c : u8 := 0 - 1
+d : i8 := -100 - 100
+t1 : a = 44 := refl
+t2 : b = -56 := refl
+t3 : c = 255 := refl
+t4 : d = 56 := refl

@@ -1,0 +1,17 @@
+-- accept: + at u8: addition wraps at both ends
+p255 : u8 := 255
+p1 : u8 := 1
+p0 : u8 := 0
+p254 : u8 := 254
+p128 : u8 := 128
+p5 : u8 := 5
+p7 : u8 := 7
+p12 : u8 := 12
+p2 : u8 := 2
+t1 : p255 + p1 = p0 := refl
+t2 : p255 + p255 = p254 := refl
+t3 : p0 + p0 = p0 := refl
+t4 : p255 + p0 = p255 := refl
+t5 : p128 + p128 = p0 := refl
+t6 : p5 + p7 = p12 := refl
+t7 : p254 + p2 = p0 := refl

@@ -1,0 +1,5 @@
+-- reject: % at i16 with a wrong value (mod -7 2)
+n7 : i16 := -7
+p2 : i16 := 2
+p0 : i16 := 0
+t1 : n7 % p2 = p0 := refl

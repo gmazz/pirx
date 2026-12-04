@@ -1,0 +1,2 @@
+-- reject: prim.append_str with an integer
+bad := prim.append_str 1 "a"

@@ -1,0 +1,3 @@
+-- accept: an integer literal compared with a float literal is a Real comparison
+c (u: i64) := 1 < 2.5
+d (u: i64) := 2 == 2.0

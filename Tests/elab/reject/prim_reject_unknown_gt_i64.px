@@ -1,0 +1,2 @@
+-- reject: there is no prim.gt_i64: > is a flipped lt
+bad (x: i64, y: i64) := prim.gt_i64 x y

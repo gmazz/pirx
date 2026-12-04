@@ -1,0 +1,2 @@
+-- reject: len_str does not compute
+bad : prim.len_str "abc" = 3 := refl

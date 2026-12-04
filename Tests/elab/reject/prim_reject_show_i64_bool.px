@@ -1,0 +1,2 @@
+-- reject: prim.show_i64 on a bool
+bad := prim.show_i64 true

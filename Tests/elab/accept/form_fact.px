@@ -1,0 +1,9 @@
+-- accept: fact on nat with (k + 1) * fact k
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+t1 : fact 0 = 1 := refl
+t2 : fact 5 = 120 := refl
+t3 : fact 6 = 720 := refl
+t4 : fact 10 = 3628800 := refl

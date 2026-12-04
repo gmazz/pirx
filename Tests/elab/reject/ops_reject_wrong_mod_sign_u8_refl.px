@@ -1,0 +1,5 @@
+-- reject: % at u8 with a wrong value (mod 6 3)
+p6 : u8 := 6
+p3 : u8 := 3
+p1 : u8 := 1
+t1 : p6 % p3 = p1 := refl

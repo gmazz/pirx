@@ -1,0 +1,5 @@
+-- reject: k + 1 pattern on an i64 (round 2 error stays)
+f (x: i64) : i64 :=
+  match x:
+    k + 1 => k
+    _ => 0

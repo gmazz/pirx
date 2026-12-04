@@ -1,0 +1,4 @@
+-- accept: the hole function takes its type from the parameter
+apply (f: u8 -> u8, x: u8) := f x
+a := apply (_ - 1) 0
+t : a = 255 := refl

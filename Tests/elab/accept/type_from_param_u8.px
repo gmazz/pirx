@@ -1,0 +1,3 @@
+-- accept: x + 1 has the type of x
+f (x: u8) := x + 1
+t : f 255 = 0 := refl

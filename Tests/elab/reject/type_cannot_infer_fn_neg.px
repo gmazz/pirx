@@ -1,0 +1,2 @@
+-- reject: fn x: -x has no type
+bad := fn x: -x

@@ -1,0 +1,5 @@
+-- accept: a comparison of two literals compares i64 values
+c (u: i64) := 1 < 2
+t1 : c 0 = true := refl
+t2 : (3 < 2) = false := refl
+t3 : (-1 < 0) = true := refl

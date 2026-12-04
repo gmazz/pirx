@@ -1,0 +1,5 @@
+-- reject: k - 1 is not a pattern
+f (n: nat) : nat :=
+  match n:
+    k - 1 => k
+    _ => 0

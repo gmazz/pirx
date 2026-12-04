@@ -767,6 +767,12 @@ round and gives the `prim` functions their meaning at run time.
 - **Literals** keep their rules: `x + 300` with `x: u8` is an error, and
   `(neg N)` with a number directly inside is still the negative literal, so
   `-1` at `u8` is the round 1 error.
+- **Negative zero.** At a float type, a negative literal whose digits are
+  all zero (`-0.0`, `-0`, `-0e5`) is negative zero, a value different from
+  `0.0`: floats follow IEEE 754, and `1 / -0.0` is `-inf` at run time. So
+  `z1 : f64 := -0.0`, `z2 : f64 := 0.0`, `t : z1 = z2 := refl` is rejected
+  from this round on (round 1 accepted it). Every other pair of literals
+  that denote the same decimal number stays equal.
 - **Holes.** `(_ + 1)` is already `fn x: x + 1` after the desugar pass.
 - `=` is still the proposition, not a `bool`: `if x = 0 then ...` is an
   error.

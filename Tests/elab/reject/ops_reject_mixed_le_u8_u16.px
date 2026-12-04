@@ -1,0 +1,2 @@
+-- reject: <= on u8 and u16
+bad (x: u8, y: u16) := x <= y

@@ -1,0 +1,2 @@
+-- accept: prim.div_i64 exists from round 3 (rejected before round 3)
+f (x: i64, y: i64) := prim.div_i64 x y

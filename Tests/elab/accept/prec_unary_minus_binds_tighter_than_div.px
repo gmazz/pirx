@@ -1,0 +1,3 @@
+-- accept: -m / 2 with m = MIN of i8 is (-m) / 2
+m : i8 := -128
+t : -m / 2 = -64 := refl

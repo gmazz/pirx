@@ -1,0 +1,2 @@
+-- reject: x ^ 2 on a float
+bad (x: f32) := x ^ 2

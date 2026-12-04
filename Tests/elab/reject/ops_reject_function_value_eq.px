@@ -1,0 +1,4 @@
+-- reject: comparing two functions by ==
+f (x: i64) := x
+g (x: i64) := x
+bad := f == g

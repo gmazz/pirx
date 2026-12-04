@@ -1,0 +1,2 @@
+-- reject: prim.eq_str with one argument
+bad := prim.eq_str "a"

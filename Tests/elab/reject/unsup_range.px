@@ -1,0 +1,2 @@
+-- reject: 0..3 is not supported yet
+bad := 0..3

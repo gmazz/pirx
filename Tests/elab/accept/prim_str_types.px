@@ -1,0 +1,8 @@
+-- accept: eq_str, lt_str, le_str, append_str, len_str
+a (x: str, y: str) : bool := prim.eq_str x y
+b (x: str, y: str) : bool := prim.lt_str x y
+c (x: str, y: str) : bool := prim.le_str x y
+d (x: str, y: str) : str := prim.append_str x y
+e (x: str) : nat := prim.len_str x
+f := prim.append_str "ab" "cd"
+g := prim.len_str "abc"

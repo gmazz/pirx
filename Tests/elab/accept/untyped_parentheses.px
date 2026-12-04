@@ -1,0 +1,4 @@
+-- accept: parentheses in an untyped body
+k := (1 + 2) * (3 - 1)
+t : k = 6 := refl
+u : i8 := k

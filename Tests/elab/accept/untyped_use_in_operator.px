@@ -1,0 +1,5 @@
+-- accept: an untyped constant next to a typed operand
+two := 2
+f (x: u8) := x * two
+g (x: f32) := two * x
+t : f 200 = 144 := refl
