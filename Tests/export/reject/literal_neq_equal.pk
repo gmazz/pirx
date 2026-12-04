@@ -1,0 +1,3 @@
+-- reject: check-neq of a literal and the unary form of the same number
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-neq () 3 (Nat.succ (Nat.succ (Nat.succ Nat.zero))))

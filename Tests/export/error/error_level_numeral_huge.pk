@@ -1,0 +1,2 @@
+-- error: a level numeral above the limit
+(def x () Type (sort 100000))

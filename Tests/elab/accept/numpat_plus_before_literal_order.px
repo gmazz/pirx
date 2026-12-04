@@ -1,0 +1,9 @@
+-- accept: arms in another order: k + 2 first, then 1, then 0
+f (n: nat) : nat :=
+  match n:
+    k + 2 => k
+    1 => 100
+    0 => 200
+t1 : f 5 = 3 := refl
+t2 : f 1 = 100 := refl
+t3 : f 0 = 200 := refl

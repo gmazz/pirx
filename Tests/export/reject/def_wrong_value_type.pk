@@ -1,0 +1,5 @@
+-- reject: a value of the wrong type
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(def bad () B a)

@@ -1,0 +1,7 @@
+-- accept: the recursive call is the condition of an if
+is_even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => if is_even k then false else true
+t1 : is_even 4 = true := refl
+t2 : is_even 3 = false := refl

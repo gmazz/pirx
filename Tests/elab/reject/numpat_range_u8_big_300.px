@@ -1,0 +1,5 @@
+-- reject: the literal pattern 300 is out of range at u8
+bad (x: u8) : u8 :=
+  match x:
+    300 => 1
+    _ => 0

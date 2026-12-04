@@ -64,9 +64,13 @@ prints one tree per top-level form.
 6. [~] Elaborator core (contract `docs/elab.md`, `pirx elab`). Round 1 done:
    definitions, calls with named, default and implicit arguments, `fn`, `if`,
    `match`, `let`, `where`, blocks, tuples, records, unions, distinct types,
-   untyped literals and constants, numeric defaults, `refl`. 359 cases in
-   Tests/elab. Not done: recursion, `partial`, number and string patterns,
-   rebinding, imports between modules.
+   untyped literals and constants, numeric defaults, `refl`. Round 2 done:
+   structural recursion one step deep, `partial` definitions (opaque, with a
+   result type that has a value), number patterns and `p + N` on `nat`.
+   682 cases in Tests/elab. Not done: operators, recursion more than one step
+   deep or on a measure, definitions that call each other, proofs by
+   induction (a branch does not learn its case), string patterns, rebinding,
+   imports between modules.
 7. [ ] Traits: declaration, `impl`, resolution with the coherence rules,
    pointwise lifting over arrays and functions.
 8. [ ] Arrays: index sets (`Fin`, `Range`, enums, products), `tabulate`, index,
@@ -153,14 +157,19 @@ Steps:
    written reference proofs for 18 of them, and 12 deliberately wrong terms
    the gate must reject. Sources in `Tests/shelf/src`, rebuilt by
    `Tests/shelf/build.sh`.
-2. [ ] Lean export of kernel declarations (`pirx export-lean`), run on the
-   reference shelf: Lean must accept every entry. Written in Lean, part of the
-   compiler.
+2. [x] Lean export of kernel declarations (`pirx export-lean`, contract
+   `docs/export-lean.md`, runner `Tests/run_export.sh`): a script that hands
+   each declaration to Lean's kernel. Lean accepts both reference files of
+   the shelf and refuses all 12 wrong terms; 392 cases in Tests/export; the
+   kernel corpus shows no unexplained disagreement between the two kernels.
+   Not done: string literals, number literals without the standard `Nat`,
+   export of an elaborated Pirx module.
 3. [ ] What the compiler needs before the system can be written in Pirx:
-   a. elaborator round 2: structural recursion, `partial`, number patterns
-      (the rest of M1 step 6);
+   a. [x] elaborator round 2: structural recursion, `partial`, number
+      patterns (M1 step 6);
    b. a minimal interpreter (M1 step 13): `pirx run`, native arithmetic,
-      strings, printing;
+      strings, printing; with it, operators on the built-in number types
+      (`+`, `==`, `<`), which programs need before traits exist;
    c. a minimal `core`: lists, `Option`, `Result`, a map;
    d. kernel terms as Pirx data, and the gate as a built-in function.
    Traits (M1 step 7) are not needed for this and move after it.
@@ -210,3 +219,7 @@ for a ruling are listed at the end of `docs/reader.md` and in
 - 2026-12-04: direction set: Pirx is the language and the Valence prototype
   becomes a proof search system written in Pirx (track V). Benchmark added:
   `Tests/shelf`, 14 cases, all reference proofs accepted by the kernel.
+- 2026-12-04: elaborator round 2 (recursion, `partial`, number patterns) and
+  the Lean export implemented, each against an independent corpus.
+  Corpora: read 180, desugar 53, resolve 154, kernel 367, elab 682,
+  shelf 14, export 392.

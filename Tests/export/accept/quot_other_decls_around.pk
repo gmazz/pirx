@@ -1,0 +1,10 @@
+-- accept: quotient with Eq in a file that has other declarations before and after
+(axiom X () Type)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(inductive U () () Type (U.u U))
+(quot)
+(axiom rr () (-> X (-> X Prop)))
+(def q () (-> X ((@ Quot 1) X rr)) ((@ Quot.mk 1) X rr))
+(axiom x () X)
+(check-eq () ((@ Quot.lift 1 1) X rr U (fn (z X) U.u) (fn (a X) (fn (b X) (fn (h (rr a b)) ((@ Eq.refl 1) U U.u)))) (q x)) U.u)

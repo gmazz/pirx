@@ -1,0 +1,7 @@
+-- accept: small literals have type Nat
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-type () 0 Nat)
+(check-type () 1 Nat)
+(check-type () 42 Nat)
+(def n () Nat 7)
+(check-eq () n 7)

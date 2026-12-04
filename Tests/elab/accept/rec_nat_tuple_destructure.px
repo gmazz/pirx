@@ -1,0 +1,8 @@
+-- accept: the call uses the smaller variable inside a tuple destructure
+sum_to (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 =>
+      (a, b) := (sum_to k, prim.add_nat k 1)
+      prim.add_nat a b
+t : sum_to 4 = 10 := refl

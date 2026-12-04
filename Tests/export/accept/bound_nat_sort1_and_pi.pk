@@ -1,0 +1,6 @@
+-- accept: Nat written with (sort 1) and a pi for the successor type is still the bound Nat
+(inductive Nat () () (sort 1) (Nat.zero Nat) (Nat.succ (pi (n Nat) Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(check-eq () (Nat.succ 4) 5)
+(theorem t () ((@ Eq 1) Nat 3 (Nat.succ 2)) ((@ Eq.refl 1) Nat 3))

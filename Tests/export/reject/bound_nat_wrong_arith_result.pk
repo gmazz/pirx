@@ -1,0 +1,4 @@
+-- reject: bound Nat.add computes: 2 + 2 is not 5
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add 2 2) 5)

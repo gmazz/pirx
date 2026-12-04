@@ -1,0 +1,9 @@
+-- accept: check-neq between terms of different types holds
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-neq () a p)
+(check-neq () A Prop)

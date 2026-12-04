@@ -1,0 +1,5 @@
+-- reject: 0x100 does not fit u8
+bad (x: u8) : u8 :=
+  match x:
+    0x100 => 1
+    _ => 0

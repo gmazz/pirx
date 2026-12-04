@@ -1,0 +1,2 @@
+-- reject: an unknown name in the type of an axiom
+(axiom bad () missing)

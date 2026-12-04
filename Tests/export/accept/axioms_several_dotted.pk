@@ -1,0 +1,5 @@
+-- accept: several axioms, dotted names and a polymorphic one, then a theorem that does not need them
+(axiom X.y.z () Type)
+(axiom a..b (u) (sort u))
+(axiom ax' () Prop)
+(theorem t () (-> ax' ax') (fn (h ax') h))

@@ -1,0 +1,7 @@
+-- accept: an opaque function applied to arguments
+(axiom A () Type)
+(axiom a () A)
+(opaque f () (-> A A) (fn (x A) a))
+(check-type () (f a) A)
+(check-eq () (f a) (f a))
+(check-eq () (fn (x A) (f x)) f)

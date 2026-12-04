@@ -1,0 +1,2 @@
+-- reject: Result e a: both alternatives need a value of e or a
+partial bad (x: i64) : Result e a := bad x

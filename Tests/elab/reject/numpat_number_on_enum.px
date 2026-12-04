@@ -1,0 +1,6 @@
+-- reject: a number pattern on an enum subject
+type Color := Red | Green
+bad (c: Color) : i64 :=
+  match c:
+    0 => 1
+    _ => 2

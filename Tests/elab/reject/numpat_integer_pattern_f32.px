@@ -1,0 +1,5 @@
+-- reject: an integer literal pattern on f32 is not supported yet
+bad (x: f32) : i64 :=
+  match x:
+    0 => 1
+    _ => 0

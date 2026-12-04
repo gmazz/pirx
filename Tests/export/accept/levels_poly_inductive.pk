@@ -1,0 +1,8 @@
+-- accept: a universe polymorphic inductive type with its recursor levels (motive level first)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive PList (u) ((A (sort (succ u)))) (sort (succ u)) (PList.nil ((@ PList u) A)) (PList.cons (-> A (-> ((@ PList u) A) ((@ PList u) A)))))
+(def plen (u) (pi (A (sort (succ u))) (-> ((@ PList u) A) Nat))
+  (fn (A (sort (succ u))) (fn (l ((@ PList u) A))
+    ((@ PList.rec 1 u) A (fn (x ((@ PList u) A)) Nat) Nat.zero (fn (x A) (fn (t ((@ PList u) A)) (fn (r Nat) (Nat.succ r)))) l))))
+(check-eq () ((@ plen 0) Nat ((@ PList.cons 0) Nat 5 ((@ PList.cons 0) Nat 6 ((@ PList.nil 0) Nat)))) 2)
+(check-eq () ((@ plen 1) Type ((@ PList.cons 1) Type Nat ((@ PList.nil 1) Type))) 1)

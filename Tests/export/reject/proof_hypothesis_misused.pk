@@ -1,0 +1,5 @@
+-- reject: returns the hypothesis where its flip is needed
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(theorem bad () (pi (n Nat) (-> ((@ Eq 1) Nat n Nat.zero) ((@ Eq 1) Nat Nat.zero n))) (fn (n Nat) (fn (h ((@ Eq 1) Nat n Nat.zero)) h)))

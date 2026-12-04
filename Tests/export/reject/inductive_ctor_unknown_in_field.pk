@@ -1,0 +1,2 @@
+-- reject: a constructor field that mentions an unknown name
+(inductive T () () Type (T.mk (-> Missing T)))

@@ -1,0 +1,7 @@
+-- accept: k + 1 followed by a wildcard that catches only 0
+f (n: nat) : nat :=
+  match n:
+    k + 1 => k
+    _ => 99
+t1 : f 3 = 2 := refl
+t2 : f 0 = 99 := refl

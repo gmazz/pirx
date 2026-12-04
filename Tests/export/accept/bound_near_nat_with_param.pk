@@ -1,0 +1,3 @@
+-- accept: a Nat with a level parameter is ordinary
+(inductive Nat (u) () Type (Nat.zero (@ Nat u)) (Nat.succ (-> (@ Nat u) (@ Nat u))))
+(check-type () (@ Nat.zero 0) (@ Nat 0))

@@ -1,0 +1,5 @@
+-- accept: the type name is a prefix of the other names but with other parts
+(inductive T () () Type (T.a T))
+(inductive T.a.b () () Type (T.a.b.c T.a.b))
+(check-type () T.a T)
+(check-type () T.a.b.c T.a.b)

@@ -1,0 +1,11 @@
+-- accept: recursion on the list, an inner match on a nat parameter whose variable is not used as the argument
+type List a := Nil | Cons a (List a)
+nth (xs: List a, n: nat, d: a) : a :=
+  match xs:
+    Nil => d
+    Cons h t =>
+      match n:
+        0 => h
+        k + 1 => nth t k d
+t1 : nth (Cons 10 (Cons 20 Nil)) 1 0 = 20 := refl
+t2 : nth (Cons 10 (Cons 20 Nil)) 5 7 = 7 := refl

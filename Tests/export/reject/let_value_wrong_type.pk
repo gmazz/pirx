@@ -1,0 +1,5 @@
+-- reject: a let value that does not have the let type
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(def bad () B (let (x B a) x))

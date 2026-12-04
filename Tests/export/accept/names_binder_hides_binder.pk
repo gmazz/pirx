@@ -1,0 +1,9 @@
+-- accept: an inner binder hides an outer one of the same name
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () (((fn (x A) (fn (x A) x)) a) b) b)
+(check-neq () (fn (x A) (fn (x A) x)) (fn (x A) (fn (y A) x)))

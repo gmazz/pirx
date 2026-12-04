@@ -1,0 +1,9 @@
+-- accept: a proof by computation with bound arithmetic, as theorem
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(axiom Nat.mul () (-> Nat (-> Nat Nat)))
+(theorem six_times_seven () ((@ Eq 1) Nat (Nat.mul 6 7) 42) ((@ Eq.refl 1) Nat 42))

@@ -1,0 +1,3 @@
+-- accept: the result type Cell has a value
+Cell := record { v: Option i64, n: nat }
+partial f (u: str) : Cell := f u

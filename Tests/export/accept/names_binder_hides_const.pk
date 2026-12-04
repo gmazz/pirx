@@ -1,0 +1,9 @@
+-- accept: a binder named like a constant hides it
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () ((fn (a A) a) b) b)
+(check-eq () (fn (a A) a) (fn (b A) b))

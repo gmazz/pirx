@@ -1,0 +1,4 @@
+-- accept: Nat.mod declared as a definition with a wrong value is still Lean's Nat.mod on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.mod () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.mod 17 5) 2)

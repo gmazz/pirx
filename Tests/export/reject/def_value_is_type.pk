@@ -1,0 +1,3 @@
+-- reject: a definition whose value is a type but whose type is that type's element
+(axiom A () Type)
+(def bad () A A)

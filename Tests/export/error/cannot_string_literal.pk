@@ -1,0 +1,4 @@
+-- error: a string literal
+(axiom String () Type)
+(axiom s () String)
+(check-eq () "hi" "hi")

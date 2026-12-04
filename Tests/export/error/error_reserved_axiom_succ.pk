@@ -1,0 +1,2 @@
+-- error: the reserved word succ as the name of an axiom
+(axiom succ () Type)

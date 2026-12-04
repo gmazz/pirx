@@ -1,0 +1,2 @@
+-- error: sort without a level
+(def x () Type (sort))

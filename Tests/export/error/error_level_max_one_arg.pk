@@ -1,0 +1,2 @@
+-- error: max with one argument
+(def x () Type (sort (max 1)))

@@ -1,0 +1,4 @@
+-- accept: an axiom named sorryAx is the file's, not Lean's
+(axiom sorryAx () Prop)
+(axiom s () sorryAx)
+(check-type () s sorryAx)

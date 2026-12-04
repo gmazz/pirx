@@ -1,0 +1,3 @@
+-- accept: the argument of the returned function is the value
+type Wrap := W Wrap
+partial f (x: i64) : Wrap -> Wrap := f x

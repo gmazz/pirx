@@ -1,0 +1,6 @@
+-- accept: Bool bound, Bool.rec at level 1 on both constructors
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(def not () (-> Bool Bool) (fn (b Bool) ((@ Bool.rec 1) (fn (c Bool) Bool) Bool.true Bool.false b)))
+(check-eq () (not Bool.false) Bool.true)
+(check-eq () (not Bool.true) Bool.false)
+(check-eq () (not (not Bool.true)) Bool.true)

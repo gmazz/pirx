@@ -1,0 +1,2 @@
+-- error: inductive with a constructor that is a bare name
+(inductive T () () Type T.mk)

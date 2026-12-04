@@ -1,0 +1,6 @@
+-- accept: primes in names
+(axiom A' () Type)
+(axiom A'' () Type)
+(axiom x' () A')
+(def y'' () A' x')
+(check-eq () y'' x')

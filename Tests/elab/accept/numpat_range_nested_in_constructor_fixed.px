@@ -1,0 +1,6 @@
+-- accept: the same with 255
+ok (o: Option u8) : u8 :=
+  match o:
+    Some 255 => 1
+    Some _ => 2
+    None => 3

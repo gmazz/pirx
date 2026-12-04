@@ -1,0 +1,2 @@
+-- reject: counting an i64 down is not structural (needs partial)
+down (n: i64) : i64 := if prim.eq_i64 n 0 then 0 else down (prim.sub_i64 n 1)

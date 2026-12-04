@@ -1,0 +1,5 @@
+-- reject: a nat tuple where (0, 0) is missing
+bad (p: (nat, nat)) : nat :=
+  match p:
+    (0, k + 1) => 1
+    (j + 1, _) => 2

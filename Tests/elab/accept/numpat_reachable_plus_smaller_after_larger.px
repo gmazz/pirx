@@ -1,0 +1,6 @@
+-- accept: k + 1 after k + 3 is still reachable for 1 and 2
+f (n: nat) : nat :=
+  match n:
+    k + 3 => k
+    j + 1 => j
+    _ => 0

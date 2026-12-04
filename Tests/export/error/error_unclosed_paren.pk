@@ -1,0 +1,2 @@
+-- error: an unclosed parenthesis
+(axiom A () Type

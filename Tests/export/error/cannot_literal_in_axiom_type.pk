@@ -1,0 +1,4 @@
+-- error: a number literal in the type of an axiom, Nat an axiom
+(axiom Nat () Type)
+(axiom F () (-> Nat Type))
+(axiom y () (F 3))

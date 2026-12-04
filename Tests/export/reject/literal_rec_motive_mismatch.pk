@@ -1,0 +1,4 @@
+-- reject: Nat.rec whose base case is a Bool where the motive says Nat
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-type () ((@ Nat.rec 1) (fn (k Nat) Nat) Bool.true (fn (k Nat) (fn (r Nat) r)) 2) Nat)

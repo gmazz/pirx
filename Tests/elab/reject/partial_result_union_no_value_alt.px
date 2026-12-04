@@ -1,0 +1,3 @@
+-- reject: a union all of whose alternatives have a field without a value
+type Box a := MkBox a
+partial bad (x: i64) : Box a := bad x

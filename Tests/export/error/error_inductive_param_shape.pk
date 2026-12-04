@@ -1,0 +1,2 @@
+-- error: inductive with a parameter that is not a pair
+(inductive T () ((x)) Type)

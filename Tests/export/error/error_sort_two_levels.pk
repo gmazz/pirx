@@ -1,0 +1,2 @@
+-- error: sort with two levels
+(def x () Type (sort 0 1))

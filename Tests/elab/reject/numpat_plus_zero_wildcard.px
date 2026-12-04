@@ -1,0 +1,4 @@
+-- reject: _ + 0
+bad (n: nat) : nat :=
+  match n:
+    _ + 0 => 1

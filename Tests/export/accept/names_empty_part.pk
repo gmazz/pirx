@@ -1,0 +1,8 @@
+-- accept: an empty part in a name: a..b has three parts
+(axiom a..b () Type)
+(axiom a.b () Type)
+(axiom a () Type)
+(axiom x () a..b)
+(axiom y () a.b)
+(check-type () x a..b)
+(check-type () y a.b)

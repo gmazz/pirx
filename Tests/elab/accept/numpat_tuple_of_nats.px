@@ -1,0 +1,11 @@
+-- accept: literal and + patterns in both components of a tuple
+f (p: (nat, nat)) : nat :=
+  match p:
+    (0, k + 1) => k
+    (j + 1, 0) => j
+    (0, 0) => 100
+    (a + 1, b + 1) => prim.add_nat a b
+t1 : f (0, 5) = 4 := refl
+t2 : f (3, 0) = 2 := refl
+t3 : f (0, 0) = 100 := refl
+t4 : f (3, 4) = 5 := refl

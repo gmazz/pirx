@@ -1,0 +1,3 @@
+-- accept: a partial definition that calls itself on the same argument; equal to itself by refl
+partial spin (x: i64) : i64 := spin x
+t7 : spin 3 = spin 3 := refl

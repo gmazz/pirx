@@ -1,0 +1,4 @@
+-- accept: a Prop named True with its own proof
+(inductive True () () Prop (True.intro True))
+(theorem t () True True.intro)
+(check-type () t True)

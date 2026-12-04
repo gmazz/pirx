@@ -1,0 +1,3 @@
+-- accept: a file with only skipped commands exports zero commands
+(check-level-eq () 1 (succ 0))
+(check-level-le (u) 0 u)

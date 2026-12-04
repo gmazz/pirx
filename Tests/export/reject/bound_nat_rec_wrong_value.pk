@@ -1,0 +1,3 @@
+-- reject: Nat.rec on a literal gives the step, not the base
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 0 (fn (k Nat) (fn (r Nat) (Nat.succ r))) 3) 2)

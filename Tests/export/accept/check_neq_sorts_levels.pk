@@ -1,0 +1,4 @@
+-- accept: check-neq of sorts at different levels
+(check-neq () Prop Type)
+(check-neq () Type (sort 2))
+(check-neq (u) (sort u) (sort (succ u)))

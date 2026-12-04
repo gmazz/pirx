@@ -1,0 +1,5 @@
+-- accept: check-neq between an opaque constant and its value holds in Lean (opaque is not unfolded)
+(axiom A () Type)
+(axiom a () A)
+(opaque c () A a)
+(check-neq () c a)

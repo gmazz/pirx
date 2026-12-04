@@ -1,0 +1,5 @@
+-- accept: Nat.beq declared as a definition with a wrong value is still Lean's Nat.beq
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(def Nat.beq () (-> Nat (-> Nat Bool)) (fn (m Nat) (fn (n Nat) Bool.false)))
+(check-eq () (Nat.beq 3 3) Bool.true)

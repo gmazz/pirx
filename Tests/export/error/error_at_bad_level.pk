@@ -1,0 +1,3 @@
+-- error: @ with a level of the wrong shape
+(axiom A (u) Type)
+(def x () Type (@ A (foo 1)))

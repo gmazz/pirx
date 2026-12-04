@@ -1,0 +1,3 @@
+-- accept: the result type Pair has a value
+Pair := (i64, bool)
+partial f (u: str) : Pair := f u

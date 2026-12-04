@@ -1,0 +1,7 @@
+-- accept: the other argument is a literal at the recursive call
+type List a := Nil | Cons a (List a)
+f (xs: List a, n: nat) : nat :=
+  match xs:
+    Nil => n
+    Cons h t => f t 0
+t : f (Cons 1 (Cons 2 Nil)) 9 = 0 := refl

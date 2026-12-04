@@ -1,0 +1,6 @@
+-- accept: Eq with its result in Type is ordinary; its own recursor works (see names_lean_eq_rec_not_bound)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Type) (Eq.refl ((@ Eq u) A a a)))
+(axiom A () Type)
+(axiom a () A)
+(check-type () ((@ Eq.refl 1) A a) ((@ Eq 1) A a a))
+(check-type () (@ Eq 1) (pi (T Type) (-> T (-> T Type))))

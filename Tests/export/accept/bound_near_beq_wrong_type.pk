@@ -1,0 +1,5 @@
+-- accept: Nat.beq with a result type other than Bool is an ordinary axiom
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.beq () (-> Nat (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-type () (Nat.beq 1 2) Nat)

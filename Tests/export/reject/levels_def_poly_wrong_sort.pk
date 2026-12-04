@@ -1,0 +1,2 @@
+-- reject: a definition whose value (sort u) has type (sort (succ u)), not (sort u)
+(def bad (u) (sort u) (sort u))

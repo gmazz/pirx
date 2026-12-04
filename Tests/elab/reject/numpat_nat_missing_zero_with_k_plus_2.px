@@ -1,0 +1,5 @@
+-- reject: 1 and k + 2: 0 is missing
+bad (n: nat) : nat :=
+  match n:
+    1 => 1
+    k + 2 => k

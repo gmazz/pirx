@@ -1,0 +1,4 @@
+-- accept: the result type Km has a value
+Meters := distinct f32
+Km := distinct Meters
+partial f (u: str) : Km := f u

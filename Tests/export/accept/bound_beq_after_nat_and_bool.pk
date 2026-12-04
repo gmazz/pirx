@@ -1,0 +1,6 @@
+-- accept: Bool with its constructors in the standard order, used with Nat.beq
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.beq 4 4) Bool.true)
+(check-eq () (Nat.beq 4 5) Bool.false)

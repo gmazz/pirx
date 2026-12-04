@@ -1,0 +1,5 @@
+-- accept: Nat.ble declared as a definition with a wrong value is still Lean's Nat.ble
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(def Nat.ble () (-> Nat (-> Nat Bool)) (fn (m Nat) (fn (n Nat) Bool.true)))
+(check-eq () (Nat.ble 4 3) Bool.false)

@@ -1,0 +1,4 @@
+-- accept: a universe polymorphic opaque constant
+(opaque c (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () (@ c 0) (pi (T Prop) (-> T T)))
+(check-eq () (@ c 1) (@ c 1))

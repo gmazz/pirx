@@ -1,0 +1,3 @@
+-- reject: the value of a bool result type is false; f 1 = false is not provable
+partial f (x: nat) : bool := f x
+bad : f 1 = false := refl

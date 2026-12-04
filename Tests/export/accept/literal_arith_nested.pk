@@ -1,0 +1,8 @@
+-- accept: nested arithmetic, results fed to Nat.rec and to successor
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(axiom Nat.mul () (-> Nat (-> Nat Nat)))
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add (Nat.mul 3 4) (Nat.pow 2 3)) 20)
+(check-eq () (Nat.succ (Nat.add 2 2)) 5)
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 0 (fn (k Nat) (fn (r Nat) k)) (Nat.add 2 2)) 3)

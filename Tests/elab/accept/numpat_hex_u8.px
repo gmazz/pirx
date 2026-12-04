@@ -1,0 +1,6 @@
+-- accept: a hexadecimal pattern at u8
+f (x: u8) : u8 :=
+  match x:
+    0xFF => 1
+    _ => 0
+t : f 255 = 1 := refl

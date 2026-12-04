@@ -1,0 +1,6 @@
+-- reject: a match whose subject is a tuple that contains the parameter
+type List a := Nil | Cons a (List a)
+f (xs: List i64, ys: List i64) : nat :=
+  match (xs, ys):
+    (Nil, _) => 0
+    (Cons h t, _) => f t ys

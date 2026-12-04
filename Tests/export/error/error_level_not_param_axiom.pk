@@ -1,0 +1,2 @@
+-- error: a level name that is not a parameter, in an axiom
+(axiom A () (sort u))

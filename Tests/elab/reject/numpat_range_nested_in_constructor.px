@@ -1,0 +1,6 @@
+-- reject: a literal out of range inside a constructor pattern
+bad (o: Option u8) : u8 :=
+  match o:
+    Some 256 => 1
+    Some _ => 2
+    None => 3

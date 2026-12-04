@@ -1,0 +1,2 @@
+-- reject: imax is not max: Prop-valued pi
+(check-eq (u) (sort (imax u 0)) (sort u))

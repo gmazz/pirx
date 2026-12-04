@@ -1,0 +1,4 @@
+-- error: let with a binder of two items
+(axiom A () Type)
+(axiom a () A)
+(def x () A (let (y A) y))

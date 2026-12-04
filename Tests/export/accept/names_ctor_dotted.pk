@@ -1,0 +1,4 @@
+-- accept: dotted type and constructor names, and the recursor name from them
+(inductive Foo.Bar () () Type (Foo.Bar.mk Foo.Bar) (Foo.Bar.other (-> Foo.Bar Foo.Bar)))
+(def one () (-> Foo.Bar Foo.Bar) (fn (x Foo.Bar) ((@ Foo.Bar.rec 1) (fn (y Foo.Bar) Foo.Bar) x (fn (y Foo.Bar) (fn (r Foo.Bar) y)) x)))
+(check-type () one (-> Foo.Bar Foo.Bar))

@@ -1,0 +1,2 @@
+-- reject: Nat is not Lean's before the file declares it
+(check-type () Nat.zero Nat)

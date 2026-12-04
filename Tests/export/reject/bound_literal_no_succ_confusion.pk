@@ -1,0 +1,3 @@
+-- reject: a literal is not another literal's successor
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () 5 (Nat.succ 5))

@@ -1,0 +1,4 @@
+-- accept: Nat.div declared as a definition with a wrong value is still Lean's Nat.div on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.div () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.div 17 5) 3)

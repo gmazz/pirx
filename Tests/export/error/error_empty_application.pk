@@ -1,0 +1,2 @@
+-- error: an empty application in a term
+(def x () Type ())

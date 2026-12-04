@@ -1,0 +1,3 @@
+-- accept: the result type Meters has a value
+Meters := distinct f32
+partial f (u: str) : Meters := f u

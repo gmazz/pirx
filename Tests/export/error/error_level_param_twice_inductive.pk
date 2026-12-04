@@ -1,0 +1,2 @@
+-- error: a level parameter listed twice in an inductive command
+(inductive T (u u) () Type)

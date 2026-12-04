@@ -1,0 +1,3 @@
+-- accept: the same with a parameter of type a
+type List a := Nil | Cons a (List a)
+partial ok (xs: List i64, d: a) : a := ok xs d

@@ -1,0 +1,3 @@
+-- reject: check-eq against the wrong branch of a recursor
+(inductive Two () () Type (Two.l Two) (Two.r Two))
+(check-eq () ((@ Two.rec 1) (fn (x Two) Two) Two.l Two.r Two.l) Two.r)

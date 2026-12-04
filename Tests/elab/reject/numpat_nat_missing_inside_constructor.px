@@ -1,0 +1,5 @@
+-- reject: Some (k + 1) and None, missing Some 0
+bad (o: Option nat) : nat :=
+  match o:
+    Some (k + 1) => k
+    None => 0

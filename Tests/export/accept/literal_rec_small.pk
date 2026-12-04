@@ -1,0 +1,8 @@
+-- accept: Nat.rec on a literal major premise (addition by recursion)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(check-eq () (add 2 3) 5)
+(check-eq () (add 0 0) 0)
+(check-eq () (add 10 20) 30)

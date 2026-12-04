@@ -1,0 +1,9 @@
+-- accept: a literal as an index of a family and as an argument in a proof
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(inductive Vec () ((A Type)) (-> Nat Type) (Vec.nil (Vec A Nat.zero)) (Vec.cons (pi (n Nat) (-> A (-> (Vec A n) (Vec A (Nat.succ n)))))))
+(axiom B () Type)
+(axiom b () B)
+(check-type () (Vec.cons B 0 b (Vec.nil B)) (Vec B 1))
+(theorem t () ((@ Eq 1) Nat 2 (Nat.succ 1)) ((@ Eq.refl 1) Nat 2))

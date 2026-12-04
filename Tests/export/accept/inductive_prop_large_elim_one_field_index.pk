@@ -1,0 +1,7 @@
+-- accept: a Prop whose non-proof field is fixed by the index eliminates into Type
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(inductive IsZero () () (-> Nat Prop) (IsZero.mk (IsZero Nat.zero)))
+(def f () (pi (n Nat) (-> (IsZero n) Nat)) (fn (n Nat) (fn (h (IsZero n)) ((@ IsZero.rec 1) (fn (m Nat) (fn (z (IsZero m)) Nat)) 3 n h))))
+(check-eq () (f Nat.zero IsZero.mk) 3)

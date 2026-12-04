@@ -1,0 +1,2 @@
+-- accept: the result type Option a has a value
+partial f (u: str) : Option a := f u

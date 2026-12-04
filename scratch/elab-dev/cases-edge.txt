@@ -276,7 +276,7 @@ f : u8 :=
 f : i64 :=
   let k := 3
   k
-=== reject recursive_default: recursive definition
+=== reject recursive_default: call each other
 A := record { x: f32 := y }
 y : f32 := a.x
 a : A := {}

@@ -1,0 +1,2 @@
+-- error: a level name that is not a parameter, in a value
+(def x (v) Type (sort u))

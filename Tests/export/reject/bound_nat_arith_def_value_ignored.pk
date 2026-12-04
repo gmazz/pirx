@@ -1,0 +1,4 @@
+-- reject: the wrong value of a bound definition is not what is checked: the true sum is 5, not 2
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.add () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.add 2 3) 2)

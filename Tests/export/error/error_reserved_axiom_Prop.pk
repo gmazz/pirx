@@ -1,0 +1,2 @@
+-- error: the reserved word Prop as the name of an axiom
+(axiom Prop () Type)

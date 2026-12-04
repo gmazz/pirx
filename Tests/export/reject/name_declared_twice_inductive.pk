@@ -1,0 +1,3 @@
+-- reject: an inductive type named like an axiom
+(axiom T () Type)
+(inductive T () () Type (T.mk T))

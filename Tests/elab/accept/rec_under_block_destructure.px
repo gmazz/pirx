@@ -1,0 +1,9 @@
+-- accept: the recursive call is destructured in a block
+type List a := Nil | Cons a (List a)
+count_both (xs: List bool) : (nat, nat) :=
+  match xs:
+    Nil => (0, 0)
+    Cons h t =>
+      (a, b) := count_both t
+      if h then (prim.add_nat a 1, b) else (a, prim.add_nat b 1)
+t : count_both (Cons true (Cons false (Cons true Nil))) = (2, 1) := refl

@@ -192,6 +192,9 @@ structure Sig where
   named : Bool := true
   /-- For messages: `f`, `Some`, `prim.add_i64`. -/
   what : String
+  /-- The definition being elaborated, called from its own body under the
+  structural rule: a call becomes an induction hypothesis. -/
+  recSelf : Bool := false
   deriving Inhabited
 
 def Sig.explicits (s : Sig) : Array Param := s.params.filter (!·.implicit)
@@ -221,6 +224,8 @@ structure FVarInfo where
   name : String
   ty : Ty
   value? : Option Expr := none
+  /-- The kernel type, when `ty` cannot express it (induction hypotheses). -/
+  tyE? : Option Expr := none
   deriving Inhabited
 
 inductive MKind where
@@ -309,9 +314,14 @@ inductive TypeSt where
   deriving Inhabited
 
 inductive DefSt where
-  /-- Not elaborated yet: the `def` tree, `pub`, the kernel name. -/
-  | pending (tree : Tree) (pub : Bool) (kname : String)
+  /-- Not elaborated yet: the `def` tree, `pub`, `partial`, the kernel name. -/
+  | pending (tree : Tree) (pub : Bool) (isPartial : Bool) (kname : String)
+  /-- The signature is being elaborated. -/
   | inProgress
+  /-- The body is being elaborated and may not use the definition: why. -/
+  | bodyInProgress (why : String)
+  /-- The body is being elaborated; the signature is known. -/
+  | active (sig : Sig) (isPartial : Bool)
   | defn (sig : Sig)
   | untyped (tree : Tree)
   deriving Inhabited
@@ -328,6 +338,38 @@ structure ElabError where
   pos : Pos
   msg : String
   internal : Bool := false
+  /-- 0: an error; 1: a definition used itself while recursion was not
+  expected (caught by `elabTopDef`); 2: a call outside the structural rule
+  (caught while trying decreasing parameters). -/
+  kind : Nat := 0
+  deriving Inhabited
+
+/-- The constructor case of the decreasing parameter that a body is being
+elaborated for (structural recursion). -/
+structure RecSpec where
+  /-- The variable that stands for the parameter, bound to the constructor
+  applied to `fields`. -/
+  xC : Nat
+  /-- Constructor index (`nat`: 0 is zero, 1 is successor). -/
+  ctor : Nat
+  ctorName : String
+  fields : Array (Nat × Ty)
+  recs : Array Bool
+  /-- Induction hypothesis of each recursive field, by field variable. -/
+  ihs : Std.HashMap Nat Nat
+  isNat : Bool
+  deriving Inhabited
+
+structure RecCtx where
+  key : String
+  name : String
+  /-- The decreasing parameter, as a parameter of the signature. -/
+  xParam : Nat
+  xName : String
+  /-- Parameters that must be passed unchanged (implicit ones, and those the
+  decreasing parameter's type mentions). -/
+  fixed : Array Nat
+  spec : RecSpec
   deriving Inhabited
 
 structure St where
@@ -350,6 +392,18 @@ structure St where
   usedArms : Std.HashSet Nat := {}
   /-- Decision-tree nodes built for the current `match`. -/
   matchNodes : Nat := 0
+  /-- Definitions whose signature or body is being elaborated, innermost
+  last, with whether each is `partial`. -/
+  defStack : Array (String × Bool) := #[]
+  /-- Structural recursion: the case being elaborated. -/
+  recCtx : Option RecCtx := none
+  /-- Pattern variables one step smaller than the decreasing parameter, with
+  their induction hypotheses. -/
+  smaller : Std.HashMap Nat Nat := {}
+  /-- The body is elaborated more than once: arms that are never reached are
+  collected in `armLog` and reported at the end of the definition. -/
+  deferArms : Bool := false
+  armLog : Array (Pos × Bool) := #[]
   deriving Inhabited
 
 abbrev M := StateT St (Except ElabError)
@@ -360,6 +414,9 @@ def notYet {α : Type} (pos : Pos) (what : String) : M α :=
   throw { pos, msg := s!"not supported yet: {what}" }
 
 def internal {α : Type} (pos : Pos) (msg : String) : M α := throw { pos, msg, internal := true }
+
+/-- A use of the definition outside the structural rule. -/
+def ruleErr {α : Type} (pos : Pos) (msg : String) : M α := throw { pos, msg, kind := 2 }
 
 def warn (pos : Pos) (msg : String) : M Unit :=
   modify fun s => { s with warnings := s.warnings.push { pos, msg } }

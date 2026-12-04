@@ -1,0 +1,6 @@
+-- accept: a recursion on nat in which the arm also uses the subject parameter
+sumsq (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => prim.add_nat (sumsq k) (prim.mul_nat n n)
+t : sumsq 3 = 14 := refl

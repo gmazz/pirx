@@ -1,0 +1,9 @@
+-- accept: bound Nat and Eq with an ordinary inductive that mentions them
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(inductive Fin () () (-> Nat Type) (Fin.z (pi (n Nat) (Fin (Nat.succ n)))) (Fin.s (pi (n Nat) (-> (Fin n) (Fin (Nat.succ n))))))
+(check-type () (Fin.s 1 (Fin.z 0)) (Fin 2))

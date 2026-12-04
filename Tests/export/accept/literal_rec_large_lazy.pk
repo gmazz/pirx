@@ -1,0 +1,4 @@
+-- accept: Nat.rec on a large literal whose step ignores the hypothesis
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 0 (fn (k Nat) (fn (r Nat) k)) 1000000) 999999)
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 0 (fn (k Nat) (fn (r Nat) k)) 18446744073709551616) 18446744073709551615)

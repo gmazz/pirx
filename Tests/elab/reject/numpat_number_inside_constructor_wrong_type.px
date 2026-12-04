@@ -1,0 +1,6 @@
+-- reject: a number pattern for a bool payload
+bad (o: Option bool) : i64 :=
+  match o:
+    Some 0 => 1
+    Some _ => 2
+    None => 3

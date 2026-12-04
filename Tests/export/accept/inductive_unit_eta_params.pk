@@ -1,0 +1,6 @@
+-- accept: record eta for a parameterized unit-like type
+(inductive Tag () ((A Type)) Type (Tag.mk (Tag A)))
+(axiom B () Type)
+(axiom t1 () (Tag B))
+(axiom t2 () (Tag B))
+(check-eq () t1 t2)

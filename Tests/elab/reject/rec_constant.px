@@ -1,0 +1,2 @@
+-- reject: a constant that uses itself
+x : nat := prim.add_nat x 1

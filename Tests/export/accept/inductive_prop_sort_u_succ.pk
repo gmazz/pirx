@@ -1,0 +1,3 @@
+-- accept: an inductive type in Type 1 with a field in Type 0 and a field of its own type
+(inductive Sh () () (Type 1) (Sh.mk (-> Type (-> Sh Sh))) (Sh.nil Sh))
+(check-type () (Sh.mk Prop Sh.nil) Sh)

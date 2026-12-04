@@ -1,0 +1,6 @@
+-- accept: 1 then k + 2 then 0, no overlap and complete
+f (n: nat) : nat :=
+  match n:
+    1 => 1
+    k + 2 => 2
+    0 => 0

@@ -1,0 +1,2 @@
+-- reject: List is not Lean's List: the file never declares it
+(check-type () List Type)

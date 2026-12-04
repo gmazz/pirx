@@ -1,0 +1,7 @@
+-- accept: the first parameter is a union that does not use itself, the second one decreases
+type List a := Nil | Cons a (List a)
+skip_opt (o: Option i64, xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (skip_opt o t) 1
+t : skip_opt None (Cons 1 (Cons 2 Nil)) = 2 := refl

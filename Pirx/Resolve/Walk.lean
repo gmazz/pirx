@@ -601,6 +601,7 @@ def pat : Nat → Tree → Array (String × Pos) → M (Array (String × Pos))
       addVar acc p n
     | .list _ [] => return acc
     | .list _ [.sym _ "neg", .num _ _] => return acc
+    | .list _ [.sym _ "+", q, .num _ _] => pat f q acc
     | .list _ (.sym _ "tuple" :: ps) => ps.foldlM (fun a q => pat f q a) acc
     | .list _ (.sym _ "brace" :: items) =>
       items.foldlM (fun a it => do

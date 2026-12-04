@@ -1,0 +1,6 @@
+-- warn: the same literal twice
+f (x: i64) : i64 :=
+  match x:
+    0 => 1
+    0 => 2
+    _ => 3

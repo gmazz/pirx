@@ -1,0 +1,4 @@
+-- reject: applying a term that has no function type
+(axiom A () Type)
+(axiom a () A)
+(check-type () (a a) A)

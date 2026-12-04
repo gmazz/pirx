@@ -1,0 +1,4 @@
+-- reject: a definition whose declared type is a term, not a type
+(axiom A () Type)
+(axiom a () A)
+(def bad () a a)

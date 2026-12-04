@@ -1,0 +1,2 @@
+-- accept: a partial loop with a comparison
+partial climb (x: i64) : i64 := if prim.lt_i64 x 10 then climb (prim.add_i64 x 1) else x

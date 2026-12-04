@@ -1,0 +1,2 @@
+-- error: a reserved word as a binder name
+(def x () Type (fn (pi Type) Type))

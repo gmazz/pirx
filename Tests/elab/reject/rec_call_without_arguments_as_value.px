@@ -1,0 +1,6 @@
+-- reject: a recursive call written as a value inside fn
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => (fn (g: List i64 -> nat): g t) f

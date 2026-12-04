@@ -1,0 +1,3 @@
+-- reject: a function type and a function are not equal
+(axiom A () Type)
+(check-eq () (-> A A) (fn (x A) x))

@@ -1,0 +1,4 @@
+-- accept: Nat.rec at levels 1 and 2
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 10 (fn (k Nat) (fn (r Nat) r)) 4) 10)
+(check-eq () ((@ Nat.rec 2) (fn (k Nat) Type) Prop (fn (k Nat) (fn (r Type) r)) 2) Prop)

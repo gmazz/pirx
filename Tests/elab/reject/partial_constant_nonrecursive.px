@@ -1,0 +1,2 @@
+-- reject: a partial constant that does not use itself still has no parameter
+partial bad : i64 := 3

@@ -1,0 +1,2 @@
+-- reject: a nat that decreases through prim.sub_nat is not structural
+down (n: nat) : nat := if prim.eq_nat n 0 then 0 else down (prim.sub_nat n 1)

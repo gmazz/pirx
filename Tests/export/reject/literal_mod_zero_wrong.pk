@@ -1,0 +1,4 @@
+-- reject: n mod 0 is n, not 0
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.mod () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.mod 7 0) 0)

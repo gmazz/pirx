@@ -18,112 +18,6 @@ namespace Pirx.Elab
 
 open Pirx.Kernel (Expr Level Environment)
 
-def boolTy : Ty := .con "Bool" []
-
-def boolE (b : Bool) : Expr := .const (if b then "Bool.true" else "Bool.false") []
-
-/-! ### Literals -/
-
-structure NumLit where
-  mant : Nat
-  exp : Int
-  isFloat : Bool
-
-def hexVal (s : String) : Option Nat :=
-  if s.isEmpty then none else
-  s.foldl (fun acc c => acc.bind fun a =>
-    let c := c.toLower
-    let d? := if c.isDigit then some (c.toNat - '0'.toNat)
-      else if 'a' ≤ c && c ≤ 'f' then some (c.toNat - 'a'.toNat + 10) else none
-    d?.map (a * 16 + ·)) (some 0)
-
-def decVal (s : String) : Option Nat :=
-  if s.isEmpty || !s.all Char.isDigit then none else some (Pirx.Kernel.Text.decimalToNat s)
-
-def parseNum (text : String) : Option NumLit := do
-  let t := text.replace "_" ""
-  if t.startsWith "0x" || t.startsWith "0X" then
-    return { mant := ← hexVal (t.drop 2).toString, exp := 0, isFloat := false }
-  let (m, e?) := match t.splitOn "e" with
-    | [m, e] => (m, some e)
-    | _ => match t.splitOn "E" with
-      | [m, e] => (m, some e)
-      | _ => (t, none)
-  let (ip, fp) := match m.splitOn "." with
-    | [i, f] => (i, f)
-    | _ => (m, "")
-  let isFloat := m.contains '.' || e?.isSome
-  let digits := ip ++ fp
-  let mant ← decVal digits
-  let e10 : Int ← match e? with
-    | none => pure 0
-    | some e =>
-      if e.startsWith "-" then (decVal (e.drop 1).toString).map (fun n => -(n : Int))
-      else if e.startsWith "+" then (decVal (e.drop 1).toString).map (fun n => (n : Int))
-      else (decVal e).map (fun n => (n : Int))
-  return { mant, exp := e10 - fp.length, isFloat }
-
-/-- Strip trailing zeros of the mantissa: equal decimals get one form. -/
-def normalizeDec (mant : Nat) (exp : Int) : Nat × Int := Id.run do
-  if mant == 0 then return (0, 0)
-  let mut m := mant
-  let mut e := exp
-  for _ in [0:(toString mant).length] do
-    if m % 10 == 0 then
-      m := m / 10
-      e := e + 1
-    else break
-  return (m, e)
-
-def floatMax? (k : String) : Option Nat :=
-  if k == "F32" then some ((2 ^ 24 - 1) * 2 ^ 104)
-  else if k == "F64" then some ((2 ^ 53 - 1) * 2 ^ 971)
-  else none
-
-/-- `mant * 10^exp > max`. -/
-def exceeds (mant : Nat) (exp : Int) (max : Nat) : Bool :=
-  if mant == 0 then false else
-  let nd := (toString mant).length
-  if exp ≥ 0 then
-    if nd + exp.toNat > 400 then true else mant * 10 ^ exp.toNat > max
-  else
-    let e := exp.natAbs
-    if nd < e then false else mant > max * 10 ^ e
-
-/-- The kernel term of a literal at a known type. -/
-def litExpr (lit : LitInfo) (ty : Ty) : M Expr := do
-  let ty ← headTy ty
-  let inds := (← get).inds
-  let hint := match ty with
-    | .con k [] => match (inds[k]? : Option IndDecl) with
-      | some { kind := .distinct .., .. } => " (use `cast`)"
-      | _ => ""
-    | _ => ""
-  let shown ← showTy ty
-  let bad : M Expr := err lit.pos s!"the number `{lit.text}` cannot have type {shown}{hint}"
-  match ty with
-  | .con "Nat" [] =>
-    if lit.isFloat then err lit.pos s!"the float literal `{lit.text}` cannot have type `nat`"
-    if lit.neg && lit.mant != 0 then err lit.pos s!"the negative number `{lit.text}` cannot have type `nat`"
-    return .natLit lit.mant
-  | .con k [] =>
-    if let some (n, w, signed) := intInfo? k then
-      if lit.isFloat then err lit.pos s!"the float literal `{lit.text}` cannot have type `{n}`"
-      let v : Int := if lit.neg then -(lit.mant : Int) else lit.mant
-      let lo : Int := if signed then -((2 ^ (w - 1) : Nat) : Int) else 0
-      let hi : Int := if signed then ((2 ^ (w - 1) - 1 : Nat) : Int) else ((2 ^ w - 1 : Nat) : Int)
-      if v < lo || v > hi then err lit.pos s!"`{lit.text}` is out of the range of `{n}`"
-      let r : Nat := if v < 0 then (((2 ^ w : Nat) : Int) + v).toNat else v.toNat
-      return .app (.const s!"{k}.ofNat" []) (.natLit r)
-    else if isFloatKName k then
-      let (m, e) := normalizeDec lit.mant lit.exp
-      if let some mx := floatMax? k then
-        if exceeds m e mx then
-          err lit.pos s!"`{lit.text}` is above the largest finite value of `{← displayName k}`"
-      return ExprU.mkApps (.const s!"{k}.lit" []) [boolE (lit.neg && m != 0), .natLit m, boolE (e < 0), .natLit e.natAbs]
-    else bad
-  | _ => bad
-
 /-- A number in expression position. -/
 def elabNum (pos : Pos) (text : String) (neg : Bool) (exp : Option Ty) : M (Expr × Ty) := do
   let some n := parseNum text | err pos s!"malformed number `{text}`"
@@ -151,18 +45,6 @@ def isUntypedLit : Tree → Bool
   | _ => false
 
 /-! ### Small helpers -/
-
-/-- A type whose head is a literal's metavariable gets the literal default
-now (a structural type is needed at this point). -/
-def resolveNow (t : Ty) : M Ty := do
-  let t ← headTy t
-  if let .mvar k := t then
-    if let some d := (← get).mvars[k]? then
-      if d.lit > 0 then
-        let dflt : Ty := .con (if d.lit == 2 then "Real" else "I64") []
-        let _ ← assignTy k dflt
-        return dflt
-  return t
 
 def requireSmall (pos : Pos) (t : Ty) : M Unit := do
   match ← headTy t with
@@ -292,7 +174,9 @@ def closeOver (es : List Expr) : M (List Expr) := do
       if seen.contains id then continue
       seen := seen.insert id
       let some info := (← get).fvarInfo[id]? | internal {} s!"unknown local variable {id}"
-      let tyE ← instExpr (← instTy info.ty).toExpr
+      let tyE ← match info.tyE? with
+        | some e => instExpr e
+        | none => instExpr (← instTy info.ty).toExpr
       let v? ← info.value?.mapM instExpr
       todo := todo ++ (ExprU.fvars tyE).toArray
       if let some v := v? then todo := todo ++ (ExprU.fvars v).toArray
@@ -376,6 +260,177 @@ def defParts (t : Tree) : M DefParts := do
       | r => some r
     return { name, implicits, params := ps, result, requires := rs, body, pos := p }
   | t => err t.pos "malformed definition"
+
+/-! ### Structural recursion -/
+
+/-- A call of the definition from its own body: the induction hypothesis of
+the decreasing argument, applied to the other arguments. -/
+def recCall (p : Pos) (sig : Sig) (kargs : Array Expr) : M Expr := do
+  let some rc := (← get).recCtx | internal p "recursive call outside a recursive definition"
+  let mut ih? : Option Nat := none
+  let mut rest : Array Expr := #[]
+  for (prm, a) in sig.params.zip kargs do
+    let a ← instExpr a
+    if prm.fvar == rc.xParam then
+      match a with
+      | .fvar v =>
+        match (← get).smaller[v]? with
+        | some ih => ih? := some ih
+        | none => ruleErr p s!"in this call of `{rc.name}`, the argument for `{rc.xName}` is not a variable one step smaller than `{rc.xName}`"
+      | _ => ruleErr p s!"in this call of `{rc.name}`, the argument for `{rc.xName}` is not a variable"
+    else if prm.implicit || rc.fixed.contains prm.fvar then
+      if a != .fvar prm.fvar then
+        ruleErr p s!"in this call of `{rc.name}`, the argument `{prm.name}` must be the definition's own"
+    else rest := rest.push a
+  let some ih := ih? | internal p "no decreasing argument"
+  return ExprU.mkApps (.fvar ih) rest.toList
+
+/-- When the subject of a `match` is the decreasing parameter, the case being
+elaborated is known: the arm's pattern is specialized to it. `none`: the arm
+cannot match in this case. Otherwise the patterns over the constructor's
+fields, the bindings, and the pattern variables one step smaller (with their
+induction hypotheses). -/
+def specializeArm (sp : RecSpec) (pat : Pat) (subj : Expr) (sty : Ty) :
+    Option (List Pat × List (Nat × Expr × Ty) × List (Nat × Nat)) :=
+  let k := sp.fields.size
+  match pat with
+  | .wild => some (List.replicate k .wild, [], [])
+  | .var v => some (List.replicate k .wild, [(v, subj, sty)], [])
+  | .ctor ci args =>
+    if sp.isNat || ci != sp.ctor then none else
+    let pairs := ((args.zip sp.fields.toList).zip sp.recs.toList).filterMap fun ((a, (fid, _)), r) =>
+      match a with
+      | .var v => if r then (sp.ihs[fid]?).map (v, ·) else none
+      | _ => none
+    some (args, [], pairs)
+  | .lit v text q =>
+    if !sp.isNat then none
+    else if sp.ctor == 0 then (if v == 0 then some ([], [], []) else none)
+    else if v == 0 then none
+    else some ([.lit (v - 1) text q], [], [])
+  | .natAdd p n =>
+    if !sp.isNat || sp.ctor == 0 then none
+    else if n ≤ 1 then
+      let pairs := match p, sp.fields[0]? with
+        | .var v, some (fid, _) => match sp.ihs[fid]? with
+          | some ih => [(v, ih)]
+          | none => []
+        | _, _ => []
+      some ([p], [], pairs)
+    else some ([.natAdd p (n - 1)], [], [])
+
+/-- Report the arms never reached in any of the elaborations of a body. -/
+def flushArmLog : M Unit := do
+  let log := (← get).armLog
+  let mut reached : Array (Pos × Bool) := #[]
+  for (p, u) in log do
+    match reached.findIdx? (·.1 == p) with
+    | some i => reached := reached.modify i fun (q, v) => (q, v || u)
+    | none => reached := reached.push (p, u)
+  for (p, u) in reached do
+    if !u then warn p "this arm is never reached"
+  modify fun s => { s with armLog := #[] }
+
+/-! ### Declarations -/
+
+/-- The kernel name of the definition that holds the body of a `partial`
+definition (the constant itself is opaque). -/
+def partialBodyName (kname : String) : String := kname ++ ".body"
+
+/-- Parameter and result types with every metavariable put in. -/
+def fixSig (d : DefParts) (params : Array Param) (res : Ty) : M (Array Param × Ty) := do
+  let mut fparams : Array Param := #[]
+  for prm in params do
+    let ty ← instTy prm.ty
+    let dflt ← prm.default?.mapM instExpr
+    fparams := fparams.push { prm with ty, default? := dflt }
+    modify fun s => { s with fvarInfo := s.fvarInfo.insert prm.fvar { name := prm.name, ty } }
+  let res ← instTy res
+  let pids := fparams.toList.map (·.fvar)
+  if ((res.fvarsInto {}).toList.any fun id => !pids.contains id) then
+    notYet d.pos s!"`{d.name}`: its type depends on a variable bound inside its body"
+  return (fparams, res)
+
+/-- Send a module-level definition to the kernel. -/
+def declareDef (d : DefParts) (kname : String) (fparams : Array Param) (res : Ty) (body : Expr)
+    (isOpaque : Bool := false) : M Unit := do
+  let binders := fparams.toList.map fun prm => (prm.name, prm.fvar, prm.ty)
+  let typeE := ExprU.closeBinders (← instExpr (mkPis binders res.toExpr))
+  let valueE := ExprU.closeBinders (← instExpr (mkLams binders body))
+  let (fv1, mv1) := ExprU.collect typeE {} {}
+  let (fv2, mv2) := ExprU.collect valueE {} {}
+  if !fv1.isEmpty || !fv2.isEmpty then
+    internal d.pos s!"the definition of `{d.name}` has free variables"
+  if !mv1.isEmpty || !mv2.isEmpty then
+    internal d.pos s!"the definition of `{d.name}` has unsolved metavariables"
+  if isOpaque then
+    let ov : Pirx.Kernel.OpaqueVal := { name := kname, levelParams := [], type := typeE, value := valueE }
+    addKernelDecl d.pos (.opaqueDecl ov) s!"`{d.name}`"
+    return
+  let isThm := (res.level.toNat?) == some 0
+  if isThm then
+    let tv : Pirx.Kernel.TheoremVal := { name := kname, levelParams := [], type := typeE, value := valueE }
+    addKernelDecl d.pos (.thmDecl tv) s!"`{d.name}`"
+  else
+    let dv : Pirx.Kernel.DefinitionVal :=
+      { name := kname, levelParams := [], type := typeE, value := valueE, hints := .opaque }
+    addKernelDecl d.pos (.defnDecl dv) s!"`{d.name}`"
+
+/-- A value of type `t` with the variables `ps` in scope, when the table of
+docs/elab.md ("`partial`") gives one. `vis`: types being built (a field of
+one of them has no value). -/
+def findWitness : Nat → List (Nat × Ty) → List String → Ty → M (Option Expr)
+  | 0, _, _, _ => return none
+  | n + 1, ps, vis, t => do
+    let t ← instTy t
+    if let .sort _ := ← headTy t then return none
+    let te ← instExpr t.toExpr
+    for (id, pty) in ps do
+      let pty ← instTy pty
+      if let .sort _ := pty then continue
+      if (← instExpr pty.toExpr) == te then return some (.fvar id)
+    match ← headTy t with
+    | .con "Bool" [] => return some (boolE false)
+    | .con "Nat" [] => return some (.natLit 0)
+    | .con "String" [] => return some (.strLit "")
+    | .tuple [] => return some (.const "Unit.unit" [])
+    | .tuple items =>
+      let mut es : Array Expr := #[]
+      for it in items do
+        match ← findWitness n ps vis it with
+        | some e => es := es.push e
+        | none => return none
+      return some (ExprU.mkApps (.const s!"Tuple{items.length}.mk" []) (items.map (·.toExpr) ++ es.toList))
+    | .con k args =>
+      if (intInfo? k).isSome then return some (.app (.const s!"{k}.ofNat" []) (.natLit 0))
+      if isFloatKName k then
+        return some (ExprU.mkApps (.const s!"{k}.lit" []) [boolE false, .natLit 0, boolE false, .natLit 0])
+      let some d := (← get).inds[k]? | return none
+      match d.kind with
+      | .distinct base _ =>
+        match ← findWitness n ps vis base with
+        | some e => return some (.app (.const d.ctors[0]!.kname []) e)
+        | none => return none
+      | _ =>
+        if vis.contains k then return none
+        for c in d.ctors do
+          let mut es : Array Expr := #[]
+          let mut ok := true
+          for ft in ctorFieldTys d args c do
+            match ← findWitness n ps (k :: vis) ft with
+            | some e => es := es.push e
+            | none => ok := false; break
+          if ok then return some (ExprU.mkApps (.const c.kname []) (args.map (·.toExpr) ++ es.toList))
+        return none
+    | .fn as r =>
+      let mut xs : Array (String × Nat × Ty) := #[]
+      for a in as do
+        let id ← freshFVar "x" a
+        xs := xs.push ("x", id, a)
+      match ← findWitness n (ps ++ xs.toList.map fun (_, id, a) => (id, a)) vis r with
+      | some e => return some (mkLams xs.toList e)
+      | none => return none
+    | _ => return none
 
 /-! ### Expressions -/
 
@@ -477,6 +532,8 @@ def elabSym : Nat → LCtx → Pos → String → Option Ty → M (Expr × Ty)
       | some .defn =>
         match ← ensureDef f p n with
         | .defn sig =>
+          if sig.recSelf then
+            ruleErr p s!"`{n}` is used inside its own definition without being called"
           if sig.explicits.isEmpty then elabSigCall f ctx p sig [] exp else sigAsValue p sig
         | .untyped tree => elabCore f [] tree exp
         | _ => internal p s!"`{n}` is not elaborated"
@@ -691,30 +748,64 @@ def elabMatch : Nat → LCtx → Pos → Tree → List Tree → Option Ty → M 
   | 0, _, p, _, _, _ => internal p "expression nested too deeply"
   | f + 1, ctx, p, s, arms, exp => do
     let (es, sty) ← elabExpr f ctx s none
+    -- the decreasing parameter of a recursive definition: its case is known
+    let spec? : Option RecSpec ← do
+      match (← get).recCtx, s with
+      | some rc, .sym _ n =>
+        match ctx.find? n with
+        | some { kind := .var fv _, .. } => pure (if fv == rc.spec.xC then some rc.spec else none)
+        | _ => pure none
+      | _, _ => pure none
     let r ← match exp with
       | some x => pure x
       | none => newTyMVar p "the `match`" .anyType
     let sv ← freshFVar "s" sty (some es)
     let mut bodies : Std.HashMap Nat Expr := {}
     let mut rows : Array Row := #[]
-    let mut armInfo : Array (Nat × Pos) := #[]
+    let mut armInfo : Array (Option Nat × Pos) := #[]
     let mut allVars : Array Nat := #[]
     for arm in arms do
       match arm with
       | .list ap [.sym _ "=>", pt, e] =>
         let (pat, vars) ← checkPat 10000 ctx pt sty #[]
         allVars := allVars ++ vars.map (·.fvar)
-        let ctx' := vars.foldl (fun c v => { name := v.name, kind := .var v.fvar v.ty } :: c) ctx
-        let (eb, _) ← elabExpr f ctx' e (some r)
-        let id ← freshFVar "arm" (.tuple [])
-        bodies := bodies.insert id eb
-        rows := rows.push { pats := [pat], arm := id, binds := [] }
-        armInfo := armInfo.push (id, ap)
+        let (pats, binds) ← match spec? with
+          | none => pure (some [pat], [])
+          | some sp =>
+            match specializeArm sp pat (.fvar sv) sty with
+            | none => pure (none, [])
+            | some (ps, bs, pairs) =>
+              modify fun st => { st with smaller := pairs.foldl (fun m (v, ih) => m.insert v ih) st.smaller }
+              pure (some ps, bs)
+        match pats with
+        | none => armInfo := armInfo.push (none, ap)
+        | some pats =>
+          let ctx' := vars.foldl (fun c v => { name := v.name, kind := .var v.fvar v.ty } :: c) ctx
+          let (eb, _) ← elabExpr f ctx' e (some r)
+          let id ← freshFVar "arm" (.tuple [])
+          bodies := bodies.insert id eb
+          rows := rows.push { pats, arm := id, binds }
+          armInfo := armInfo.push (some id, ap)
       | x => err x.pos "a match arm is `PATTERN => EXPRESSION`"
     modify fun s => { s with matchNodes := 0 }
-    let tree ← compile bodies r p 100000 [(.fvar sv, sty)] rows.toList []
-    for (id, ap) in armInfo do
-      if !(← get).usedArms.contains id then warn ap "this arm is never reached"
+    let (occs, path) : List (Expr × Ty) × List PathStep := match spec? with
+      | none => ([(.fvar sv, sty)], [])
+      | some sp =>
+        let step : PathStep :=
+          if sp.isNat then
+            if sp.ctor == 0 then { name := "0", arity := 0, kind := 0, fields := [] }
+            else { name := "", arity := 1, kind := 4, fields := [] }
+          else { name := sp.ctorName, arity := sp.fields.size, kind := 0, fields := [] }
+        (sp.fields.toList.map fun (id, t) => (.fvar id, t), [step])
+    let tree ← compile bodies r p 100000 occs rows.toList path
+    let used := (← get).usedArms
+    if (← get).deferArms then
+      let log := armInfo.map fun (id?, ap) => (ap, match id? with | some id => used.contains id | none => false)
+      modify fun st => { st with armLog := st.armLog ++ log }
+    else
+      for (id?, ap) in armInfo do
+        if !(match id? with | some id => used.contains id | none => false) then
+          warn ap "this arm is never reached"
     noEscape p r (sv :: allVars.toList) "a `match`"
     return (.letE (bname "s" sv) sty.toExpr es tree, r)
 
@@ -957,7 +1048,13 @@ def elabSigCall : Nat → LCtx → Pos → Sig → List Tree → Option Ty → M
     let mut s : Subst := {}
     for prm in sig.params do
       if prm.implicit && !given.contains prm.fvar then
-        s := s.insert prm.fvar (← implicitArg p sig prm s)
+        if sig.recSelf then
+          -- a recursive call passes the definition's own implicit arguments
+          match ← headTy prm.ty with
+          | .sort pr => s := s.insert prm.fvar (.var prm.fvar prm.name pr, .fvar prm.fvar)
+          | _ => s := s.insert prm.fvar (.tuple [], .fvar prm.fvar)
+        else
+          s := s.insert prm.fvar (← implicitArg p sig prm s)
     -- the expected type informs the arguments when the result does not depend on them
     if let some x := exp then
       let explicitIds := explicit.map (·.fvar)
@@ -991,6 +1088,8 @@ def elabSigCall : Nat → LCtx → Pos → Sig → List Tree → Option Ty → M
           | none =>
             if prm.name == "" then err p s!"missing argument: `{sig.what}` takes {explicit.size} argument{if explicit.size == 1 then "" else "s"}"
             else err p s!"missing argument `{prm.name}` of `{sig.what}`"
+    if sig.recSelf then
+      return (← recCall p sig kargs, substTy s sig.result)
     return (ExprU.mkApps sig.head kargs.toList, substTy s sig.result)
 
 /-- A call of a function value: positional arguments only, all of them. -/
@@ -1089,29 +1188,37 @@ def elabType : Nat → LCtx → Tree → M Ty
 def ensureDef : Nat → Pos → String → M DefSt
   | 0, p, _ => internal p "definitions nested too deeply"
   | f + 1, p, key => do
+    let stack := (← get).defStack
+    let isTop := (stack.back?.map (·.1)) == some key
+    let mutualErr : M DefSt :=
+      notYet p s!"definitions that call each other unless all of them are `partial` (`{key}` is used while it is being defined)"
     match (← get).defs[key]? with
-    | some (.pending tree pub kname) =>
+    | some (.pending tree pub isPartial kname) =>
       modify fun s => { s with defs := s.defs.insert key .inProgress }
-      let r ← elabTopDef f tree pub kname
+      let r ← elabTopDef f key tree pub isPartial kname
       modify fun s => { s with defs := s.defs.insert key r }
       return r
-    | some .inProgress => notYet p "recursive definition"
+    | some .inProgress =>
+      if isTop then err p s!"the signature of `{key}` cannot use `{key}` itself"
+      else mutualErr
+    | some (.bodyInProgress why) => if isTop then err p why else mutualErr
+    | some (.active sig isPartial) =>
+      if isTop then
+        if isPartial then return .defn sig
+        if (← get).recCtx.isSome then return .defn { sig with recSelf := true }
+        throw { pos := p, msg := s!"`{key}` calls itself", kind := 1 }
+      else
+        -- a cycle through other definitions: all of them must be `partial`
+        let above := (stack.toList.dropWhile (·.1 != key)).drop 1
+        if isPartial && above.all (·.2) then return .defn sig
+        mutualErr
     | some r => return r
     | none => internal p s!"unknown definition `{key}`"
 
-def elabTopDef : Nat → Tree → Bool → String → M DefSt
-  | 0, t, _, _ => internal t.pos "definitions nested too deeply"
-  | f + 1, tree, pub, kname => do
-    let d ← defParts tree
-    if !d.requires.isEmpty then notYet d.pos "trait requirements"
-    if let .list q (.sym _ "elements" :: _) := d.body then notYet q "element definitions"
-    if d.params.isEmpty && d.implicits.isEmpty && d.result.isNone && isUntypedLit d.body then
-      if pub then err d.pos "a public definition must state its result type"
-      return .untyped d.body
-    if pub && d.result.isNone then err d.pos "a public definition must state its result type"
-    -- a fresh set of metavariables
-    let saved ← get
-    modify fun s => { s with mvars := #[], lits := #[], checks := #[] }
+/-- Implicit names, parameters and result type of a module-level definition. -/
+def elabSignature : Nat → DefParts → M (Array Param × LCtx × Option Ty)
+  | 0, d => internal d.pos "definitions nested too deeply"
+  | f + 1, d => do
     let mut ctx : LCtx := []
     let mut params : Array Param := #[]
     for x in d.implicits do
@@ -1132,40 +1239,181 @@ def elabTopDef : Nat → Tree → Bool → String → M DefSt
       let t ← resolveNow prm.ty
       if t.isMVar then
         err d.pos s!"cannot infer the type of the implicit parameter `{prm.name}` from the signature"
-    let (body, bty) ← elabExpr f ctx d.body rty
-    let res := rty.getD bty
+    return (params, ctx, rty)
+
+def elabTopDef : Nat → String → Tree → Bool → Bool → String → M DefSt
+  | 0, _, t, _, _, _ => internal t.pos "definitions nested too deeply"
+  | f + 1, key, tree, pub, isPartial, kname => do
+    let d ← defParts tree
+    if !d.requires.isEmpty then notYet d.pos "trait requirements"
+    if let .list q (.sym _ "elements" :: _) := d.body then notYet q "element definitions"
+    if isPartial then
+      if d.params.isEmpty then err d.pos s!"the `partial` definition `{d.name}` needs at least one parameter"
+      if d.result.isNone then err d.pos s!"the `partial` definition `{d.name}` must state its result type"
+    if !isPartial && d.params.isEmpty && d.implicits.isEmpty && d.result.isNone && isUntypedLit d.body then
+      if pub then err d.pos "a public definition must state its result type"
+      return .untyped d.body
+    if pub && d.result.isNone then err d.pos "a public definition must state its result type"
+    -- a fresh set of metavariables
+    let saved ← get
+    modify fun s => { s with mvars := #[], lits := #[], checks := #[], recCtx := none, smaller := {},
+                             deferArms := false, armLog := #[], defStack := s.defStack.push (key, isPartial) }
+    let restore : M Unit := modify fun s =>
+      { s with mvars := saved.mvars, lits := saved.lits, checks := saved.checks, recCtx := saved.recCtx,
+               smaller := saved.smaller, deferArms := saved.deferArms, armLog := saved.armLog,
+               defStack := saved.defStack }
+    let (params, ctx, rty) ← elabSignature f d
+    if isPartial then
+      -- an opaque constant whose value is any value of the type, then the body
+      let some res0 := rty | internal d.pos "no result type"
+      finalizeDef
+      let (fparams, res) ← fixSig d params res0
+      let ps := fparams.toList.map fun prm => (prm.fvar, prm.ty)
+      let some w ← findWitness 64 ps [] res |
+        err d.pos s!"the result type {← showTy res} of the `partial` definition `{d.name}` has no value the compiler can write down (a parameter of that type, `false`, `0`, `\"\"`, or a value built from these)"
+      declareDef d kname fparams res w (isOpaque := true)
+      let sig : Sig := { params := fparams, result := res, head := .const kname [], what := d.name }
+      modify fun s => { s with defs := s.defs.insert key (.active sig true), checks := #[], lits := #[] }
+      let ctx' : LCtx := fparams.foldl (fun c prm => { name := prm.name, kind := .var prm.fvar prm.ty } :: c) []
+      let (body, _) ← elabExpr f ctx' d.body (some res)
+      finalizeDef
+      declareDef d (partialBodyName kname) fparams res body
+      restore
+      return .defn sig
+    let why := if d.params.isEmpty then s!"not supported yet: recursive definition (the constant `{d.name}` uses itself)"
+      else s!"`{d.name}` calls itself, so it must state its result type"
+    match rty with
+    | some r =>
+      if d.params.isEmpty then
+        modify fun s => { s with defs := s.defs.insert key (.bodyInProgress why) }
+      else
+        let sig : Sig := { params, result := r, head := .const kname [], what := d.name }
+        modify fun s => { s with defs := s.defs.insert key (.active sig false) }
+    | none => modify fun s => { s with defs := s.defs.insert key (.bodyInProgress why) }
+    -- first as an ordinary definition; if it calls itself, by structural recursion
+    let plain : M (Option (Expr × Ty)) := do return some (← elabExpr f ctx d.body rty)
+    let attempt ← try plain catch e => if e.kind == 1 then pure none else throw e
+    let (body, res) ← match attempt, rty with
+      | some (body, bty), _ => pure (body, rty.getD bty)
+      | none, some r =>
+        modify fun s => { s with deferArms := true, armLog := #[] }
+        let body ← elabStructural f d key params r
+        flushArmLog
+        pure (body, r)
+      | none, none => internal d.pos "recursion without a result type"
     finalizeDef
-    -- the declaration
-    let mut fparams : Array Param := #[]
-    for prm in params do
-      let ty ← instTy prm.ty
-      let dflt ← prm.default?.mapM instExpr
-      fparams := fparams.push { prm with ty, default? := dflt }
-      modify fun s => { s with fvarInfo := s.fvarInfo.insert prm.fvar { name := prm.name, ty } }
-    let res ← instTy res
-    let pids := fparams.toList.map (·.fvar)
-    if ((res.fvarsInto {}).toList.any fun id => !pids.contains id) then
-      notYet d.pos s!"`{d.name}`: its type depends on a variable bound inside its body"
-    let binders := fparams.toList.map fun prm => (prm.name, prm.fvar, prm.ty)
-    let typeE := ExprU.closeBinders (← instExpr (mkPis binders res.toExpr))
-    let valueE := ExprU.closeBinders (← instExpr (mkLams binders body))
-    let (fv1, mv1) := ExprU.collect typeE {} {}
-    let (fv2, mv2) := ExprU.collect valueE {} {}
-    if !fv1.isEmpty || !fv2.isEmpty then
-      internal d.pos s!"the definition of `{d.name}` has free variables"
-    if !mv1.isEmpty || !mv2.isEmpty then
-      internal d.pos s!"the definition of `{d.name}` has unsolved metavariables"
-    let isThm := (res.level.toNat?) == some 0
-    if isThm then
-      let tv : Pirx.Kernel.TheoremVal := { name := kname, levelParams := [], type := typeE, value := valueE }
-      addKernelDecl d.pos (.thmDecl tv) s!"`{d.name}`"
-    else
-      let dv : Pirx.Kernel.DefinitionVal :=
-        { name := kname, levelParams := [], type := typeE, value := valueE, hints := .opaque }
-      addKernelDecl d.pos (.defnDecl dv) s!"`{d.name}`"
+    let (fparams, res) ← fixSig d params res
+    declareDef d kname fparams res body
     let sig : Sig := { params := fparams, result := res, head := .const kname [], what := d.name }
-    modify fun s => { s with mvars := saved.mvars, lits := saved.lits, checks := saved.checks }
+    restore
     return .defn sig
+
+/-- The body of a recursive definition: tries each possible decreasing
+parameter in order (docs/elab.md, "The structural rule"). -/
+def elabStructural : Nat → DefParts → String → Array Param → Ty → M Expr
+  | 0, d, _, _, _ => internal d.pos "definitions nested too deeply"
+  | f + 1, d, key, params, res => do
+    let mut cands : Array Param := #[]
+    for prm in params do
+      if prm.implicit then continue
+      match ← instTy prm.ty with
+      | .con "Nat" [] => cands := cands.push prm
+      | .con k _ =>
+        if let some dd := (← get).inds[k]? then
+          if let .union := dd.kind then
+            if dd.ctors.any (·.recs.any id) then cands := cands.push prm
+      | _ => pure ()
+    let mut firstErr : Option ElabError := none
+    for xp in cands do
+      try
+        return ← structAttempt f d key params res xp
+      catch e =>
+        if e.kind != 2 then throw e
+        if firstErr.isNone then firstErr := some e
+    let (pos, detail) := match firstErr with
+      | some e => (e.pos, e.msg)
+      | none => (d.pos, "no parameter is a `nat` or a union that contains itself")
+    err pos s!"`{d.name}` is not shown to terminate: {detail}; a definition that may not terminate must be marked `partial`"
+
+/-- Structural recursion on parameter `xp`: the recursor of its type, with a
+motive that returns a function of the other parameters; the body is
+elaborated once per constructor. -/
+def structAttempt : Nat → DefParts → String → Array Param → Ty → Param → M Expr
+  | 0, d, _, _, _, _ => internal d.pos "definitions nested too deeply"
+  | f + 1, d, key, params, res, xp => do
+    let res ← instTy res
+    let xty ← instTy xp.ty
+    let (recName, targs, ctors) ← match xty with
+      | .con "Nat" [] =>
+        pure ("Nat.rec", ([] : List Ty),
+          #[("0", "Nat.zero", ([] : List Ty), ([] : List Bool)), ("succ", "Nat.succ", [natTy], [true])])
+      | .con k args =>
+        let some dd := (← get).inds[k]? | internal d.pos s!"unknown type `{k}`"
+        pure (k ++ ".rec", args, dd.ctors.map fun c => (c.name, c.kname, ctorFieldTys dd args c, c.recs.toList))
+      | _ => internal d.pos "bad decreasing parameter"
+    let xfv := xty.fvarsInto {}
+    let fixed := (params.filter fun p => p.implicit || xfv.contains p.fvar).map (·.fvar)
+    let others := params.filter fun p => !p.implicit && p.fvar != xp.fvar && !xfv.contains p.fvar
+    let mut otys : Array Ty := #[]
+    for o in others do otys := otys.push (← instTy o.ty)
+    -- the type of the definition at a value `v` of the decreasing parameter,
+    -- as a function of the other parameters
+    let atX : Nat → Expr := fun v =>
+      let s : Subst := ({} : Subst).insert xp.fvar (.tuple [], .fvar v)
+      mkPis ((others.zip otys).toList.map fun (o, t) => (o.name, o.fvar, substTy s t)) (substTy s res).toExpr
+    let lvl := otys.toList.foldr (fun t acc => mkIMax t.level acc) res.level
+    let y ← freshFVar "y" xty
+    let motive : Expr := .lam (bname "y" y) xty.toExpr (atX y)
+    let mut minors : Array Expr := #[]
+    for ci in [0:ctors.size] do
+      let (cname, ckname, ftys, recs) := ctors[ci]!
+      let mut fs : Array (String × Nat × Ty) := #[]
+      for (ft, i) in ftys.toArray.zipIdx do
+        let id ← freshFVar s!"x{i}" ft
+        fs := fs.push (s!"x{i}", id, ft)
+      let mut ihs : Array (Nat × Expr) := #[]
+      let mut ihMap : Std.HashMap Nat Nat := {}
+      for ((_, fid, _), r) in fs.toList.zip recs do
+        if r then
+          let ihTy := atX fid
+          let ih ← freshFVar "ih" res
+          modify fun s => { s with fvarInfo := s.fvarInfo.modify ih fun i => { i with tyE? := some ihTy } }
+          ihs := ihs.push (ih, ihTy)
+          ihMap := ihMap.insert fid ih
+      let cval := ExprU.mkApps (.const ckname []) (targs.map (·.toExpr) ++ fs.toList.map fun (_, id, _) => .fvar id)
+      let xC ← freshFVar xp.name xty (some cval)
+      -- the other parameters again, in this case
+      let mut sub : Subst := ({} : Subst).insert xp.fvar (.tuple [], .fvar xC)
+      let mut ocs : Array (String × Nat × Ty) := #[]
+      for (o, t) in others.zip otys do
+        let t' := substTy sub t
+        let id ← freshFVar o.name t'
+        ocs := ocs.push (o.name, id, t')
+        match ← headTy t with
+        | .sort pr => sub := sub.insert o.fvar (.var id o.name pr, .fvar id)
+        | _ => sub := sub.insert o.fvar (.tuple [], .fvar id)
+      let mut cctx : LCtx := []
+      let mut oi := 0
+      for prm in params do
+        if prm.fvar == xp.fvar then
+          cctx := { name := prm.name, kind := .var xC xty } :: cctx
+        else if fixed.contains prm.fvar then
+          cctx := { name := prm.name, kind := .var prm.fvar (← instTy prm.ty) } :: cctx
+        else
+          let (_, id, t) := ocs[oi]!
+          oi := oi + 1
+          cctx := { name := prm.name, kind := .var id t } :: cctx
+      let spec : RecSpec :=
+        { xC, ctor := ci, ctorName := cname, fields := fs.map (fun (_, id, t) => (id, t)),
+          recs := recs.toArray, ihs := ihMap, isNat := recName == "Nat.rec" }
+      modify fun s => { s with recCtx := some { key, name := d.name, xParam := xp.fvar, xName := xp.name, fixed, spec } }
+      let (body, _) ← elabExpr f cctx d.body (some (substTy sub res))
+      modify fun s => { s with recCtx := none }
+      let inner := Expr.letE (bname xp.name xC) xty.toExpr cval (mkLams ocs.toList body)
+      let withIhs := ihs.foldr (fun (id, t) acc => Expr.lam (bname "ih" id) t acc) inner
+      minors := minors.push (mkLams fs.toList withIhs)
+    return ExprU.mkApps (.const recName [lvl])
+      (targs.map (·.toExpr) ++ [motive] ++ minors.toList ++ [.fvar xp.fvar] ++ others.toList.map fun o => .fvar o.fvar)
 
 end
 

@@ -1,0 +1,4 @@
+-- accept: the same recursor at motive levels 0... in a motive of sorts
+(inductive Two () () Type (Two.l Two) (Two.r Two))
+(check-eq () ((@ Two.rec 2) (fn (x Two) Type) Prop (-> Prop Prop) Two.l) Prop)
+(check-eq () ((@ Two.rec 3) (fn (x Two) (Type 1)) Type (-> Type Type) Two.r) (-> Type Type))

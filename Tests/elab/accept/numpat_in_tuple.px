@@ -1,0 +1,9 @@
+-- accept: number patterns in tuple components
+f (p: (i64, bool)) : i64 :=
+  match p:
+    (0, true) => 1
+    (0, false) => 2
+    (_, _) => 3
+t1 : f (0, true) = 1 := refl
+t2 : f (0, false) = 2 := refl
+t3 : f (4, true) = 3 := refl

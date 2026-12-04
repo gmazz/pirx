@@ -1,0 +1,5 @@
+-- reject: a + pattern on a union subject
+bad (o: Option nat) : nat :=
+  match o:
+    k + 1 => k
+    _ => 0

@@ -1,0 +1,2 @@
+-- error: (Type) without a level
+(def x () Type (Type))

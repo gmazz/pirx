@@ -1,0 +1,8 @@
+-- accept: a + pattern inside a constructor pattern
+f (o: Option nat) : nat :=
+  match o:
+    Some (k + 1) => k
+    Some 0 => 100
+    None => 200
+t1 : f (Some 5) = 4 := refl
+t2 : f (Some 0) = 100 := refl

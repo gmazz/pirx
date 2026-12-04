@@ -1,0 +1,5 @@
+-- reject: a number pattern on a union subject
+bad (o: Option i64) : i64 :=
+  match o:
+    0 => 1
+    _ => 2

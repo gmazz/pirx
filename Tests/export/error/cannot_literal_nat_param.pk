@@ -1,0 +1,3 @@
+-- error: a number literal when Nat has a parameter that makes it a different type
+(inductive Nat () ((A Type)) Type (Nat.zero (Nat A)) (Nat.succ (-> (Nat A) (Nat A))))
+(check-type () 0 Nat)

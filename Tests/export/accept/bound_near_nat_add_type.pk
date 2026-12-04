@@ -1,0 +1,6 @@
+-- accept: Nat.add with another type is an ordinary axiom: no arithmetic on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat Nat))
+(axiom k () Nat)
+(check-type () (Nat.add k) Nat)
+(check-type () (Nat.add 3) Nat)

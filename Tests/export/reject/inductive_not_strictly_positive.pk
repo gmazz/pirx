@@ -1,0 +1,3 @@
+-- reject: a nonpositive occurrence behind two arrows
+(axiom A () Type)
+(inductive Bad () () Type (Bad.mk (-> (-> (-> Bad A) A) Bad)))

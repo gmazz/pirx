@@ -1,0 +1,2 @@
+-- error: @ applied to a list
+(def x () Type (@ (f) 1))

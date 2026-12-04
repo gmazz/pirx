@@ -1,0 +1,2 @@
+-- error: the reserved word fn as the name of an axiom
+(axiom fn () Type)

@@ -1,0 +1,14 @@
+-- accept: factorial: the argument of the other call is built from the smaller variable
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+mul (m: nat, n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => add (mul m k) m
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => mul (prim.add_nat k 1) (fact k)
+t : fact 4 = 24 := refl

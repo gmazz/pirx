@@ -1,0 +1,3 @@
+-- accept: the result type Two a has a value
+type Two a := First i64 | Second a
+partial f (u: str) : Two a := f u

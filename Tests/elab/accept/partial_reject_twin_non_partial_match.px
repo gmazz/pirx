@@ -1,0 +1,5 @@
+-- accept: the match of the previous case with a catch-all and no partial
+f (x: i64) : i64 :=
+  match x:
+    0 => 1
+    _ => 2

@@ -1,0 +1,5 @@
+-- accept: a Prop may have a field in Type (no universe condition for Prop)
+(inductive Inh () ((A Type)) Prop (Inh.mk (-> A (Inh A))))
+(axiom B () Type)
+(axiom b () B)
+(theorem t () (Inh B) (Inh.mk B b))

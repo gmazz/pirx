@@ -1,0 +1,6 @@
+-- warn: the same negative literal twice
+f (x: i8) : i8 :=
+  match x:
+    -1 => 1
+    -1 => 2
+    _ => 3

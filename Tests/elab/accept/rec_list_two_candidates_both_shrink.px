@@ -1,0 +1,11 @@
+-- accept: two list parameters that both get smaller at the call
+type List a := Nil | Cons a (List a)
+common (xs: List a, ys: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      match ys:
+        Nil => 0
+        Cons g u => prim.add_nat (common t u) 1
+t1 : common (Cons 1 (Cons 2 Nil)) (Cons 3 Nil) = 1 := refl
+t2 : common (Cons 1 (Cons 2 Nil)) (Cons 3 (Cons 4 Nil)) = 2 := refl

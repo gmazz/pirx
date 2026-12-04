@@ -1,0 +1,2 @@
+-- accept: named arguments at a call of the partial definition itself
+partial f (x: i64, y: i64) : i64 := f y:=x x:=y

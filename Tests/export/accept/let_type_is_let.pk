@@ -1,0 +1,3 @@
+-- accept: let for a type and a term of it
+(axiom p () Prop)
+(check-eq () (let (T Type Prop) T) Prop)

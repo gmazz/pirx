@@ -1,0 +1,5 @@
+-- warn: k + 1 after a variable
+f (n: nat) : nat :=
+  match n:
+    m => m
+    k + 1 => k

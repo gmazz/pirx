@@ -1,0 +1,3 @@
+-- accept: a theorem that states a partial call equals itself, with two parameters
+partial f (x: i64, y: i64) : i64 := f y x
+t (a: i64, b: i64) : f a b = f a b := refl

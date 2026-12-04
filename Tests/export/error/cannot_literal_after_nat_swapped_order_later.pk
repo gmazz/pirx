@@ -1,0 +1,4 @@
+-- error: a number literal after a Nat that is bound only later is still unbound
+(axiom B () Type)
+(check-type () 1 B)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))

@@ -1,0 +1,8 @@
+-- reject: check-type with the wrong type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-type () a P)

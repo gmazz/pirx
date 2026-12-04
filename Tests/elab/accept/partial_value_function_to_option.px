@@ -1,0 +1,2 @@
+-- accept: the result type i64 -> Option a has a value
+partial f (u: str) : i64 -> Option a := f u

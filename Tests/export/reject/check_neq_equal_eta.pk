@@ -1,0 +1,4 @@
+-- reject: check-neq on eta-equal functions
+(axiom A () Type)
+(axiom f () (-> A A))
+(check-neq () (fn (x A) (f x)) f)

@@ -1,0 +1,2 @@
+-- error: a reserved word as an inductive type name
+(inductive Prop () () Type)

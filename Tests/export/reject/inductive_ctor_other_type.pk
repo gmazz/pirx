@@ -1,0 +1,3 @@
+-- reject: a constructor whose result is another type
+(axiom A () Type)
+(inductive T () () Type (T.mk A))

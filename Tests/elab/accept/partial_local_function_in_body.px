@@ -1,0 +1,4 @@
+-- accept: a partial definition that has an ordinary local helper
+partial f (x: i64) : i64 :=
+  h (a: i64) : i64 := prim.add_i64 a 1
+  f (h x)

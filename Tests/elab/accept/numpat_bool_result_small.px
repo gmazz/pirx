@@ -1,0 +1,8 @@
+-- accept: 0, 1 and k + 2 from the contract
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+t1 : small 1 = true := refl
+t2 : small 7 = false := refl

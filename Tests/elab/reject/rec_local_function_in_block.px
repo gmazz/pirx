@@ -1,0 +1,7 @@
+-- reject: a local function in a block that calls itself
+f (x: nat) : nat :=
+  go (n: nat) : nat :=
+    match n:
+      0 => 0
+      k + 1 => go k
+  go x

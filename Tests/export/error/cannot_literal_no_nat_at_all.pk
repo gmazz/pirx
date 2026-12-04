@@ -1,0 +1,3 @@
+-- error: a number literal in a file that declares no Nat
+(axiom A () Type)
+(check-type () 5 A)

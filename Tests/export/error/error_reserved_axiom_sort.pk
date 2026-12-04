@@ -1,0 +1,2 @@
+-- error: the reserved word sort as the name of an axiom
+(axiom sort () Type)

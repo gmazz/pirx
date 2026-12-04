@@ -1,0 +1,5 @@
+-- accept: a family in Type u built from a polymorphic parameter
+(inductive Box (u) ((A (sort (succ u)))) (sort (succ u)) (Box.mk (-> A ((@ Box u) A))))
+(axiom X () Type)
+(axiom x () X)
+(check-type () ((@ Box.mk 0) X x) ((@ Box 0) X))

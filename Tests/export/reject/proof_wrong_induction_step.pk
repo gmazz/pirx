@@ -1,0 +1,10 @@
+-- reject: add n 0 = n by induction with a step that returns the hypothesis
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(theorem bad () (pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n))
+  (fn (n Nat) ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add k Nat.zero) k)) ((@ Eq.refl 1) Nat Nat.zero)
+    (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add k Nat.zero) k)) ih)) n)))

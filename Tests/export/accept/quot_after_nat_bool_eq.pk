@@ -1,0 +1,8 @@
+-- accept: (quot) in a file that also binds Nat and Bool
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(axiom r () (-> Nat (-> Nat Prop)))
+(check-type () ((@ Quot.mk 1) Nat r 3) ((@ Quot 1) Nat r))

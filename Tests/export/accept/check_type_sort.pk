@@ -1,0 +1,5 @@
+-- accept: check-type for sorts
+(check-type () Prop Type)
+(check-type () Type (sort 2))
+(check-type () (-> Prop Prop) Type)
+(check-type () (pi (T Type) T) (sort 2))

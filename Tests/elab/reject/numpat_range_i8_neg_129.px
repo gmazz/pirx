@@ -1,0 +1,5 @@
+-- reject: the literal pattern -129 is out of range at i8
+bad (x: i8) : i8 :=
+  match x:
+    -129 => 1
+    _ => 0

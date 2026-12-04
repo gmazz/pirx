@@ -1,0 +1,2 @@
+-- error: a definition without a value
+(def d () Type)

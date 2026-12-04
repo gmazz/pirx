@@ -1,0 +1,3 @@
+-- accept: the result type Shape has a value
+type Shape := Circle (r: f32) | Rect (w: f32, h: f32)
+partial f (u: str) : Shape := f u

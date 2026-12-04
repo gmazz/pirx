@@ -1,0 +1,2 @@
+-- error: the reserved word Type as the name of an axiom
+(axiom Type () Type)

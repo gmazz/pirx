@@ -1,0 +1,9 @@
+-- accept: literal patterns at the ends of the range of i32 with a catch-all
+f (x: i32) : i32 :=
+  match x:
+    -2147483648 => 1
+    2147483647 => 2
+    _ => 0
+t1 : f (-2147483648) = 1 := refl
+t2 : f 2147483647 = 2 := refl
+t3 : f 5 = 0 := refl

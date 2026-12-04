@@ -1,0 +1,5 @@
+-- reject: an integer literal pattern on Real is not supported yet
+bad (x: Real) : i64 :=
+  match x:
+    0 => 1
+    _ => 0

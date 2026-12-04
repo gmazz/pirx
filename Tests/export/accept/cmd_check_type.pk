@@ -1,0 +1,5 @@
+-- accept: check-type with a type that needs delta
+(axiom A () Type)
+(axiom a () A)
+(def B () Type A)
+(check-type () a B)

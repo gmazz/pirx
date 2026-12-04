@@ -1,0 +1,4 @@
+-- reject: False is not proved by an inhabitant of Prop
+(inductive False () () Prop)
+(axiom P () Prop)
+(theorem bad () False P)

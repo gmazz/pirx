@@ -1,0 +1,7 @@
+-- accept: the recursive call is in a branch of an if
+type List a := Nil | Cons a (List a)
+count_true (xs: List bool) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => if h then prim.add_nat (count_true t) 1 else count_true t
+t : count_true (Cons true (Cons false (Cons true Nil))) = 2 := refl

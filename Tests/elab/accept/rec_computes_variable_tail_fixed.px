@@ -1,0 +1,7 @@
+-- accept: the same one step: the body with t put in
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+ok (t: List i64) : length (Cons 1 t) = prim.add_nat (length t) 1 := refl

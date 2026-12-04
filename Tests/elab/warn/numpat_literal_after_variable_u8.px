@@ -1,0 +1,5 @@
+-- warn: a literal after a variable pattern
+f (x: u8) : u8 :=
+  match x:
+    y => y
+    0 => 2

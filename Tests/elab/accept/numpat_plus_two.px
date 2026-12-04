@@ -1,0 +1,9 @@
+-- accept: 0, 1 and k + 2 together are complete
+f (n: nat) : nat :=
+  match n:
+    0 => 100
+    1 => 101
+    k + 2 => k
+t1 : f 0 = 100 := refl
+t2 : f 1 = 101 := refl
+t3 : f 9 = 7 := refl

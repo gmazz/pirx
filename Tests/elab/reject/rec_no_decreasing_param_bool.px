@@ -1,0 +1,5 @@
+-- reject: a bool parameter cannot decrease
+f (b: bool) : i64 :=
+  match b:
+    true => 1
+    false => f true

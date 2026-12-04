@@ -1,0 +1,2 @@
+-- reject: a proposition without a proof among the parameters
+partial bad (x: nat) : x = 1 := bad x

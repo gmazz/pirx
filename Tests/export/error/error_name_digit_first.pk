@@ -1,0 +1,2 @@
+-- error: a name that starts with a digit followed by letters
+(axiom 1a () Type)

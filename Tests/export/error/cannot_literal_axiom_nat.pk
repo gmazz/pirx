@@ -1,0 +1,4 @@
+-- error: a number literal when Nat is an axiom (not bound)
+(axiom Nat () Type)
+(axiom n () Nat)
+(check-type () 5 Nat)

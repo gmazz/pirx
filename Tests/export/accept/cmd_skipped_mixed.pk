@@ -1,0 +1,10 @@
+-- accept: skipped commands nf, type and check-level-* among exported ones
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom A () Type)
+(nf () (fn (x A) x))
+(type () Nat.zero)
+(check-level-eq (u v) (max u v) (max v u))
+(check-level-neq () 0 1)
+(check-level-le (u) u (succ u))
+(check-level-nle (u) (succ u) u)
+(check-type () Nat.zero Nat)

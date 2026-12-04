@@ -1,0 +1,7 @@
+-- accept: the first list parameter does not shrink, so the second one is the decreasing parameter
+type List a := Nil | Cons a (List a)
+skipping (xs: List a, ys: List a) : nat :=
+  match ys:
+    Nil => 0
+    Cons h t => prim.add_nat (skipping xs t) 1
+t : skipping (Cons 5 Nil) (Cons 1 (Cons 2 Nil)) = 2 := refl

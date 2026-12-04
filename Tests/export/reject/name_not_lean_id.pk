@@ -1,0 +1,4 @@
+-- reject: id is not Lean's id
+(axiom A () Type)
+(axiom a () A)
+(check-type () (id a) A)

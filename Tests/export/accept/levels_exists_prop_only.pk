@@ -1,0 +1,5 @@
+-- accept: Exists: a field that is not a proof, eliminates only into Prop (one level parameter)
+(inductive Ex (u) ((A (sort u)) (P (-> A Prop))) Prop (Ex.intro (pi (w A) (-> (P w) ((@ Ex u) A P)))))
+(theorem ex_elim () (pi (A Type) (pi (P (-> A Prop)) (pi (Q Prop) (-> (pi (w A) (-> (P w) Q)) (-> ((@ Ex 1) A P) Q)))))
+  (fn (A Type) (fn (P (-> A Prop)) (fn (Q Prop) (fn (f (pi (w A) (-> (P w) Q))) (fn (h ((@ Ex 1) A P))
+    ((@ Ex.rec 1) A P (fn (e ((@ Ex 1) A P)) Q) f h)))))))

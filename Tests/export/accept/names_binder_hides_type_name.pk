@@ -1,0 +1,5 @@
+-- accept: a binder named like a type used as a type
+(axiom A () Type)
+(def f () (pi (A Type) (-> A A)) (fn (A Type) (fn (x A) x)))
+(axiom a () A)
+(check-eq () (f A a) a)

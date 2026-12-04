@@ -1,0 +1,6 @@
+-- reject: an argument of the wrong type
+(axiom A () Type)
+(axiom B () Type)
+(axiom a () A)
+(axiom f () (-> B A))
+(check-type () (f a) A)

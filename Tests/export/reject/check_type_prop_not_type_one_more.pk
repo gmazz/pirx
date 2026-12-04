@@ -1,0 +1,2 @@
+-- reject: Prop is not Type 1's inhabitant
+(check-type () Prop (sort 2))

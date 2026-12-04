@@ -1,0 +1,6 @@
+-- accept: a call on 0 equals the zero arm
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+t (m: nat) : add m 0 = m := refl

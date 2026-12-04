@@ -1,0 +1,4 @@
+-- accept: constructors of Nat in the other order: an ordinary Pirx.Nat with its own recursor
+(inductive Nat () () Type (Nat.succ (-> Nat Nat)) (Nat.zero Nat))
+(def one () Nat (Nat.succ Nat.zero))
+(check-eq () ((@ Nat.rec 1) (fn (n Nat) Nat) (fn (n Nat) (fn (r Nat) n)) one one) Nat.zero)

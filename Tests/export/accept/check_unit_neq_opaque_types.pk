@@ -1,0 +1,4 @@
+-- accept: check-neq between the types of different axioms
+(axiom A () Type)
+(axiom B () Type)
+(check-neq () A B)

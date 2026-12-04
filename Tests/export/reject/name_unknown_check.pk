@@ -1,0 +1,4 @@
+-- reject: a check that mentions an unknown name
+(axiom A () Type)
+(axiom a () A)
+(check-eq () a missing)

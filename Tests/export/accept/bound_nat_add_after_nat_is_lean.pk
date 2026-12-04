@@ -1,0 +1,7 @@
+-- accept: Nat.add as definition: its value is not exported, Lean's own add is used
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def Nat.add () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.add 40 2) 42)
+(theorem t () ((@ Eq 1) Nat (Nat.add 40 2) 42) ((@ Eq.refl 1) Nat 42))

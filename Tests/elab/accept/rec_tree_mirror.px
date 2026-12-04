@@ -1,0 +1,7 @@
+-- accept: a tree function that returns a tree and swaps the recursive calls
+type Tree a := Leaf | Node (l: Tree a, v: a, r: Tree a)
+mirror (t: Tree a) : Tree a :=
+  match t:
+    Leaf => Leaf
+    Node l v r => Node (mirror r) v (mirror l)
+t : mirror (Node Leaf 1 (Node Leaf 2 Leaf)) = Node (Node Leaf 2 Leaf) 1 Leaf := refl

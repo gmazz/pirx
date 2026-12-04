@@ -1,0 +1,6 @@
+-- accept: bound Nat next to other inductive types named like Lean's
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Int () () Type (Int.ofNat (-> Nat Int)) (Int.negSucc (-> Nat Int)))
+(inductive List () ((A Type)) Type (List.nil (List A)) (List.cons (-> A (-> (List A) (List A)))))
+(check-type () (List.cons Nat 3 (List.nil Nat)) (List Nat))
+(check-type () (Int.negSucc 4) Int)

@@ -1,0 +1,5 @@
+-- accept: Nat.add declared before Nat is an ordinary constant, whatever follows
+(axiom Nat.add () Prop)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-type () Nat.add Prop)
+(check-type () (Nat.succ 3) Nat)

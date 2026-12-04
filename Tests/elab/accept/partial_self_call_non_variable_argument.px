@@ -1,0 +1,5 @@
+-- accept: a partial call whose argument is a call of itself
+partial f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f (f k)

@@ -1,0 +1,2 @@
+-- error: -> with three arguments
+(def x () Type (-> Type Type Type))

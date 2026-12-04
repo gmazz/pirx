@@ -1,0 +1,7 @@
+-- accept: record eta for a type with no fields: two variables are equal
+(inductive Unit () () Type (Unit.star Unit))
+(axiom u1 () Unit)
+(axiom u2 () Unit)
+(check-eq () u1 u2)
+(check-eq () u1 Unit.star)
+(check-eq () (fn (x Unit) x) (fn (x Unit) Unit.star))

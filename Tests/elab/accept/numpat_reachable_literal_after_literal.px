@@ -1,0 +1,7 @@
+-- accept: different literals are all reachable
+f (x: i64) : i64 :=
+  match x:
+    0 => 1
+    1 => 2
+    2 => 3
+    _ => 4

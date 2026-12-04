@@ -1,0 +1,4 @@
+-- reject: arithmetic does not wrap at 2^64
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.add 18446744073709551615 1) 0)

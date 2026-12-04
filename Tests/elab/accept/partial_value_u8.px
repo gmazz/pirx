@@ -1,0 +1,2 @@
+-- accept: the result type u8 has a value
+partial f (u: str) : u8 := f u

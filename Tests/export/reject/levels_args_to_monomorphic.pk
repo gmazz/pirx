@@ -1,0 +1,3 @@
+-- reject: level arguments for a constant without level parameters
+(axiom A () Type)
+(check-type () (@ A 1) Type)

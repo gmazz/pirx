@@ -1,0 +1,3 @@
+-- reject: two large literals that differ by one
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () 18446744073709551616 18446744073709551615)

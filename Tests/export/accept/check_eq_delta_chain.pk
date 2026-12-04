@@ -1,0 +1,8 @@
+-- accept: check-eq through a chain of definitions
+(axiom A () Type)
+(axiom a () A)
+(def d1 () A a)
+(def d2 () A d1)
+(def d3 () A d2)
+(check-eq () d3 a)
+(check-eq () d3 d1)

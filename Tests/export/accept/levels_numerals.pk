@@ -1,0 +1,7 @@
+-- accept: level numerals
+(check-type () (sort 3) (sort 4))
+(check-type () (sort 0) (sort 1))
+(check-type () (Type 5) (sort 7))
+(check-eq () (sort 2) (Type 1))
+(check-eq () Prop (sort 0))
+(check-eq () Type (sort 1))

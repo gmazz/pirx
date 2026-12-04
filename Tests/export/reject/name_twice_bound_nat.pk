@@ -1,0 +1,3 @@
+-- reject: the standard Nat declared twice
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))

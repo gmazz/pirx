@@ -1,0 +1,12 @@
+-- accept: the smaller variable is at the recursive field of a constructor with a nested pattern before it
+type List a := Nil | Cons a (List a)
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+count_somes (xs: List (Option a)) : nat :=
+  match xs:
+    Nil => 0
+    Cons (Some v) t => add 1 (count_somes t)
+    Cons None t => count_somes t
+t : count_somes (Cons (Some 1) (Cons None (Cons (Some 2) Nil))) = 2 := refl

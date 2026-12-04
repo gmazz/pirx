@@ -1,0 +1,8 @@
+-- accept: add on nat with k + 1, as in the contract
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+t1 : add 2 3 = 5 := refl
+t2 (m: nat) : add m 0 = m := refl
+t3 (m: nat) : add m 2 = prim.add_nat (prim.add_nat m 1) 1 := refl

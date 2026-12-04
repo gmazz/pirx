@@ -1,0 +1,7 @@
+-- accept: only one of the two recursive fields is followed
+type Tree a := Leaf | Node (l: Tree a, v: a, r: Tree a)
+left_depth (t: Tree a) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => prim.add_nat (left_depth l) 1
+t : left_depth (Node (Node Leaf 1 Leaf) 2 Leaf) = 2 := refl

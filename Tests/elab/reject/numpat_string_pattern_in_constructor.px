@@ -1,0 +1,6 @@
+-- reject: a string pattern inside a constructor
+bad (o: Option str) : i64 :=
+  match o:
+    Some "a" => 1
+    Some _ => 2
+    None => 3

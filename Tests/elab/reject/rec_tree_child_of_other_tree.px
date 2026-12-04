@@ -1,0 +1,6 @@
+-- reject: a tree call on a variable that is not a field of the matched tree
+type Tree a := Leaf | Node (l: Tree a, v: a, r: Tree a)
+f (t: Tree i64, u: Tree i64) : nat :=
+  match u:
+    Leaf => 0
+    Node l v r => f l u

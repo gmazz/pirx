@@ -1,0 +1,4 @@
+-- accept: Nat.pow declared as a definition with a wrong value is still Lean's Nat.pow on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.pow () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.pow 2 10) 1024)

@@ -1,0 +1,2 @@
+-- reject: check-eq of sorts at different levels
+(check-eq (u) (sort u) (sort (succ u)))

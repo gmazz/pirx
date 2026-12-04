@@ -1,0 +1,5 @@
+-- reject: -1 is not a nat pattern
+bad (n: nat) : nat :=
+  match n:
+    -1 => 1
+    _ => 0

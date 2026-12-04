@@ -1,0 +1,6 @@
+-- accept: a level parameter named like a constant
+(axiom u () Type)
+(axiom v () Type)
+(def g (u) (Type u) (sort u))
+(check-type () u Type)
+(check-type () (@ g 0) Type)

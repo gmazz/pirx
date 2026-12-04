@@ -1,0 +1,5 @@
+-- reject: the literal pattern 32768 is out of range at i16
+bad (x: i16) : i16 :=
+  match x:
+    32768 => 1
+    _ => 0

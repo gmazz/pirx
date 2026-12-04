@@ -1,0 +1,7 @@
+-- reject: a constructor whose tail is a variable computes one step, and the result is not the tail itself
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+bad (t: List i64) : length (Cons 1 t) = length t := refl

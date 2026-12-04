@@ -1,0 +1,7 @@
+-- reject: a partial definition cannot produce a value of an empty type, so it cannot prove 1 = 2
+type Wrap := W Wrap
+absurd (w: Wrap) : 1 = 2 :=
+  match w:
+    W v => absurd v
+partial mk (x: i64) : Wrap := mk x
+bad : 1 = 2 := absurd (mk 0)

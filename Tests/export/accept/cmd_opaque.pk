@@ -1,0 +1,6 @@
+-- accept: an opaque constant used as a term
+(axiom A () Type)
+(axiom a () A)
+(opaque c () A a)
+(check-type () c A)
+(check-eq () c c)

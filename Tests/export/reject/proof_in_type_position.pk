@@ -1,0 +1,4 @@
+-- reject: a proof used where a type is needed
+(axiom P () Prop)
+(axiom p () P)
+(def bad () p p)

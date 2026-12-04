@@ -1,0 +1,2 @@
+-- error: level parameters that are not a list
+(axiom A u Type)

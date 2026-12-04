@@ -1,0 +1,5 @@
+-- reject: check-eq that would need the value of an opaque constant
+(axiom A () Type)
+(axiom a () A)
+(opaque c () A a)
+(check-eq () c a)

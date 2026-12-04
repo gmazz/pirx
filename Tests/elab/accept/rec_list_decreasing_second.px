@@ -1,0 +1,9 @@
+-- accept: the decreasing parameter is the second one
+type List a := Nil | Cons a (List a)
+count_from (acc: nat, xs: List a) : nat :=
+  match xs:
+    Nil => acc
+    Cons h t => count_from (prim.add_nat acc 1) t
+t1 : count_from 10 (Cons true (Cons false Nil)) = 12 := refl
+empty : List bool := Nil
+t2 (n: nat) : count_from n empty = n := refl

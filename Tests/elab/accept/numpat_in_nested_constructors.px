@@ -1,0 +1,7 @@
+-- accept: a literal under two constructors
+f (o: Option (Option nat)) : nat :=
+  match o:
+    Some (Some 0) => 1
+    Some (Some (k + 1)) => k
+    Some None => 2
+    None => 3

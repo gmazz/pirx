@@ -1,0 +1,6 @@
+-- reject: K-like reduction does not apply outside Prop: Eq in Type has no K
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Type) (Eq.refl ((@ Eq u) A a a)))
+(axiom A () Type)
+(axiom a () A)
+(axiom h () ((@ Eq 1) A a a))
+(check-eq () ((@ Eq.rec 1 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) A)) a a h) a)

@@ -1,0 +1,2 @@
+-- error: the reserved word let as the name of an axiom
+(axiom let () Type)

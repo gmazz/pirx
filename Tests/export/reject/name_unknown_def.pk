@@ -1,0 +1,3 @@
+-- reject: a definition that mentions an unknown name
+(axiom A () Type)
+(def bad () A missing)

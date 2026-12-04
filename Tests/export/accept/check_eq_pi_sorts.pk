@@ -1,0 +1,3 @@
+-- accept: check-eq of types that need beta to agree
+(axiom A () Type)
+(check-eq () (pi (x ((fn (T Type) T) A)) A) (-> A A))

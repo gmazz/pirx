@@ -1,0 +1,6 @@
+-- reject: Eq.rec with a motive that returns a type where the level argument says Prop
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def bad () (pi (A Type) (pi (a A) (pi (b A) (-> ((@ Eq 1) A a b) A))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) A)) a b h))))))

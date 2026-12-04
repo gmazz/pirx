@@ -1,0 +1,5 @@
+-- accept: a level parameter that the definition does not use
+(axiom A () Type)
+(axiom a () A)
+(def c (u v) A a)
+(check-eq () (@ c 0 3) a)

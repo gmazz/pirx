@@ -1,0 +1,4 @@
+-- reject: a Prop with a data field not fixed by indices cannot eliminate into Type
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Ex () ((P (-> Nat Prop))) Prop (Ex.intro (pi (w Nat) (-> (P w) (Ex P)))))
+(def bad () (pi (P (-> Nat Prop)) (-> (Ex P) Nat)) (fn (P (-> Nat Prop)) (fn (h (Ex P)) (Ex.rec P (fn (z (Ex P)) Nat) (fn (w Nat) (fn (hw (P w)) w)) h))))

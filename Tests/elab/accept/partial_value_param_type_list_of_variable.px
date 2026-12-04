@@ -1,0 +1,3 @@
+-- accept: the result type Box a has a value
+type Box a := MkBox a
+partial f (b: Box a) : Box a := f b

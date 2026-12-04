@@ -1,0 +1,7 @@
+-- accept: k + 1 binds the predecessor
+pred (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k
+t1 : pred 5 = 4 := refl
+t2 : pred 0 = 0 := refl

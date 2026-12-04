@@ -1,0 +1,5 @@
+-- reject: a theorem named like an earlier definition
+(axiom P () Prop)
+(axiom p () P)
+(theorem t () (-> P P) (fn (x P) x))
+(theorem t () (-> P P) (fn (x P) x))

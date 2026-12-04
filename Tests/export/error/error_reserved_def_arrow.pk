@@ -1,0 +1,2 @@
+-- error: -> as a declared name
+(def -> () Type Prop)

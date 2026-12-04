@@ -1,0 +1,4 @@
+-- reject: a record with a field that has no value
+type Wrap := W Wrap
+R := record { w: Wrap, k: i64 }
+partial f (x: i64) : R := f x

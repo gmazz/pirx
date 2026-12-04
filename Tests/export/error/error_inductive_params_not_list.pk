@@ -1,0 +1,2 @@
+-- error: inductive with parameters that are not a list
+(inductive T () A Type)

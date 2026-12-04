@@ -1,0 +1,5 @@
+-- reject: the literal pattern 18446744073709551616 is out of range at u64
+bad (x: u64) : u64 :=
+  match x:
+    18446744073709551616 => 1
+    _ => 0

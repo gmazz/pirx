@@ -1,0 +1,2 @@
+-- accept: the result is a, a parameter of type a comes later
+partial f (n: nat, d: a) : a := if prim.eq_nat n 0 then d else f (prim.sub_nat n 1) d

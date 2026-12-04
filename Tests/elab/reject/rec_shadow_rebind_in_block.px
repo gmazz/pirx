@@ -1,0 +1,8 @@
+-- reject: a block binding that reuses the name of a smaller variable is not smaller
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      t := xs
+      f t

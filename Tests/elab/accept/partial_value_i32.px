@@ -1,0 +1,2 @@
+-- accept: the result type i32 has a value
+partial f (u: str) : i32 := f u

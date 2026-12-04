@@ -1,0 +1,5 @@
+-- accept: another parameter whose type mentions the decreasing parameter
+f (n: nat, h: n = n) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f k refl

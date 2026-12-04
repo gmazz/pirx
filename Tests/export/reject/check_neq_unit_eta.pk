@@ -1,0 +1,5 @@
+-- reject: check-neq on two terms of a unit-like type
+(inductive Unit () () Type (Unit.star Unit))
+(axiom u1 () Unit)
+(axiom u2 () Unit)
+(check-neq () u1 u2)

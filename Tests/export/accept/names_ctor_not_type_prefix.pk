@@ -1,0 +1,6 @@
+-- accept: constructors not named after their type
+(inductive Foo () () Type (mk Foo))
+(inductive Bar () () Type (Baz Bar) (Qux (-> Bar Bar)))
+(check-type () mk Foo)
+(check-type () (Qux Baz) Bar)
+(check-eq () ((@ Bar.rec 1) (fn (x Bar) Bar) Baz (fn (x Bar) (fn (r Bar) (Qux r))) (Qux Baz)) (Qux Baz))

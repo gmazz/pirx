@@ -1,0 +1,2 @@
+-- reject: Prop and Type are different
+(check-eq () Prop Type)

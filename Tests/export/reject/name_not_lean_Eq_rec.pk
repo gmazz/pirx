@@ -1,0 +1,2 @@
+-- reject: Eq.rec is not Lean's when the file has no Eq
+(check-type () Eq.rec Prop)

@@ -1,0 +1,3 @@
+-- accept: the result type List a has a value
+type List a := Nil | Cons a (List a)
+partial f (u: str) : List a := f u

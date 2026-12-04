@@ -1,0 +1,6 @@
+-- warn: a wildcard after a complete set of nat patterns is never reached
+f (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => 2
+    _ => 3

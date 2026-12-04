@@ -1,0 +1,5 @@
+-- reject: a match on i64 with listed literals only
+bad (x: i64) : i64 :=
+  match x:
+    0 => 1
+    1 => 2

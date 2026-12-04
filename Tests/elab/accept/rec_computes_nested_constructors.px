@@ -1,0 +1,7 @@
+-- accept: a call on nested constructors computes all the way down
+type List a := Nil | Cons a (List a)
+sum (xs: List nat) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat h (sum t)
+t : sum (Cons 1 (Cons 2 (Cons 3 Nil))) = 6 := refl

@@ -1,0 +1,6 @@
+-- accept: Eq.rec with a motive into Type: transport along an equality of types
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def cast () (pi (A Type) (pi (B Type) (-> ((@ Eq 2) Type A B) (-> A B))))
+  (fn (A Type) (fn (B Type) (fn (h ((@ Eq 2) Type A B))
+    ((@ Eq.rec 1 2) Type A (fn (X Type) (fn (e ((@ Eq 2) Type A X)) (-> A X))) (fn (x A) x) B h)))))

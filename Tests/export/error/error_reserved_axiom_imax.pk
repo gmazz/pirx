@@ -1,0 +1,2 @@
+-- error: the reserved word imax as the name of an axiom
+(axiom imax () Type)

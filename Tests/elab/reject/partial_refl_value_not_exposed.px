@@ -1,0 +1,3 @@
+-- reject: the value used for the result type is not what the call equals
+partial f (x: nat) : nat := f x
+bad : f 1 = 0 := refl

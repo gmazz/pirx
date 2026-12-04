@@ -1,0 +1,5 @@
+-- accept: Eq.rec on a proof variable reduces (K) when the indices agree
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(check-eq () (fn (h ((@ Eq 1) Nat 3 3)) ((@ Eq.rec 1 1) Nat 3 (fn (z Nat) (fn (e ((@ Eq 1) Nat 3 z)) Nat)) 9 3 h)) (fn (h ((@ Eq 1) Nat 3 3)) 9))

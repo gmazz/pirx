@@ -1,0 +1,8 @@
+-- accept: an equality-like Prop with another name is an ordinary declaration; J and K reduce
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Id (u) ((A (sort u)) (a A)) (-> A Prop) (Id.rfl ((@ Id u) A a a)))
+(theorem Id.sym () (pi (A Type) (pi (x A) (pi (y A) (-> ((@ Id 1) A x y) ((@ Id 1) A y x)))))
+  (fn (A Type) (fn (x A) (fn (y A) (fn (h ((@ Id 1) A x y))
+    ((@ Id.rec 0 1) A x (fn (z A) (fn (e ((@ Id 1) A x z)) ((@ Id 1) A z x))) ((@ Id.rfl 1) A x) y h))))))
+(check-eq () ((@ Id.rec 1 1) Nat (Nat.succ Nat.zero) (fn (z Nat) (fn (e ((@ Id 1) Nat (Nat.succ Nat.zero) z)) Nat)) 5 (Nat.succ Nat.zero) ((@ Id.rfl 1) Nat (Nat.succ Nat.zero))) 5)
+(check-eq () (fn (h ((@ Id 1) Nat Nat.zero Nat.zero)) ((@ Id.rec 1 1) Nat Nat.zero (fn (z Nat) (fn (e ((@ Id 1) Nat Nat.zero z)) Nat)) 5 Nat.zero h)) (fn (h ((@ Id 1) Nat Nat.zero Nat.zero)) 5))

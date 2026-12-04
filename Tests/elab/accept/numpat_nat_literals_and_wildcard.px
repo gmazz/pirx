@@ -1,0 +1,9 @@
+-- accept: literals and a wildcard on nat
+f (n: nat) : nat :=
+  match n:
+    0 => 10
+    1 => 11
+    _ => 12
+t1 : f 0 = 10 := refl
+t2 : f 1 = 11 := refl
+t3 : f 7 = 12 := refl

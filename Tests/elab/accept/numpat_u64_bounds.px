@@ -1,0 +1,9 @@
+-- accept: literal patterns at the ends of the range of u64 with a catch-all
+f (x: u64) : u64 :=
+  match x:
+    0 => 1
+    18446744073709551615 => 2
+    _ => 0
+t1 : f 0 = 1 := refl
+t2 : f 18446744073709551615 = 2 := refl
+t3 : f 5 = 0 := refl

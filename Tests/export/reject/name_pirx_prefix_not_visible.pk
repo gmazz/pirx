@@ -1,0 +1,3 @@
+-- reject: the exported prefix is not part of the file's names: Pirx.a is not a
+(axiom a () Type)
+(check-type () Pirx.a Type)

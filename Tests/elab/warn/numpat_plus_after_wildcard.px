@@ -1,0 +1,5 @@
+-- warn: k + 1 after a wildcard
+f (n: nat) : nat :=
+  match n:
+    _ => 1
+    k + 1 => k

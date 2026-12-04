@@ -1,0 +1,8 @@
+-- accept: hexadecimal literal patterns, positive and negative
+f (x: i32) : i32 :=
+  match x:
+    0xFF => 1
+    -0x10 => 2
+    _ => 3
+t1 : f 255 = 1 := refl
+t2 : f (-16) = 2 := refl

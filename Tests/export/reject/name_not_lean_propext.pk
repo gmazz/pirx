@@ -1,0 +1,2 @@
+-- reject: propext is not Lean's axiom
+(check-type () propext Prop)

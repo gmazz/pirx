@@ -1,0 +1,2 @@
+-- reject: a level parameter in check-eq where the sorts differ for some values
+(check-eq (u v) (sort u) (sort v))

@@ -1,0 +1,8 @@
+-- accept: a call on a constructor computes one step when its fields are variables
+type List a := Nil | Cons a (List a)
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+t1 (ys: List i64) : append Nil ys = ys := refl
+t2 (xs: List i64, ys: List i64) : append (Cons 1 xs) ys = Cons 1 (append xs ys) := refl

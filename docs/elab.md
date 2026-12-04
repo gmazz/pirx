@@ -517,19 +517,22 @@ definition is kept out of proofs.
   | `bool`, an integer type, `nat`, `f32`, `f64`, `Real`, `str` | `false`, `0`, `""` |
   | `()`, a tuple | each component has a value |
   | a record | each field has a value |
-  | a union | some alternative has only fields with a value, not counting fields of the union's own type |
+  | a union | some alternative has no field of the union's own type, and each of its fields has a value |
   | a distinct type | the type it was made from has a value |
   | `A -> R`, `(A, B) -> R` | `R` has a value (the arguments count as parameters) |
 
-  Nothing else has a value: not `Type`, not a type variable without a
-  parameter of that type, and a proposition only when a parameter proves it.
+  Nothing else has a value: not `Type` or `Prop` (also when a parameter has
+  that type: a `partial` definition cannot return a type), not a type
+  variable without a parameter of that type, and a proposition only when a
+  parameter proves it.
 
 `match partial` is still not supported yet.
 
 How it reaches the kernel: an opaque constant of the definition's type whose
 value is the value found above, and a second definition that holds the checked
-body for the interpreter of a later round. The name of the second definition
-is the implementer's choice and is recorded here after the round.
+body for the interpreter of a later round. For a definition `NAME` of
+module `m` the opaque constant is `m.NAME` and the second definition is
+`m.NAME.body` (a theorem when the result type is a proposition).
 
 ## Number patterns
 
@@ -659,3 +662,63 @@ Rejected, each on its own (with the declarations above):
     itself; `partial` definitions may call each other; a `partial` constant is
     an error.
 13. The table that says which result types have a value.
+
+## Clarifications added after round 2
+
+Readings chosen by the implementation or the test corpus where the contract
+was silent, and two corrections to the contract.
+
+Corrections:
+
+- **Unions in the value table.** The row read "not counting fields of the
+  union's own type", which gave `type Wrap := W Wrap` a value although the
+  type is empty. An alternative counts only when it has no field of the
+  union's own type. `Wrap` and `type Stream a := Next a (Stream a)` have no
+  value.
+- **`Type` and `Prop`** never have a value, also when a parameter has that
+  type. Type parameters do not count as parameters for the table.
+
+Recursion:
+
+- A recursive call that leaves out a parameter with a default takes the
+  default again, not the current value.
+- A named argument takes one term: write `acc:=(prim.add_nat acc 1)`, since
+  `acc:=prim.add_nat acc 1` is a named argument followed by two positional
+  ones.
+- A binding that renames a smaller variable (`u := t`, then `f u`) is not
+  smaller. A block binding, `fn` parameter or inner pattern variable that
+  reuses the name of a smaller variable hides it and is not smaller either.
+- A local function may call the enclosing definition on a smaller variable.
+- A pattern variable may have the name of the decreasing parameter.
+- Explicit parameters that the type of the decreasing parameter mentions are
+  passed unchanged at a recursive call, like the implicit ones.
+- The types of other parameters, and the result type, may mention the
+  decreasing parameter.
+- Inside a recursive definition, an arm of a `match` on the decreasing
+  parameter knows which constructor it is in, so `refl` sees more there than
+  the round 1 rule promises. Nothing changes outside recursive definitions.
+- A signature or default that uses the definition itself is an error.
+- Definitions that call each other are "not supported yet" as soon as one
+  member of the cycle is not `partial`.
+
+`partial`:
+
+- Opaque means the kernel never unfolds it. Equations that hold without
+  unfolding it still hold: `spin (prim.add_i64 1 2) = spin 3`, and
+  `wrap 3 = inc 3` when `wrap x := inc x` is an ordinary definition.
+- A `partial` definition may call itself at another element type.
+- A local `partial` definition is not supported yet.
+
+Number patterns:
+
+- A wildcard after a complete set of `nat` patterns, and the same value
+  written twice (`16` and `0x10`), get the unreachable-arm warning.
+- When the type of the subject is not known, a literal pattern makes it
+  `i64` and a `p + N` pattern makes it `nat`.
+- A number pattern on a `distinct` type or on a type variable is an error.
+- `k + j`, `(k + 1) + 1` and a constructor on the left of `+` are errors
+  (from the resolver or the elaborator).
+- A lowercase name in a pattern is always a new variable, also when a
+  constant of that name exists.
+- Limit: `p + N` with `N` of about 10,000 or more exceeds the match size
+  limit ("this match is too large to compile", status 1).

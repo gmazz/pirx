@@ -1,0 +1,9 @@
+-- accept: a literal in a recursive constructor pattern
+type List a := Nil | Cons a (List a)
+f (xs: List u8) : nat :=
+  match xs:
+    Cons 0 _ => 1
+    Cons _ _ => 2
+    Nil => 3
+t1 : f (Cons 0 Nil) = 1 := refl
+t2 : f (Cons 4 Nil) = 2 := refl

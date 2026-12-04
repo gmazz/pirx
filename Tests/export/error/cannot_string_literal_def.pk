@@ -1,0 +1,3 @@
+-- error: a string literal in a definition
+(opaque String () Type Prop)
+(def s () String "abc")

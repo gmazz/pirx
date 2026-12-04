@@ -1,0 +1,4 @@
+-- reject: a literal has type Nat, not Bool
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-type () 3 Bool)

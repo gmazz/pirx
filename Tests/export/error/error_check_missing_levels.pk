@@ -1,0 +1,3 @@
+-- error: check-eq without the list of levels
+(axiom A () Type)
+(check-eq A A)

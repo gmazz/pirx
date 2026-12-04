@@ -1,0 +1,555 @@
+=== accept r2_tree_size
+type Tree := Leaf | Node (l: Tree, r: Tree)
+size (t: Tree) : nat :=
+  match t:
+    Leaf => 1
+    Node l r => prim.add_nat (prim.add_nat (size l) (size r)) 1
+t1 : size (Node Leaf (Node Leaf Leaf)) = 5 := refl
+=== accept r2_second_param
+type List a := Nil | Cons a (List a)
+app2 (ys: List a, xs: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (app2 ys t)
+t1 : app2 (Cons 9 Nil) (Cons 1 (Cons 2 Nil)) = Cons 1 (Cons 2 (Cons 9 Nil)) := refl
+t2 (ys: List i64) : app2 ys Nil = ys := refl
+=== accept r2_named_and_default
+type List a := Nil | Cons a (List a)
+sum (xs: List i64, acc: i64 := 0) : i64 :=
+  match xs:
+    Nil => acc
+    Cons h t => sum acc:=(prim.add_i64 acc h) xs:=t
+t1 : sum (Cons 1 (Cons 2 Nil)) = 3 := refl
+t2 : sum (Cons 1 Nil) 10 = 11 := refl
+=== accept r2_default_at_call
+type List a := Nil | Cons a (List a)
+cnt (xs: List i64, step: i64 := 1) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_i64 (cnt t) step
+t1 : cnt (Cons 5 (Cons 5 Nil)) = 2 := refl
+t2 : cnt (Cons 5 (Cons 5 Nil)) 3 = 4 := refl
+=== accept r2_call_under_if_fn_block
+type List a := Nil | Cons a (List a)
+f (xs: List i64, b: bool) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      g := fn y: prim.add_i64 y (f t b)
+      r := if b then f t (not b) else h
+      prim.add_i64 (g 1) r where z := 1
+t1 : f (Cons 5 Nil) true = 1 := refl
+=== accept r2_local_fn_calls_self_ok
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      helper (k: i64) : i64 := prim.add_i64 k (f t)
+      helper h
+t1 : f (Cons 1 (Cons 2 Nil)) = 3 := refl
+=== accept r2_nat_uses_param
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => prim.add_nat n (f k)
+t1 : f 3 = 6 := refl
+=== accept r2_nat_literal_arms_with_rec
+f (n: nat) : nat :=
+  match n:
+    0 => 10
+    3 => 30
+    k + 1 => f k
+t1 : f 5 = 30 := refl
+t2 : f 2 = 10 := refl
+t3 : f 3 = 30 := refl
+=== accept r2_theorem_rec
+t (n: nat) : 0 = 0 :=
+  match n:
+    0 => refl
+    k + 1 => t k
+=== accept r2_wild_arms_rec
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Cons h t => prim.add_i64 1 (f t)
+    _ => 0
+t1 : f (Cons 1 (Cons 1 Nil)) = 2 := refl
+=== warn r2_unreached_in_rec: never reached
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    _ => 1
+    Cons h t => f t
+=== reject r2_nonexhaustive_rec: `Nil` is missing
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Cons h t => f t
+=== accept r2_two_matches
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  a := match xs:
+    Nil => 0
+    Cons h t => f t
+  b := match xs:
+    Nil => 1
+    Cons h t => h
+  prim.add_i64 a b
+t1 : f (Cons 5 (Cons 6 Nil)) = 12 := refl
+=== accept r2_param_of_option_list
+type List a := Nil | Cons a (List a)
+count (xs: List (Option a)) : nat :=
+  match xs:
+    Nil => 0
+    Cons (Some v) t => prim.add_nat 1 (count t)
+    Cons None t => count t
+t1 : count (Cons (Some 1) (Cons None (Cons (Some 2) Nil))) = 2 := refl
+=== accept r2_brace_implicit_own
+type List a := Nil | Cons a (List a)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len {a := a} t)
+t1 : len (Cons true Nil) = 1 := refl
+=== reject r2_brace_implicit_other: not shown to terminate
+type List a := Nil | Cons a (List a)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len {a := i64} Nil)
+=== reject r2_two_steps: not shown to terminate
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons a (Cons b rest) => f rest
+    Cons a Nil => 1
+=== reject r2_k_plus_2: not shown to terminate
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 0
+    k + 2 => f k
+=== reject r2_second_match: not shown to terminate
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons a t =>
+      match t:
+        Nil => 1
+        Cons b r => f r
+=== reject r2_tuple_subject: not shown to terminate
+type List a := Nil | Cons a (List a)
+f (xs: List i64, n: i64) : i64 :=
+  match (xs, n):
+    (Nil, _) => 0
+    (Cons a t, _) => f t n
+=== reject r2_shadowed_param: not shown to terminate
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  xs := Cons 1 xs
+  match xs:
+    Nil => 0
+    Cons a t => f t
+=== reject r2_as_value: not shown to terminate
+type List a := Nil | Cons a (List a)
+app (g: List i64 -> i64, xs: List i64) : i64 := g xs
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons a t => app f t
+=== reject r2_nested_call_arg: not shown to terminate
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f (f k)
+=== reject r2_same_arg: not shown to terminate
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f n
+=== reject r2_var_arm_not_smaller: not shown to terminate
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    m => f m
+=== reject r2_default_uses_self
+f (n: nat, m: nat := f 0) : nat :=
+  match n:
+    0 => m
+    k + 1 => f k
+=== reject r2_mutual_nonpartial: call each other
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => g k
+g (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f k
+=== reject r2_mutual_one_partial: call each other
+partial f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => g k
+g (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f k
+=== reject r2_mutual_one_partial_rev: call each other
+g (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => f k
+partial f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => g k
+=== accept r2_partial_calls_rec
+type List a := Nil | Cons a (List a)
+len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len t)
+partial lp (xs: List a) : nat := prim.add_nat (len xs) (lp xs)
+g (xs: List i64) : nat := lp xs
+=== accept r2_rec_calls_partial
+partial spin (x: nat) : nat := spin x
+f (n: nat) : nat :=
+  match n:
+    0 => spin 0
+    k + 1 => f k
+t1 : f 3 = spin 0 := refl
+=== reject r2_const_self: recursive definition
+x : i64 := x
+=== reject r2_local_rec: not supported yet
+f (n: nat) : nat :=
+  g (m: nat) : nat := g m
+  g n
+=== accept r2_partial_values
+type List a := Nil | Cons a (List a)
+type T := B (x: T) | A (x: i64, y: bool)
+R := record { a: f32, b: str, c: Real, d: (u8, f64) }
+M := distinct u16
+partial p1 (x: i64) : R := p1 x
+partial p2 (x: i64) : T := p2 x
+partial p3 (x: i64) : M := p3 x
+partial p4 (x: i64) : (i64 -> bool) := p4 x
+partial p5 (x: i64) : () := p5 x
+partial p6 (x: i64) : List a := p6 x
+partial p7 (x: i64) : Option a := p7 x
+partial p8 (x: a) : (a, a) := p8 x
+partial p9 (x: i64, h: x = x) : x = x := p9 x h
+partial p10 (x: i64) : (bool, str) -> Result a i8 := p10 x
+partial p11 (x: i64) : (a, nat) -> a := p11 x
+pub partial p12 (x: i64) : i64 := p12 x
+=== reject r2_partial_self_type: no value
+type T := Mk (x: T)
+partial bad (x: i64) : T := bad x
+=== reject r2_partial_type_result: no value
+partial bad (x: i64) : Type := bad x
+=== reject r2_partial_union_no_value: no value
+partial bad (x: i64) : Result a a := bad x
+=== reject r2_partial_union_no_value2: no value
+type W := Mk (f: (i64, bool))
+partial bad (x: i64) : (i64, a) := bad x
+=== reject r2_partial_no_result: must state
+partial bad (x: i64) := 1
+=== reject r2_pub_partial_no_result
+pub partial bad (x: i64) := 1
+=== reject r2_partial_type: only a definition
+partial type T := A | B
+=== reject r2_partial_opaque_nonrec: not equal
+partial id1 (x: i64) : i64 := x
+t : id1 3 = 3 := refl
+=== accept r2_partial_opaque_self
+partial id1 (x: i64) : i64 := x
+t : id1 3 = id1 3 := refl
+=== accept r2_partial_as_value
+partial spin (x: i64) : i64 := spin x
+apply (g: i64 -> i64, x: i64) : i64 := g x
+t : apply spin 3 = spin 3 := refl
+=== accept r2_partial_named_default
+partial f (x: i64, y: i64 := 2) : i64 := f y:=x x:=y
+t : f 1 = f 1 2 := refl
+=== accept r2_partial_mutual3
+partial a (n: nat) : nat := b n
+partial b (n: nat) : nat := c n
+partial c (n: nat) : nat := a n
+=== accept r2_partial_body_type_error_free
+partial f (n: nat) : bool := if prim.eq_nat n 0 then true else f (prim.sub_nat n 1)
+=== reject r2_partial_body_error
+partial f (n: nat) : bool := 1
+=== accept r2_nested_number_patterns
+f (p: (nat, i64)) : i64 :=
+  match p:
+    (0, 0) => 1
+    (k + 1, -5) => 2
+    (_, _) => 3
+t1 : f (0, 0) = 1 := refl
+t2 : f (4, -5) = 2 := refl
+t3 : f (0, -5) = 3 := refl
+t4 : f (1, 0) = 3 := refl
+=== accept r2_option_number
+f (o: Option nat) : nat :=
+  match o:
+    Some 0 => 100
+    Some (k + 1) => k
+    None => 7
+t1 : f (Some 5) = 4 := refl
+t2 : f (Some 0) = 100 := refl
+t3 : f None = 7 := refl
+=== warn r2_same_literal_twice: never reached
+f (x: i64) : i64 :=
+  match x:
+    1 => 1
+    1 => 2
+    _ => 3
+=== warn r2_plus_after_plus: never reached
+f (x: nat) : nat :=
+  match x:
+    0 => 0
+    k + 1 => k
+    j + 1 => j
+=== warn r2_lit_after_plus: never reached
+f (x: nat) : nat :=
+  match x:
+    0 => 0
+    1 => 0
+    2 => 0
+    k + 3 => k
+    5 => 5
+=== warn r2_number_after_catchall: never reached
+f (x: u8) : u8 :=
+  match x:
+    y => y
+    5 => 5
+=== reject r2_float_pattern
+f (x: f64) : f64 :=
+  match x:
+    1.5 => 1
+    _ => 2
+=== reject r2_int_on_float: not supported yet
+f (x: f32) : f32 :=
+  match x:
+    1 => 1
+    _ => 2
+=== reject r2_float_on_int
+f (x: i64) : i64 :=
+  match x:
+    1.0 => 1
+    _ => 2
+=== reject r2_num_on_bool
+f (x: bool) : i64 :=
+  match x:
+    0 => 1
+    _ => 2
+=== reject r2_num_on_union
+f (x: Option i64) : i64 :=
+  match x:
+    0 => 1
+    _ => 2
+=== reject r2_num_on_str
+f (x: str) : i64 :=
+  match x:
+    0 => 1
+    _ => 2
+=== reject r2_plus_zero
+f (x: nat) : nat :=
+  match x:
+    k + 0 => k
+=== reject r2_plus_ctor
+f (x: nat) : nat :=
+  match x:
+    (Some k) + 1 => 1
+    _ => 0
+=== reject r2_neg_nat
+f (x: nat) : nat :=
+  match x:
+    -1 => 1
+    _ => 0
+=== reject r2_neg_u8
+f (x: u8) : nat :=
+  match x:
+    -1 => 1
+    _ => 0
+=== accept r2_i8_bounds
+f (x: i8) : i8 :=
+  match x:
+    -128 => 1
+    127 => 2
+    _ => 3
+t1 : f (-128) = 1 := refl
+t2 : f 127 = 2 := refl
+t3 : f 0 = 3 := refl
+=== reject r2_i8_out: out of the range
+f (x: i8) : i8 :=
+  match x:
+    128 => 1
+    _ => 3
+=== accept r2_u64_max
+f (x: u64) : bool :=
+  match x:
+    18446744073709551615 => true
+    _ => false
+t1 : f 18446744073709551615 = true := refl
+t2 : f 0 = false := refl
+=== accept r2_hex_pattern
+f (x: nat) : bool :=
+  match x:
+    0x10 => true
+    _ => false
+t1 : f 16 = true := refl
+=== accept r2_big_nat_literal
+f (x: nat) : bool :=
+  match x:
+    1000000 => true
+    _ => false
+t1 : f 1000000 = true := refl
+t2 : f 999999 = false := refl
+=== accept r2_plus_big
+f (x: nat) : nat :=
+  match x:
+    k + 500 => k
+    _ => 0
+t1 : f 600 = 100 := refl
+t2 : f 10 = 0 := refl
+=== reject r2_string_pattern: not supported yet
+f (x: str) : i64 :=
+  match x:
+    "a" => 1
+    _ => 2
+=== reject r2_nat_missing_message: `3` is missing
+f (x: nat) : nat :=
+  match x:
+    0 => 0
+    1 => 0
+    2 => 0
+    k + 4 => k
+=== reject r2_nat_only_literals: `2` is missing
+f (x: nat) : nat :=
+  match x:
+    0 => 0
+    1 => 0
+=== accept r2_untyped_subject
+g : nat :=
+  match 3:
+    0 => 1
+    k + 1 => k
+t : g = 2 := refl
+=== accept r2_untyped_subject_lit
+g : i64 :=
+  match 3:
+    0 => 1
+    _ => 2
+t : g = 2 := refl
+=== accept r2_destructure_number_free
+f (p: (nat, nat)) : nat :=
+  (a, b) := p
+  match a:
+    0 => b
+    k + 1 => k
+=== accept r2_rec_in_where
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : i64 :=
+  match xs:
+    Nil => 0
+    Cons h t => r where r := prim.add_i64 h (f t)
+t : f (Cons 1 (Cons 2 Nil)) = 3 := refl
+=== accept r2_rec_dependent_other
+f (n: nat, m: nat, h: m = m) : nat :=
+  match n:
+    0 => m
+    k + 1 => f k m h
+t : f 3 4 refl = 4 := refl
+=== accept r2_rec_type_param_explicit
+type List a := Nil | Cons a (List a)
+len (T: Type, xs: List T) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len T t)
+t : len i64 (Cons 1 Nil) = 1 := refl
+=== reject r2_rec_type_param_changed: not shown to terminate
+type List a := Nil | Cons a (List a)
+len (T: Type, xs: List T) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len i64 Nil)
+=== accept r2_rec_other_type_param
+idn (T: Type, n: nat, v: T) : T :=
+  match n:
+    0 => v
+    k + 1 => idn T k v
+t : idn bool 3 true = true := refl
+=== accept r2_rec_second_candidate
+type List a := Nil | Cons a (List a)
+f (n: nat, xs: List i64) : nat :=
+  match xs:
+    Nil => n
+    Cons h t => f n t
+t : f 4 (Cons 1 Nil) = 4 := refl
+=== accept r2_nat_rec_inside_option_result
+f (n: nat) : Option nat :=
+  match n:
+    0 => None
+    k + 1 => match f k:
+      None => Some 0
+      Some v => Some (prim.add_nat v 1)
+t : f 3 = Some 2 := refl
+=== accept r2_rec_result_mentions_param
+t (n: nat) : n = n :=
+  match n:
+    0 => refl
+    k + 1 => refl
+=== reject r2_rec_no_result_type_nat
+f (n: nat) :=
+  match n:
+    0 => 0
+    k + 1 => f k
+=== accept r2_rec_bool_payload
+type L := E | C (b: bool, rest: L)
+alltrue (l: L) : bool :=
+  match l:
+    E => true
+    C b rest => if b then alltrue rest else false
+t1 : alltrue (C true (C true E)) = true := refl
+t2 : alltrue (C true (C false E)) = false := refl
+=== accept r2_rec_pub
+type List a := Nil | Cons a (List a)
+pub len (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat 1 (len t)
+=== accept r2_partial_record_default_caller
+R := record { v: i64 := 0 }
+partial f (x: i64) : R := {v := x}
+g : R := f 1
+=== accept r2_computes_with_variables
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+t1 (ys: List i64) : append (Cons 1 Nil) ys = Cons 1 ys := refl
+t2 (h: i64, t: List i64) : length (Cons h t) = prim.add_nat (length t) 1 := refl
+t3 (ys: List bool) : append Nil ys = ys := refl
+=== reject r2_no_compute_on_var: not equal
+type List a := Nil | Cons a (List a)
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+bad (xs: List i64) : append xs Nil = xs := refl
+=== accept r2_spin_partial_doc
+partial spin (x: i64) : i64 := spin x
+t7 : spin 3 = spin 3 := refl
+=== reject r2_match_partial: not supported yet
+f (x: i64) : i64 := match partial x:
+  0 => 1

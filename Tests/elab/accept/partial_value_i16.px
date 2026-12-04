@@ -1,0 +1,2 @@
+-- accept: the result type i16 has a value
+partial f (u: str) : i16 := f u

@@ -1,0 +1,793 @@
+=== accept r2_doc_examples
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+t1 : length (Cons 1 (Cons 2 Nil)) = 2 := refl
+t2 : add 2 3 = 5 := refl
+t3 (m: nat) : add m 0 = m := refl
+t4 : rev_onto (Cons 1 (Cons 2 Nil)) Nil = Cons 2 (Cons 1 Nil) := refl
+t5 : sign (-1) = 7 := refl
+t6 : small 7 = false := refl
+t7 : spin 3 = spin 3 := refl
+
+=== reject rej_f:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+f (x: i64) : i64 := f x
+
+=== reject rej_down:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+down (n: i64) : i64 := if prim.eq_i64 n 0 then 0 else down (prim.sub_i64 n 1)
+
+=== reject rej_length2:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+length2 (xs: List a) :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length2 t) 1
+
+=== reject rej_add0:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad (n: nat) : add 0 n = n := refl
+
+=== reject rej_spin3:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad : spin 3 = 3 := refl
+
+=== reject rej_partial_eq:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+partial bad (x: nat) : x = 1 := bad x
+
+=== reject rej_partial_a:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+partial bad (xs: List a) : a := bad xs
+
+=== reject rej_partial_const:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+partial bad : i64 := bad
+
+=== reject rej_nocatch:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad (x: i64) : i64 :=
+  match x:
+    0 => 1
+    1 => 2
+
+=== reject rej_missing1:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 2 => k
+
+=== reject rej_plus_i64:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad (x: i64) : i64 :=
+  match x:
+    k + 1 => k
+    _ => 0
+
+=== reject rej_u8_range:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+bad (x: u8) : u8 :=
+  match x:
+    300 => 1
+    _ => 0
+
+=== reject rej_fib:
+type List a := Nil | Cons a (List a)
+
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+
+partial spin (x: i64) : i64 := spin x
+
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+partial odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k
+
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+
+
+fib (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 1
+    k + 2 => prim.add_nat (fib (prim.add_nat k 1)) (fib k)

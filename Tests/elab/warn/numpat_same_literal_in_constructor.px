@@ -1,0 +1,7 @@
+-- warn: the same literal twice under a constructor
+f (o: Option i64) : i64 :=
+  match o:
+    Some 0 => 1
+    Some 0 => 2
+    Some _ => 3
+    None => 4

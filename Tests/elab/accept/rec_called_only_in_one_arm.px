@@ -1,0 +1,8 @@
+-- accept: the recursive call is in only one arm and follows only one of two recursive fields
+type Shape := Dot | Line Shape | Pair Shape Shape
+depth (s: Shape) : nat :=
+  match s:
+    Dot => 0
+    Line x => prim.add_nat (depth x) 1
+    Pair a b => prim.add_nat (depth a) 1
+t : depth (Line (Line Dot)) = 2 := refl

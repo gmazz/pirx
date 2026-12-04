@@ -1,0 +1,3 @@
+-- accept: the result type Color has a value
+type Color := Red | Green
+partial f (u: str) : Color := f u

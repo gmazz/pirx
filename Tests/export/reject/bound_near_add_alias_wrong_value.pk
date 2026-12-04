@@ -1,0 +1,4 @@
+-- reject: Nat.add typed through an alias, defined as projection: ordinary, so not Lean's sum
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.add (u) (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () ((@ Nat.add 3) 2 3) 3)

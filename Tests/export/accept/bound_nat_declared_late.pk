@@ -1,0 +1,5 @@
+-- accept: literals are allowed once Nat is bound, not before; definitions before it do not use them
+(axiom A () Type)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def two () Nat 2)
+(check-eq () two (Nat.succ (Nat.succ Nat.zero)))

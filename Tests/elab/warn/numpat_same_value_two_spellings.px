@@ -1,0 +1,6 @@
+-- warn: 16 and 0x10 are the same value
+f (x: i64) : i64 :=
+  match x:
+    16 => 1
+    0x10 => 2
+    _ => 3

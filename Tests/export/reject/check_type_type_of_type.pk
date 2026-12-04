@@ -1,0 +1,2 @@
+-- reject: Type does not have type Type
+(check-type () Type Type)

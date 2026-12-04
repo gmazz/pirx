@@ -1,0 +1,5 @@
+-- reject: a Prop with two constructors cannot eliminate into Type
+(inductive Or () ((a Prop) (b Prop)) Prop (Or.inl (-> a (Or a b))) (Or.inr (-> b (Or a b))))
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom X () Prop)
+(def bad () (-> (Or X X) Nat) (fn (h (Or X X)) (Or.rec X X (fn (z (Or X X)) Nat) (fn (x X) Nat.zero) (fn (y X) (Nat.succ Nat.zero)) h)))

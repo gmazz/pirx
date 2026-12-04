@@ -1,0 +1,6 @@
+-- reject: Eq.refl at level 0 with the carrier Prop, which is not a Prop
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(axiom P () Prop)
+(axiom p () P)
+(check-type () ((@ Eq.refl 0) Prop P) ((@ Eq 0) Prop P P))

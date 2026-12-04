@@ -1,0 +1,10 @@
+-- accept: a type with a parameter, as in the contract's example, and its recursor
+(inductive Tree () ((A Type)) Type (leaf (Tree A)) (node (-> (Tree A) (-> A (-> (Tree A) (Tree A))))))
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def size () (pi (A Type) (-> (Tree A) Nat))
+  (fn (A Type) (fn (t (Tree A))
+    ((@ Tree.rec 1) A (fn (x (Tree A)) Nat) Nat.zero
+      (fn (l (Tree A)) (fn (x A) (fn (r (Tree A)) (fn (il Nat) (fn (ir Nat) (Nat.succ il))))))  t))))
+(axiom B () Type)
+(axiom b () B)
+(check-eq () (size B (node B (leaf B) b (leaf B))) 1)

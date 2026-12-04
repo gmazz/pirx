@@ -1,0 +1,6 @@
+-- warn: k + 3 after k + 1
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k
+    j + 3 => j

@@ -1,0 +1,8 @@
+-- accept: axioms that are bound arithmetic names and a quotient: how they count in the axioms line is not tested here
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(axiom z () Nat)
+(check-eq () (Nat.add 1 1) 2)

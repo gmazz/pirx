@@ -1,0 +1,9 @@
+-- accept: the same with the call on the first smaller variable
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      match t:
+        Nil => 1
+        Cons g u => f t

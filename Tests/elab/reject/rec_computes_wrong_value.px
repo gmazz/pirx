@@ -1,0 +1,7 @@
+-- reject: length of a two-element list is not 3
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+bad : length (Cons 1 (Cons 2 Nil)) = 3 := refl

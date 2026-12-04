@@ -1,0 +1,3 @@
+-- error: (quot) when Eq is an axiom
+(axiom Eq (u) (pi (A (sort u)) (-> A (-> A Prop))))
+(quot)

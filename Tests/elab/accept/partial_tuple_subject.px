@@ -1,0 +1,6 @@
+-- accept: a partial definition that matches on a tuple containing the parameter
+type List a := Nil | Cons a (List a)
+partial f (xs: List i64, ys: List i64) : nat :=
+  match (xs, ys):
+    (Nil, _) => 0
+    (Cons h t, _) => f t ys

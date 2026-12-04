@@ -1,0 +1,4 @@
+-- accept: Nat.mul declared as a definition with a wrong value is still Lean's Nat.mul on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.mul () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.mul 6 7) 42)

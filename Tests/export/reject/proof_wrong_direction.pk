@@ -1,0 +1,5 @@
+-- reject: refl proves b = a from a = b
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(theorem bad () (pi (x Nat) (pi (y Nat) (-> ((@ Eq 1) Nat x y) ((@ Eq 1) Nat y x)))) (fn (x Nat) (fn (y Nat) (fn (h ((@ Eq 1) Nat x y)) ((@ Eq.refl 1) Nat x)))))

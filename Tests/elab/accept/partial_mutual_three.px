@@ -1,0 +1,4 @@
+-- accept: three partial definitions in a cycle
+partial a (x: i64) : i64 := b x
+partial b (x: i64) : i64 := c x
+partial c (x: i64) : i64 := a x

@@ -1,0 +1,2 @@
+-- error: a level parameter listed twice in a check
+(check-eq (u u) Prop Prop)

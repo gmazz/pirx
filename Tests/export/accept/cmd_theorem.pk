@@ -1,0 +1,3 @@
+-- accept: a theorem proved by a function
+(axiom P () Prop)
+(theorem imp_self () (-> P P) (fn (x P) x))

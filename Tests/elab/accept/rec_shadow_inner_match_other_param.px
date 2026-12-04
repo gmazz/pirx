@@ -1,0 +1,10 @@
+-- accept: the second parameter decreases; the inner pattern variable hides the outer one
+type List a := Nil | Cons a (List a)
+f (xs: List i64, ys: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      match ys:
+        Nil => 7
+        Cons h2 t => prim.add_nat (f xs t) 1
+t1 : f (Cons 1 Nil) (Cons 1 (Cons 2 Nil)) = 9 := refl

@@ -1,0 +1,2 @@
+-- reject: a non-recursive partial definition must also state its result type
+partial f (x: i64) := x

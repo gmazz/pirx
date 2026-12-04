@@ -1,0 +1,10 @@
+-- accept: a recursive definition that uses another recursive definition
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+mul (m: nat, n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => add (mul m k) m
+t : mul 3 4 = 12 := refl

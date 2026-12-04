@@ -1,0 +1,6 @@
+-- accept: name parts made of digits or starting with digits
+(axiom a.1 () Type)
+(axiom a.12 () Type)
+(axiom a.1b () Type)
+(axiom x () a.1)
+(check-type () x a.1)

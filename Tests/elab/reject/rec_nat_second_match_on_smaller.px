@@ -1,0 +1,8 @@
+-- reject: k + 1 on a smaller nat variable gives two steps
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 =>
+      match k:
+        0 => 1
+        j + 1 => f j

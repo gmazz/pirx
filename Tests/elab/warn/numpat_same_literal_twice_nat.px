@@ -1,0 +1,6 @@
+-- warn: the same literal twice on nat
+f (n: nat) : nat :=
+  match n:
+    0 => 1
+    0 => 2
+    k + 1 => k

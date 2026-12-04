@@ -79,17 +79,31 @@ def ensureTuple (pos : Pos) (n : Nat) : M Unit := do
 
 /-! ### Collecting the module -/
 
-/-- Look through `pub` and annotations. -/
+/-- Look through `pub`, `partial` and annotations. -/
 def unwrapDecl : Nat → Tree → Bool → (Tree × Bool)
   | 0, t, p => (t, p)
   | n + 1, t, p =>
     match t with
     | .list _ [.sym _ "pub", d] => unwrapDecl n d true
+    | .list _ [.sym _ "partial", d] => unwrapDecl n d p
     | .list _ (.sym _ "#" :: rest) =>
       match rest.getLast? with
       | some d => unwrapDecl n d p
       | none => (t, p)
     | _ => (t, p)
+
+/-- Is the declaration wrapped in `partial` (through `pub` and annotations)? -/
+def declIsPartial : Nat → Tree → Bool
+  | 0, _ => false
+  | n + 1, t =>
+    match t with
+    | .list _ [.sym _ "partial", _] => true
+    | .list _ [.sym _ "pub", d] => declIsPartial n d
+    | .list _ (.sym _ "#" :: rest) =>
+      match rest.getLast? with
+      | some d => declIsPartial n d
+      | none => false
+    | _ => false
 
 /-- The name of a type declaration, when the tree is one. -/
 def typeDeclName? : Tree → Option String
@@ -120,9 +134,14 @@ def collectModule (trees : Array Tree) : M (Array (String × Pos)) := do
     if let some n := typeDeclName? d then typeNames := typeNames.insert n
   for t in trees do
     let (d, pub) := unwrapDecl 100 t false
+    let isPartial := declIsPartial 100 t
+    if isPartial then
+      match d with
+      | .list _ (.sym _ "def" :: _) => pure ()
+      | _ => err d.pos "only a definition can be `partial`"
     match d with
     | .list p (.sym _ "def" :: .sym _ n :: _) =>
-      modify fun s => { s with defs := s.defs.insert n (.pending d pub s!"m.{n}"),
+      modify fun s => { s with defs := s.defs.insert n (.pending d pub isPartial s!"m.{n}"),
                                globals := s.globals.insert n .defn }
       order := order.push (n, p)
     | .list _ (.sym _ "type" :: head :: alts) =>
@@ -479,7 +498,7 @@ def declareRecord : Nat → Pos → String → List Tree → M TypeInfo
         let key := s!"{name}.{f}"
         let tree : Tree := .list q [.sym q "def", .sym q f, .list q [.sym q "implicit"],
           .list q [.sym q "params"], .list q [.sym q "result", ft], .list q [.sym q "requires"], dv]
-        modify fun s => { s with defs := s.defs.insert key (.pending tree false s!"{k}.default.{f}") }
+        modify fun s => { s with defs := s.defs.insert key (.pending tree false false s!"{k}.default.{f}") }
         defaults := defaults.push (some key)
       | none => defaults := defaults.push none
     let d : IndDecl :=

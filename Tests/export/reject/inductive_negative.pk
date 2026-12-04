@@ -1,0 +1,3 @@
+-- reject: a negative occurrence
+(axiom False () Prop)
+(inductive Bad () () Type (Bad.mk (-> (-> Bad False) Bad)))

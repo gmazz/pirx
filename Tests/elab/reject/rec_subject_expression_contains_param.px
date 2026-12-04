@@ -1,0 +1,5 @@
+-- reject: a match on an expression that contains the parameter
+f (n: nat) : nat :=
+  match prim.add_nat n 0:
+    0 => 0
+    k + 1 => f k

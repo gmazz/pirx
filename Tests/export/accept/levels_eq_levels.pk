@@ -1,0 +1,8 @@
+-- accept: bound Eq used at levels 0, 1, 2 and a level parameter
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(axiom P () Prop)
+(axiom p () P)
+(check-type () ((@ Eq.refl 1) Prop P) ((@ Eq 1) Prop P P))
+(check-type () ((@ Eq.refl 2) Type Prop) ((@ Eq 2) Type Prop Prop))
+(check-type (u) (@ Eq u) (pi (A (sort u)) (-> A (-> A Prop))))

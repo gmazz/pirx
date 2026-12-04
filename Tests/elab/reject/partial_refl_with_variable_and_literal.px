@@ -1,0 +1,3 @@
+-- reject: spin y = spin 3 with a variable y
+partial spin (x: i64) : i64 := spin x
+bad (y: i64) : spin y = spin 3 := refl

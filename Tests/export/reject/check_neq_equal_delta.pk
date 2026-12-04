@@ -1,0 +1,5 @@
+-- reject: check-neq on a definition and its body
+(axiom A () Type)
+(axiom a () A)
+(def d () A a)
+(check-neq () d a)

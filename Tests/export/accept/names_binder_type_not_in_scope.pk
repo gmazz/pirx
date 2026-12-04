@@ -1,0 +1,5 @@
+-- accept: a binder is not in scope in its own type: the type is the constant A
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (A A) A) (-> A A))
+(check-eq () ((fn (A A) A) a) a)

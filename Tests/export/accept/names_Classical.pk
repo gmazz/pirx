@@ -1,0 +1,6 @@
+-- accept: names of Lean's axioms are free
+(axiom propext () Prop)
+(axiom Classical.choice () Type)
+(axiom Quot.sound () Type)
+(axiom x () Classical.choice)
+(check-type () x Classical.choice)

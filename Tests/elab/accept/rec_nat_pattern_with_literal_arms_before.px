@@ -1,0 +1,6 @@
+-- accept: recursion on a nat while another parameter is a function value applied at each step
+iter (n: nat, f: i64 -> i64, x: i64) : i64 :=
+  match n:
+    0 => x
+    k + 1 => iter k f (f x)
+t : iter 3 (fn y: prim.add_i64 y 2) 0 = 6 := refl

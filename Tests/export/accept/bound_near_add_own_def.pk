@@ -1,0 +1,4 @@
+-- accept: Nat.add with a level parameter is ordinary: its own value is used, not Lean's
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.add (u) (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) n)))
+(check-eq () ((@ Nat.add 0) 2 3) 3)

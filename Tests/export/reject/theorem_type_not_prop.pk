@@ -1,0 +1,4 @@
+-- reject: a theorem whose type is not a proposition
+(axiom A () Type)
+(axiom a () A)
+(theorem bad () A a)

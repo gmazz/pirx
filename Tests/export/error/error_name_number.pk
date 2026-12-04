@@ -1,0 +1,2 @@
+-- error: a number as a declared name
+(axiom 5 () Type)

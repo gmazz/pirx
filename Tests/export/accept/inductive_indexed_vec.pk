@@ -1,0 +1,11 @@
+-- accept: a vector type with an index, and a function on it by its recursor
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Vec () ((A Type)) (-> Nat Type) (Vec.nil (Vec A Nat.zero))
+  (Vec.cons (pi (n Nat) (-> A (-> (Vec A n) (Vec A (Nat.succ n)))))))
+(def vlen () (pi (A Type) (pi (n Nat) (-> (Vec A n) Nat)))
+  (fn (A Type) (fn (n Nat) (fn (v (Vec A n))
+    ((@ Vec.rec 1) A (fn (i Nat) (fn (w (Vec A i)) Nat)) Nat.zero
+      (fn (k Nat) (fn (x A) (fn (t (Vec A k)) (fn (r Nat) (Nat.succ r))))) n v)))))
+(axiom B () Type)
+(axiom bb () B)
+(check-eq () (vlen B 2 (Vec.cons B 1 bb (Vec.cons B 0 bb (Vec.nil B)))) 2)

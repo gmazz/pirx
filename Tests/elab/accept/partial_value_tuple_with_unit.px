@@ -1,0 +1,2 @@
+-- accept: the result type ((), nat) has a value
+partial f (u: str) : ((), nat) := f u

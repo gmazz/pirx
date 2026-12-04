@@ -214,3 +214,55 @@ Exporter error, status 1:
 (axiom n () Nat)
 (check-eq () n 5)
 ```
+
+## Clarifications added after round 1
+
+- **Script layout.** A fixed loader (`Pirx/Export/Loader.lean`, kept in the
+  binary as text) followed by the file's commands as data, one line per
+  command with the terms in postfix form. The loader builds the terms with
+  explicit stacks.
+- **Names declared twice.** The loader keeps the table of declared names
+  (types, constructors, recursors, the four quotient names) and refuses a
+  second declaration before Lean sees it. This covers an ordinary declaration
+  of a bound name (`(axiom Nat () Type)` after the standard `Nat`), a second
+  `(quot)`, and `(axiom Quot.mk ...)` before `(quot)`.
+- **The two summary lines.** `axioms` lists every `axiom` command of the
+  file, also one that is bound to a Lean function. `N` counts every exported
+  command, the bound ones and `(quot)` included. A refused `(quot)` prints
+  `-` as its name.
+- **Skipped commands** (`nf`, `type`, `check-level-*`) are still read: a
+  malformed one is an error with status 1. Literals inside them are allowed
+  whatever `Nat` is.
+- **Bound arithmetic is decided on the type as written.** A `Nat.add` whose
+  type is the standard one only after unfolding a definition is not bound;
+  the Pirx kernel computes with it, Lean does not
+  (`Tests/kernel/accept2/arith_type_up_to_delta.pk`).
+- **Nested inductive types** (`(List Bad)` as a field type) are accepted by
+  Lean and rejected by the Pirx kernel. This belongs to difference 1.
+- **Limits.** Each declaration gets Lean's default heartbeat budget. The
+  loader reads a number literal in time quadratic in its digits.
+- `(@ x)` with no levels on a bound variable, names with a leading or
+  trailing dot and parts made of digits behave as in `pirx kernel`.
+
+Results on the existing corpora (2026-12-04), for later comparison:
+
+| Files | Lean accepts | Lean refuses | Exporter status 1 |
+| --- | --- | --- | --- |
+| `Tests/shelf/accept` (2) | 2 | 0 | 0 |
+| `Tests/shelf/reject` (12) | 0 | 12 | 0 |
+| `Tests/kernel` accept, accept2, golden, golden2 (212) | 202 | 4 | 6 |
+| `Tests/kernel` reject, reject2 (155) | 17 | 105 | 33 |
+
+- The 4 refused accept cases: `arith_pow_limit`, `arith_stuck_on_variable`
+  and `arith_type_up_to_delta` (bound arithmetic), and
+  `k_not_for_type_level_unit` (Lean reduces a recursor on a variable of a
+  one-constructor type). The 6 with status 1 use literals without the
+  standard `Nat`, or string literals.
+- The 17 accepted reject cases: 11 fail only in a command that is not
+  exported; `arith_on_variable` and `arith_pow_over_limit` (bound
+  arithmetic); `k_like_outside_prop`, `nested_list`, `universe_max_of_sorts`
+  and `universe_zero_for_some_levels` (Lean accepts more).
+- All 105 refusals are at the line where the Pirx kernel reports its error.
+- `Pirx/Elab/core.pk`: Lean accepts 156 commands and refuses the last one,
+  a check that `Nat.mod n 0` reduces to `n` for a variable `n` (bound
+  arithmetic).

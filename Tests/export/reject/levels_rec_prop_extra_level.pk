@@ -1,0 +1,3 @@
+-- reject: Or.rec takes no level argument
+(inductive Or () ((a Prop) (b Prop)) Prop (Or.inl (-> a (Or a b))) (Or.inr (-> b (Or a b))))
+(check-type () (@ Or.rec 1) Prop)

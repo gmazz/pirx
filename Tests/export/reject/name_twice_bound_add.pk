@@ -1,0 +1,4 @@
+-- reject: Nat.add declared twice, the second time as a definition
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(def Nat.add () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))

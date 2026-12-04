@@ -1,0 +1,3 @@
+-- accept: a partial call on a variable is equal to itself
+partial spin (x: i64) : i64 := spin x
+t (y: i64) : spin y = spin y := refl

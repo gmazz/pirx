@@ -1,0 +1,6 @@
+-- accept: constants named like recursors of types that are not declared
+(axiom Nat.rec () Type)
+(axiom Bool.rec () Type)
+(axiom List.rec () Type)
+(axiom x () Nat.rec)
+(check-type () x Nat.rec)

@@ -1,0 +1,8 @@
+-- accept: literals against zero and succ
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () 0 Nat.zero)
+(check-eq () 3 (Nat.succ (Nat.succ (Nat.succ Nat.zero))))
+(check-eq () (Nat.succ 4) 5)
+(check-eq () (Nat.succ (Nat.succ 0)) 2)
+(check-neq () 3 4)
+(check-neq () 0 (Nat.succ 0))

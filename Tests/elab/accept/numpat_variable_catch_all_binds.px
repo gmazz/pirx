@@ -1,0 +1,7 @@
+-- accept: a variable arm as the catch-all binds the subject
+f (x: u8) : u8 :=
+  match x:
+    0 => 100
+    y => y
+t1 : f 0 = 100 := refl
+t2 : f 9 = 9 := refl

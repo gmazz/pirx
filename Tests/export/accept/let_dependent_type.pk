@@ -1,0 +1,7 @@
+-- accept: let whose type is a constant and whose body's type depends on it
+(axiom A () Type)
+(axiom a () A)
+(axiom F () (-> A Type))
+(axiom fa () (F a))
+(check-type () (let (x A a) fa) (F a))
+(check-eq () (let (x A a) (F x)) (F a))

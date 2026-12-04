@@ -1,0 +1,7 @@
+-- accept: large literals are not expanded
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () 1000000 1000000)
+(check-eq () 1000000 (Nat.succ 999999))
+(check-eq () (Nat.succ 1000000000000) 1000000000001)
+(check-eq () 18446744073709551616 (Nat.succ 18446744073709551615))
+(check-eq () 340282366920938463463374607431768211456 340282366920938463463374607431768211456)

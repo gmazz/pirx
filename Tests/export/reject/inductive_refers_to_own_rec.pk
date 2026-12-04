@@ -1,0 +1,2 @@
+-- reject: a constructor whose type mentions the recursor of its own type
+(inductive T () () Type (T.mk (-> T.rec T)))

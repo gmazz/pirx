@@ -1,0 +1,6 @@
+-- reject: a number pattern on a record subject
+Atom := record { n: nat }
+bad (a: Atom) : i64 :=
+  match a:
+    0 => 1
+    _ => 2

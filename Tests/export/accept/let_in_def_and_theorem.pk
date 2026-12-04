@@ -1,0 +1,4 @@
+-- accept: let in the value of a theorem
+(axiom P () Prop)
+(axiom p () P)
+(theorem t () (-> P P) (fn (h P) (let (k P h) k)))

@@ -1,0 +1,4 @@
+-- accept: nested succ, numerals mixed with parameters
+(check-type (u) (sort (succ (succ (succ u)))) (sort (succ (succ (succ (succ u))))))
+(check-eq (u) (sort (succ 2)) (sort 3))
+(check-eq (u) (Type (succ u)) (sort (succ (succ u))))

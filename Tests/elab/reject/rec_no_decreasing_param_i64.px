@@ -1,0 +1,2 @@
+-- reject: a call on the same i64: not shown to terminate
+f (x: i64) : i64 := f x

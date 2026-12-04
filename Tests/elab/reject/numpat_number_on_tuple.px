@@ -1,0 +1,5 @@
+-- reject: a number pattern on a tuple subject
+bad (p: (i64, i64)) : i64 :=
+  match p:
+    0 => 1
+    _ => 2

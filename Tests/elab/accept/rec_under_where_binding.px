@@ -1,0 +1,8 @@
+-- accept: the recursive call is the value of a where binding
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat r 1
+      where r := length t
+t : length (Cons 1 (Cons 2 Nil)) = 2 := refl

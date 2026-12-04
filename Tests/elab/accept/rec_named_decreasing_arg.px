@@ -1,0 +1,7 @@
+-- accept: the decreasing argument is passed by name
+type List a := Nil | Cons a (List a)
+count (xs: List a, acc: nat) : nat :=
+  match xs:
+    Nil => acc
+    Cons h t => count xs:=t acc:=(prim.add_nat acc 1)
+t : count (Cons 1 (Cons 2 Nil)) 5 = 7 := refl

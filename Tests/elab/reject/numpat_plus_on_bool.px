@@ -1,0 +1,5 @@
+-- reject: a + pattern on a bool
+bad (b: bool) : nat :=
+  match b:
+    k + 1 => k
+    _ => 0

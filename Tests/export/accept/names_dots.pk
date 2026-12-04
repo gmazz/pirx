@@ -1,0 +1,6 @@
+-- accept: dotted names; Nat.add style names that are not bound
+(axiom a.b.c () Type)
+(axiom a.b () a.b.c)
+(axiom a () a.b.c)
+(check-type () a.b a.b.c)
+(check-type () a a.b.c)

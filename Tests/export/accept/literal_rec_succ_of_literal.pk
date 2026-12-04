@@ -1,0 +1,5 @@
+-- accept: Nat.rec on the successor of a literal and on a literal alone
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 100 (fn (k Nat) (fn (r Nat) k)) 5) 4)
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 100 (fn (k Nat) (fn (r Nat) k)) (Nat.succ 5)) 5)
+(check-eq () ((@ Nat.rec 1) (fn (k Nat) Nat) 100 (fn (k Nat) (fn (r Nat) k)) 0) 100)

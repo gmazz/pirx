@@ -1,0 +1,5 @@
+-- accept: a definition and its use
+(axiom A () Type)
+(axiom a () A)
+(def idA () (-> A A) (fn (x A) x))
+(check-eq () (idA a) a)

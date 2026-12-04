@@ -1,0 +1,3 @@
+-- reject: the standard Bool declared twice
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))

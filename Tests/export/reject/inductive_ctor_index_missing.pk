@@ -1,0 +1,3 @@
+-- reject: a constructor whose result misses an index
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive V () () (-> Nat Type) (V.mk V))

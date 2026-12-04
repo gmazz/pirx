@@ -1,0 +1,3 @@
+-- error: (quot) when Eq has a constructor with another name
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.rfl ((@ Eq u) A a a)))
+(quot)

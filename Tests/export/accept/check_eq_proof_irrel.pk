@@ -1,0 +1,9 @@
+-- accept: check-eq of two proofs of one Prop
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-eq () p q)
+(check-eq () (fn (x A) p) (fn (x A) q))

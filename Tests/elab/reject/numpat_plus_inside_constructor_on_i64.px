@@ -1,0 +1,6 @@
+-- reject: a + pattern on an i64 payload
+bad (o: Option i64) : i64 :=
+  match o:
+    Some (k + 1) => k
+    Some _ => 0
+    None => 1

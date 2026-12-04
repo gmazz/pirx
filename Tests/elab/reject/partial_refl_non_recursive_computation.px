@@ -1,0 +1,3 @@
+-- reject: a non-recursive partial definition does not compute either
+partial inc (x: i64) : i64 := prim.add_i64 x 1
+bad : inc 3 = 4 := refl

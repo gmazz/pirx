@@ -1,0 +1,9 @@
+-- accept: literal patterns at the ends of the range of i64 with a catch-all
+f (x: i64) : i64 :=
+  match x:
+    -9223372036854775808 => 1
+    9223372036854775807 => 2
+    _ => 0
+t1 : f (-9223372036854775808) = 1 := refl
+t2 : f 9223372036854775807 = 2 := refl
+t3 : f 5 = 0 := refl

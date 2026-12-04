@@ -1,0 +1,4 @@
+-- accept: Nat.xor declared as a definition with a wrong value is still Lean's Nat.xor on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.xor () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.xor 12 10) 6)

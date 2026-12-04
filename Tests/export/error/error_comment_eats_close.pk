@@ -1,0 +1,2 @@
+-- error: a comment that swallows the closing parenthesis
+(axiom A () Type -- )

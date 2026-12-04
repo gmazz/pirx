@@ -1,0 +1,6 @@
+-- accept: underscores in names
+(axiom _ () Type)
+(axiom _a () _)
+(axiom a_b_ () _)
+(axiom __ () Type)
+(check-type () _a _)

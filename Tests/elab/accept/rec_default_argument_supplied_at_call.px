@@ -1,0 +1,7 @@
+-- accept: the defaulted parameter is the accumulator, passed by name at the recursive call
+type Nums := Nums0 | NumsCons nat Nums
+sum_to (xs: Nums, acc: nat := 0) : nat :=
+  match xs:
+    Nums0 => acc
+    NumsCons h t => sum_to t acc:=(prim.add_nat acc h)
+t : sum_to (NumsCons 1 (NumsCons 2 Nums0)) = 3 := refl

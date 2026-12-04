@@ -1,0 +1,12 @@
+-- accept: symmetry, transitivity and congruence with Eq.rec and its two level arguments
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(theorem sym () (pi (A Type) (pi (a A) (pi (b A) (-> ((@ Eq 1) A a b) ((@ Eq 1) A b a)))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) A x a))) ((@ Eq.refl 1) A a) b h))))))
+(theorem cong () (pi (A Type) (pi (B Type) (pi (f (-> A B)) (pi (a A) (pi (b A) (-> ((@ Eq 1) A a b) ((@ Eq 1) B (f a) (f b))))))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A B)) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) B (f a) (f x)))) ((@ Eq.refl 1) B (f a)) b h))))))))
+(theorem cong_succ () (pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat a b) ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)))))
+  (cong Nat Nat Nat.succ))

@@ -1,0 +1,4 @@
+-- reject: a pi whose domain is a term
+(axiom A () Type)
+(axiom a () A)
+(def bad () Type (pi (x a) A))

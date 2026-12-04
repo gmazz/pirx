@@ -1,0 +1,5 @@
+-- reject: a default value that uses the definition itself
+f (n: nat, d: nat := f 0 0) : nat :=
+  match n:
+    0 => d
+    k + 1 => f k

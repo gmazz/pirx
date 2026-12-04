@@ -1,0 +1,6 @@
+-- accept: check-neq of constructors of one type
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(check-neq () Nat.zero (Nat.succ Nat.zero))
+(check-neq () (Nat.succ Nat.zero) (Nat.succ (Nat.succ Nat.zero)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-neq () Bool.false Bool.true)

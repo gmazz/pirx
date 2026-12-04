@@ -1,0 +1,5 @@
+-- reject: Quot.sound is not available after (quot) unless the file declares it
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(check-type () Quot.sound Prop)

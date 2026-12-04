@@ -1,0 +1,2 @@
+-- error: a name with a dollar sign
+(axiom a$b () Type)

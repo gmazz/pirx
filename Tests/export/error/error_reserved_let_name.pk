@@ -1,0 +1,4 @@
+-- error: a reserved word as a let name
+(axiom A () Type)
+(axiom a () A)
+(def x () A (let (fn A a) a))

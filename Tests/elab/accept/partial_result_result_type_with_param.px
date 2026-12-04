@@ -1,0 +1,2 @@
+-- accept: the same with a parameter of type e
+partial ok (x: i64, d: e) : Result e a := ok x d

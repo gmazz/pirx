@@ -1,0 +1,5 @@
+-- accept: a Prop with two constructors: its recursor has no extra level and a Prop motive
+(inductive Or () ((a Prop) (b Prop)) Prop (Or.inl (-> a (Or a b))) (Or.inr (-> b (Or a b))))
+(theorem or_comm () (pi (a Prop) (pi (b Prop) (-> (Or a b) (Or b a))))
+  (fn (a Prop) (fn (b Prop) (fn (h (Or a b))
+    (Or.rec a b (fn (z (Or a b)) (Or b a)) (fn (x a) (Or.inr b a x)) (fn (y b) (Or.inl b a y)) h)))))

@@ -1,0 +1,2 @@
+-- accept: the result type (a, b) has a value
+partial f (p: (a, b)) : (a, b) := f p

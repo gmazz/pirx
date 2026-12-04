@@ -1,0 +1,7 @@
+-- accept: a partial definition calls an ordinary recursive one
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+partial g (xs: List i64) : nat := prim.add_nat (length xs) (g xs)

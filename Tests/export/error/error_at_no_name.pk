@@ -1,0 +1,2 @@
+-- error: @ without a name
+(def x () Type (@))

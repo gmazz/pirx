@@ -1,0 +1,5 @@
+-- accept: a constant named List is the file's own, not Lean's
+(axiom List () (-> Type Type))
+(axiom A () Type)
+(axiom l () (List A))
+(check-type () l (List A))

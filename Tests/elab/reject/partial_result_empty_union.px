@@ -1,0 +1,3 @@
+-- reject: a union whose only alternative contains itself has no value
+type Wrap := W Wrap
+partial f (x: i64) : Wrap := f x

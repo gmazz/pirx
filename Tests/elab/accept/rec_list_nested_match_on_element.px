@@ -1,0 +1,10 @@
+-- accept: an inner match on the element before the recursive call
+type List a := Nil | Cons a (List a)
+keep_some (xs: List (Option a)) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t =>
+      match h:
+        Some v => Cons v (keep_some t)
+        None => keep_some t
+t : keep_some (Cons (Some 1) (Cons None (Cons (Some 2) Nil))) = Cons 1 (Cons 2 Nil) := refl

@@ -1,0 +1,5 @@
+-- reject: _ + N on an i32
+bad (x: i32) : i32 :=
+  match x:
+    _ + 2 => 1
+    _ => 0

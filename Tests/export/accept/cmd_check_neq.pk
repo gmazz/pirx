@@ -1,0 +1,8 @@
+-- accept: check-neq of two different axioms of one type
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-neq () a b)

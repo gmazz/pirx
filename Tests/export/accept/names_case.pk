@@ -1,0 +1,9 @@
+-- accept: names that differ only in case
+(axiom a () Type)
+(axiom A () Type)
+(axiom nat () Type)
+(axiom NAT () Type)
+(axiom x () A)
+(axiom y () a)
+(check-type () x A)
+(check-type () y a)

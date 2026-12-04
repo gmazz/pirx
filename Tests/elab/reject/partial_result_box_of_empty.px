@@ -1,0 +1,4 @@
+-- reject: a parameterized union applied to a type without a value
+type Wrap := W Wrap
+type Box a := MkBox a
+partial f (x: i64) : Box Wrap := f x

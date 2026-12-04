@@ -1,0 +1,7 @@
+-- accept: the contract example over List (Option a)
+type List a := Nil | Cons a (List a)
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d

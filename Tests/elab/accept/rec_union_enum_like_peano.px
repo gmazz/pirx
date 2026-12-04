@@ -1,0 +1,7 @@
+-- accept: a union with no parameters that uses itself
+type Peano := Z | S Peano
+to_nat (p: Peano) : nat :=
+  match p:
+    Z => 0
+    S q => prim.add_nat (to_nat q) 1
+t : to_nat (S (S (S Z))) = 3 := refl

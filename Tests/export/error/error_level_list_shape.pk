@@ -1,0 +1,2 @@
+-- error: a level that is a bare list
+(def x () Type (sort ()))

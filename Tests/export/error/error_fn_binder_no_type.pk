@@ -1,0 +1,2 @@
+-- error: a binder without a type
+(def x () Type (fn (y) y))

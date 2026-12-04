@@ -1,0 +1,7 @@
+-- accept: the result is a function and the recursive call is under the fn
+type List a := Nil | Cons a (List a)
+mk (xs: List i64) : i64 -> i64 :=
+  match xs:
+    Nil => fn x: x
+    Cons h t => fn x: (mk t) (prim.add_i64 x h)
+t : (mk (Cons 1 (Cons 2 Nil))) 10 = 13 := refl

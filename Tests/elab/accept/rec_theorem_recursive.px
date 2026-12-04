@@ -1,0 +1,6 @@
+-- accept: a recursive theorem under the same rule
+type List a := Nil | Cons a (List a)
+trivial (xs: List a) : 1 = 1 :=
+  match xs:
+    Nil => refl
+    Cons h t => trivial t

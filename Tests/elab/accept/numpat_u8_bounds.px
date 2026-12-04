@@ -1,0 +1,9 @@
+-- accept: literal patterns at the ends of the range of u8 with a catch-all
+f (x: u8) : u8 :=
+  match x:
+    0 => 1
+    255 => 2
+    _ => 0
+t1 : f 0 = 1 := refl
+t2 : f 255 = 2 := refl
+t3 : f 5 = 0 := refl

@@ -1,0 +1,2 @@
+-- error: imax with three arguments
+(def x () Type (sort (imax 1 2 3)))

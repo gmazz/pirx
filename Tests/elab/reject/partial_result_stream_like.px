@@ -1,0 +1,3 @@
+-- reject: every alternative contains the union itself
+type Stream a := Next a (Stream a)
+partial f (x: i64) : Stream i64 := f x

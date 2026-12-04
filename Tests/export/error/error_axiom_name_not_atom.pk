@@ -1,0 +1,2 @@
+-- error: an axiom whose name is a list
+(axiom (A) () Type)

@@ -1,0 +1,2 @@
+-- accept: the result type (i64, bool) -> str has a value
+partial f (u: str) : (i64, bool) -> str := f u

@@ -1,0 +1,8 @@
+-- accept: a tree with two recursive fields and both calls are structural
+type Tree a := Leaf | Node (l: Tree a, v: a, r: Tree a)
+size (t: Tree a) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => prim.add_nat (prim.add_nat (size l) 1) (size r)
+t1 : size (Node Leaf 5 (Node Leaf 6 Leaf)) = 2 := refl
+t2 : size (Node Leaf true Leaf) = 1 := refl

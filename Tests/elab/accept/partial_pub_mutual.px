@@ -1,0 +1,3 @@
+-- accept: pub partial definitions that call each other
+pub partial ping (x: i64) : i64 := pong x
+pub partial pong (x: i64) : i64 := ping x

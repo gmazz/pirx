@@ -1,0 +1,3 @@
+-- error: a number literal when Nat has an extra constructor
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)) (Nat.extra Nat))
+(check-type () 0 Nat)

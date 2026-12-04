@@ -1,0 +1,5 @@
+-- accept: an inductive type named Option with params
+(inductive Option () ((A Type)) Type (Option.none (Option A)) (Option.some (-> A (Option A))))
+(axiom B () Type)
+(axiom b () B)
+(check-type () (Option.some B b) (Option B))

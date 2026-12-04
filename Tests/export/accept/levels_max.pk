@@ -1,0 +1,5 @@
+-- accept: max of levels in types, compared up to commutativity
+(check-type (u v) (sort (max u v)) (sort (succ (max v u))))
+(check-eq (u v) (sort (max u v)) (sort (max v u)))
+(check-eq (u) (sort (max u u)) (sort u))
+(check-eq (u) (sort (max u 0)) (sort u))

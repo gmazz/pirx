@@ -1,0 +1,5 @@
+-- reject: the recursor applied to too few minor premises
+(inductive Two () () Type (Two.l Two) (Two.r Two))
+(axiom A () Type)
+(axiom a () A)
+(check-type () ((@ Two.rec 1) (fn (x Two) A) a Two.l) A)

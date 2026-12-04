@@ -1,0 +1,2 @@
+-- error: a level name in a constructor type that is not a parameter
+(inductive T () () Type (T.mk (-> (sort u) T)))

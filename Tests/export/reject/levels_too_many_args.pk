@@ -1,0 +1,5 @@
+-- reject: too many level arguments
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(axiom A () Type)
+(axiom a () A)
+(check-type () ((@ id 1 1) A a) A)

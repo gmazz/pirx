@@ -1,0 +1,5 @@
+-- reject: an i64 match with a catch-all still does not give a decreasing parameter
+down (n: i64) : i64 :=
+  match n:
+    0 => 0
+    _ => down (prim.sub_i64 n 1)

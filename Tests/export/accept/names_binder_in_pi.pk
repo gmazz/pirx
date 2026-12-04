@@ -1,0 +1,5 @@
+-- accept: pi binders with repeated names
+(axiom A () Type)
+(axiom R () (-> A (-> A Prop)))
+(check-type () (pi (x A) (pi (x A) (R x x))) Prop)
+(check-type () (pi (x A) (pi (y A) (R x y))) Prop)

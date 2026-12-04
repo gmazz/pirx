@@ -1,0 +1,5 @@
+-- accept: an empty Prop eliminates into every universe
+(inductive False () () Prop)
+(axiom A () Type)
+(def absurd () (-> False A) (fn (h False) ((@ False.rec 1) (fn (z False) A) h)))
+(def absurd2 () (-> False Type) (fn (h False) ((@ False.rec 2) (fn (z False) Type) h)))

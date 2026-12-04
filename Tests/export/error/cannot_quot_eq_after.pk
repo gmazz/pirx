@@ -1,0 +1,4 @@
+-- error: (quot) before Eq is declared
+(quot)
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))

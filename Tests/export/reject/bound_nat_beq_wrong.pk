@@ -1,0 +1,5 @@
+-- reject: Nat.beq on unequal literals is false
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(axiom Nat.beq () (-> Nat (-> Nat Bool)))
+(check-eq () (Nat.beq 3 4) Bool.true)

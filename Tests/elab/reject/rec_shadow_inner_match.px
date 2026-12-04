@@ -1,0 +1,9 @@
+-- reject: a pattern variable of an inner match on another list hides the smaller variable
+type List a := Nil | Cons a (List a)
+f (xs: List i64, ys: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      match ys:
+        Nil => 0
+        Cons h2 t => f t ys

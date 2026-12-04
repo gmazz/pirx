@@ -1,0 +1,6 @@
+-- accept: an accumulating fibonacci: the decreasing parameter is first and two others change
+fib_acc (n: nat, a: nat, b: nat) : nat :=
+  match n:
+    0 => a
+    k + 1 => fib_acc k b (prim.add_nat a b)
+t : fib_acc 10 0 1 = 55 := refl

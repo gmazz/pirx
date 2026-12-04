@@ -1,0 +1,2 @@
+-- error: an axiom without its type
+(axiom A ())

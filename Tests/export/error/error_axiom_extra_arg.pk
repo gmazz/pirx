@@ -1,0 +1,2 @@
+-- error: an axiom with one argument too many
+(axiom A () Type Type)

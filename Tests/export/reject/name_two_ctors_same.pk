@@ -1,0 +1,2 @@
+-- reject: two constructors with one name
+(inductive T () () Type (c T) (c T))

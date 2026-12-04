@@ -1,0 +1,4 @@
+-- accept: an inductive type with no constructors in Type and its recursor
+(inductive Empty () () Type)
+(axiom A () Type)
+(def elim () (-> Empty A) (fn (e Empty) ((@ Empty.rec 1) (fn (z Empty) A) e)))

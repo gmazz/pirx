@@ -1,0 +1,5 @@
+-- reject: the literal pattern 256 is out of range at u8
+bad (x: u8) : u8 :=
+  match x:
+    256 => 1
+    _ => 0

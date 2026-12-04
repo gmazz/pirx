@@ -1,0 +1,3 @@
+-- reject: an inductive type whose type does not end in a sort
+(axiom A () Type)
+(inductive T () () A (T.mk T))

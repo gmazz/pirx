@@ -1,0 +1,5 @@
+-- reject: a payload of fixed-width type with literals only
+bad (o: Option u8) : u8 :=
+  match o:
+    Some 0 => 1
+    None => 2

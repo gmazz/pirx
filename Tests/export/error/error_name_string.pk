@@ -1,0 +1,2 @@
+-- error: a string as a declared name
+(axiom "A" () Type)

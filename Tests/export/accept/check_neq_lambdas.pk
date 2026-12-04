@@ -1,0 +1,9 @@
+-- accept: check-neq of two functions that differ
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(check-neq () (fn (x A) a) (fn (x A) b))
+(check-neq () (fn (x A) x) (fn (x A) a))

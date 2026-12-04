@@ -1,0 +1,2 @@
+-- error: a level name that is not a parameter of check-type
+(check-type () (sort u) (sort (succ u)))

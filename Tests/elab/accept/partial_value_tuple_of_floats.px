@@ -1,0 +1,2 @@
+-- accept: the result type (f32, (f64, Real)) has a value
+partial f (u: str) : (f32, (f64, Real)) := f u

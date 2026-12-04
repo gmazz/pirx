@@ -1,0 +1,7 @@
+-- accept: a tree of i64 summed through both subtrees
+type Tree a := Leaf | Node (l: Tree a, v: a, r: Tree a)
+sum (t: Tree i64) : i64 :=
+  match t:
+    Leaf => 0
+    Node l v r => prim.add_i64 (prim.add_i64 (sum l) v) (sum r)
+t : sum (Node (Node Leaf 1 Leaf) 2 (Node Leaf 3 Leaf)) = 6 := refl

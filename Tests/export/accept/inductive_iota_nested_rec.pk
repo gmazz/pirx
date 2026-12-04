@@ -1,0 +1,5 @@
+-- accept: iota on a recursive value, minor receives the hypothesis
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive MyNat () () Type (MyNat.z MyNat) (MyNat.s (-> MyNat MyNat)))
+(def toNat () (-> MyNat Nat) (fn (n MyNat) ((@ MyNat.rec 1) (fn (m MyNat) Nat) Nat.zero (fn (m MyNat) (fn (r Nat) (Nat.succ r))) n)))
+(check-eq () (toNat (MyNat.s (MyNat.s (MyNat.s MyNat.z)))) 3)

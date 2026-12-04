@@ -1,0 +1,9 @@
+-- reject: two definitions that call each other, only one is partial
+partial even (n: nat) : bool :=
+  match n:
+    0 => true
+    k + 1 => odd k
+odd (n: nat) : bool :=
+  match n:
+    0 => false
+    k + 1 => even k

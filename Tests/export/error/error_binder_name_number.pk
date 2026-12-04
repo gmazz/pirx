@@ -1,0 +1,2 @@
+-- error: a number as a binder name
+(def x () Type (fn (3 Type) Type))

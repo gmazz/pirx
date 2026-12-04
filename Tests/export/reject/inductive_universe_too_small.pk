@@ -1,0 +1,2 @@
+-- reject: a Type whose constructor has a field of type Type
+(inductive Big () () Type (Big.mk (-> Type Big)))

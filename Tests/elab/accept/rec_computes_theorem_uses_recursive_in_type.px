@@ -1,0 +1,7 @@
+-- accept: a theorem about a recursive definition used with a parameter that is a variable on the other side
+type List a := Nil | Cons a (List a)
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+t (ys: List i64) : append (Cons 1 (Cons 2 Nil)) ys = Cons 1 (Cons 2 ys) := refl

@@ -1,0 +1,2 @@
+-- error: an unknown level operation
+(def x () Type (sort (min 1 2)))

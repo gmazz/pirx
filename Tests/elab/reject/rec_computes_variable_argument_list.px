@@ -1,0 +1,7 @@
+-- reject: append xs Nil = xs: the decreasing argument is a variable
+type List a := Nil | Cons a (List a)
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+bad (xs: List i64) : append xs Nil = xs := refl

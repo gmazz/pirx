@@ -1,0 +1,11 @@
+-- accept: a file may declare Quot.sound as its own axiom after (quot); it is Pirx.Quot.sound
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(axiom Quot.sound () (pi (A Type) (pi (r (-> A (-> A Prop))) (pi (x A) (pi (y A) (-> (r x y) ((@ Eq 1) ((@ Quot 1) A r) ((@ Quot.mk 1) A r x) ((@ Quot.mk 1) A r y))))))))
+(axiom A () Type)
+(axiom r () (-> A (-> A Prop)))
+(axiom a () A)
+(axiom b () A)
+(axiom h () (r a b))
+(theorem t () ((@ Eq 1) ((@ Quot 1) A r) ((@ Quot.mk 1) A r a) ((@ Quot.mk 1) A r b)) (Quot.sound A r a b h))

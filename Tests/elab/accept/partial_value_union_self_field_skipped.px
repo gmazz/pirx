@@ -1,0 +1,3 @@
+-- accept: the result type Chain has a value
+type Chain := End | Link i64 Chain
+partial f (u: str) : Chain := f u

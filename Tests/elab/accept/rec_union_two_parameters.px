@@ -1,0 +1,7 @@
+-- accept: a union with two type parameters that uses itself
+type Chain e a := End a | Link e (Chain e a)
+links (c: Chain e a) : nat :=
+  match c:
+    End x => 0
+    Link ev rest => prim.add_nat (links rest) 1
+t : links (Link 1 (Link 2 (End true))) = 2 := refl

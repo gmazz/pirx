@@ -1,0 +1,4 @@
+-- reject: truncated subtraction
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.sub () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.sub 3 5) 1)

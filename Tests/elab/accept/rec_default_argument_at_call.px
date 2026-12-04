@@ -1,0 +1,10 @@
+-- accept: a defaulted argument is left out at the recursive call
+type List a := Nil | Cons a (List a)
+steps (xs: List a, k: nat := 7) : nat :=
+  match xs:
+    Nil => k
+    Cons h t => steps t
+t1 : steps (Cons true (Cons false Nil)) = 7 := refl
+t2 : steps (Cons true Nil) 3 = 7 := refl
+empty : List bool := Nil
+t3 : steps empty 3 = 3 := refl

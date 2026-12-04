@@ -1,0 +1,3 @@
+-- error: a number literal when Nat is an opaque constant
+(opaque Nat () Type Prop)
+(check-type () 3 Nat)

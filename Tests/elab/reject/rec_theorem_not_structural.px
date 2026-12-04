@@ -1,0 +1,2 @@
+-- reject: a recursive theorem on an i64
+thm (x: i64) : 1 = 1 := thm x

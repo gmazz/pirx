@@ -1,0 +1,7 @@
+-- accept: a definition that would pass the structural rule may still be partial
+type List a := Nil | Cons a (List a)
+partial length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+t : length (Cons 1 Nil) = length (Cons 1 Nil) := refl

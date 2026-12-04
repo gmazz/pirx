@@ -1,0 +1,9 @@
+-- accept: the recursive call is the value of a block binding
+type List a := Nil | Cons a (List a)
+length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t =>
+      r := length t
+      prim.add_nat r 1
+t : length (Cons 1 (Cons 2 Nil)) = 2 := refl

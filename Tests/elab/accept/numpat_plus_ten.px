@@ -1,0 +1,16 @@
+-- accept: ten literals and k + 10
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 0
+    2 => 0
+    3 => 0
+    4 => 0
+    5 => 0
+    6 => 0
+    7 => 0
+    8 => 0
+    9 => 0
+    k + 10 => k
+t1 : f 9 = 0 := refl
+t2 : f 25 = 15 := refl

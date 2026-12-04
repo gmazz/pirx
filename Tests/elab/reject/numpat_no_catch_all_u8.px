@@ -1,0 +1,5 @@
+-- reject: a match on u8 with listed literals only
+bad (x: u8) : u8 :=
+  match x:
+    0 => 1
+    1 => 2

@@ -1,0 +1,5 @@
+-- accept: Nat.add whose type is a definition that unfolds to the standard type: an ordinary definition with a correct value
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def NN () Type (-> Nat (-> Nat Nat)))
+(def Nat.add () NN (fn (m Nat) (fn (n Nat) ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(check-eq () (Nat.add 2 3) 5)

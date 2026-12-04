@@ -1,0 +1,3 @@
+-- reject: Bool.rec on true takes the second minor
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-eq () ((@ Bool.rec 1) (fn (b Bool) Bool) Bool.true Bool.false Bool.true) Bool.true)

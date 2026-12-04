@@ -1,0 +1,5 @@
+-- reject: a number pattern on a bool
+bad (b: bool) : i64 :=
+  match b:
+    0 => 1
+    _ => 2

@@ -1,0 +1,3 @@
+-- accept: the result type Atom has a value
+Atom := record { pos: f32, kind: bool, tag: str }
+partial f (u: str) : Atom := f u

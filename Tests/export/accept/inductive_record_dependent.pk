@@ -1,0 +1,7 @@
+-- accept: a dependent record: a type family and a value of it
+(inductive Sig () ((A Type) (B (-> A Type))) Type (Sig.mk (pi (a A) (-> (B a) (Sig A B)))))
+(axiom X () Type)
+(axiom F () (-> X Type))
+(axiom x () X)
+(axiom y () (F x))
+(check-type () (Sig.mk X F x y) (Sig X F))

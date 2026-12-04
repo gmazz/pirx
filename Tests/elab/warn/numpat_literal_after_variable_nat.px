@@ -1,0 +1,5 @@
+-- warn: a literal after a variable pattern on nat
+f (n: nat) : nat :=
+  match n:
+    m => m
+    0 => 2

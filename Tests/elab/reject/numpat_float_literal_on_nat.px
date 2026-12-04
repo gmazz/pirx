@@ -1,0 +1,5 @@
+-- reject: a float literal is not an integer pattern
+bad (n: nat) : nat :=
+  match n:
+    1.5 => 1
+    _ => 0

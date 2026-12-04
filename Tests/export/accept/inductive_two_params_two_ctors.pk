@@ -1,0 +1,6 @@
+-- accept: two parameters, three constructors
+(inductive Sum3 () ((A Type) (B Type)) Type (Sum3.l (-> A (Sum3 A B))) (Sum3.r (-> B (Sum3 A B))) (Sum3.n (Sum3 A B)))
+(axiom X () Type)
+(axiom Y () Type)
+(axiom x () X)
+(check-eq () ((@ Sum3.rec 1) X Y (fn (s (Sum3 X Y)) X) (fn (v X) v) (fn (w Y) x) x (Sum3.l X Y x)) x)

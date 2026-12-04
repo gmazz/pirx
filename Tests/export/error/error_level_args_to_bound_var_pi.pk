@@ -1,0 +1,2 @@
+-- error: level arguments given to a variable bound by pi
+(def f () Type (pi (T Type) (@ T 0)))

@@ -1,0 +1,2 @@
+-- error: pi with a binder that is not a pair
+(def x () Type (pi x Type))

@@ -1,0 +1,5 @@
+-- reject: a + pattern on a u8
+bad (x: u8) : u8 :=
+  match x:
+    k + 1 => k
+    _ => 0

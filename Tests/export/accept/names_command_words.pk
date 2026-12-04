@@ -1,0 +1,8 @@
+-- accept: command words and the word check as names
+(axiom inductive () Type)
+(axiom quot () Type)
+(axiom check () Type)
+(axiom nf () Type)
+(axiom type () Type)
+(axiom x () nf)
+(check-type () x nf)

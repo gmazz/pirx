@@ -1,0 +1,5 @@
+-- accept: arithmetic declared late and used from a definition declared after
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.add () (-> Nat (-> Nat Nat)))
+(def f () (-> Nat Nat) (fn (n Nat) (Nat.add n 1)))
+(check-eq () (f 41) 42)

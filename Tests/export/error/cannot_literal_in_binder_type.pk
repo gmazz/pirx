@@ -1,0 +1,3 @@
+-- error: a number literal in a binder type, Nat unbound
+(axiom F () (-> Prop Type))
+(check-type () (fn (x 0) x) Prop)

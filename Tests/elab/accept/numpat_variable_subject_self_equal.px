@@ -1,0 +1,6 @@
+-- accept: a match on a variable does not compute but equals itself
+f (x: i64) : i64 :=
+  match x:
+    0 => 1
+    _ => 2
+t (y: i64) : f y = f y := refl

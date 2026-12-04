@@ -1,0 +1,4 @@
+-- error: an unterminated string
+(axiom String () Type)
+(axiom s () String)
+(check-eq () s "abc)

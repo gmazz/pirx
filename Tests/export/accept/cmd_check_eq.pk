@@ -1,0 +1,11 @@
+-- accept: check-eq of beta, delta and zeta
+(axiom A () Type)
+(axiom a () A)
+(axiom b () A)
+(axiom P () Prop)
+(axiom p () P)
+(axiom q () P)
+(def f () (-> A A) (fn (x A) x))
+(check-eq () ((fn (x A) x) a) a)
+(check-eq () (f a) a)
+(check-eq () (let (x A a) x) a)

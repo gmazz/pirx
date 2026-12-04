@@ -26,7 +26,9 @@ for f in sorted(os.listdir(ROOT)):
 tokens = ["1", "-1", "2.5", "true", "false", "None", "Some 1", "()", "(1, true)", "refl", "x", "p",
           "i64", "u8", "f32", "bool", "Real", "nat", "str", "Type", "Prop", "Option i64", "(i64, bool)",
           "i64 -> i64", "fn x: x", "prim.add_i64", "prim.lt_i8", "cast f32", "{x := 1}", "_", "300",
-          "1e40", "0x10", "\"s\"", "a", "b", "(a, b)", "Shape", "Atom", "Meters", "Rect 1 2", "Circle 1"]
+          "1e40", "0x10", "\"s\"", "a", "b", "(a, b)", "Shape", "Atom", "Meters", "Rect 1 2", "Circle 1",
+          "k + 1", "_ + 2", "k + 0", "-1", "partial", "List i64", "Nil", "Cons 1 Nil", "t", "h", "f", "add",
+          "length", "spin", "n", "xs", "Cons h t", "0 =>", "(f t)", "(f k)"]
 
 def mutate(src):
     lines = src.split("\n")

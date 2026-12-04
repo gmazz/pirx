@@ -1,0 +1,6 @@
+-- reject: the argument is a constructor application, not a variable
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => f (Cons h t)

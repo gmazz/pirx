@@ -1,0 +1,7 @@
+-- accept: a pub recursive definition with a stated result type
+type List a := Nil | Cons a (List a)
+pub length (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (length t) 1
+t : length (Cons 1 Nil) = 1 := refl

@@ -1,0 +1,3 @@
+-- reject: the declared type inside its own index term
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive V () () (-> Nat Type) (V.mk (V ((fn (x Type) Nat.zero) (V Nat.zero)))))

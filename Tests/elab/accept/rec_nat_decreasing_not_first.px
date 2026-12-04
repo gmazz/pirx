@@ -1,0 +1,7 @@
+-- accept: the nat parameter that decreases is the second one
+type List a := Nil | Cons a (List a)
+rep (x: a, n: nat) : List a :=
+  match n:
+    0 => Nil
+    k + 1 => Cons x (rep x k)
+t : rep 7 2 = Cons 7 (Cons 7 Nil) := refl

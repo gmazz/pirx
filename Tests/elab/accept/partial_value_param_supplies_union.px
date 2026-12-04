@@ -1,0 +1,3 @@
+-- accept: a union without a value of its own is covered by a parameter of its type
+type Box a := MkBox a
+partial f (x: i64, b: Box a) : Box a := f x b

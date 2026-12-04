@@ -1,0 +1,4 @@
+-- accept: Eq with a pi for the index arrow is the bound Eq
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (pi (b A) Prop) (Eq.refl ((@ Eq u) A a a)))
+(theorem t () ((@ Eq 1) Nat 7 7) ((@ Eq.refl 1) Nat 7))

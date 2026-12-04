@@ -1,0 +1,2 @@
+-- reject: a term of Type u used as Type v
+(def bad (u v) (sort (succ u)) (sort v))

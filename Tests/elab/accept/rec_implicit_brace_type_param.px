@@ -1,0 +1,7 @@
+-- accept: an implicit type parameter written in braces, inferred again at the recursive call
+type List a := Nil | Cons a (List a)
+len2 {a: Type} (xs: List a) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => prim.add_nat (len2 t) 1
+t : len2 (Cons 1 (Cons 2 Nil)) = 2 := refl

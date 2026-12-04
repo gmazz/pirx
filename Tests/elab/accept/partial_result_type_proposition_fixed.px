@@ -1,0 +1,2 @@
+-- accept: the same with a proof among the parameters
+partial ok (x: nat, h: x = 1) : x = 1 := ok x h

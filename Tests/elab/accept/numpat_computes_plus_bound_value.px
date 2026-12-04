@@ -1,0 +1,9 @@
+-- accept: the bound variable is the value minus N
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    1 => 0
+    2 => 0
+    k + 3 => k
+t1 : f 10 = 7 := refl
+t2 : f 3 = 0 := refl

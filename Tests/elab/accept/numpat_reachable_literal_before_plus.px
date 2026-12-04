@@ -1,0 +1,6 @@
+-- accept: 5 before k + 3 is reachable
+f (n: nat) : nat :=
+  match n:
+    5 => 1
+    k + 3 => k
+    _ => 0

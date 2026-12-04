@@ -1,0 +1,2 @@
+-- error: (quot) in a file with no Eq
+(quot)

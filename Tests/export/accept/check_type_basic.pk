@@ -1,0 +1,6 @@
+-- accept: check-type with a polymorphic term and a type that needs beta
+(axiom A () Type)
+(axiom a () A)
+(check-type () (fn (x A) x) (-> A A))
+(check-type () (fn (x A) x) (pi (y A) ((fn (z Type) z) A)))
+(check-type () ((fn (T Type) T) A) Type)

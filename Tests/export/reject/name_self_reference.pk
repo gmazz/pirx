@@ -1,0 +1,2 @@
+-- reject: a definition that mentions itself
+(def bad () Prop bad)

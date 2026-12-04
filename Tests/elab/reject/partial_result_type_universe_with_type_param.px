@@ -1,0 +1,2 @@
+-- reject: a partial definition cannot return a type; a parameter of type Type is not a value for it
+partial f (t: Type) : Type := f t

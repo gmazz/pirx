@@ -1,0 +1,4 @@
+-- accept: a plain inductive type with a recursor use
+(inductive Two () () Type (Two.l Two) (Two.r Two))
+(def swap () (-> Two Two) (fn (x Two) ((@ Two.rec 1) (fn (y Two) Two) Two.r Two.l x)))
+(check-eq () (swap Two.l) Two.r)

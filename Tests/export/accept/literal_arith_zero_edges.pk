@@ -1,0 +1,12 @@
+-- accept: division and remainder by zero, truncated subtraction, 0^0
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom Nat.div () (-> Nat (-> Nat Nat)))
+(axiom Nat.mod () (-> Nat (-> Nat Nat)))
+(axiom Nat.sub () (-> Nat (-> Nat Nat)))
+(axiom Nat.pow () (-> Nat (-> Nat Nat)))
+(check-eq () (Nat.div 7 0) 0)
+(check-eq () (Nat.mod 7 0) 7)
+(check-eq () (Nat.sub 3 7) 0)
+(check-eq () (Nat.pow 0 0) 1)
+(check-eq () (Nat.pow 5 0) 1)
+(check-eq () (Nat.mod 0 5) 0)

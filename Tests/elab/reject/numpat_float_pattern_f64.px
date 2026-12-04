@@ -1,0 +1,5 @@
+-- reject: number patterns on f64 are not supported yet
+bad (x: f64) : i64 :=
+  match x:
+    1.5 => 1
+    _ => 0

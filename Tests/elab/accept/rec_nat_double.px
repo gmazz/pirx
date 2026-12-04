@@ -1,0 +1,6 @@
+-- accept: double with a literal argument that computes
+double (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => prim.add_nat (double k) 2
+t : double 4 = 8 := refl

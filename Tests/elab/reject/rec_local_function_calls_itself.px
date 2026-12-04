@@ -1,0 +1,7 @@
+-- reject: a local function in a where clause that calls itself
+type List a := Nil | Cons a (List a)
+count (xs: List i64) : nat := go xs
+  where go (ys: List i64) : nat :=
+    match ys:
+      Nil => 0
+      Cons h t => prim.add_nat (go t) 1

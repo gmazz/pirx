@@ -1,0 +1,5 @@
+-- reject: the literal pattern 65536 is out of range at u16
+bad (x: u16) : u16 :=
+  match x:
+    65536 => 1
+    _ => 0

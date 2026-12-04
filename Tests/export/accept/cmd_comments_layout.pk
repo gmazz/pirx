@@ -1,0 +1,9 @@
+-- accept: comments, blank lines and odd layout do not matter
+(axiom   A   ()   Type)   -- trailing comment
+
+-- a comment line
+(axiom a () A)(axiom b () A)
+(check-type
+  ()
+  a
+  A)  -- done

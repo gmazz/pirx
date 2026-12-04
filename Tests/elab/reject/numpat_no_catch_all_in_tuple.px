@@ -1,0 +1,5 @@
+-- reject: a tuple component of fixed-width type with literals only
+bad (p: (u8, bool)) : u8 :=
+  match p:
+    (0, _) => 1
+    (1, _) => 2

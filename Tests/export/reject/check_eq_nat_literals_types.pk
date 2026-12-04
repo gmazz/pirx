@@ -1,0 +1,4 @@
+-- reject: 0 is not Bool.false
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))
+(check-eq () 0 Bool.false)

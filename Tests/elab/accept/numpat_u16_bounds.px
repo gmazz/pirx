@@ -1,0 +1,9 @@
+-- accept: literal patterns at the ends of the range of u16 with a catch-all
+f (x: u16) : u16 :=
+  match x:
+    0 => 1
+    65535 => 2
+    _ => 0
+t1 : f 0 = 1 := refl
+t2 : f 65535 = 2 := refl
+t3 : f 5 = 0 := refl

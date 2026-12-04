@@ -1,0 +1,6 @@
+-- reject: a definition through an opaque constant stays stuck
+(axiom A () Type)
+(axiom a () A)
+(opaque c () A a)
+(def d () A c)
+(check-eq () d a)

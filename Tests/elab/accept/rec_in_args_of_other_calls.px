@@ -1,0 +1,11 @@
+-- accept: recursive calls inside the arguments of other calls, several in one expression
+type List a := Nil | Cons a (List a)
+append (xs: List a, ys: List a) : List a :=
+  match xs:
+    Nil => ys
+    Cons h t => Cons h (append t ys)
+dup_all (xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t => append (dup_all t) (dup_all t)
+t : dup_all (Cons 1 Nil) = Nil := refl

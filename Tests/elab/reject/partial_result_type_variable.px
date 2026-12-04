@@ -1,0 +1,3 @@
+-- reject: a type variable with no parameter of that type
+type List a := Nil | Cons a (List a)
+partial bad (xs: List i64) : a := bad xs

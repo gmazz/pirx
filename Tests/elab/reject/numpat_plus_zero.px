@@ -1,0 +1,4 @@
+-- reject: p + 0
+bad (n: nat) : nat :=
+  match n:
+    k + 0 => k

@@ -1,0 +1,6 @@
+-- accept: the smaller variable goes to the parameter it was matched from
+type List a := Nil | Cons a (List a)
+f (xs: List i64, ys: List i64) : nat :=
+  match ys:
+    Nil => 0
+    Cons h t => f xs t

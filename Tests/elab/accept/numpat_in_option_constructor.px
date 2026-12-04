@@ -1,0 +1,9 @@
+-- accept: a literal inside a constructor pattern
+f (o: Option i64) : i64 :=
+  match o:
+    Some 0 => 1
+    Some _ => 2
+    None => 3
+t1 : f (Some 0) = 1 := refl
+t2 : f (Some 5) = 2 := refl
+t3 : f None = 3 := refl

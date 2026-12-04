@@ -1,0 +1,5 @@
+-- accept: imax in pi types
+(check-type (u v) (pi (A (sort u)) (sort v)) (sort (imax (succ u) (succ v))))
+(check-eq (u) (sort (imax u 0)) Prop)
+(check-eq (u) (sort (imax 0 u)) (sort u))
+(check-eq (u) (sort (imax u (succ u))) (sort (succ u)))

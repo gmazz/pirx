@@ -1,0 +1,7 @@
+-- accept: a tree with positional fields and a pattern that names the middle field _
+type Tree2 a := Tip | Bin (Tree2 a) a (Tree2 a)
+leaves (t: Tree2 a) : nat :=
+  match t:
+    Tip => 1
+    Bin l _ r => prim.add_nat (leaves l) (leaves r)
+t : leaves (Bin Tip 1 (Bin Tip 2 Tip)) = 3 := refl

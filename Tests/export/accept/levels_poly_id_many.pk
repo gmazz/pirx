@@ -1,0 +1,9 @@
+-- accept: one polymorphic definition used at several levels
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type () (@ id 0) (pi (T Prop) (-> T T)))
+(check-type () (@ id 1) (pi (T Type) (-> T T)))
+(check-type () (@ id 2) (pi (T (Type 1)) (-> T T)))
+(check-eq () ((@ id 2) Type Prop) Prop)
+(check-eq (u) ((@ id (succ (succ u))) (sort (succ u)) (sort u)) (sort u))
+(check-type (u v) (@ id (max u v)) (pi (T (sort (max u v))) (-> T T)))
+(check-type (u) (@ id (succ (succ u))) (pi (T (sort (succ (succ u)))) (-> T T)))

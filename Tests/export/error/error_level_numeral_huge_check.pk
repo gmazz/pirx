@@ -1,0 +1,2 @@
+-- error: a level numeral above the limit in a check
+(check-eq () (sort 5000) (sort 5000))

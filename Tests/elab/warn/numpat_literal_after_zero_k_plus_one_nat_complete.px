@@ -1,0 +1,6 @@
+-- warn: a literal after 0 and k + 1
+f (n: nat) : nat :=
+  match n:
+    0 => 0
+    k + 1 => k
+    3 => 1

@@ -1,0 +1,5 @@
+-- reject: a + pattern on an i64
+bad (x: i64) : i64 :=
+  match x:
+    k + 1 => k
+    _ => 0

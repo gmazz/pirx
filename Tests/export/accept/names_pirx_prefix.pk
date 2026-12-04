@@ -1,0 +1,7 @@
+-- accept: a constant named Pirx, and one named Pirx.Pirx
+(axiom Pirx () Type)
+(axiom Pirx.Pirx () Type)
+(axiom x () Pirx)
+(axiom y () Pirx.Pirx)
+(check-type () x Pirx)
+(check-type () y Pirx.Pirx)

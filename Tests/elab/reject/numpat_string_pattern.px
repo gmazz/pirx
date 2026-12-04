@@ -1,0 +1,5 @@
+-- reject: string patterns are not supported yet
+bad (s: str) : i64 :=
+  match s:
+    "a" => 1
+    _ => 0

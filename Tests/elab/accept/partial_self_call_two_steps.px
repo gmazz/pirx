@@ -1,0 +1,7 @@
+-- accept: a partial definition may call itself on a variable two steps smaller
+type List a := Nil | Cons a (List a)
+partial f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons a (Cons b rest) => f rest
+    Cons a Nil => 1

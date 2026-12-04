@@ -1,0 +1,2 @@
+-- accept: a partial definition that does not call itself (rejected as unsupported in round 1)
+partial f (x: i64) : i64 := x

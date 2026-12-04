@@ -1,0 +1,5 @@
+-- reject: a motive that is not a function of the type
+(inductive Two () () Type (Two.l Two) (Two.r Two))
+(axiom A () Type)
+(axiom a () A)
+(check-type () ((@ Two.rec 1) A a a Two.l) A)

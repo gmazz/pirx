@@ -1,0 +1,2 @@
+-- reject: pub partial without a result type
+pub partial f (x: i64) := f x

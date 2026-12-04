@@ -1,0 +1,5 @@
+-- reject: a number pattern on a subject of a type variable
+bad (x: a) : i64 :=
+  match x:
+    0 => 1
+    _ => 2

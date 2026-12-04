@@ -1,0 +1,9 @@
+-- accept: a match on a literal subject picks the arm
+f (x: i64) : i64 :=
+  match x:
+    5 => 50
+    -5 => 51
+    _ => 52
+t1 : f 5 = 50 := refl
+t2 : f (-5) = 51 := refl
+t3 : f 6 = 52 := refl

@@ -1,0 +1,11 @@
+-- accept: Nat.rec at level 0: induction
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(theorem add_zero_l () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))
+  (fn (n Nat) ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add Nat.zero k) k)) ((@ Eq.refl 1) Nat Nat.zero)
+    (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add Nat.zero k) k))
+      ((@ Eq.rec 0 1) Nat (add Nat.zero k) (fn (x Nat) (fn (e ((@ Eq 1) Nat (add Nat.zero k) x)) ((@ Eq 1) Nat (Nat.succ (add Nat.zero k)) (Nat.succ x)))) ((@ Eq.refl 1) Nat (Nat.succ (add Nat.zero k))) k ih))) n)))

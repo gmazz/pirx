@@ -1,0 +1,7 @@
+-- accept: a nat literal with underscores
+f (n: nat) : bool :=
+  match n:
+    1_000 => true
+    _ => false
+t1 : f 1000 = true := refl
+t2 : f 999 = false := refl

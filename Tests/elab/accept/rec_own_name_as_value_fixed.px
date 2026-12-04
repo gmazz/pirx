@@ -1,0 +1,7 @@
+-- accept: the call written out
+type List a := Nil | Cons a (List a)
+app (g: List i64 -> List i64, ys: List i64) : List i64 := g ys
+f (xs: List i64) : List i64 :=
+  match xs:
+    Nil => Nil
+    Cons h t => Cons h (f t)

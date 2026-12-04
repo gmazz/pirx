@@ -1,0 +1,6 @@
+-- reject: a number pattern on a distinct type (a number never has a distinct type)
+Meters := distinct i64
+bad (m: Meters) : i64 :=
+  match m:
+    0 => 1
+    _ => 2

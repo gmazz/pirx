@@ -1,0 +1,12 @@
+-- accept: two matches on the decreasing parameter in one body
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  a := match xs:
+    Nil => 0
+    Cons h t => f t
+  b := match xs:
+    Nil => 1
+    Cons h t => prim.add_nat (f t) 2
+  prim.add_nat a b
+t1 : f Nil = 1 := refl
+t2 : f (Cons 7 Nil) = 4 := refl

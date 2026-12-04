@@ -1,0 +1,4 @@
+-- reject: a distinct type over a type without a value
+type Wrap := W Wrap
+D := distinct Wrap
+partial f (x: i64) : D := f x

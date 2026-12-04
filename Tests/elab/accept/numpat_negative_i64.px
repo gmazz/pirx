@@ -1,0 +1,9 @@
+-- accept: a negative literal pattern
+sign (x: i64) : i64 :=
+  match x:
+    0 => 0
+    -1 => 7
+    _ => 1
+t1 : sign (-1) = 7 := refl
+t2 : sign 0 = 0 := refl
+t3 : sign 5 = 1 := refl

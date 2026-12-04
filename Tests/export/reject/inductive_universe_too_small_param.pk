@@ -1,0 +1,2 @@
+-- reject: a Type whose parameter-typed field lives in Type 1
+(inductive Big () ((A (Type 1))) Type (Big.mk (-> A (Big A))))

@@ -1,0 +1,4 @@
+-- accept: check-eq with eta
+(axiom A () Type)
+(axiom f () (-> A A))
+(check-eq () (fn (x A) (f x)) f)

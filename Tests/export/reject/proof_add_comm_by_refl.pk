@@ -1,0 +1,8 @@
+-- reject: m + n = n + m by refl on variables
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+(theorem bad () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m)))) (fn (m Nat) (fn (n Nat) ((@ Eq.refl 1) Nat (add m n)))))

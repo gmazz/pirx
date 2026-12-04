@@ -1,0 +1,4 @@
+-- accept: a skipped command before and after the only exported one
+(check-level-eq () 0 0)
+(axiom A () Type)
+(check-level-eq () 0 0)

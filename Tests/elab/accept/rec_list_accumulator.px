@@ -1,0 +1,8 @@
+-- accept: an accumulator argument changes at each call
+type List a := Nil | Cons a (List a)
+rev_onto (xs: List a, acc: List a) : List a :=
+  match xs:
+    Nil => acc
+    Cons h t => rev_onto t (Cons h acc)
+t1 : rev_onto (Cons 1 (Cons 2 Nil)) Nil = Cons 2 (Cons 1 Nil) := refl
+t2 (acc: List i64) : rev_onto (Cons 1 Nil) acc = Cons 1 acc := refl

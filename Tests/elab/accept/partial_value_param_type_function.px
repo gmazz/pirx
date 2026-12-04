@@ -1,0 +1,2 @@
+-- accept: the result type a -> b has a value
+partial f (g: a -> b) : a -> b := f g

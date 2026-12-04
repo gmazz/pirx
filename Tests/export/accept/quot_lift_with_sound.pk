@@ -1,0 +1,8 @@
+-- accept: Quot.lift with a user-declared Quot.sound as its proof argument
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(quot)
+(axiom Quot.sound () (pi (A Type) (pi (r (-> A (-> A Prop))) (pi (x A) (pi (y A) (-> (r x y) ((@ Eq 1) ((@ Quot 1) A r) ((@ Quot.mk 1) A r x) ((@ Quot.mk 1) A r y))))))))
+(def liftId () (pi (A Type) (pi (r (-> A (-> A Prop))) (-> ((@ Quot 1) A r) ((@ Quot 1) A r))))
+  (fn (A Type) (fn (r (-> A (-> A Prop))) (fn (q ((@ Quot 1) A r))
+    ((@ Quot.lift 1 1) A r ((@ Quot 1) A r) ((@ Quot.mk 1) A r) (Quot.sound A r) q)))))

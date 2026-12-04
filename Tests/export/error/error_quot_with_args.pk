@@ -1,0 +1,2 @@
+-- error: (quot) with an argument
+(quot Eq)

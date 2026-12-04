@@ -1,0 +1,7 @@
+-- accept: a partial definition used as a value
+type List a := Nil | Cons a (List a)
+app (g: List i64 -> List i64, ys: List i64) : List i64 := g ys
+partial f (xs: List i64) : List i64 :=
+  match xs:
+    Nil => Nil
+    Cons h t => app f t

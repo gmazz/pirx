@@ -1,0 +1,5 @@
+-- reject: a union that does not use itself has no decreasing parameter
+f (o: Option i64) : nat :=
+  match o:
+    None => 0
+    Some v => f o

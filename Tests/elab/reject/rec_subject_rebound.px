@@ -1,0 +1,7 @@
+-- reject: the subject is a later binding with the name of the parameter
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  xs := Cons 1 Nil
+  match xs:
+    Nil => 0
+    Cons h t => f t

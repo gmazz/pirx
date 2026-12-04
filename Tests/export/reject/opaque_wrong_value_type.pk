@@ -1,0 +1,5 @@
+-- reject: an opaque constant whose value has the wrong type
+(axiom A () Type)
+(axiom P () Prop)
+(axiom p () P)
+(opaque bad () A p)

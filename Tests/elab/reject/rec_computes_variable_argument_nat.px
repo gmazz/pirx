@@ -1,0 +1,6 @@
+-- reject: add 0 n = n: the call is on a variable, so it does not compute
+add (m: nat, n: nat) : nat :=
+  match n:
+    0 => m
+    k + 1 => prim.add_nat (add m k) 1
+bad (n: nat) : add 0 n = n := refl

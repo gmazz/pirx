@@ -1,0 +1,2 @@
+-- error: succ without an argument
+(def x () Type (sort (succ)))

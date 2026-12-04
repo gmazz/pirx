@@ -1,0 +1,2 @@
+-- accept: the result type Real has a value
+partial f (u: str) : Real := f u

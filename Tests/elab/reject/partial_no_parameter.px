@@ -1,0 +1,2 @@
+-- reject: a partial definition needs a parameter
+partial bad : i64 := bad

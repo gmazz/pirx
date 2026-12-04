@@ -1,0 +1,3 @@
+-- reject: a constructor named like an earlier axiom
+(axiom c () Type)
+(inductive T () () Type (c T))

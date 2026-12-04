@@ -1,0 +1,3 @@
+-- accept: the first alternative has no value, the second has
+type U a := Boxed a | Plain i64
+partial f (x: i64) : U a := f x

@@ -1,0 +1,4 @@
+-- accept: Nat.lor declared as a definition with a wrong value is still Lean's Nat.lor on literals
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(def Nat.lor () (-> Nat (-> Nat Nat)) (fn (m Nat) (fn (n Nat) m)))
+(check-eq () (Nat.lor 12 10) 14)

@@ -1,0 +1,7 @@
+-- accept: _ + N does not bind
+f (n: nat) : bool :=
+  match n:
+    0 => false
+    _ + 1 => true
+t1 : f 0 = false := refl
+t2 : f 3 = true := refl

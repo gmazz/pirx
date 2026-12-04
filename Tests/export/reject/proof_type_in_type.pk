@@ -1,0 +1,2 @@
+-- reject: Type has type Type
+(def bad () Type Type)

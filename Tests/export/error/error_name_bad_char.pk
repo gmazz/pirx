@@ -1,0 +1,2 @@
+-- error: a name with a character outside the allowed set
+(axiom a-b () Type)

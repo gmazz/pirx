@@ -1,0 +1,5 @@
+-- accept: the same with a literal default
+f (n: nat, d: nat := 5) : nat :=
+  match n:
+    0 => d
+    k + 1 => f k

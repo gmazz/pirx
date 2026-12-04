@@ -1,0 +1,5 @@
+-- error: a string literal in a file that has the bound Nat
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(axiom String () Type)
+(axiom s () String)
+(check-type () "a\nb" String)

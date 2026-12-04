@@ -1,0 +1,2 @@
+-- error: a reserved word as a constructor name
+(inductive T () () Type (sort T))

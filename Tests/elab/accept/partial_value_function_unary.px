@@ -1,0 +1,2 @@
+-- accept: the result type i64 -> i64 has a value
+partial f (u: str) : i64 -> i64 := f u

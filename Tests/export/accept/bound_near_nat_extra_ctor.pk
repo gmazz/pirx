@@ -1,0 +1,3 @@
+-- accept: Nat with an extra constructor is ordinary
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)) (Nat.junk Nat))
+(check-eq () ((@ Nat.rec 1) (fn (n Nat) Nat) Nat.zero (fn (n Nat) (fn (r Nat) (Nat.succ r))) Nat.zero Nat.junk) Nat.zero)

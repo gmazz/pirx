@@ -1,0 +1,7 @@
+-- accept: a variable arm after 0 on nat
+f (n: nat) : nat :=
+  match n:
+    0 => 1
+    m => prim.add_nat m 1
+t1 : f 0 = 1 := refl
+t2 : f 4 = 5 := refl

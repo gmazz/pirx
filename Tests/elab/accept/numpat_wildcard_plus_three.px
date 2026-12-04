@@ -1,0 +1,8 @@
+-- accept: _ + 3 with the three literals
+f (n: nat) : nat :=
+  match n:
+    0 => 5
+    1 => 6
+    2 => 7
+    _ + 3 => 8
+t : f 2 = 7 := refl

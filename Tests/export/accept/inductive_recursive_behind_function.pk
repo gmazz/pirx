@@ -1,0 +1,6 @@
+-- accept: a recursive field behind a function (infinite branching)
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive W () () Type (W.leaf W) (W.sup (-> (-> Nat W) W)))
+(def count () (-> W Nat) (fn (w W) ((@ W.rec 1) (fn (x W) Nat) Nat.zero (fn (f (-> Nat W)) (fn (ih (-> Nat Nat)) (Nat.succ (ih Nat.zero)))) w)))
+(check-eq () (count (W.sup (fn (n Nat) W.leaf))) 1)
+(check-eq () (count (W.sup (fn (n Nat) (W.sup (fn (m Nat) W.leaf))))) 2)

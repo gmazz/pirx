@@ -1,0 +1,5 @@
+-- accept: Eq.rec declared as an axiom when there is no Eq
+(axiom Eq.rec () Type)
+(axiom Eq () Type)
+(axiom x () Eq.rec)
+(check-type () x Eq.rec)

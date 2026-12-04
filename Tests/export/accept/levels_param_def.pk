@@ -1,0 +1,8 @@
+-- accept: a definition with two level parameters
+(def K (u v) (pi (A (sort u)) (pi (B (sort v)) (-> A (-> B A))))
+  (fn (A (sort u)) (fn (B (sort v)) (fn (x A) (fn (y B) x)))))
+(axiom A () Type)
+(axiom B () Prop)
+(axiom a () A)
+(axiom b () B)
+(check-eq () ((@ K 1 0) A B a b) a)

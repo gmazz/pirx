@@ -1,0 +1,5 @@
+-- accept: Eq in Type is ordinary, so its Eq.rec is the file's own recursor, with its own level order
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Type) (Eq.refl ((@ Eq u) A a a)))
+(def cast () (pi (A Type) (pi (B Type) (-> ((@ Eq 2) Type A B) (-> A B))))
+  (fn (A Type) (fn (B Type) (fn (h ((@ Eq 2) Type A B))
+    ((@ Eq.rec 1 2) Type A (fn (X Type) (fn (e ((@ Eq 2) Type A X)) (-> A X))) (fn (x A) x) B h)))))

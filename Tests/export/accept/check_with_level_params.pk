@@ -1,0 +1,4 @@
+-- accept: checks that declare level parameters
+(def id (u) (pi (T (sort u)) (-> T T)) (fn (T (sort u)) (fn (x T) x)))
+(check-type (u) ((@ id (succ u)) (sort u)) (-> (sort u) (sort u)))
+(check-eq (u) ((@ id (succ u)) (sort u)) ((@ id (succ u)) (sort u)))

@@ -1,0 +1,6 @@
+-- accept: an indexed Prop family with a constructor that has a recursive field
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+(inductive Le () ((n Nat)) (-> Nat Prop) (Le.refl (Le n n)) (Le.step (pi (m Nat) (-> (Le n m) (Le n (Nat.succ m))))))
+(theorem le_0_2 () (Le 0 2) (Le.step 0 1 (Le.step 0 0 (Le.refl 0))))

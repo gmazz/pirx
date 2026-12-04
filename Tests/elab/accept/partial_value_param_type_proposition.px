@@ -1,0 +1,2 @@
+-- accept: the result type n = 1 has a value
+partial f (n: nat, p: n = 1) : n = 1 := f n p

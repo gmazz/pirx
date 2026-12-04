@@ -1,0 +1,7 @@
+-- reject: a variable two steps smaller: rest in Cons a (Cons b rest)
+type List a := Nil | Cons a (List a)
+f (xs: List i64) : nat :=
+  match xs:
+    Nil => 0
+    Cons a Nil => 1
+    Cons a (Cons b rest) => f rest
