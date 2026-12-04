@@ -1,0 +1,2 @@
+-- a proof may not use itself
+(theorem bad () ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero)) bad)

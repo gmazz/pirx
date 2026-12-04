@@ -1,0 +1,100 @@
+-- Seed shelf: the definitions search starts from. No theorem is given;
+-- finding them is the experiment. Addition and multiplication recurse on
+-- their second argument, as in Lean.
+
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (-> Nat Nat)))
+
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+
+(def mul () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) (add r m))) n))))
+
+(def pred () (-> Nat Nat)
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) k)) n)))
+
+-- Equality helpers.
+(theorem cong () (pi (A Type) (pi (B Type) (pi (f (-> A B)) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) B (f a) (f b))))))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A B)) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) B (f a) (f x))))
+      ((@ Eq.refl 1) B (f a)) b h))))))))
+
+(theorem sym () (pi (A Type) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) A b a)))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) A x a)))
+      ((@ Eq.refl 1) A a) b h))))))
+
+(theorem trans () (pi (A Type) (pi (a A) (pi (b A) (pi (c A)
+    (-> ((@ Eq 1) A a b) (-> ((@ Eq 1) A b c) ((@ Eq 1) A a c)))))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (c A) (fn (h1 ((@ Eq 1) A a b)) (fn (h2 ((@ Eq 1) A b c))
+    ((@ Eq.rec 0 1) A b (fn (x A) (fn (e ((@ Eq 1) A b x)) ((@ Eq 1) A a x)))
+      h1 c h2))))))))
+
+-- Lists, for the harder goals.
+(inductive List () ((A Type)) Type
+  (List.nil (List A))
+  (List.cons (-> A (-> (List A) (List A)))))
+
+(def append () (pi (A Type) (-> (List A) (-> (List A) (List A))))
+  (fn (A Type) (fn (xs (List A)) (fn (ys (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) ys
+      (fn (x A) (fn (t (List A)) (fn (r (List A)) (List.cons A x r)))) xs)))))
+
+(def length () (pi (A Type) (-> (List A) Nat))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) Nat) Nat.zero
+      (fn (x A) (fn (t (List A)) (fn (r Nat) (Nat.succ r)))) xs))))
+
+(def rev () (pi (A Type) (-> (List A) (List A)))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) (List.nil A)
+      (fn (x A) (fn (t (List A)) (fn (r (List A))
+        (append A r (List.cons A x (List.nil A)))))) xs))))
+
+-- Sanity checks on the seeds.
+(check-eq () (add (Nat.succ (Nat.succ Nat.zero)) (Nat.succ Nat.zero)) (Nat.succ (Nat.succ (Nat.succ Nat.zero))))
+(check-eq () (mul (Nat.succ (Nat.succ Nat.zero)) (Nat.succ (Nat.succ Nat.zero))) (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))))
+(check-eq () (pred (Nat.succ (Nat.succ Nat.zero))) (Nat.succ Nat.zero))
+-- Goals: the statements search is asked to prove, one `check-type` per goal
+-- (each statement must be a well-formed proposition over the seeds).
+-- A reference proof exists in proofs.pk unless the goal is marked "open".
+
+-- Tier 1: addition. The original experiment: zero_add unaided, then
+-- succ_add, then add_comm with and without the two earlier results.
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n)) Prop)                                         -- add_zero
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m (Nat.succ n)) (Nat.succ (add m n))))) Prop)     -- add_succ
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n)) Prop)                                         -- zero_add
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add (Nat.succ m) n) (Nat.succ (add m n))))) Prop)     -- succ_add
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m)))) Prop)                           -- add_comm
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (add (add a b) c) (add a (add b c)))))) Prop) -- add_assoc
+
+-- Tier 2: cancellation and multiplication.
+(check-type () (pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)) ((@ Eq 1) Nat a b)))) Prop) -- succ_inj
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) (-> ((@ Eq 1) Nat (add a c) (add b c)) ((@ Eq 1) Nat a b))))) Prop) -- add_right_cancel
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul Nat.zero n) Nat.zero)) Prop)                                  -- zero_mul
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul n (Nat.succ Nat.zero)) n)) Prop)                              -- mul_one
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) n) n)) Prop)                              -- one_mul
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul a (add b c)) (add (mul a b) (mul a c)))))) Prop) -- mul_add
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul (mul a b) c) (mul a (mul b c)))))) Prop) -- mul_assoc
+(check-type () (pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (mul (Nat.succ a) b) (add (mul a b) b)))) Prop)        -- succ_mul
+(check-type () (pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (mul a b) (mul b a)))) Prop)                           -- mul_comm
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul (add a b) c) (add (mul a c) (mul b c)))))) Prop) -- add_mul (open)
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) (-> ((@ Eq 1) Nat (add a b) (add a c)) ((@ Eq 1) Nat b c))))) Prop) -- add_left_cancel (open)
+
+-- Tier 3: lists.
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (append A xs (List.nil A)) xs))) Prop)      -- append_nil
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) (pi (zs (List A)) ((@ Eq 1) (List A) (append A (append A xs ys) zs) (append A xs (append A ys zs))))))) Prop) -- append_assoc
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) ((@ Eq 1) Nat (length A (append A xs ys)) (add (length A xs) (length A ys)))))) Prop) -- length_append
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) ((@ Eq 1) (List A) (rev A (append A xs ys)) (append A (rev A ys) (rev A xs)))))) Prop) -- rev_append (open)
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (rev A (rev A xs)) xs))) Prop)              -- rev_rev (open)
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) Nat (length A (rev A xs)) (length A xs)))) Prop)     -- length_rev (open)

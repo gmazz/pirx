@@ -1,0 +1,8 @@
+-- the step of zero_add uses pred where succ is needed
+(theorem bad () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add Nat.zero k) k))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add Nat.zero k) k))
+        (cong Nat Nat pred (add Nat.zero k) k ih)))
+      n)))

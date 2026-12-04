@@ -1,0 +1,2 @@
+-- a theorem whose statement is a type of data, not a proposition
+(theorem bad () Nat Nat.zero)

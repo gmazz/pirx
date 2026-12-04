@@ -126,6 +126,65 @@ interpreter; shape errors are reported with source positions.
 1. [ ] Tactic framework, `by`, `simp`, `induction`.
 2. [ ] Library of proved array laws.
 
+## V. Proof search system ("Valence", working name; rename pending)
+
+Goal: an AI system that finds theorems and proves code, built on interaction
+combinators and type theory, with Pirx as its only language. It replaces the
+Valence v0.1 prototype (spec: https://claude.ai/artifact/XS2XFYuYiYM5yyqGQAKx6X).
+
+Decisions (2026-12-04):
+
+- The system is written in Pirx. Lean is used to write the Pirx compiler and
+  to check everything: the Pirx kernel is the gate, and an export to Lean 4 is
+  the independent referee.
+- The kernel stays as built (unrestricted variables, Lean-style rules). Affine
+  variables, `dup`, labels and superposition live in a separate net IR made
+  from checked terms after erasure. The net is never trusted: what it finds
+  goes back through the kernel.
+- The shelf is content-addressed: an entry is identified by a hash of its
+  type, term and dependencies, and records origin, cost, use count, the axioms
+  it depends on and its Lean status.
+
+Steps:
+
+1. [x] Benchmark (`Tests/shelf`, run with `Tests/run_pass.sh shelf`): seed
+   definitions (`add`, `mul`, `pred`, `cong`, `sym`, `trans`, lists), 23 goals
+   in three tiers (addition, multiplication and cancellation, lists), hand
+   written reference proofs for 18 of them, and 12 deliberately wrong terms
+   the gate must reject. Sources in `Tests/shelf/src`, rebuilt by
+   `Tests/shelf/build.sh`.
+2. [ ] Lean export of kernel declarations (`pirx export-lean`), run on the
+   reference shelf: Lean must accept every entry. Written in Lean, part of the
+   compiler.
+3. [ ] What the compiler needs before the system can be written in Pirx:
+   a. elaborator round 2: structural recursion, `partial`, number patterns
+      (the rest of M1 step 6);
+   b. a minimal interpreter (M1 step 13): `pirx run`, native arithmetic,
+      strings, printing;
+   c. a minimal `core`: lists, `Option`, `Result`, a map;
+   d. kernel terms as Pirx data, and the gate as a built-in function.
+   Traits (M1 step 7) are not needed for this and move after it.
+4. [ ] The system in Pirx, stage 1, on trees: term type, shelf, size-ordered
+   search with holes, repair of a failed `refl` by shelf lemmas, run logs.
+   Tests, as in the prototype: `zero_add` found unaided; `succ_add`; then
+   `add_comm` with those two on the shelf, and again without them (ablation,
+   comparing nodes explored). Every proof found passes the kernel and Lean.
+5. [ ] Net IR: an interaction-combinator reducer written in Pirx; erasure and
+   `dup` insertion from checked terms; tested against the kernel's reducer on
+   the same terms.
+6. [ ] Superposed search: candidates fused in one term, a fast filter on the
+   net, the kernel gate on the survivors. Compared with step 4 on the same
+   goals.
+7. [ ] Harder goals: tiers 2 and 3, the open goals (`add_mul`,
+   `add_left_cancel`, `rev_append`, `rev_rev`, `length_rev`), then properties
+   of Pirx programs once arrays exist.
+8. [ ] Library learning (repeated sub-proofs become shelf entries) and a
+   learned guide for the search.
+
+Signals that it works (from the prototype's spec): later proofs use earlier
+shelf entries; nodes explored grow slowly from goal to goal; `add_comm` takes
+far fewer nodes with the shelf than without.
+
 ## Decisions
 
 Reader rules approved on 2026-12-01 are in `docs/reader.md` (contract) and
@@ -148,3 +207,6 @@ for a ruling are listed at the end of `docs/reader.md` and in
 - 2026-12-03: kernel round 2 pushed; elaborator round 1 implemented
   (`Pirx/Elab`, provisional `core` in `Pirx/Elab/core.pk`). Corpora: reader
   180, desugar 53, resolve 154, kernel 367, elab 359.
+- 2026-12-04: direction set: Pirx is the language and the Valence prototype
+  becomes a proof search system written in Pirx (track V). Benchmark added:
+  `Tests/shelf`, 14 cases, all reference proofs accepted by the kernel.

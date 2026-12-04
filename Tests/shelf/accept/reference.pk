@@ -1,0 +1,252 @@
+-- Seed shelf: the definitions search starts from. No theorem is given;
+-- finding them is the experiment. Addition and multiplication recurse on
+-- their second argument, as in Lean.
+
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (-> Nat Nat)))
+
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+
+(def mul () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) (add r m))) n))))
+
+(def pred () (-> Nat Nat)
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) k)) n)))
+
+-- Equality helpers.
+(theorem cong () (pi (A Type) (pi (B Type) (pi (f (-> A B)) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) B (f a) (f b))))))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A B)) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) B (f a) (f x))))
+      ((@ Eq.refl 1) B (f a)) b h))))))))
+
+(theorem sym () (pi (A Type) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) A b a)))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) A x a)))
+      ((@ Eq.refl 1) A a) b h))))))
+
+(theorem trans () (pi (A Type) (pi (a A) (pi (b A) (pi (c A)
+    (-> ((@ Eq 1) A a b) (-> ((@ Eq 1) A b c) ((@ Eq 1) A a c)))))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (c A) (fn (h1 ((@ Eq 1) A a b)) (fn (h2 ((@ Eq 1) A b c))
+    ((@ Eq.rec 0 1) A b (fn (x A) (fn (e ((@ Eq 1) A b x)) ((@ Eq 1) A a x)))
+      h1 c h2))))))))
+
+-- Lists, for the harder goals.
+(inductive List () ((A Type)) Type
+  (List.nil (List A))
+  (List.cons (-> A (-> (List A) (List A)))))
+
+(def append () (pi (A Type) (-> (List A) (-> (List A) (List A))))
+  (fn (A Type) (fn (xs (List A)) (fn (ys (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) ys
+      (fn (x A) (fn (t (List A)) (fn (r (List A)) (List.cons A x r)))) xs)))))
+
+(def length () (pi (A Type) (-> (List A) Nat))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) Nat) Nat.zero
+      (fn (x A) (fn (t (List A)) (fn (r Nat) (Nat.succ r)))) xs))))
+
+(def rev () (pi (A Type) (-> (List A) (List A)))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) (List.nil A)
+      (fn (x A) (fn (t (List A)) (fn (r (List A))
+        (append A r (List.cons A x (List.nil A)))))) xs))))
+
+-- Sanity checks on the seeds.
+(check-eq () (add (Nat.succ (Nat.succ Nat.zero)) (Nat.succ Nat.zero)) (Nat.succ (Nat.succ (Nat.succ Nat.zero))))
+(check-eq () (mul (Nat.succ (Nat.succ Nat.zero)) (Nat.succ (Nat.succ Nat.zero))) (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))))
+(check-eq () (pred (Nat.succ (Nat.succ Nat.zero))) (Nat.succ Nat.zero))
+-- Reference proofs, written by hand. They show that every goal below is
+-- provable from the seeds and give the size search has to beat. Search does
+-- not see this file.
+
+-- Tier 1: addition (the goals of the original experiment).
+(theorem add_zero () (pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n))
+  (fn (n Nat) ((@ Eq.refl 1) Nat n)))
+
+(theorem add_succ () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m (Nat.succ n)) (Nat.succ (add m n)))))
+  (fn (m Nat) (fn (n Nat) ((@ Eq.refl 1) Nat (Nat.succ (add m n))))))
+
+(theorem zero_add () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add Nat.zero k) k))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add Nat.zero k) k))
+        (cong Nat Nat Nat.succ (add Nat.zero k) k ih)))
+      n)))
+
+(theorem succ_add () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add (Nat.succ m) n) (Nat.succ (add m n)))))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add (Nat.succ m) k) (Nat.succ (add m k))))
+      ((@ Eq.refl 1) Nat (Nat.succ m))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add (Nat.succ m) k) (Nat.succ (add m k))))
+        (cong Nat Nat Nat.succ (add (Nat.succ m) k) (Nat.succ (add m k)) ih)))
+      n))))
+
+(theorem add_comm () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m))))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add m k) (add k m)))
+      (sym Nat (add Nat.zero m) m (zero_add m))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add m k) (add k m)))
+        (trans Nat (Nat.succ (add m k)) (Nat.succ (add k m)) (add (Nat.succ k) m)
+          (cong Nat Nat Nat.succ (add m k) (add k m) ih)
+          (sym Nat (add (Nat.succ k) m) (Nat.succ (add k m)) (succ_add k m)))))
+      n))))
+
+(theorem add_assoc () (pi (a Nat) (pi (b Nat) (pi (c Nat)
+    ((@ Eq 1) Nat (add (add a b) c) (add a (add b c))))))
+  (fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add (add a b) k) (add a (add b k))))
+      ((@ Eq.refl 1) Nat (add a b))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add (add a b) k) (add a (add b k))))
+        (cong Nat Nat Nat.succ (add (add a b) k) (add a (add b k)) ih)))
+      c)))))
+
+-- Tier 2: cancellation and multiplication.
+(theorem succ_inj () (pi (a Nat) (pi (b Nat)
+    (-> ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)) ((@ Eq 1) Nat a b))))
+  (fn (a Nat) (fn (b Nat) (fn (h ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)))
+    (cong Nat Nat pred (Nat.succ a) (Nat.succ b) h)))))
+
+(theorem add_right_cancel () (pi (a Nat) (pi (b Nat) (pi (c Nat)
+    (-> ((@ Eq 1) Nat (add a c) (add b c)) ((@ Eq 1) Nat a b)))))
+  (fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) (-> ((@ Eq 1) Nat (add a k) (add b k)) ((@ Eq 1) Nat a b)))
+      (fn (h ((@ Eq 1) Nat a b)) h)
+      (fn (k Nat) (fn (ih (-> ((@ Eq 1) Nat (add a k) (add b k)) ((@ Eq 1) Nat a b)))
+        (fn (h ((@ Eq 1) Nat (Nat.succ (add a k)) (Nat.succ (add b k))))
+          (ih (succ_inj (add a k) (add b k) h)))))
+      c)))))
+
+(theorem zero_mul () (pi (n Nat) ((@ Eq 1) Nat (mul Nat.zero n) Nat.zero))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul Nat.zero k) Nat.zero))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul Nat.zero k) Nat.zero)) ih))
+      n)))
+
+(theorem mul_one () (pi (n Nat) ((@ Eq 1) Nat (mul n (Nat.succ Nat.zero)) n))
+  (fn (n Nat) (zero_add n)))
+
+(theorem one_mul () (pi (n Nat) ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) n) n))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) k) k))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) k) k))
+        (cong Nat Nat Nat.succ (mul (Nat.succ Nat.zero) k) k ih)))
+      n)))
+
+(theorem mul_add () (pi (a Nat) (pi (b Nat) (pi (c Nat)
+    ((@ Eq 1) Nat (mul a (add b c)) (add (mul a b) (mul a c))))))
+  (fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul a (add b k)) (add (mul a b) (mul a k))))
+      ((@ Eq.refl 1) Nat (mul a b))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul a (add b k)) (add (mul a b) (mul a k))))
+        (trans Nat
+          (add (mul a (add b k)) a)
+          (add (add (mul a b) (mul a k)) a)
+          (add (mul a b) (add (mul a k) a))
+          (cong Nat Nat (fn (x Nat) (add x a)) (mul a (add b k)) (add (mul a b) (mul a k)) ih)
+          (add_assoc (mul a b) (mul a k) a))))
+      c)))))
+
+(theorem mul_assoc () (pi (a Nat) (pi (b Nat) (pi (c Nat)
+    ((@ Eq 1) Nat (mul (mul a b) c) (mul a (mul b c))))))
+  (fn (a Nat) (fn (b Nat) (fn (c Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul (mul a b) k) (mul a (mul b k))))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul (mul a b) k) (mul a (mul b k))))
+        (trans Nat
+          (add (mul (mul a b) k) (mul a b))
+          (add (mul a (mul b k)) (mul a b))
+          (mul a (add (mul b k) b))
+          (cong Nat Nat (fn (x Nat) (add x (mul a b))) (mul (mul a b) k) (mul a (mul b k)) ih)
+          (sym Nat (mul a (add (mul b k) b)) (add (mul a (mul b k)) (mul a b))
+            (mul_add a (mul b k) b)))))
+      c)))))
+
+(theorem succ_mul () (pi (a Nat) (pi (b Nat)
+    ((@ Eq 1) Nat (mul (Nat.succ a) b) (add (mul a b) b))))
+  (fn (a Nat) (fn (b Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul (Nat.succ a) k) (add (mul a k) k)))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul (Nat.succ a) k) (add (mul a k) k)))
+        (cong Nat Nat Nat.succ
+          (add (mul (Nat.succ a) k) a)
+          (add (add (mul a k) a) k)
+          (trans Nat
+            (add (mul (Nat.succ a) k) a)
+            (add (add (mul a k) k) a)
+            (add (add (mul a k) a) k)
+            (cong Nat Nat (fn (x Nat) (add x a)) (mul (Nat.succ a) k) (add (mul a k) k) ih)
+            (trans Nat
+              (add (add (mul a k) k) a)
+              (add (mul a k) (add k a))
+              (add (add (mul a k) a) k)
+              (add_assoc (mul a k) k a)
+              (trans Nat
+                (add (mul a k) (add k a))
+                (add (mul a k) (add a k))
+                (add (add (mul a k) a) k)
+                (cong Nat Nat (fn (x Nat) (add (mul a k) x)) (add k a) (add a k) (add_comm k a))
+                (sym Nat (add (add (mul a k) a) k) (add (mul a k) (add a k))
+                  (add_assoc (mul a k) a k))))))))
+      b))))
+
+(theorem mul_comm () (pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (mul a b) (mul b a))))
+  (fn (a Nat) (fn (b Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (mul a k) (mul k a)))
+      (sym Nat (mul Nat.zero a) Nat.zero (zero_mul a))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (mul a k) (mul k a)))
+        (trans Nat (add (mul a k) a) (add (mul k a) a) (mul (Nat.succ k) a)
+          (cong Nat Nat (fn (x Nat) (add x a)) (mul a k) (mul k a) ih)
+          (sym Nat (mul (Nat.succ k) a) (add (mul k a) a) (succ_mul k a)))))
+      b))))
+
+-- Tier 3: lists.
+(theorem append_nil () (pi (A Type) (pi (xs (List A))
+    ((@ Eq 1) (List A) (append A xs (List.nil A)) xs)))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 0) A (fn (l (List A)) ((@ Eq 1) (List A) (append A l (List.nil A)) l))
+      ((@ Eq.refl 1) (List A) (List.nil A))
+      (fn (x A) (fn (t (List A)) (fn (ih ((@ Eq 1) (List A) (append A t (List.nil A)) t))
+        (cong (List A) (List A) (List.cons A x) (append A t (List.nil A)) t ih))))
+      xs))))
+
+(theorem append_assoc () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) (pi (zs (List A))
+    ((@ Eq 1) (List A) (append A (append A xs ys) zs) (append A xs (append A ys zs)))))))
+  (fn (A Type) (fn (xs (List A)) (fn (ys (List A)) (fn (zs (List A))
+    ((@ List.rec 0) A
+      (fn (l (List A)) ((@ Eq 1) (List A) (append A (append A l ys) zs) (append A l (append A ys zs))))
+      ((@ Eq.refl 1) (List A) (append A ys zs))
+      (fn (x A) (fn (t (List A))
+        (fn (ih ((@ Eq 1) (List A) (append A (append A t ys) zs) (append A t (append A ys zs))))
+          (cong (List A) (List A) (List.cons A x)
+            (append A (append A t ys) zs) (append A t (append A ys zs)) ih))))
+      xs))))))
+
+(theorem length_append () (pi (A Type) (pi (xs (List A)) (pi (ys (List A))
+    ((@ Eq 1) Nat (length A (append A xs ys)) (add (length A xs) (length A ys))))))
+  (fn (A Type) (fn (xs (List A)) (fn (ys (List A))
+    ((@ List.rec 0) A
+      (fn (l (List A)) ((@ Eq 1) Nat (length A (append A l ys)) (add (length A l) (length A ys))))
+      (sym Nat (add Nat.zero (length A ys)) (length A ys) (zero_add (length A ys)))
+      (fn (x A) (fn (t (List A))
+        (fn (ih ((@ Eq 1) Nat (length A (append A t ys)) (add (length A t) (length A ys))))
+          (trans Nat
+            (Nat.succ (length A (append A t ys)))
+            (Nat.succ (add (length A t) (length A ys)))
+            (add (Nat.succ (length A t)) (length A ys))
+            (cong Nat Nat Nat.succ (length A (append A t ys)) (add (length A t) (length A ys)) ih)
+            (sym Nat (add (Nat.succ (length A t)) (length A ys)) (Nat.succ (add (length A t) (length A ys)))
+              (succ_add (length A t) (length A ys)))))))
+      xs)))))

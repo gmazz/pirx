@@ -1,0 +1,3 @@
+-- rev (rev xs) = xs does not hold by computation
+(theorem bad () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (rev A (rev A xs)) xs)))
+  (fn (A Type) (fn (xs (List A)) ((@ Eq.refl 1) (List A) xs))))

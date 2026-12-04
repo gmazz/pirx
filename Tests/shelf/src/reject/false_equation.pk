@@ -1,0 +1,2 @@
+-- 0 = 1 by refl
+(theorem bad () ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero)) ((@ Eq.refl 1) Nat Nat.zero))

@@ -1,0 +1,33 @@
+-- Goals: the statements search is asked to prove, one `check-type` per goal
+-- (each statement must be a well-formed proposition over the seeds).
+-- A reference proof exists in proofs.pk unless the goal is marked "open".
+
+-- Tier 1: addition. The original experiment: zero_add unaided, then
+-- succ_add, then add_comm with and without the two earlier results.
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n)) Prop)                                         -- add_zero
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m (Nat.succ n)) (Nat.succ (add m n))))) Prop)     -- add_succ
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n)) Prop)                                         -- zero_add
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add (Nat.succ m) n) (Nat.succ (add m n))))) Prop)     -- succ_add
+(check-type () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m)))) Prop)                           -- add_comm
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (add (add a b) c) (add a (add b c)))))) Prop) -- add_assoc
+
+-- Tier 2: cancellation and multiplication.
+(check-type () (pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat (Nat.succ a) (Nat.succ b)) ((@ Eq 1) Nat a b)))) Prop) -- succ_inj
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) (-> ((@ Eq 1) Nat (add a c) (add b c)) ((@ Eq 1) Nat a b))))) Prop) -- add_right_cancel
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul Nat.zero n) Nat.zero)) Prop)                                  -- zero_mul
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul n (Nat.succ Nat.zero)) n)) Prop)                              -- mul_one
+(check-type () (pi (n Nat) ((@ Eq 1) Nat (mul (Nat.succ Nat.zero) n) n)) Prop)                              -- one_mul
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul a (add b c)) (add (mul a b) (mul a c)))))) Prop) -- mul_add
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul (mul a b) c) (mul a (mul b c)))))) Prop) -- mul_assoc
+(check-type () (pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (mul (Nat.succ a) b) (add (mul a b) b)))) Prop)        -- succ_mul
+(check-type () (pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (mul a b) (mul b a)))) Prop)                           -- mul_comm
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) ((@ Eq 1) Nat (mul (add a b) c) (add (mul a c) (mul b c)))))) Prop) -- add_mul (open)
+(check-type () (pi (a Nat) (pi (b Nat) (pi (c Nat) (-> ((@ Eq 1) Nat (add a b) (add a c)) ((@ Eq 1) Nat b c))))) Prop) -- add_left_cancel (open)
+
+-- Tier 3: lists.
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (append A xs (List.nil A)) xs))) Prop)      -- append_nil
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) (pi (zs (List A)) ((@ Eq 1) (List A) (append A (append A xs ys) zs) (append A xs (append A ys zs))))))) Prop) -- append_assoc
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) ((@ Eq 1) Nat (length A (append A xs ys)) (add (length A xs) (length A ys)))))) Prop) -- length_append
+(check-type () (pi (A Type) (pi (xs (List A)) (pi (ys (List A)) ((@ Eq 1) (List A) (rev A (append A xs ys)) (append A (rev A ys) (rev A xs)))))) Prop) -- rev_append (open)
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (rev A (rev A xs)) xs))) Prop)              -- rev_rev (open)
+(check-type () (pi (A Type) (pi (xs (List A)) ((@ Eq 1) Nat (length A (rev A xs)) (length A xs)))) Prop)     -- length_rev (open)

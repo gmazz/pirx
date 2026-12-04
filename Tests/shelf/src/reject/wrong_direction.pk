@@ -1,0 +1,10 @@
+-- the base case of add_comm uses zero_add without sym
+(theorem bad () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m))))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add m k) (add k m)))
+      (zero_add m)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add m k) (add k m)))
+        (trans Nat (Nat.succ (add m k)) (Nat.succ (add k m)) (add (Nat.succ k) m)
+          (cong Nat Nat Nat.succ (add m k) (add k m) ih)
+          (sym Nat (add (Nat.succ k) m) (Nat.succ (add k m)) (succ_add k m)))))
+      n))))

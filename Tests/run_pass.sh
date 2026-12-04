@@ -8,12 +8,14 @@
 # these directories are cases; helper modules live in subdirectories.
 # Prints one line per failure and a summary; exits 1 if anything failed.
 
-# Usage: Tests/run_pass.sh PASS   (PASS is a pirx subcommand: read, desugar, resolve, kernel)
+# Usage: Tests/run_pass.sh PASS   (PASS is a pirx subcommand: read, desugar, resolve, kernel, elab; or `shelf`)
 PASS="${1:?usage: Tests/run_pass.sh PASS}"
 PIRX="${PIRX:-.lake/build/bin/pirx}"
 case "$PASS" in read) ROOT="Tests/reader" ;; *) ROOT="Tests/$PASS" ;; esac
 # Kernel cases are .pk files (docs/kernel-format.md); every other pass reads .px.
 case "$PASS" in kernel) EXT=pk ;; *) EXT=px ;; esac
+# `shelf` is the proof-search benchmark (Tests/shelf): kernel files checked by `pirx kernel`.
+case "$PASS" in shelf) PASS=kernel; EXT=pk; LABEL=shelf ;; *) LABEL="$PASS" ;; esac
 pass=0
 fail=0
 
@@ -69,5 +71,5 @@ for src in "$ROOT"/warn/*."$EXT"; do
   fi
 done
 
-echo "$PASS tests: $pass passed, $fail failed"
+echo "$LABEL tests: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

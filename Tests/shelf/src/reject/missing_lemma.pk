@@ -1,0 +1,8 @@
+-- the step of add_comm without succ_add: cong alone does not reach the goal
+(theorem bad () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m))))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add m k) (add k m)))
+      (sym Nat (add Nat.zero m) m (zero_add m))
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add m k) (add k m)))
+        (cong Nat Nat Nat.succ (add m k) (add k m) ih)))
+      n))))

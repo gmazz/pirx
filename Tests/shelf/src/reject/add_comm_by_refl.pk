@@ -1,0 +1,2 @@
+-- commutativity does not hold by computation
+(theorem bad () (pi (m Nat) (pi (n Nat) ((@ Eq 1) Nat (add m n) (add n m)))) (fn (m Nat) (fn (n Nat) ((@ Eq.refl 1) Nat (add m n)))))
