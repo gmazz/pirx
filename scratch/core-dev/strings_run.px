@@ -1,0 +1,6 @@
+-- run checks for core.strings (single-file form: s_ prefix for strings, l_ for lists)
+words : List str := Cons "a" (Cons "bc" (Cons "" (Cons "def" Nil)))
+none : List str := Nil
+one : List str := Cons "x" Nil
+nums : List str := l_map (fn (n: nat): prim.show_nat n) (l_range 0 25)
+main := (s_concat words, s_concat none, s_concat one, s_join ", " words, s_join ", " none, s_join ", " one, s_join "" words, s_join "-" nums, s_concat nums, s_repeat 0 "ab", s_repeat 1 "ab", s_repeat 5 "ab", s_repeat 3 "", s_repeat 7 "xyz", prim.len_str (s_repeat 1000 "ab"), s_join "<>" (Cons "" (Cons "" Nil)))

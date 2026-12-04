@@ -70,6 +70,7 @@ balance_l (nk: k, x: v, l: Map k v, r: Map k v) : Map k v :=
               slrr := lrn - slrl - 1
               MapNode (ln + sr + 1) lrk lrx (MapNode (sll + slrl + 1) lk lx ll lrl) (MapNode (slrr + sr + 1) nk x lrr r)
       else MapNode (ln + sr + 1) nk x l r
+
 pub insert (lt: (k, k) -> bool, key: k, value: v, m: Map k v) : Map k v :=
   match m:
     MapLeaf => MapNode 1 key value MapLeaf MapLeaf

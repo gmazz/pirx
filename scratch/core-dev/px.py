@@ -5,7 +5,7 @@ usage: px.py [--elab] [--steps N] MODULES TEST.px [-e 'main := ...']
 MODULES is a comma list like lists,maps. `use core.` rows are dropped.
 Prints pirx output, exit status, wall time and max RSS.
 """
-import os, sys, subprocess, time, resource
+import os, re, sys, subprocess, time, resource
 
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(D, '..', '..'))
@@ -16,11 +16,20 @@ PRELUDE_LIST = 'type List a := Nil | Cons a (List a)\n'
 
 def build(mods, test_text, out):
     parts = []
-    if 'lists' not in mods:
+    if not any(m.split(':')[0] == 'lists' for m in mods):
         parts.append(PRELUDE_LIST)
     for m in mods:
+        prefix = ''
+        if ':' in m:
+            m, prefix = m.split(':')
         with open(os.path.join(CORE, m + '.px')) as f:
-            parts.append(''.join(l for l in f if not l.startswith('use core.')))
+            text = ''.join(l for l in f if not l.startswith('use core.'))
+        if prefix:
+            # every definition of the module gets the prefix
+            names = re.findall(r'^(?:pub )?([a-z_][a-z0-9_]*) *[(:]', text, re.M)
+            for n in set(names):
+                text = re.sub(r'(?<![.\w])' + n + r'\b', prefix + n, text)
+        parts.append(text)
     parts.append(test_text)
     with open(out, 'w') as f:
         f.write('\n'.join(parts))

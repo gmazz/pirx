@@ -1,0 +1,21 @@
+-- balance: 100,000 random inserts, then 50,000 random removals; depth and size
+lt (a: nat, b: nat) : bool := a < b
+nxt (s: nat) : nat := (s * 1103515245 + 12345) % 2147483648
+ins (n: nat, s: nat, m: Map nat nat) : Map nat nat :=
+  match n:
+    0 => m
+    k + 1 => ins k (nxt s) (insert lt ((s / 16) % 1000000) k m)
+rem (n: nat, s: nat, m: Map nat nat) : Map nat nat :=
+  match n:
+    0 => m
+    k + 1 => rem k (nxt s) (remove lt ((s / 16) % 1000000) m)
+depth (m: Map nat nat) : nat :=
+  match m:
+    MapLeaf => 0
+    MapNode n k x l r =>
+      dl := depth l
+      dr := depth r
+      1 + (if dl < dr then dr else dl)
+ma : Map nat nat := ins 100000 7 MapLeaf
+mb : Map nat nat := rem 50000 7 ma
+main := (size ma, depth ma, size mb, depth mb)

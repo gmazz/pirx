@@ -1,0 +1,38 @@
+-- refl checks for core.options and core.results (single-file form: the two
+-- modules are renamed with an o_ / r_ prefix by the build script)
+sn : Option nat := Some 3
+nn : Option nat := None
+half (x: nat) : Option nat := if x % 2 == 0 then Some (x / 2) else None
+o1 : o_or_else 0 sn = 3 := refl
+o2 : o_or_else 7 nn = 7 := refl
+o3 : o_map (fn (x: nat): x + 1) sn = Some 4 := refl
+o4 : o_map (fn (x: nat): x + 1) nn = None := refl
+o5 : o_map (fn (x: nat): x == 3) sn = Some true := refl
+o6 : o_and_then half (Some 4) = Some 2 := refl
+o7 : o_and_then half sn = None := refl
+o8 : o_and_then half nn = None := refl
+o9 : o_is_some sn = true := refl
+o10 : o_is_some nn = false := refl
+o11 : o_is_none sn = false := refl
+o12 : o_is_none nn = true := refl
+o13 (d: nat) : o_or_else d nn = d := refl
+o14 (x: nat) : o_or_else 0 (Some x) = x := refl
+ok3 : Result str nat := Ok 3
+er : Result str nat := Err "bad"
+chk (x: nat) : Result str nat := if x > 2 then Ok (x * 2) else Err "small"
+r1 : r_or_else 0 ok3 = 3 := refl
+r2 : r_or_else 9 er = 9 := refl
+r3 : r_map (fn (x: nat): x + 1) ok3 = Ok 4 := refl
+r4 : r_map (fn (x: nat): x + 1) er = Err "bad" := refl
+r5 : r_map_err (fn (e: str): 0) er = Err 0 := refl
+r6 : r_map_err (fn (e: str): 0) ok3 = Ok 3 := refl
+r7 : r_and_then chk ok3 = Ok 6 := refl
+r8 : r_and_then chk (Ok 1) = Err "small" := refl
+r9 : r_and_then chk er = Err "bad" := refl
+r10 : r_is_ok ok3 = true := refl
+r11 : r_is_ok er = false := refl
+r12 : r_is_err ok3 = false := refl
+r13 : r_is_err er = true := refl
+r14 : r_ok ok3 = Some 3 := refl
+r15 : r_ok er = None := refl
+main := (o_or_else 0 sn, o_map (fn (x: nat): x + 1) nn, o_and_then half (Some 4), o_is_some sn, o_is_none sn, r_map_err (fn (e: str): prim.len_str e) er, r_and_then chk ok3, r_ok er, r_is_ok ok3, r_is_err ok3, r_or_else 9 er)
