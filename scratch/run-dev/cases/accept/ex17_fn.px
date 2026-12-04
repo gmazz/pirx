@@ -1,0 +1,23 @@
+type List a := Nil | Cons a (List a)
+type Shape := Circle (r: f64) | Rect (w: f64, h: f64)
+Atom := record { pos: f64, charge: i64 := 0 }
+Meters := distinct f64
+
+range (n: nat) : List nat :=
+  match n:
+    0 => Nil
+    k + 1 => Cons k (range k)
+
+sum (xs: List nat) : nat :=
+  match xs:
+    Nil => 0
+    Cons h t => h + sum t
+
+partial collatz (n: nat, steps: nat) : nat :=
+  if n == 1 then steps
+  else if n % 2 == 0 then collatz (n / 2) (steps + 1)
+  else collatz (3 * n + 1) (steps + 1)
+
+partial spin (x: i64) : i64 := spin x
+
+main := fn (x: i64): x

@@ -1,0 +1,6 @@
+
+f (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => f k + f k
+main := f 20

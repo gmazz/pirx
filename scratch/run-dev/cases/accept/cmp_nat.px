@@ -1,0 +1,2 @@
+
+main := (prim.lt_nat 2 3, prim.le_nat 3 3, prim.eq_nat 4 5)

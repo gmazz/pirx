@@ -1,0 +1,8 @@
+
+type List a := Nil | Cons a (List a)
+partial first (xs: List (Option a), d: a) : a :=
+  match xs:
+    Nil => d
+    Cons (Some v) t => v
+    Cons None t => first t d
+main := (first (Cons None (Cons (Some 3) Nil)) 0, first Nil "d")

@@ -1,0 +1,4 @@
+
+Atom := record { pos: f64, charge: i64 := 0 }
+a0 : Atom := {pos := 1.5}
+main := (a0.pos, a0.charge, {pos := 2.0, charge := 5}.charge)

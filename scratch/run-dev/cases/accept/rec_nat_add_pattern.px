@@ -1,0 +1,11 @@
+
+small (n: nat) : bool :=
+  match n:
+    0 => true
+    1 => true
+    k + 2 => false
+fact (n: nat) : nat :=
+  match n:
+    0 => 1
+    k + 1 => (k + 1) * fact k
+main := (small 1, small 7, fact 25)

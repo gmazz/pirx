@@ -1,0 +1,8 @@
+
+P := record { x: i64, y: i64 }
+f (t: (bool, i64), p: P) : i64 :=
+  match (t, p):
+    ((true, n), {x := 0}) => n
+    ((false, _), {y}) => y
+    _ => 99
+main := (f (true, 5) {x := 0, y := 1}, f (false, 5) {x := 0, y := 1}, f (true, 5) {x := 2, y := 1})

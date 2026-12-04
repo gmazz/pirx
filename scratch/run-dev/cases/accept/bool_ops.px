@@ -1,0 +1,2 @@
+
+main := (not true, prim.eq_bool true false, true == true, false != true)

@@ -1,0 +1,8 @@
+
+type List a := Nil | Cons a (List a)
+f (xs: List (Option i64)) : i64 :=
+  match xs:
+    Cons (Some a) (Cons (Some b) _) => a + b
+    Cons None _ => -1
+    _ => 0
+main := (f (Cons (Some 1) (Cons (Some 2) Nil)), f (Cons None Nil), f Nil, f (Cons (Some 1) Nil))

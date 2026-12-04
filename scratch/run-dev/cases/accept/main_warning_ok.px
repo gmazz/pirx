@@ -1,0 +1,6 @@
+
+f (x: bool) : i64 :=
+  match x:
+    _ => 1
+    true => 2
+main := f true

@@ -1,0 +1,4 @@
+
+two := 2
+four := two * two
+main := four * 1.5

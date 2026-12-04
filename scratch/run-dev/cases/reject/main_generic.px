@@ -1,0 +1,2 @@
+type List a := Nil | Cons a (List a)
+main : List a := Nil

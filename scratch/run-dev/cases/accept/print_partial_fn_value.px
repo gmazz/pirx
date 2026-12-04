@@ -1,0 +1,3 @@
+
+add (a: i64, b: i64) : i64 := a + b
+main := (add, prim.add_i64, Some add)

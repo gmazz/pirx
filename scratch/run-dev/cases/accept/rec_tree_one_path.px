@@ -1,0 +1,21 @@
+type Tree := Leaf | Node (l: Tree, v: i64, r: Tree)
+
+full (d: nat, lo: i64) : Tree :=
+  match d:
+    0 => Leaf
+    k + 1 => Node (full k lo) lo (full k (lo + 1))
+
+find (t: Tree, key: i64) : bool :=
+  match t:
+    Leaf => false
+    Node l v r => if key < v then find l key else if key == v then true else find r key
+
+depth_of (t: Tree) : nat :=
+  match t:
+    Leaf => 0
+    Node l v r => depth_of l + 1
+
+partial look (n: nat, t: Tree, hits: nat) : nat :=
+  if n == 0 then hits else look (n - 1) t (if find t (-1) then hits else hits + 1)
+
+main := (depth_of (full 18 0), look 100000 (full 18 0) 0)

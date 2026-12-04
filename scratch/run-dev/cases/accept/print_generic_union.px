@@ -1,0 +1,3 @@
+
+type Pair a b := P a b
+main := P (Some 1) (P true "x")

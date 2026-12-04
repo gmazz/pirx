@@ -1,0 +1,3 @@
+
+R := record { x: i64 }
+main : R := {x := -1}

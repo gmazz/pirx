@@ -57,9 +57,13 @@ def runMain (trees : Array Tree) (res : ElabResult) (limit : Option Nat) : Excep
   | some (.defn sig) =>
     if !sig.params.isEmpty then throw (.user pos "`main` must not have parameters")
   | some (.untyped tree) =>
-    match (elabUntypedMain tree pos).run st with
-    | .ok ((), st') => st := st'
-    | .error e => throw (if e.internal then .internal e.pos e.msg else .user e.pos e.msg)
+    -- the elaborator may already have declared it at its default type
+    if (st.env.find? "m.main").isNone then
+      match (elabUntypedMain tree pos).run st with
+      | .ok ((), st') => st := st'
+      | .error e =>
+        if e.internal then throw (.internal e.pos e.msg)
+        throw (.user e.pos s!"`main` is not valid at its default type: {e.msg}")
   | some _ => throw (.internal pos "`main` is not elaborated")
   | none => throw (.user { line := 1, col := 1 } "the module has no definition `main`")
   let envv := st.env

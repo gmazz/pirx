@@ -1,0 +1,4 @@
+
+M := distinct f64
+R := record { m: M, n: M }
+main : R := {m := cast M 1.0, n := cast M (-2.0)}
