@@ -16,7 +16,7 @@ Each `cases*.txt` next to this script holds cases:
     noerr TEXT             standard error of `pirx elab` does not contain TEXT
     lines N                `pirx elab` prints N lines
 
-Cases are written out as directories under `out/` (main.px is the root, the
+Cases are written out as directories under `scratch/elab-dev/out/modules/` (main.px is the root, the
 other files are its modules) and checked. Run from the project root:
 
     python3 scratch/elab-dev/modules/run.py [FILTER]
@@ -25,7 +25,7 @@ import os, shutil, subprocess, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PIRX = os.environ.get("PIRX", ".lake/build/bin/pirx")
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(HERE, "..", "out", "modules")
 
 
 def parse(path):
