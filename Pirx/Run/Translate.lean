@@ -21,9 +21,6 @@ open Pirx.Kernel.TC
 structure GlobalDef where
   name : String
   code : Code := .fail "not translated"
-  /-- A `partial` definition: when all its parameters are erased, each use
-  is a call (it is not cached as a constant). -/
-  isPartial : Bool := false
   deriving Inhabited
 
 structure TrSt where
@@ -34,6 +31,9 @@ structure TrSt where
   ctorRel : Std.HashMap String (Array Bool) := {}
   /-- Per-declaration cache of `irrelevantType`. -/
   irrCache : Std.HashMap Expr Bool := {}
+  /-- Generic constants: the number of leading type parameters that are
+  dropped (see `genericPrefix`). -/
+  dropN : Std.HashMap String Nat := {}
 
 abbrev TM := StateT TrSt TC
 
@@ -147,20 +147,54 @@ def etaExpand (m : Methods) (e : Expr) : TM Expr := do
   | .pi n d _ => return .lam n d (.app (e.liftLooseBVars 0 1) (.bvar 0))
   | _ => trErr "cannot expand a partial application"
 
+/-- An open binder: its free variable, whether it has a run-time slot, and
+whether its value is relevant. Every function binder has a slot (an erased
+argument is passed as `erased`); a `let` of a type or proof has none. -/
+structure Binder where
+  fvar : Nat
+  slot : Bool
+  rel : Bool
+  deriving Inhabited
+
 /-- The run-time index of a local variable, or `none` when it is erased. -/
-def localIndex (ctx : Array (Nat × Bool)) (id : Nat) : TM (Option Nat) := do
+def localIndex (ctx : Array Binder) (id : Nat) : TM (Option Nat) := do
   let mut k := 0
   for i in [0:ctx.size] do
-    let (fid, rel) := ctx[ctx.size - 1 - i]!
-    if fid == id then return if rel then some k else none
-    if rel then k := k + 1
+    let b := ctx[ctx.size - 1 - i]!
+    if b.fvar == id then return if b.rel && b.slot then some k else none
+    if b.slot then k := k + 1
   trErr s!"unknown local variable {id}"
+
+/-- A definition whose value is `fn (a1: T1) ... (ak: Tk) => body`, where
+each `Ti` is a type former's type and `body` is not a function: a generic
+constant (`empty : List a := Nil`). Its type parameters are dropped, so it is
+evaluated once like any constant. Returns `k` (0 for anything else). -/
+def genericPrefix (m : Methods) (value : Expr) : TM Nat := do
+  let mut e := value
+  let mut k := 0
+  repeat
+    match e with
+    | .lam n d b =>
+      if !(← (isTypeFormerType m d : TC Bool)) then return 0
+      let x ← (mkLocal n d : TC Expr)
+      e := b.instantiate1 x
+      k := k + 1
+    | _ => break
+  return k
+
+def dropOf (m : Methods) (c : String) : TM Nat := do
+  if let some k := (← get).dropN[c]? then return k
+  let k ← match (← (env : TC Environment)).find? c with
+    | some (.defnInfo v) => genericPrefix m v.value
+    | _ => pure 0
+  modify fun s => { s with dropN := s.dropN.insert c k }
+  return k
 
 mutual
 
 /-- Translate a relevant term; `ctx` lists the open binders (free variable,
 relevant), outermost first. -/
-partial def tr (m : Methods) (e : Expr) (ctx : Array (Nat × Bool)) : TM Code := do
+partial def tr (m : Methods) (e : Expr) (ctx : Array Binder) : TM Code := do
   match e with
   | .fvar id =>
     match ← localIndex ctx id with
@@ -179,33 +213,44 @@ partial def tr (m : Methods) (e : Expr) (ctx : Array (Nat × Bool)) : TM Code :=
       | .lam n d b =>
         let rel := !(← irrelevantType m d)
         let x ← (mkLocal n d : TC Expr)
-        ctx := ctx.push (fvarId! x, rel)
-        if rel then k := k + 1
+        ctx := ctx.push { fvar := fvarId! x, slot := true, rel }
+        k := k + 1
         e := b.instantiate1 x
       | _ => break
     let body ← tr m e ctx
-    return if k == 0 then body else .lam k body
+    return .lam k body
   | .letE n t v b =>
     let rel := !(← irrelevantType m t)
     let x ← (mkLocal n t (some v) : TC Expr)
-    let body ← tr m (b.instantiate1 x) (ctx.push (fvarId! x, rel))
+    let body ← tr m (b.instantiate1 x) (ctx.push { fvar := fvarId! x, slot := rel, rel })
     if rel then return .letE (← tr m v ctx) body
     return body
   | .app .. | .const .. => trApp m e ctx
 
-/-- Relevant arguments of `head args` from position `start` on, translated. -/
-partial def trArgs (m : Methods) (headTy : Expr) (args : Array Expr) (ctx : Array (Nat × Bool))
+/-- The arguments of `head args` from position `start` on, translated; a
+type or proof is passed as `erased`. -/
+partial def trArgs (m : Methods) (headTy : Expr) (args : Array Expr) (ctx : Array Binder)
     (start : Nat := 0) : TM (Array Code) := do
   let w ← walkArgs m headTy args
   let mut out : Array Code := #[]
   for i in [start:args.size] do
+    if w[i]!.2 then out := out.push (← tr m args[i]! ctx)
+    else out := out.push .erased
+  return out
+
+/-- Only the relevant arguments (for native operations). -/
+partial def trRelArgs (m : Methods) (headTy : Expr) (args : Array Expr) (ctx : Array Binder) :
+    TM (Array Code) := do
+  let w ← walkArgs m headTy args
+  let mut out : Array Code := #[]
+  for i in [0:args.size] do
     if w[i]!.2 then out := out.push (← tr m args[i]! ctx)
   return out
 
 partial def mkApp (f : Code) (args : Array Code) : Code :=
   if args.isEmpty then f else .app f args
 
-partial def trApp (m : Methods) (e : Expr) (ctx : Array (Nat × Bool)) : TM Code := do
+partial def trApp (m : Methods) (e : Expr) (ctx : Array Binder) : TM Code := do
   let head := e.getAppFn
   let args := e.getAppArgs
   match head with
@@ -243,13 +288,16 @@ partial def trApp (m : Methods) (e : Expr) (ctx : Array (Nat × Bool)) : TM Code
         let rel ← binderRelevance m cty
         if (rel.filter id).size == op.arity then
           if args.size < rel.size then return ← tr m (← etaExpand m e) ctx
-          let as ← trArgs m cty args ctx
-          return mkApp (.prim op (as.extract 0 op.arity)) (as.extract op.arity as.size)
+          let as ← trRelArgs m cty (args.extract 0 rel.size) ctx
+          let extra ← trArgs m cty args ctx rel.size
+          return mkApp (.prim op as) extra
       match ci with
       | .defnInfo _ | .opaqueInfo _ =>
         if ← irrelevantType m cty then return .erased
+        let k ← dropOf m c
+        if args.size < k then return ← tr m (← etaExpand m e) ctx
         let g ← globalId c
-        return mkApp (.global g) (← trArgs m cty args ctx)
+        return mkApp (.global g) (← trArgs m cty args ctx k)
       | .thmInfo _ | .inductInfo _ => return .erased
       | .axiomInfo _ =>
         if ← irrelevantType m cty then return .erased
@@ -261,27 +309,23 @@ partial def trApp (m : Methods) (e : Expr) (ctx : Array (Nat × Bool)) : TM Code
     return mkApp f (← trArgs m hty args ctx)
 
 /-- `T.rec params motive minors indices major extra`. -/
-partial def trRec (m : Methods) (rv : RecursorVal) (cty : Expr) (e : Expr) (ctx : Array (Nat × Bool)) :
+partial def trRec (m : Methods) (rv : RecursorVal) (cty : Expr) (e : Expr) (ctx : Array Binder) :
     TM Code := do
   let args := e.getAppArgs
   let majorIdx := rv.majorIdx
   if args.size ≤ majorIdx then return ← tr m (← etaExpand m e) ctx
   let envv ← (env : TC Environment)
   let some iv := envv.findInduct? rv.induct | trErr s!"unknown type `{rv.induct}`"
-  -- domains of every argument (the minors' types give their masks)
   let w ← walkArgs m cty args
   let mut numFields : Array Nat := #[]
   let mut recFields : Array (Array Nat) := #[]
   for rule in rv.rules do
     numFields := numFields.push rule.numFields
     recFields := recFields.push (← recFieldsOf rv rule)
+  -- a minor premise takes every field and every induction hypothesis
   let mut masks : Array (Array Bool) := #[]
   for i in [0:rv.numMinors] do
-    let dom := w[rv.numParams + 1 + i]!.1
-    let rel ← binderRelevance m dom
-    let n := numFields[i]! + recFields[i]!.size
-    if rel.size < n then trErr s!"unexpected minor premise of `{rv.name}`"
-    masks := masks.push (rel.extract 0 n)
+    masks := masks.push (Array.replicate (numFields[i]! + recFields[i]!.size) true)
   let kind : CaseKind ←
     if rv.induct == "Nat" && envv.natUnary then pure .nat
     else if iv.inProp then
@@ -292,11 +336,6 @@ partial def trRec (m : Methods) (rv : RecursorVal) (cty : Expr) (e : Expr) (ctx 
     else match ← newtypeField? m iv with
       | some i => pure (.newtype i)
       | none => pure .ctor
-  if let .propK := kind then
-    -- every field must be erased
-    for mk in masks do
-      for b in mk do
-        if b then trErr s!"`{rv.name}` reads a field of a proof"
   let info : CaseInfo := { kind, numFields, recFields, masks, name := rv.name }
   let major ← match kind with
     | .propK | .absurd => pure Code.erased
@@ -307,6 +346,7 @@ partial def trRec (m : Methods) (rv : RecursorVal) (cty : Expr) (e : Expr) (ctx 
   let mut extra : Array Code := #[]
   for i in [majorIdx + 1:args.size] do
     if w[i]!.2 then extra := extra.push (← tr m args[i]! ctx)
+    else extra := extra.push .erased
   return mkApp (.case info major minors) extra
 
 end
@@ -326,6 +366,21 @@ def trConstant (m : Methods) (n : String) : TM Code := do
     | .thmInfo v => pure (v.type, v.value)
     | _ => trErr s!"`{n}` has no value"
   if ← irrelevantType m ty then return .erased
+  if let .defnInfo _ := ci then
+    let k ← dropOf m n
+    if k > 0 then
+      -- a generic constant: its type parameters have no slot
+      let mut e := value
+      let mut ctx : Array Binder := #[]
+      for _ in [0:k] do
+        match e with
+        | .lam nm d b =>
+          let x ← (mkLocal nm d : TC Expr)
+          ctx := ctx.push { fvar := fvarId! x, slot := false, rel := false }
+          e := b.instantiate1 x
+        | _ => trErr "bad generic constant"
+      if !e.isLambda then return ← tr m e ctx
+      modify fun s => { s with dropN := s.dropN.insert n 0 }
   tr m value #[]
 
 /-- Larger budgets than the checker's: translation infers the types of many
@@ -348,10 +403,7 @@ def translateAll (envv : Environment) (root : String) : Except String (Nat × Ar
     let name := st.globals[id]!.name
     match TC.run envv [] (fun m => (trConstant m name).run st) (limits := trLimits) with
     | .ok (code, st2) =>
-      let isPartial := match envv.find? name with
-        | some (.opaqueInfo _) => true
-        | _ => false
-      st := { st2 with globals := st2.globals.modify id fun g => { g with code, isPartial } }
+      st := { st2 with globals := st2.globals.modify id fun g => { g with code } }
     | .error e => throw s!"cannot translate `{name}`: {Pirx.Kernel.Text.errorMessage e}"
   return (rootId, st.globals)
 

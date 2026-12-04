@@ -47,12 +47,9 @@ structure Program where
   codes : Array Code
   /-- The closure of each global that is a function. -/
   fnVals : Array (Option Value)
-  /-- Globals whose every use is a call, not a cached constant (a `partial`
-  definition whose parameters are all erased). -/
-  isCall : Array Bool
 
-def Program.ofCodes (codes : Array Code) (isCall : Array Bool) : Program :=
-  { codes, isCall, fnVals := codes.map fun
+def Program.ofCodes (codes : Array Code) : Program :=
+  { codes, fnVals := codes.map fun
       | .lam n b => some (.clo n b [])
       | _ => none }
 
@@ -151,13 +148,6 @@ where
           match consts[id]? with
           | some (some v) => loop (.ret v) stack consts steps
           | _ =>
-            if p.isCall[id]?.getD false then
-              let steps := steps + 1
-              if overLimit limit steps then .stepLimit else
-              match p.codes[id]? with
-              | some code => loop (.eval code []) stack consts steps
-              | none => .error "unknown global"
-            else
             match p.codes[id]? with
             | some code => loop (.eval code []) (stack.push (.setConst id)) consts steps
             | none => .error "unknown global"

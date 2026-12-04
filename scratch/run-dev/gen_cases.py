@@ -72,6 +72,18 @@ limit["partial_proof_param"] = "partial f (h: 1 = 1) : i64 := f h\nmain := f ref
 limit["partial_type_param"] = "partial f (t: Type) : i64 := f t\nmain := f i64\n"
 ex("partial_type_param_ok", "partial g (t: Type, x: i64) : i64 := if x == 0 then 5 else g t (x - 1)\nmain := g i64 3", "5", "")
 limit["many_ifs_per_call"] = "partial f (x: i64) : i64 := if x == 0 then f 0 else if x == 1 then f 1 else f x\nmain := f 0\n"
+ex("order_fn_erased_params", "main := Some (fn (h: 1 = 1): spin 0)", "Some <fn>", PRELUDE)
+ex("order_def_erased_params", "lazy (h: 1 = 1) : i64 := spin 0\nmain := (lazy, 1)", "(<fn>, 1)", PRELUDE)
+limit["order_def_erased_params_called"] = PRELUDE + "\nlazy (h: 1 = 1) : i64 := spin 0\nmain := lazy refl\n"
+ex("const_generic_once", PRELUDE + r'''
+gen : Option a := if sum (range 100000) == 7 then None else None
+isNone (o: Option i64) : nat :=
+  match o:
+    Some _ => 0
+    None => 1
+partial again (n: nat, acc: nat) : nat :=
+  if n == 0 then acc else again (n - 1) (acc + isNone gen)
+main := again 100000 0''', "100000", "")
 reject["elab_type_error"] = "main : i64 := true\n"
 
 # --- main ---
