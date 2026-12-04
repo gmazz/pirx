@@ -460,8 +460,75 @@ f := 3.5 % 2.0
 g : f64 := f
 === reject op_mod_float_literals_default: does not work
 f := (3.5 % 2.0, 1)
-=== accept untyped_unused_not_checked
+=== reject untyped_unused_checked: does not work
 f := 3.5 % 2.0
+=== reject untyped_unused_range: out of the range
+big := 100000000000000000000
+=== accept untyped_used_range_ok
+big := 100000000000000000000
+x : nat := big
+=== accept untyped_registered_pair
+two := 2
+four := two * two
+=== accept untyped_neg_default
+m := -(2 * 3)
+=== accept untyped_real_default
+half := 1 / 2.0
+=== accept untyped_used_by_valid
+big := 100000000000000000000
+u := big * 1.5
+=== reject untyped_used_by_invalid_unused: out of the range
+big := 100000000000000000000
+u := big + 1
+=== accept untyped_used_by_used
+big := 100000000000000000000
+u := big + 1
+x : nat := u
+=== accept untyped_used_by_default_of_field
+big := 100000000000000000000
+R := record { n: nat := big }
+=== accept untyped_used_in_type
+big := 100000000000000000000
+t : prim.add_nat big 0 = 100000000000000000000 := refl
+=== accept untyped_used_by_block_binding
+big := 100000000000000000000
+f : nat :=
+  k := big + 1
+  k
+=== reject untyped_used_by_unused_block_binding: out of the range
+big := 100000000000000000000
+f : nat :=
+  k := big + 1
+  0
+=== accept untyped_default_value_used
+t := 7 / 2
+c : t = 3 := refl
+h := 7 / 2.0
+=== reject untyped_unused_where: does not work
+f : i64 := 3 where k := 1.5 % 2.0
+=== reject untyped_unused_block: out of the range
+f : i64 :=
+  k := 100000000000000000000
+  3
+=== accept untyped_used_block
+f : i64 :=
+  k := 100000000000000000000
+  j : nat := k
+  3
+=== accept untyped_used_block_by_valid
+f : i64 :=
+  k := 100000000000000000000
+  j := k * 1.5
+  3
+=== reject untyped_unused_block_chain: out of the range
+f : i64 :=
+  k := 100000000000000000000
+  j := k + 1
+  3
+=== reject untyped_unused_local_def: does not work
+f : i64 :=
+  k := 1.5 % 2.0
+  3
 === accept op_neg_i8
 f (x: i8) : i8 := -x
 t1 (x: i8) : -x = prim.neg_i8 x := refl

@@ -1,0 +1,2 @@
+-- reject: 1.5 % 2.5 is a Real remainder: not defined
+bad := 1.5 % 2.5

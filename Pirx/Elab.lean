@@ -82,13 +82,14 @@ def elabModule (trees : Array Tree) : M Unit := do
       for key? in dflts do
         if let some key := key? then
           let _ ← ensureDef fuel0 {} key
+  checkUntypedConstants order
   for (n, _) in order do
     match (← get).defs[n]? with
     | some (.defn sig) =>
       let line := s!"{n} : {← showSig sig}"
       modify fun s => { s with lines := s.lines.push line }
-    | some (.untyped t) =>
-      modify fun s => { s with lines := s.lines.push s!"{n} : untyped number {t}" }
+    | some (.untyped _) =>
+      modify fun s => { s with lines := s.lines.push s!"{n} : untyped number" }
     | _ => pure ()
 
 end Elab

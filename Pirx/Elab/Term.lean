@@ -242,11 +242,18 @@ def expandUntyped : Nat → LCtx → List String → Tree → M (Option (Tree ×
       return some (.list p [h, a', b'], size)
     | .sym _ n =>
       match ctx.find? n with
-      | some { kind := .lit t', .. } => return some (t', treeSize 10000 t')
+      | some { kind := .lit t' id, .. } =>
+        modify fun s => { s with litUsed := s.litUsed.insert id }
+        return some (t', treeSize 10000 t')
       | some _ => return none
       | none =>
         if vis.contains n then return none
         if (← get).globals[n]? != some .defn then return none
+        -- who uses `n`: the module-level constant being expanded, or (for a
+        -- block binding) the definition around it
+        modify fun s => match vis.head? with
+          | some u => { s with untypedEdges := s.untypedEdges.insert u ((s.untypedEdges.getD u #[]).push n) }
+          | none => { s with untypedUsed := s.untypedUsed.insert n }
         match (← get).defs[n]? with
         | some (.untyped t') => return some (t', treeSize 10000 t')
         | _ =>
@@ -663,7 +670,9 @@ def elabSym : Nat → LCtx → Pos → String → Option Ty → M (Expr × Ty)
     | some l =>
       match l.kind with
       | .var fv ty => return (.fvar fv, ty)
-      | .lit tree => elabCore f ctx tree exp
+      | .lit tree id =>
+        modify fun s => { s with litUsed := s.litUsed.insert id }
+        elabCore f ctx tree exp
       | .fn fv ty _ => return (.fvar fv, ty)
       | .self => notYet p "recursive local function"
     | none =>
@@ -674,7 +683,9 @@ def elabSym : Nat → LCtx → Pos → String → Option Ty → M (Expr × Ty)
           if sig.recSelf then
             ruleErr p s!"`{n}` is used inside its own definition without being called"
           if sig.explicits.isEmpty then elabSigCall f ctx p sig [] exp else sigAsValue p sig
-        | .untyped tree => elabCore f [] tree exp
+        | .untyped tree =>
+          modify fun s => { s with untypedUsed := s.untypedUsed.insert n }
+          elabCore f [] tree exp
         | _ => internal p s!"`{n}` is not elaborated"
       | some (.ctor k i) =>
         let sig ← ctorSig p k i
@@ -968,7 +979,7 @@ def elabStmt : Nat → LCtx → Tree → List Tree → Option Ty → M (Expr × 
     match s with
     | .list q [.sym _ ":=", .sym _ x, e] =>
       match ← expandUntyped 10000 ctx [] e with
-      | some (e', _) => elabBlock f ({ name := x, kind := .lit e' } :: ctx) q rest exp
+      | some (e', _) => elabUntypedLocal f ctx q x e' rest exp
       | none =>
         let (ev, ty) ← elabExpr f ctx e none
         bindLet f ctx q x ty ev rest exp
@@ -985,6 +996,18 @@ def elabStmt : Nat → LCtx → Tree → List Tree → Option Ty → M (Expr × 
       if [":=", "+=", "-=", "*=", "/="].contains op then notYet q "rebinding"
       else notYet q "a statement that is not the last row of a block"
     | s => notYet s.pos "a statement that is not the last row of a block"
+
+/-- An untyped block binding, then the rest of the block. When the rest does
+not use it, it is elaborated once at its default type, so that an error in it
+is reported (the value is not used). -/
+def elabUntypedLocal : Nat → LCtx → Pos → String → Tree → List Tree → Option Ty → M (Expr × Ty)
+  | 0, _, p, _, _, _, _ => internal p "block nested too deeply"
+  | f + 1, ctx, p, x, tree, rest, exp => do
+    let id ← freshFVar x (.tuple [])
+    let r ← elabBlock f ({ name := x, kind := .lit tree id } :: ctx) p rest exp
+    if !(← get).litUsed.contains id then
+      let _ ← elabExpr f [] tree none
+    return r
 
 def bindLet : Nat → LCtx → Pos → String → Ty → Expr → List Tree → Option Ty → M (Expr × Ty)
   | 0, _, p, _, _, _, _, _ => internal p "block nested too deeply"
@@ -1022,7 +1045,7 @@ def elabLocalDef : Nat → LCtx → Tree → List Tree → Option Ty → M (Expr
     let untyped? ← if d.params.isEmpty && d.result.isNone then expandUntyped 10000 ctx [] d.body
       else pure none
     if let some (body', _) := untyped? then
-      elabBlock f ({ name := d.name, kind := .lit body' } :: ctx) d.pos rest exp
+      elabUntypedLocal f ctx d.pos d.name body' rest exp
     else if d.params.isEmpty then
         let rty ← match d.result with
           | some r => some <$> elabType f ctx r
@@ -1100,7 +1123,7 @@ def elabCall : Nat → LCtx → Pos → Tree → List Tree → Option Ty → M (
         match l.kind with
         | .fn _ _ sig => elabSigCall f ctx p sig args exp
         | .var fv ty => elabApp f ctx p (.fvar fv) ty args exp
-        | .lit _ => err hp s!"`{n}` is a number, not a function"
+        | .lit _ _ => err hp s!"`{n}` is a number, not a function"
         | .self => notYet hp "recursive local function"
       | none =>
         match (← get).globals[n]? with
@@ -1394,6 +1417,7 @@ def elabTopDef : Nat → String → Tree → Bool → Bool → String → M DefS
     if !isPartial && d.params.isEmpty && d.implicits.isEmpty && d.result.isNone then
       if let some (body', _) ← expandUntyped 10000 [] [key] d.body then
         if pub then err d.pos "a public definition must state its result type"
+        modify fun s => { s with untypedInfo := s.untypedInfo.insert key (kname, d.pos) }
         return .untyped body'
     if pub && d.result.isNone then err d.pos "a public definition must state its result type"
     if pub && d.result.isNone then err d.pos "a public definition must state its result type"
@@ -1559,5 +1583,56 @@ def structAttempt : Nat → DefParts → String → Array Param → Ty → Param
       (targs.map (·.toExpr) ++ [motive] ++ minors.toList ++ [.fvar xp.fvar] ++ others.toList.map fun o => .fvar o.fvar)
 
 end
+
+/-- A module-level untyped constant elaborated at its default type, as a
+constant with an inferred type, and sent to the kernel as `kname`. -/
+def elabUntypedAtDefault (key kname : String) (pos : Pos) (tree : Tree) : M Unit := do
+  let saved ← get
+  modify fun s => { s with mvars := #[], lits := #[], ops := #[], checks := #[], recCtx := none, smaller := {},
+                           deferArms := false, armLog := #[], defStack := s.defStack.push (key, false) }
+  let d : DefParts := { name := key, implicits := [], params := [], result := none, requires := [],
+                        body := tree, pos }
+  let (body, ty) ← elabExpr fuel0 [] tree none
+  finalizeDef
+  let (fparams, res) ← fixSig d #[] ty
+  declareDef d kname fparams res body
+  modify fun s => { s with mvars := saved.mvars, lits := saved.lits, ops := saved.ops, checks := saved.checks,
+                           recCtx := saved.recCtx, smaller := saved.smaller, deferArms := saved.deferArms,
+                           armLog := saved.armLog, defStack := saved.defStack }
+
+/-- After the module's definitions: every module-level untyped constant is
+elaborated once at its default type. When that works it becomes a kernel
+definition (`m.NAME`); when it fails, the error is reported only if nothing
+uses the constant: no definition, and no untyped constant that is itself used
+or works at its default type. `order`: the module's definitions, in source
+order. -/
+def checkUntypedConstants (order : Array (String × Pos)) : M Unit := do
+  let mut valid : Std.HashSet String := {}
+  let mut failed : Array (String × ElabError) := #[]
+  for (n, _) in order do
+    let some (.untyped tree) := (← get).defs[n]? | continue
+    let some (kname, pos) := (← get).untypedInfo[n]? | continue
+    try
+      elabUntypedAtDefault n kname pos tree
+      valid := valid.insert n
+    catch e =>
+      -- an internal error is never excused
+      if e.internal then throw e
+      failed := failed.push (n, e)
+  if failed.isEmpty then return
+  -- used: by a definition, or by an untyped constant that is used or valid
+  let st ← get
+  let mut used := st.untypedUsed
+  for _ in [0:order.size + 1] do
+    let mut changed := false
+    for (u, vs) in st.untypedEdges.toList do
+      if used.contains u || valid.contains u then
+        for v in vs do
+          if !used.contains v then
+            used := used.insert v
+            changed := true
+    if !changed then break
+  for (n, e) in failed do
+    if !used.contains n then throw e
 
 end Pirx.Elab

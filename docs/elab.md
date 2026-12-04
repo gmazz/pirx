@@ -829,6 +829,21 @@ d : i64 := half           -- 0
 Used where nothing fixes a type, the body takes the literal defaults. A `pub`
 untyped constant is still an error.
 
+**The default type.** Every module-level untyped constant is also elaborated
+once at its default type (`i64`, or `Real` when the body has a float literal).
+
+- When that succeeds, the result is an ordinary kernel definition `m.NAME`.
+  This is what `pirx run` evaluates for an untyped `main`.
+- When it fails and nothing in the module uses the constant, the error is
+  reported: `bad := 1.5 % 2.5` on its own is rejected, and so is
+  `big := 100000000000000000000` on its own (out of range for `i64`).
+- When it fails but the constant is used, there is no error from this rule;
+  each use is checked where it is. `big` above with `x : nat := big` is
+  accepted. A use by another untyped constant counts when that constant is
+  itself used or valid.
+- An untyped block binding or `where` definition that its block never uses is
+  checked at its default type in the same way.
+
 ## Examples for round 3
 
 Accepted:
