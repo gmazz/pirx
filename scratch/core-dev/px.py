@@ -14,7 +14,16 @@ CORE = os.path.join(ROOT, 'Pirx', 'Core')
 PRELUDE_LIST = 'type List a := Nil | Cons a (List a)\n'
 
 
+MODE = os.environ.get('PXMODE', 'single')
+
+
 def build(mods, test_text, out):
+    """single: one file; c: real modules under the root name `c` (copies in
+    build/c/); core: the embedded core modules. In the module modes a module
+    with a prefix p_ is imported `as p`, and `p_name` in the test becomes
+    `p.name`; one without is imported whole."""
+    if MODE != 'single':
+        return build_mod(mods, test_text, out, MODE)
     parts = []
     if not any(m.split(':')[0] == 'lists' for m in mods):
         parts.append(PRELUDE_LIST)
@@ -33,6 +42,31 @@ def build(mods, test_text, out):
     parts.append(test_text)
     with open(out, 'w') as f:
         f.write('\n'.join(parts))
+
+
+def build_mod(mods, test_text, out, root):
+    d = os.path.dirname(out)
+    if root == 'c':
+        os.makedirs(os.path.join(d, 'c'), exist_ok=True)
+        for f in os.listdir(CORE):
+            if f.endswith('.px'):
+                text = open(os.path.join(CORE, f)).read().replace('use core.', 'use c.')
+                with open(os.path.join(d, 'c', f), 'w') as g:
+                    g.write(text)
+    head = []
+    names = [m.split(':')[0] for m in mods]
+    if 'lists' not in names or root == 'c':
+        head.append(f'use {root}.lists (List, Nil, Cons)')
+    for m in mods:
+        if ':' in m:
+            m, prefix = m.split(':')
+            alias = prefix.rstrip('_')
+            head.append(f'use {root}.{m} as {alias}')
+            test_text = re.sub(r'(?<![.\w])' + prefix + r'([a-z])', alias + r'.\1', test_text)
+        else:
+            head.append(f'use {root}.{m}')
+    with open(out, 'w') as f:
+        f.write('\n'.join(head) + '\n' + test_text)
 
 
 def run(cmd, out, steps=None, timeout=600):
