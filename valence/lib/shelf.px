@@ -1,0 +1,27 @@
+-- The shelf and its bookkeeping (docs/search.md, "The shelf"). INTERFACE
+-- STUB: the signatures are the contract; the bodies are placeholders.
+use core.kernel
+
+pub type Origin := Seed | Found
+
+pub Entry := record {
+  name: str,
+  statement: Term,
+  normal: Term,
+  proof: Option Term,
+  origin: Origin,
+  usable: bool,
+  cost: nat,
+  size: nat,
+  uses: List str,
+  used_by: nat,
+  hash: nat
+}
+
+pub Shelf := record { env: Env, entries: List Entry }
+
+pub seed (text: str) : Result str Shelf := Err "stub"
+pub admit (name: str, statement: Term, proof: Term, cost: nat, s: Shelf) : Result str Shelf := Err "stub"
+pub find (name: str, s: Shelf) : Option Entry := None
+pub usable (s: Shelf) : List Entry := Nil
+pub mentions (t: Term, s: Shelf) : List str := Nil
