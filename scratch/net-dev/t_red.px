@@ -1,0 +1,16 @@
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+use lib.netsups as netsups
+
+show_out (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v st => strings.concat (Cons (net.show v) (Cons " | " (Cons (reduce.show_stats st) Nil)))
+    reduce.NotData r st => strings.concat (Cons "not data (" (Cons r (Cons ") | " (Cons (reduce.show_stats st) Nil))))
+    reduce.OutOfBudget st => prim.append_str "out of budget | " (reduce.show_stats st)
+
+one (p: (str, Net)) : str :=
+  (name, n) := p
+  strings.concat (Cons name (Cons ": " (Cons (show_out (reduce.run 200000 Nil n)) Nil)))
+
+main : str := strings.join "\n" (lists.map one (lists.drop 14 netsups.all))

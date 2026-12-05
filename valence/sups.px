@@ -1,0 +1,36 @@
+-- Nets with superpositions (docs/net.md, "valence/sups.px"): each net of
+-- netsups.px run against the book of the constants it uses.
+use lib.net (Net)
+use lib.net as net
+use lib.reduce as reduce
+use lib.lower as lower
+use lib.netsups as netsups
+
+budget : nat := 200000
+
+result_text (o: reduce.Outcome) : (str, reduce.Stats) :=
+  match o:
+    reduce.Data v st => (net.show v, st)
+    reduce.NotData r st => (strings.concat (Cons "not data (" (Cons r (Cons ")" Nil))), st)
+    reduce.OutOfBudget st => ("out of budget", st)
+
+one (book: List (str, Net), item: (str, Net)) : str :=
+  (name, n) := item
+  (text, st) := result_text (reduce.run budget book n)
+  k := reduce.total st
+  full := strings.concat (Cons "  interactions " (Cons (prim.show_nat k) (Cons ": " (Cons (reduce.show_stats st) Nil))))
+  last := if k == 0 then "  interactions 0" else full
+  strings.join "\n" (Cons (prim.append_str "net " name) (Cons (prim.append_str "  result " text) (Cons last Nil)))
+
+report (env: kernel.Env) : str :=
+  match lower.entries lower.Lifted netsups.uses env:
+    Err m => m
+    Ok book => strings.join "\n" (lists.map (fn (item: (str, Net)): one book item) netsups.all)
+
+main : str :=
+  match kernel.load (embed "lib/seed.pk") kernel.empty:
+    Err m => m
+    Ok e1 =>
+      match kernel.load (embed "lib/netdefs.pk") e1:
+        Err m => m
+        Ok env => report env

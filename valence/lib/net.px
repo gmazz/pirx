@@ -1,0 +1,279 @@
+-- The net IR (docs/net.md, "Nets"): the interaction calculus in term form,
+-- with constructors, matches and references to the entries of a book.
+--
+-- The fields of `Con` and the branches of `Mat` are chains of `More` ending
+-- in `End`, since a union cannot contain a list of itself.
+
+pub type Net :=
+  Var nat
+  | Era
+  | Lam nat Net
+  | App Net Net
+  | Sup nat Net Net
+  | Dup nat nat nat Net Net
+  | Ref str
+  | Con nat Net
+  | Mat Net Net
+  | End
+  | More Net Net
+
+-- Building -------------------------------------------------------------------
+
+chain_onto (rev: List Net, acc: Net) : Net :=
+  match rev:
+    Nil => acc
+    Cons x rest => chain_onto rest (More x acc)
+
+pub chain (xs: List Net) : Net := chain_onto (lists.rev xs) End
+
+items_go (n: Net, acc: List Net) : List Net :=
+  match n:
+    End => lists.rev acc
+    More a rest => items_go rest (Cons a acc)
+    _ => Nil
+
+pub items (n: Net) : List Net := items_go n Nil
+
+pub con (tag: nat, fields: List Net) : Net := Con tag (chain fields)
+
+pub cases (s: Net, branches: List Net) : Net := Mat s (chain branches)
+
+pub apps (head: Net, args: List Net) : Net :=
+  match args:
+    Nil => head
+    Cons a rest => apps (App head a) rest
+
+pub lams (xs: List nat, body: Net) : Net :=
+  match xs:
+    Nil => body
+    Cons x rest => Lam x (lams rest body)
+
+number_onto (n: nat, acc: Net) : Net :=
+  match n:
+    0 => acc
+    k + 1 => number_onto k (Con 1 (More acc End))
+
+pub number (n: nat) : Net := number_onto n (Con 0 End)
+
+arity_go (n: Net, k: nat) : nat :=
+  match n:
+    Lam x b => arity_go b (k + 1)
+    _ => k
+
+pub arity (n: Net) : nat := arity_go n 0
+
+-- Text -----------------------------------------------------------------------
+
+name_of (x: nat) : str := prim.append_str "x" (prim.show_nat x)
+
+-- The pieces of the text of `n`, reversed onto `acc`.
+partial show_onto (n: Net, acc: List str) : List str :=
+  match n:
+    Var x => Cons (name_of x) acc
+    Era => Cons "*" acc
+    Ref s => Cons s (Cons "@" acc)
+    Lam x b => Cons ")" (show_onto b (Cons " " (Cons (name_of x) (Cons "(fn " acc))))
+    App f a => Cons ")" (show_spine f a (Cons "(" acc))
+    Sup l a b =>
+      a2 := show_onto a (Cons " " (Cons (prim.show_nat l) (Cons "(sup " acc)))
+      Cons ")" (show_onto b (Cons " " a2))
+    Dup l x y v b =>
+      h := Cons " " (Cons (name_of y) (Cons " " (Cons (name_of x) (Cons " " (Cons (prim.show_nat l) (Cons "(dup " acc))))))
+      Cons ")" (show_onto b (Cons " " (show_onto v h)))
+    Con t fs => Cons ")" (show_items fs (Cons (prim.show_nat t) (Cons "(con " acc)))
+    Mat s bs => Cons ")" (show_items bs (show_onto s (Cons "(mat " acc)))
+    End => Cons "(end)" acc
+    More a b => Cons ")" (show_onto b (Cons " " (show_onto a (Cons "(more " acc))))
+
+-- An application `(f a)` printed flat: the head and then every argument.
+partial show_spine (f: Net, a: Net, acc: List str) : List str :=
+  match f:
+    App g b => show_onto a (Cons " " (show_spine g b acc))
+    _ => show_onto a (Cons " " (show_onto f acc))
+
+-- The items of a chain, each after a space. A tail that is not `End` is
+-- printed as one more item.
+partial show_items (c: Net, acc: List str) : List str :=
+  match c:
+    End => acc
+    More a rest => show_items rest (show_onto a (Cons " " acc))
+    _ => show_onto c (Cons " " acc)
+
+pub show (n: Net) : str := strings.concat (lists.rev (show_onto n Nil))
+
+pub same (a: Net, b: Net) : bool :=
+  match a:
+    Var x =>
+      match b:
+        Var y => x == y
+        _ => false
+    Era =>
+      match b:
+        Era => true
+        _ => false
+    Lam x p =>
+      match b:
+        Lam y q => x == y and same p q
+        _ => false
+    App f p =>
+      match b:
+        App g q => same f g and same p q
+        _ => false
+    Sup l p q =>
+      match b:
+        Sup m r s => l == m and same p r and same q s
+        _ => false
+    Dup l x y p q =>
+      match b:
+        Dup m u w r s => l == m and x == u and y == w and same p r and same q s
+        _ => false
+    Ref s =>
+      match b:
+        Ref t => prim.eq_str s t
+        _ => false
+    Con t p =>
+      match b:
+        Con u q => t == u and same p q
+        _ => false
+    Mat p q =>
+      match b:
+        Mat r s => same p r and same q s
+        _ => false
+    End =>
+      match b:
+        End => true
+        _ => false
+    More p q =>
+      match b:
+        More r s => same p r and same q s
+        _ => false
+
+-- Checking -------------------------------------------------------------------
+
+lt_nat (a: nat, b: nat) : bool := a < b
+
+-- The state of a check: every name bound so far, and every name used.
+CheckState := record { bound: Map nat (), used: Map nat () }
+
+err_name (what: str, x: nat) : Result str CheckState :=
+  Err (strings.concat (Cons what (Cons " " (Cons (name_of x) Nil))))
+
+bind (x: nat, st: CheckState) : Result str CheckState :=
+  if maps.has lt_nat x st.bound then err_name "bound twice:" x
+  else Ok {bound := maps.insert lt_nat x () st.bound, used := st.used}
+
+-- `scope`: the names bound around the net.
+partial check_go (n: Net, scope: Map nat (), st: CheckState) : Result str CheckState :=
+  match n:
+    Var x =>
+      if not (maps.has lt_nat x scope) then err_name "unbound:" x
+      else if maps.has lt_nat x st.used then err_name "used twice:" x
+      else Ok {bound := st.bound, used := maps.insert lt_nat x () st.used}
+    Era => Ok st
+    Ref s => Ok st
+    Lam x b =>
+      match bind x st:
+        Err m => Err m
+        Ok st2 => check_go b (maps.insert lt_nat x () scope) st2
+    App f a =>
+      match check_go f scope st:
+        Err m => Err m
+        Ok st2 => check_go a scope st2
+    Sup l a b =>
+      match check_go a scope st:
+        Err m => Err m
+        Ok st2 => check_go b scope st2
+    Dup l x y v b =>
+      if x == y then err_name "bound twice:" x
+      else
+        match bind x st:
+          Err m => Err m
+          Ok st2 =>
+            match bind y st2:
+              Err m => Err m
+              Ok st3 =>
+                match check_go v scope st3:
+                  Err m => Err m
+                  Ok st4 => check_go b (maps.insert lt_nat y () (maps.insert lt_nat x () scope)) st4
+    Con t fs => check_chain fs scope st
+    Mat s bs =>
+      match check_go s scope st:
+        Err m => Err m
+        Ok st2 => check_chain bs scope st2
+    End => Err "end outside a chain"
+    More a b => Err "more outside a chain"
+
+partial check_chain (c: Net, scope: Map nat (), st: CheckState) : Result str CheckState :=
+  match c:
+    End => Ok st
+    More a rest =>
+      match check_go a scope st:
+        Err m => Err m
+        Ok st2 => check_chain rest scope st2
+    _ => Err "a chain that does not end in end"
+
+pub check (n: Net) : Result str () :=
+  match check_go n maps.empty {bound := maps.empty, used := maps.empty}:
+    Err m => Err m
+    Ok st => Ok ()
+
+-- Canonical names ------------------------------------------------------------
+
+CanonState := record { vars: Map nat nat, nv: nat, labels: Map nat nat, nl: nat }
+
+new_var (x: nat, st: CanonState) : (nat, CanonState) :=
+  (st.nv, {vars := maps.insert lt_nat x st.nv st.vars, nv := st.nv + 1, labels := st.labels, nl := st.nl})
+
+-- A variable with no binder (only in a net that fails `check`) gets the next
+-- number at its first appearance.
+use_var (x: nat, st: CanonState) : (nat, CanonState) :=
+  match maps.get lt_nat x st.vars:
+    Some y => (y, st)
+    None => new_var x st
+
+use_label (l: nat, st: CanonState) : (nat, CanonState) :=
+  match maps.get lt_nat l st.labels:
+    Some m => (m, st)
+    None => (st.nl, {vars := st.vars, nv := st.nv, labels := maps.insert lt_nat l st.nl st.labels, nl := st.nl + 1})
+
+canon_go (n: Net, st: CanonState) : (Net, CanonState) :=
+  match n:
+    Var x =>
+      (y, st2) := use_var x st
+      (Var y, st2)
+    Lam x b =>
+      (y, st2) := new_var x st
+      (b2, st3) := canon_go b st2
+      (Lam y b2, st3)
+    App f a =>
+      (f2, st2) := canon_go f st
+      (a2, st3) := canon_go a st2
+      (App f2 a2, st3)
+    Sup l a b =>
+      (l2, st2) := use_label l st
+      (a2, st3) := canon_go a st2
+      (b2, st4) := canon_go b st3
+      (Sup l2 a2 b2, st4)
+    Dup l x y v b =>
+      (l2, st2) := use_label l st
+      (x2, st3) := new_var x st2
+      (y2, st4) := new_var y st3
+      (v2, st5) := canon_go v st4
+      (b2, st6) := canon_go b st5
+      (Dup l2 x2 y2 v2 b2, st6)
+    Con t fs =>
+      (fs2, st2) := canon_go fs st
+      (Con t fs2, st2)
+    Mat s bs =>
+      (s2, st2) := canon_go s st
+      (bs2, st3) := canon_go bs st2
+      (Mat s2 bs2, st3)
+    More a b =>
+      (a2, st2) := canon_go a st
+      (b2, st3) := canon_go b st2
+      (More a2 b2, st3)
+    _ => (n, st)
+
+pub canon (n: Net) : Net :=
+  (m, st) := canon_go n {vars := maps.empty, nv := 0, labels := maps.empty, nl := 0}
+  m

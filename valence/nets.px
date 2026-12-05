@@ -1,0 +1,83 @@
+-- The net benchmark (docs/net.md, "valence/nets.px"): every term of
+-- netterms.px, translated in both modes and run, against the kernel's normal
+-- form.
+use lib.net (Net)
+use lib.net as net
+use lib.reduce as reduce
+use lib.lower as lower
+use lib.netterms as netterms
+
+budget : nat := 200000
+
+-- The verdicts of one mode: agree, differ, data, not data, out of budget,
+-- and the sum of the interactions.
+Tally := record { agree: nat, differ: nat, data: nat, notdata: nat, out: nat, steps: nat }
+
+empty_tally : Tally := {agree := 0, differ := 0, data := 0, notdata := 0, out := 0, steps := 0}
+
+-- 0 agree, 1 differ, 2 data, 3 not data, 4 out of budget.
+add_tally (t: Tally, v: nat, n: nat) : Tally :=
+  {agree := if v == 0 then t.agree + 1 else t.agree,
+   differ := if v == 1 then t.differ + 1 else t.differ,
+   data := if v == 2 then t.data + 1 else t.data,
+   notdata := if v == 3 then t.notdata + 1 else t.notdata,
+   out := if v == 4 then t.out + 1 else t.out,
+   steps := t.steps + n}
+
+-- The verdict of an outcome: its number, its text and its counters.
+verdict (o: reduce.Outcome, nf: kernel.Term, env: kernel.Env) : (nat, str, reduce.Stats) :=
+  match o:
+    reduce.Data v st =>
+      match lower.data nf env:
+        Some d => if net.same v d then (0, "agree", st) else (1, "differ", st)
+        None => (2, "data", st)
+    reduce.NotData r st => (3, strings.concat (Cons "not data (" (Cons r (Cons ")" Nil))), st)
+    reduce.OutOfBudget st => (4, "out of budget", st)
+
+-- One mode on one term: its line and the tally after it.
+mode_line (label: str, mode: lower.Mode, t: kernel.Term, nf: kernel.Term, env: kernel.Env, tally: Tally) : (str, Tally) :=
+  match lower.translate mode t env:
+    Err m => (strings.concat (Cons "  " (Cons label (Cons " error " (Cons m Nil)))), tally)
+    Ok p =>
+      (v, text, st) := verdict (reduce.run budget p.book p.main) nf env
+      n := reduce.total st
+      head := strings.concat (Cons "  " (Cons label (Cons " " (Cons text (Cons ", " (Cons (prim.show_nat n)
+        (Cons " interactions, " (Cons (prim.show_nat (lists.length p.book)) (Cons " entries" Nil)))))))))
+      tail := if n == 0 then "" else prim.append_str ": " (reduce.show_stats st)
+      (prim.append_str head tail, add_tally tally v n)
+
+State := record { lines: List str, lifted: Tally, direct: Tally }
+
+one_term (env: kernel.Env, s: State, item: (str, str)) : State :=
+  (name, text) := item
+  title := prim.append_str "term " name
+  match kernel.parse text env:
+    Err m => {lines := Cons (prim.append_str "  parse error " m) (Cons title s.lines), lifted := s.lifted, direct := s.direct}
+    Ok t =>
+      match kernel.normalize Nil t env:
+        Err m => {lines := Cons (prim.append_str "  kernel error " m) (Cons title s.lines), lifted := s.lifted, direct := s.direct}
+        Ok nf =>
+          (l1, lt) := mode_line "lifted" lower.Lifted t nf env s.lifted
+          (l2, dt) := mode_line "direct" lower.Direct t nf env s.direct
+          lines := Cons l2 (Cons l1 (Cons (prim.append_str "  kernel " (kernel.show nf)) (Cons title s.lines)))
+          {lines := lines, lifted := lt, direct := dt}
+
+summary (label: str, t: Tally) : str :=
+  strings.concat (Cons "summary " (Cons label (Cons ": agree " (Cons (prim.show_nat t.agree)
+    (Cons ", differ " (Cons (prim.show_nat t.differ) (Cons ", data " (Cons (prim.show_nat t.data)
+    (Cons ", not data " (Cons (prim.show_nat t.notdata) (Cons ", out of budget " (Cons (prim.show_nat t.out)
+    (Cons "; " (Cons (prim.show_nat t.steps) (Cons " interactions" Nil)))))))))))))))
+
+report (env: kernel.Env) : str :=
+  init : State := {lines := Nil, lifted := empty_tally, direct := empty_tally}
+  s := lists.fold (fn (st: State, item: (str, str)): one_term env st item) init netterms.all
+  all := Cons (summary "direct" s.direct) (Cons (summary "lifted" s.lifted) s.lines)
+  strings.join "\n" (lists.rev all)
+
+main : str :=
+  match kernel.load (embed "lib/seed.pk") kernel.empty:
+    Err m => m
+    Ok e1 =>
+      match kernel.load (embed "lib/netdefs.pk") e1:
+        Err m => m
+        Ok env => report env

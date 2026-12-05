@@ -1,0 +1,649 @@
+-- From kernel terms to nets (docs/net.md, "From kernel terms to nets").
+--
+-- A term is walked in text order with a state: the book so far (names in the
+-- order they were met, nets as they are finished), the next fresh variable,
+-- and the root and function counter of the walk in progress. Kernel binders
+-- become net variables with fresh numbers; after the walk every net is made
+-- affine (`dup`s for the parameters of each chain of `Lam`s used more than
+-- once) and put through `net.canon`.
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.terms as terms
+
+pub type Mode := Lifted | Direct
+
+pub Program := record { main: Net, book: List (str, Net) }
+
+lt_str (a: str, b: str) : bool := prim.lt_str a b
+
+-- Reading the environment ------------------------------------------------------
+
+-- The domains of the `Pi`s `t` starts with (first first), and the rest.
+pi_doms (t: kernel.Term, acc: List kernel.Term) : (List kernel.Term, kernel.Term) :=
+  match t:
+    kernel.Pi d b => pi_doms b (Cons d acc)
+    _ => (lists.rev acc, t)
+
+mentions (c: str, t: kernel.Term) : bool :=
+  match t:
+    kernel.Const d ls => prim.eq_str c d
+    kernel.App f a => mentions c f or mentions c a
+    kernel.Lam a b => mentions c a or mentions c b
+    kernel.Pi a b => mentions c a or mentions c b
+    kernel.Let a v b => mentions c a or mentions c v or mentions c b
+    _ => false
+
+first_mention (c: str, xs: List kernel.Term, i: nat) : Option nat :=
+  match xs:
+    Nil => None
+    Cons x rest => if mentions c x then Some i else first_mention c rest (i + 1)
+
+is_const (c: str, t: kernel.Term) : bool :=
+  match t:
+    kernel.Const d ls => prim.eq_str c d
+    _ => false
+
+is_prop_sort (t: kernel.Term) : bool :=
+  match t:
+    kernel.Sort l =>
+      match l:
+        kernel.LZero => true
+        _ => false
+    _ => false
+
+is_kind (k: Option kernel.Kind, want: nat) : bool :=
+  match k:
+    None => false
+    Some x =>
+      match x:
+        kernel.Inductive => want == 0
+        kernel.Constructor => want == 1
+        kernel.Recursor => want == 2
+        kernel.Def => want == 3
+        kernel.Theorem => want == 3
+        _ => false
+
+-- An inductive type: its name, `K`, whether it is in Prop, its constructors,
+-- `P`, and for each constructor whether each of its fields is recursive.
+Ind := record { name: str, k: nat, prop: bool, ctors: List str, p: nat, fields: List (List bool) }
+
+field_kind (tn: str, d: kernel.Term) : Result str bool :=
+  (h, args) := terms.spine d
+  if is_const tn h then
+    if lists.any (fn (a: kernel.Term): mentions tn a) args then Err (prim.append_str "not supported: a field of " tn)
+    else Ok true
+  else if mentions tn d then Err (prim.append_str "not supported: a field of " tn)
+  else Ok false
+
+field_kinds (tn: str, ds: List kernel.Term) : Result str (List bool) :=
+  match ds:
+    Nil => Ok Nil
+    Cons d rest =>
+      match field_kind tn d:
+        Err m => Err m
+        Ok b =>
+          match field_kinds tn rest:
+            Err m => Err m
+            Ok bs => Ok (Cons b bs)
+
+ctor_fields (tn: str, p: nat, cs: List str, env: kernel.Env) : Result str (List (List bool)) :=
+  match cs:
+    Nil => Ok Nil
+    Cons c rest =>
+      match kernel.type_of c env:
+        None => Err (prim.append_str "no type for " c)
+        Some ty =>
+          (doms, concl) := pi_doms ty Nil
+          match field_kinds tn (lists.drop p doms):
+            Err m => Err m
+            Ok fs =>
+              match ctor_fields tn p rest env:
+                Err m => Err m
+                Ok more => Ok (Cons fs more)
+
+ind_info (tn: str, env: kernel.Env) : Result str Ind :=
+  if not (is_kind (kernel.kind tn env) 0) then Err (prim.append_str "not an inductive type: " tn)
+  else
+    match kernel.type_of tn env:
+      None => Err (prim.append_str "no type for " tn)
+      Some ty =>
+        (doms, rest) := pi_doms ty Nil
+        cs := kernel.constructors tn env
+        match kernel.type_of (prim.append_str tn ".rec") env:
+          None => Err (prim.append_str "no recursor for " tn)
+          Some rty =>
+            (rdoms, rr) := pi_doms rty Nil
+            match first_mention tn rdoms 0:
+              None => Err (prim.append_str "no motive for " tn)
+              Some p =>
+                match ctor_fields tn p cs env:
+                  Err m => Err m
+                  Ok fs => Ok {name := tn, k := lists.length doms, prop := is_prop_sort rest, ctors := cs, p := p, fields := fs}
+
+index_of (c: str, xs: List str, i: nat) : Option nat :=
+  match xs:
+    Nil => None
+    Cons x rest => if prim.eq_str x c then Some i else index_of c rest (i + 1)
+
+-- A constructor: its type and its tag.
+ctor_info (c: str, env: kernel.Env) : Result str (Ind, nat) :=
+  match kernel.type_of c env:
+    None => Err (prim.append_str "no type for " c)
+    Some ty =>
+      (doms, concl) := pi_doms ty Nil
+      (h, args) := terms.spine concl
+      match h:
+        kernel.Const tn ls =>
+          match ind_info tn env:
+            Err m => Err m
+            Ok ind =>
+              match index_of c ind.ctors 0:
+                None => Err (prim.append_str "not a constructor of its type: " c)
+                Some tag => Ok (ind, tag)
+        _ => Err (prim.append_str "no type for " c)
+
+-- The inductive type of a recursor `T.rec`.
+rec_type (r: str, ns: List str, env: kernel.Env) : Result str Ind :=
+  match ns:
+    Nil => Err (prim.append_str "not a recursor: " r)
+    Cons n rest =>
+      if is_kind (kernel.kind n env) 0 and prim.eq_str (prim.append_str n ".rec") r then ind_info n env
+      else rec_type r rest env
+
+nat_ok (env: kernel.Env) : bool :=
+  if not (is_kind (kernel.kind "Nat" env) 0) then false
+  else
+    match kernel.constructors "Nat" env:
+      Cons z (Cons s Nil) => prim.eq_str z "Nat.zero" and prim.eq_str s "Nat.succ"
+      _ => false
+
+nfields (ind: Ind, tag: nat) : nat := lists.length (options.or_else Nil (lists.nth tag ind.fields))
+
+-- The walk ---------------------------------------------------------------------
+
+-- `order`: the names of the book, newest first; `book`: the finished nets.
+W := record { mode: Mode, env: kernel.Env, order: List str, seen: Map str (), book: Map str Net,
+              fresh: nat, root: str, k: nat }
+
+is_lifted (m: Mode) : bool :=
+  match m:
+    Lifted => true
+    Direct => false
+
+-- A name enters the book.
+enter (name: str, w: W) : W :=
+  {mode := w.mode, env := w.env, order := Cons name w.order, seen := maps.insert lt_str name () w.seen,
+   book := w.book, fresh := w.fresh, root := w.root, k := w.k}
+
+finish (name: str, n: Net, w: W) : W :=
+  {mode := w.mode, env := w.env, order := w.order, seen := w.seen, book := maps.insert lt_str name n w.book,
+   fresh := w.fresh, root := w.root, k := w.k}
+
+-- `r` fresh variables, first first.
+fresh_vars (r: nat, w: W) : (List nat, W) :=
+  xs := lists.range w.fresh (w.fresh + r)
+  (xs, {mode := w.mode, env := w.env, order := w.order, seen := w.seen, book := w.book,
+        fresh := w.fresh + r, root := w.root, k := w.k})
+
+set_root (root: str, k: nat, w: W) : W :=
+  {mode := w.mode, env := w.env, order := w.order, seen := w.seen, book := w.book,
+   fresh := w.fresh, root := root, k := k}
+
+-- The name of the next function of the current root, entered in the book.
+fn_name (w: W) : (str, W) :=
+  name := strings.concat (Cons w.root (Cons ":" (Cons (prim.show_nat w.k) Nil)))
+  (name, enter name (set_root w.root (w.k + 1) w))
+
+-- The binders of a context, innermost first, after `xs` (first first).
+push_all (xs: List nat, ctx: List nat) : List nat :=
+  match xs:
+    Nil => ctx
+    Cons x rest => push_all rest (Cons x ctx)
+
+strip_lams (t: kernel.Term, r: nat) : (nat, kernel.Term) :=
+  match t:
+    kernel.Lam a b => strip_lams b (r + 1)
+    _ => (r, t)
+
+-- The variables of `n` not in `bound`, in the order of their first use.
+free_onto (n: Net, bound: List nat, acc: List nat) : List nat :=
+  match n:
+    Var x =>
+      if lists.member (fn (a: nat, b: nat): a == b) x bound or lists.member (fn (a: nat, b: nat): a == b) x acc then acc
+      else Cons x acc
+    Lam x b => free_onto b (Cons x bound) acc
+    App f a => free_onto a bound (free_onto f bound acc)
+    Sup l a b => free_onto b bound (free_onto a bound acc)
+    Dup l x y v b => free_onto b (Cons x (Cons y bound)) (free_onto v bound acc)
+    Con t fs => free_onto fs bound acc
+    Mat s bs => free_onto bs bound (free_onto s bound acc)
+    More a b => free_onto b bound (free_onto a bound acc)
+    _ => acc
+
+-- A lifted function: the entry `name` is `fn v1 ... fn vq fn x1 ... fn xr b`,
+-- and in its place the waiting reference `(@name v1 ... vq)`.
+lift (name: str, xs: List nat, b: Net, w: W) : (Net, W) :=
+  vs := lists.rev (free_onto b xs Nil)
+  entry := net.lams (lists.append vs xs) b
+  (net.apps (Ref name) (lists.map (fn (v: nat): Var v) vs), finish name entry w)
+
+partial tr (t: kernel.Term, ctx: List nat, w: W) : Result str (Net, W) :=
+  match t:
+    kernel.Var i =>
+      match lists.nth i ctx:
+        None => Err "a variable with no binder"
+        Some x => Ok (Var x, w)
+    kernel.Sort l => Ok (Era, w)
+    kernel.Pi a b => Ok (Era, w)
+    kernel.Lam a b =>
+      (r, body) := strip_lams t 0
+      function r body ctx w
+    kernel.Let a v b =>
+      match tr v ctx w:
+        Err m => Err m
+        Ok (v2, w2) =>
+          (r, body) := strip_lams b 0
+          match function (r + 1) body ctx w2:
+            Err m => Err m
+            Ok (f, w3) => Ok (App f v2, w3)
+    kernel.NatLit n =>
+      if nat_ok w.env then Ok (net.number n, w) else Err "a number literal without Nat"
+    kernel.StrLit s => Err "a string literal"
+    _ =>
+      (h, args) := terms.spine t
+      match h:
+        kernel.Const c ls => tr_const c args ctx w
+        _ =>
+          match tr h ctx w:
+            Err m => Err m
+            Ok (h2, w2) => tr_apps h2 args ctx w2
+
+-- A function of `r` parameters with body `body`.
+partial function (r: nat, body: kernel.Term, ctx: List nat, w: W) : Result str (Net, W) :=
+  if is_lifted w.mode then
+    (name, w1) := fn_name w
+    (xs, w2) := fresh_vars r w1
+    match tr body (push_all xs ctx) w2:
+      Err m => Err m
+      Ok (b, w3) => Ok (lift name xs b w3)
+  else
+    (xs, w2) := fresh_vars r w
+    match tr body (push_all xs ctx) w2:
+      Err m => Err m
+      Ok (b, w3) => Ok (net.lams xs b, w3)
+
+partial tr_list (ts: List kernel.Term, ctx: List nat, w: W, acc: List Net) : Result str (List Net, W) :=
+  match ts:
+    Nil => Ok (lists.rev acc, w)
+    Cons t rest =>
+      match tr t ctx w:
+        Err m => Err m
+        Ok (n, w2) => tr_list rest ctx w2 (Cons n acc)
+
+partial tr_apps (h: Net, args: List kernel.Term, ctx: List nat, w: W) : Result str (Net, W) :=
+  match tr_list args ctx w Nil:
+    Err m => Err m
+    Ok (ns, w2) => Ok (net.apps h ns, w2)
+
+partial tr_const (c: str, args: List kernel.Term, ctx: List nat, w: W) : Result str (Net, W) :=
+  k := kernel.kind c w.env
+  match k:
+    None => Err (prim.append_str "unknown name " c)
+    Some kd =>
+      match kd:
+        kernel.Inductive => Ok (Era, w)
+        kernel.Constructor => tr_ctor c args ctx w
+        kernel.Recursor =>
+          match meet c w:
+            Err m => Err m
+            Ok w2 =>
+              match rec_type c (kernel.names w.env) w.env:
+                Err m => Err m
+                Ok ind =>
+                  match tr_rec_args ind.p (lists.length ind.ctors) (ind.k - ind.p) args 0 ctx w2 Nil:
+                    Err m => Err m
+                    Ok (ns, w3) => Ok (net.apps (Ref c) ns, w3)
+        kernel.Def =>
+          match meet c w:
+            Err m => Err m
+            Ok w2 => tr_apps (Ref c) args ctx w2
+        kernel.Theorem =>
+          match meet c w:
+            Err m => Err m
+            Ok w2 => tr_apps (Ref c) args ctx w2
+        _ => tr_apps Era args ctx w
+
+-- The arguments of a recursor: those in a parameter, motive or index
+-- position are erased and not walked.
+partial tr_rec_args (p: nat, c: nat, i: nat, args: List kernel.Term, pos: nat, ctx: List nat, w: W, acc: List Net) : Result str (List Net, W) :=
+  match args:
+    Nil => Ok (lists.rev acc, w)
+    Cons a rest =>
+      if pos < p + 1 or (p + 1 + c <= pos and pos <= p + c + i) then tr_rec_args p c i rest (pos + 1) ctx w (Cons Era acc)
+      else
+        match tr a ctx w:
+          Err m => Err m
+          Ok (n, w2) => tr_rec_args p c i rest (pos + 1) ctx w2 (Cons n acc)
+
+-- The missing arguments `ys` of a constructor given `m` arguments: those
+-- that are fields (position `P` or more).
+field_ys (ys: List nat, pos: nat, p: nat, acc: List Net) : List Net :=
+  match ys:
+    Nil => lists.rev acc
+    Cons y rest => if pos >= p then field_ys rest (pos + 1) p (Cons (Var y) acc) else field_ys rest (pos + 1) p acc
+
+partial tr_ctor (c: str, args: List kernel.Term, ctx: List nat, w: W) : Result str (Net, W) :=
+  match ctor_info c w.env:
+    Err m => Err m
+    Ok (ind, tag) =>
+      n := nfields ind tag
+      p := ind.p
+      m := lists.length args
+      if m >= p + n then
+        match tr_list (lists.take n (lists.drop p args)) ctx w Nil:
+          Err e => Err e
+          Ok (fs, w2) => tr_apps (net.con tag fs) (lists.drop (p + n) args) ctx w2
+      else
+        r := p + n - m
+        if is_lifted w.mode then
+          (name, w1) := fn_name w
+          match tr_list (lists.drop p args) ctx w1 Nil:
+            Err e => Err e
+            Ok (given, w2) =>
+              (ys, w3) := fresh_vars r w2
+              Ok (lift name ys (net.con tag (lists.append given (field_ys ys m p Nil))) w3)
+        else
+          match tr_list (lists.drop p args) ctx w Nil:
+            Err e => Err e
+            Ok (given, w2) =>
+              (ys, w3) := fresh_vars r w2
+              Ok (net.lams ys (net.con tag (lists.append given (field_ys ys m p Nil))), w3)
+
+-- Entries ----------------------------------------------------------------------
+
+-- Meeting a definition, theorem or recursor: the first time, it enters the
+-- book and its value is walked at once.
+partial meet (c: str, w: W) : Result str W :=
+  if maps.has lt_str c w.seen then Ok w
+  else
+    kd := kernel.kind c w.env
+    if is_kind kd 3 then meet_def c (enter c w)
+    else if is_kind kd 2 then meet_rec c (enter c w)
+    else Err (prim.append_str "not a definition, theorem or recursor: " c)
+
+partial meet_def (c: str, w: W) : Result str W :=
+  match kernel.value_of c w.env:
+    None => Err (prim.append_str "no value for " c)
+    Some v =>
+      (r, body) := strip_lams v 0
+      (xs, w1) := fresh_vars r w
+      root := w1.root
+      k := w1.k
+      match tr body (push_all xs Nil) (set_root c 0 w1):
+        Err m => Err m
+        Ok (b, w2) => Ok (finish c (net.lams xs b) (set_root root k w2))
+
+erasers (n: nat) : List Net := lists.repeat n Era
+
+vars_of (xs: List nat) : List Net := lists.map (fn (x: nat): Var x) xs
+
+-- The recursive fields among `fs`, with their flags.
+recursive_fields (fs: List nat, flags: List bool, acc: List nat) : List nat :=
+  match fs:
+    Nil => lists.rev acc
+    Cons f rest =>
+      match flags:
+        Nil => lists.rev acc
+        Cons b more => if b then recursive_fields rest more (Cons f acc) else recursive_fields rest more acc
+
+-- Branch `j` (from 0) of the recursor `r` of `ind`.
+branch (r: str, ind: Ind, j: nat, flags: List bool, w: W) : (Net, W) :=
+  c := lists.length ind.ctors
+  i := ind.k - ind.p
+  (fs, w1) := fresh_vars (lists.length flags) w
+  (ms, w2) := fresh_vars c w1
+  ih := fn (f: nat): net.apps (Ref r) (lists.concat (Cons (erasers (ind.p + 1)) (Cons (vars_of ms) (Cons (erasers i) (Cons (Cons (Var f) Nil) Nil)))))
+  ihs := lists.map ih (recursive_fields fs flags Nil)
+  mj := options.or_else 0 (lists.nth j ms)
+  (net.lams (lists.append fs ms) (net.apps (Var mj) (lists.append (vars_of fs) ihs)), w2)
+
+branch_name (r: str, j: nat) : str := strings.concat (Cons r (Cons ":" (Cons (prim.show_nat j) Nil)))
+
+-- The branches from `j` on: in place, or as entries `r:j`.
+partial branches (r: str, ind: Ind, j: nat, fl: List (List bool), w: W, acc: List Net) : (List Net, W) :=
+  match fl:
+    Nil => (lists.rev acc, w)
+    Cons flags rest =>
+      (b, w2) := branch r ind j flags w
+      if is_lifted w.mode then
+        name := branch_name r j
+        branches r ind (j + 1) rest (finish name b w2) (Cons (Ref name) acc)
+      else branches r ind (j + 1) rest w2 (Cons b acc)
+
+partial enter_branches (r: str, j: nat, c: nat, w: W) : W :=
+  if j >= c then w else enter_branches r (j + 1) c (enter (branch_name r j) w)
+
+has_recursive (fl: List (List bool)) : bool := lists.any (fn (fs: List bool): lists.any (fn (b: bool): b) fs) fl
+
+partial meet_rec (r: str, w: W) : Result str W :=
+  match rec_type r (kernel.names w.env) w.env:
+    Err m => Err m
+    Ok ind =>
+      c := lists.length ind.ctors
+      i := ind.k - ind.p
+      (ps, w1) := fresh_vars (ind.p + 1) w
+      (ms, w2) := fresh_vars c w1
+      (ixs, w3) := fresh_vars i w2
+      (xs, w4) := fresh_vars 1 w3
+      params := lists.concat (Cons ps (Cons ms (Cons ixs (Cons xs Nil))))
+      if ind.prop and c == 0 then Ok (finish r (net.lams params Era) w4)
+      else if ind.prop and c == 1 then
+        if has_recursive ind.fields then Err (prim.append_str "a type in Prop with one constructor and a recursive field: " ind.name)
+        else
+          m1 := options.or_else 0 (lists.head ms)
+          Ok (finish r (net.lams params (net.apps (Var m1) (erasers (nfields ind 0)))) w4)
+      else
+        w5 := if is_lifted w.mode then enter_branches r 0 c w4 else w4
+        (bs, w6) := branches r ind 0 ind.fields w5 Nil
+        x := options.or_else 0 (lists.head xs)
+        Ok (finish r (net.lams params (net.apps (net.cases (Var x) bs) (vars_of ms))) w6)
+
+-- Duplication ------------------------------------------------------------------
+
+-- Fresh variables and labels.
+AffSt := record { v: nat, l: nat }
+
+uses (x: nat, n: Net) : nat :=
+  match n:
+    Var y => if x == y then 1 else 0
+    Lam y b => uses x b
+    App f a => uses x f + uses x a
+    Sup l a b => uses x a + uses x b
+    Dup l y z v b => uses x v + uses x b
+    Con t fs => uses x fs
+    Mat s bs => uses x s + uses x bs
+    More a b => uses x a + uses x b
+    _ => 0
+
+-- The uses of `x` in text order renamed to `us`.
+rename (x: nat, n: Net, us: List nat) : (Net, List nat) :=
+  match n:
+    Var y =>
+      if x == y then
+        match us:
+          Cons u rest => (Var u, rest)
+          Nil => (n, us)
+      else (n, us)
+    Lam y b =>
+      (b2, u2) := rename x b us
+      (Lam y b2, u2)
+    App f a =>
+      (f2, u2) := rename x f us
+      (a2, u3) := rename x a u2
+      (App f2 a2, u3)
+    Sup l a b =>
+      (a2, u2) := rename x a us
+      (b2, u3) := rename x b u2
+      (Sup l a2 b2, u3)
+    Dup l y z v b =>
+      (v2, u2) := rename x v us
+      (b2, u3) := rename x b u2
+      (Dup l y z v2 b2, u3)
+    Con t fs =>
+      (fs2, u2) := rename x fs us
+      (Con t fs2, u2)
+    Mat s bs =>
+      (s2, u2) := rename x s us
+      (bs2, u3) := rename x bs u2
+      (Mat s2 bs2, u3)
+    More a b =>
+      (a2, u2) := rename x a us
+      (b2, u3) := rename x b u2
+      (More a2 b2, u3)
+    _ => (n, us)
+
+-- `dup u1 r1 = x; dup u2 r2 = r1; ...; dup u(k-1) uk = r(k-2)` around `b`.
+partial dups (x: nat, us: List nat, b: Net, st: AffSt) : (Net, AffSt) :=
+  match us:
+    Cons u1 (Cons u2 Nil) => (Dup st.l u1 u2 (Var x) b, {v := st.v, l := st.l + 1})
+    Cons u1 rest =>
+      r := st.v
+      lab := st.l
+      (inner, st2) := dups r rest b {v := st.v + 1, l := st.l + 1}
+      (Dup lab u1 r (Var x) inner, st2)
+    Nil => (b, st)
+
+-- Each parameter used more than once: its uses renamed, and its `dup`s;
+-- the `dup`s of the first parameter go outside those of the next.
+partial share (xs: List nat, b: Net, st: AffSt) : (Net, AffSt) :=
+  match xs:
+    Nil => (b, st)
+    Cons x rest =>
+      k := uses x b
+      if k > 1 then
+        us := lists.range st.v (st.v + k)
+        (b2, left) := rename x b us
+        (inner, st2) := share rest b2 {v := st.v + k, l := st.l}
+        dups x us inner st2
+      else share rest b st
+
+net_lams (n: Net, acc: List nat) : (List nat, Net) :=
+  match n:
+    Lam x b => net_lams b (Cons x acc)
+    _ => (lists.rev acc, n)
+
+partial affine_go (n: Net, st: AffSt) : (Net, AffSt) :=
+  match n:
+    Lam x b =>
+      (xs, body) := net_lams n Nil
+      (b2, st2) := affine_go body st
+      (b3, st3) := share xs b2 st2
+      (net.lams xs b3, st3)
+    App f a =>
+      (f2, st2) := affine_go f st
+      (a2, st3) := affine_go a st2
+      (App f2 a2, st3)
+    Sup l a b =>
+      (a2, st2) := affine_go a st
+      (b2, st3) := affine_go b st2
+      (Sup l a2 b2, st3)
+    Dup l x y v b =>
+      (v2, st2) := affine_go v st
+      (b2, st3) := affine_go b st2
+      (Dup l x y v2 b2, st3)
+    Con t fs =>
+      (fs2, st2) := affine_go fs st
+      (Con t fs2, st2)
+    Mat s bs =>
+      (s2, st2) := affine_go s st
+      (bs2, st3) := affine_go bs st2
+      (Mat s2 bs2, st3)
+    More a b =>
+      (a2, st2) := affine_go a st
+      (b2, st3) := affine_go b st2
+      (More a2 b2, st3)
+    _ => (n, st)
+
+var_bound (n: Net) : nat :=
+  match n:
+    Var x => x + 1
+    Lam x b => max_nat (x + 1) (var_bound b)
+    App f a => max_nat (var_bound f) (var_bound a)
+    Sup l a b => max_nat (var_bound a) (var_bound b)
+    Dup l x y v b => max_nat (max_nat (x + 1) (y + 1)) (max_nat (var_bound v) (var_bound b))
+    Con t fs => var_bound fs
+    Mat s bs => max_nat (var_bound s) (var_bound bs)
+    More a b => max_nat (var_bound a) (var_bound b)
+    _ => 0
+
+label_bound (n: Net) : nat :=
+  match n:
+    Lam x b => label_bound b
+    App f a => max_nat (label_bound f) (label_bound a)
+    Sup l a b => max_nat (l + 1) (max_nat (label_bound a) (label_bound b))
+    Dup l x y v b => max_nat (l + 1) (max_nat (label_bound v) (label_bound b))
+    Con t fs => label_bound fs
+    Mat s bs => max_nat (label_bound s) (label_bound bs)
+    More a b => max_nat (label_bound a) (label_bound b)
+    _ => 0
+
+max_nat (a: nat, b: nat) : nat := if a < b then b else a
+
+-- Made affine, then canonical.
+finalize (n: Net) : Net :=
+  (m, st) := affine_go n {v := var_bound n, l := label_bound n}
+  net.canon m
+
+-- Results ----------------------------------------------------------------------
+
+start (mode: Mode, env: kernel.Env) : W :=
+  {mode := mode, env := env, order := Nil, seen := maps.empty, book := maps.empty, fresh := 0, root := "", k := 0}
+
+book_of (w: W) : List (str, Net) :=
+  lists.map (fn (name: str): (name, finalize (options.or_else Era (maps.get lt_str name w.book)))) (lists.rev w.order)
+
+pub translate (mode: Mode, t: kernel.Term, env: kernel.Env) : Result str Program :=
+  match tr t Nil (start mode env):
+    Err m => Err m
+    Ok (n, w) => Ok {main := finalize n, book := book_of w}
+
+partial meet_all (names: List str, w: W) : Result str W :=
+  match names:
+    Nil => Ok w
+    Cons c rest =>
+      match meet c w:
+        Err m => Err m
+        Ok w2 => meet_all rest w2
+
+pub entries (mode: Mode, names: List str, env: kernel.Env) : Result str (List (str, Net)) :=
+  match meet_all names (start mode env):
+    Err m => Err m
+    Ok w => Ok (book_of w)
+
+partial data_list (ts: List kernel.Term, env: kernel.Env, acc: List Net) : Option (List Net) :=
+  match ts:
+    Nil => Some (lists.rev acc)
+    Cons t rest =>
+      match data t env:
+        None => None
+        Some n => data_list rest env (Cons n acc)
+
+pub partial data (t: kernel.Term, env: kernel.Env) : Option Net :=
+  match t:
+    kernel.NatLit n => Some (net.number n)
+    _ =>
+      (h, args) := terms.spine t
+      match h:
+        kernel.Const c ls =>
+          if not (is_kind (kernel.kind c env) 1) then None
+          else
+            match ctor_info c env:
+              Err m => None
+              Ok (ind, tag) =>
+                n := nfields ind tag
+                if lists.length args == ind.p + n then
+                  match data_list (lists.drop ind.p args) env Nil:
+                    None => None
+                    Some fs => Some (net.con tag fs)
+                else None
+        _ => None
