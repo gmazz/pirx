@@ -477,3 +477,31 @@ N4. Labels are fresh at every call of an entry.
 N5. Results are data only: a function in the result is reported, not read
     back.
 N6. Numbers are unary (`Nat.succ` chains); no native arithmetic yet.
+
+## Clarifications added during the round
+
+Points the tester found the text silent or loose on (2026-12-05). None
+changes the expected logs.
+
+- **Reading empties a place.** A variable's place is emptied when it is read.
+  `NotData "unbound variable"` is for a variable whose place is empty: it
+  received nothing, or it was already read. (A checked net never reads twice;
+  the `Direct` failures do.)
+- **`check`**: the second part of every `Con` and `Mat` must be a chain that
+  ends in `End`; `Con 1 Era` is refused.
+- **`items`** of a chain that does not end in `End` gives the elements before
+  the odd tail: `items (More a Era)` is `[a]`.
+- **`run` checks every entry of the book**, also one that an earlier entry of
+  the same name hides.
+- **The largest label** of `main` or of an entry counts the labels of its
+  `Sup`s and of its `Dup`s.
+- **Book order with lifted functions.** A lifted function is added to the
+  book when its name is taken (before its body is walked), like any entry.
+  For a `Let`, the functions in the value are numbered before the function
+  made from the body. For a constructor with too few arguments, the new
+  function takes its name first, then the given arguments are walked.
+- **Positions of recursor arguments** count from 0.
+- **Unsupported recursion** is an `Err` when the recursor's entry is built; a
+  constructor of such a type alone translates.
+- **`data (NatLit n)`** is `net.number n`, whatever `Nat` is.
+- The lifted functions of the main term are named `:0`, `:1`, ...
