@@ -1,0 +1,7 @@
+names: Nat Nat.zero Nat.succ Nat.rec Eq Eq.refl Eq.rec eq_self eq_nat ax op d
+usable: [eq_nat]
+eq_self: eq_self origin=Seed usable=false cost=0 size=9 uses=[] used_by=0
+ax: ax origin=Seed usable=false cost=0 size=0 uses=[] used_by=0
+op: op origin=Seed usable=false cost=0 size=1 uses=[] used_by=0
+d: d origin=Seed usable=false cost=0 size=1 uses=[] used_by=0
+eq_nat: eq_nat origin=Seed usable=true cost=0 size=7 uses=[] used_by=0

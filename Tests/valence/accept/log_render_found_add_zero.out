@@ -1,0 +1,9 @@
+goal add_zero
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0))
+  result found
+  cost 2
+  nodes 3
+  size 7
+  uses
+  moves intro; refl
+  theorem (theorem add_zero () (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0)) (fn (x0 Nat) ((@ Eq.refl 1) Nat x0)))

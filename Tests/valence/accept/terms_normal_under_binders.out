@@ -1,0 +1,3 @@
+normal [] (fn Nat ((add #0) Nat.zero)): ok (fn Nat #0)
+normal [] (fn Nat ((add 1) 1)): ok (fn Nat (Nat.succ (Nat.succ Nat.zero)))
+normal [] (pi Nat ((((@ Eq (s 0)) Nat) ((add #0) 2)) #0)): ok (pi Nat ((((@ Eq (s 0)) Nat) (Nat.succ (Nat.succ #0))) #0))

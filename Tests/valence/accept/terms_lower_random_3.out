@@ -1,0 +1,6 @@
+lower 0 1 (fn (fn (let #3 #3 #3) (a f)) ((fn #2 (sort (s (s 0)))) (pi Nat.zero (@ f 0)))): some (fn (fn (let #3 #3 #3) (a f)) ((fn #2 (sort (s (s 0)))) (pi Nat.zero (@ f 0))))
+lower 0 2 ((fn (pi (@ a (s (s 0))) #3) (@ f (imax (s (s 0)) (s (s 0))))) (pi Nat.zero (@ f (max (s (s 0)) (s 0))))): some ((fn (pi (@ a (s (s 0))) #3) (@ f (imax (s (s 0)) (s (s 0))))) (pi Nat.zero (@ f (max (s (s 0)) (s 0)))))
+lower 2 0 (pi ((let #3 (sort (s 0)) #1) (let #0 #0 #2)) ((fn #1 #4) g)): none
+lower 1 0 (let ((let 1 (@ f (imax (s 0) 0)) (@ g 0)) (fn #1 (sort 0))) (let (pi a #3) Nat.zero (#0 #2)) ((fn 1 1) ((@ Nat.zero (s (s 0))) 'a'))): some (let ((let 1 (@ f (imax (s 0) 0)) (@ g 0)) (fn #0 (sort 0))) (let (pi a #2) Nat.zero (#0 #1)) ((fn 1 1) ((@ Nat.zero (s (s 0))) 'a')))
+lower 1 0 (sort (s (s 0))): some (sort (s (s 0)))
+lower 1 2 (((fn (sort (s 0)) #0) (fn Nat #3)) (let #0 ('xy' 'b') (#3 #0))): none

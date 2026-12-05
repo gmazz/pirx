@@ -1,0 +1,6 @@
+p0 | found | 2 | 3 | 9 | intro; refl |  | ok
+p1 | out of budget | 150
+p2 | found | 3 | 6 | 25 | intro; intro; refl |  | ok
+p3 | out of budget | 150
+p4 | found | 4 | 10 | 19 | intro; intro; intro; refl |  | ok
+p5 | exhausted | 5

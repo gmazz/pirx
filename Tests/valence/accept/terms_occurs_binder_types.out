@@ -1,0 +1,9 @@
+occurs 0 (fn #0 Nat): true
+occurs 1 (fn #0 Nat): false
+occurs 0 (pi #0 Nat): true
+occurs 0 (pi Nat #0): false
+occurs 0 (pi Nat #1): true
+occurs 0 (let #0 Nat Nat): true
+occurs 0 (let Nat #0 Nat): true
+occurs 0 (let Nat Nat #0): false
+occurs 0 (let Nat Nat #1): true

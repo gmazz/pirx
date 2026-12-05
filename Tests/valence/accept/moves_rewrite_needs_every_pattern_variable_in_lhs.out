@@ -1,0 +1,12 @@
+steps: 2
+labels: apply sym | induction #2
+step 0: apply sym
+step 0 goals: 1
+step 0 goal 0 ctx: [(pi Nat (pi Nat ((((@ Eq (s 0)) Nat) (Nat.succ #1)) Nat.zero))) ; Nat ; Nat]
+step 0 goal 0 prop: ((((@ Eq (s 0)) Nat) Nat.zero) (Nat.succ #2))
+step 1: induction #2
+step 1 goals: 2
+step 1 goal 0 ctx: [(pi Nat (pi Nat ((((@ Eq (s 0)) Nat) (Nat.succ #1)) Nat.zero))) ; Nat ; Nat]
+step 1 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ Nat.zero)) Nat.zero)
+step 1 goal 1 ctx: [((((@ Eq (s 0)) Nat) (Nat.succ #0)) Nat.zero) ; Nat ; (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) (Nat.succ #1)) Nat.zero))) ; Nat ; Nat]
+step 1 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ (Nat.succ #1))) Nat.zero)

@@ -1,0 +1,5 @@
+replace #0 #1 (fn Nat (#1 #0)): (fn Nat (#2 #0))
+replace #0 #5 (fn Nat (#1 #0)): (fn Nat (#6 #0))
+replace #0 (#1 #2) (fn Nat (fn Nat (#2 #1))): (fn Nat (fn Nat ((#3 #4) #1)))
+replace a #0 (fn Nat (a #0)): (fn Nat (#1 #0))
+replace a #0 (fn Nat (fn Nat (a (#0 #1)))): (fn Nat (fn Nat (#2 (#0 #1))))

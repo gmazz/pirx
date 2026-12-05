@@ -1,0 +1,6 @@
+matches 1 (#0 #0) ((f a) (f a)): some [(f a)]
+matches 1 (#0 #0) ((f a) (f b)): none
+matches 1 ((#0 #0) #0) ((a a) a): some [a]
+matches 1 ((#0 #0) #0) ((a a) b): none
+matches 2 ((#0 #1) #0) ((a b) a): some [a ; b]
+matches 2 ((#0 #1) #0) ((a b) b): none

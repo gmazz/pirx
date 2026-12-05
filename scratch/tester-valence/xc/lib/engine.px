@@ -1,0 +1,18 @@
+-- The strategy, the run loop and the log (docs/search.md, "Strategy" and
+-- "Running goals"). INTERFACE STUB: the signatures are the contract; the
+-- bodies are placeholders.
+use core.kernel
+use lib.shelf (Shelf)
+
+pub type Outcome :=
+  Found (proof: Term, cost: nat, nodes: nat, moves: List str)
+  | Exhausted (nodes: nat)
+  | OutOfBudget (nodes: nat)
+  | Refused (proof: Term, nodes: nat)
+
+pub Report := record { name: str, statement: Term, outcome: Outcome, admitted: bool }
+
+pub prove (budget: nat, statement: Term, s: Shelf) : Outcome := Exhausted 0
+pub run (budget: nat, goals: List (str, Term), s: Shelf) : (Shelf, List Report) := (s, Nil)
+pub render (r: Report, s: Shelf) : str := ""
+pub log (reports: List Report, s: Shelf) : str := ""

@@ -1,0 +1,10 @@
+size #0: 1
+size #7: 1
+size (sort 0): 1
+size (sort (max (s (s 0)) (imax 0 (s 0)))): 1
+size Nat: 1
+size (@ x 0 (s 0) (s (s (s 0)))): 1
+size 0: 1
+size 1000: 1
+size '': 1
+size 'abc': 1

@@ -1,0 +1,6 @@
+subst ((@ g (s (s 0))) (@ Nat (s (s 0)))) (pi #3 (2 (let 3 #2 a))): (pi #2 (2 (let 3 #1 a)))
+subst ((sort (max (s (s 0)) (max (s (s 0)) (s (s 0))))) g) (pi (fn 'xy' (sort 0)) (fn (sort (s (s 0))) 3)): (pi (fn 'xy' (sort 0)) (fn (sort (s (s 0))) 3))
+subst (fn #0 (@ f 0)) (fn (let (pi (@ a (imax (s (s 0)) (s (s 0)))) Nat) (#1 #4) (pi a 'xy')) ((sort (s 0)) #2)): (fn (let (pi (@ a (imax (s (s 0)) (s (s 0)))) Nat) (#0 #3) (pi a 'xy')) ((sort (s 0)) #1))
+subst #1 Nat: Nat
+subst (fn #3 2) (fn ((sort 0) (#0 Nat.zero)) (#2 g)): (fn ((sort 0) ((fn #3 2) Nat.zero)) (#1 g))
+subst (fn f Nat) (pi #3 (fn (let a f a) (#0 'a'))): (pi #2 (fn (let a f a) (#0 'a')))

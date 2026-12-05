@@ -1,0 +1,4 @@
+size (pi Nat ((((@ Eq (s 0)) Nat) ((add Nat.zero) #0)) #0)): 13
+size (pi Nat ((((@ Eq (s 0)) Nat) ((add #0) Nat.zero)) #0)): 13
+size (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) ((add #1) (Nat.succ #0))) (Nat.succ ((add #1) #0))))): 23
+size ((((@ Eq (s 0)) Nat) Nat.zero) Nat.zero): 7

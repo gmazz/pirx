@@ -1,0 +1,7 @@
+steps: 1
+labels: intro
+step 0: intro
+step 0 goals: 1
+step 0 goal 0 ctx: [Nat]
+step 0 goal 0 prop: (pi Nat ((((@ Eq (s 0)) Nat) #1) #1))
+step 0 build: true

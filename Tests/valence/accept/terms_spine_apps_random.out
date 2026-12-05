@@ -1,0 +1,6 @@
+spine (apps Nat.zero [#0]): Nat.zero | [#0]
+spine (apps #1 [(@ f (max (s 0) (s (s 0))))]): #1 | [(@ f (max (s 0) (s (s 0))))]
+spine (apps 0 [(pi 'b' Nat) ; (pi #1 Nat.zero) ; (pi g #1)]): 0 | [(pi 'b' Nat) ; (pi #1 Nat.zero) ; (pi g #1)]
+spine (apps #2 []): #2 | []
+spine (apps g [(fn #1 #0)]): g | [(fn #1 #0)]
+spine (apps (sort (s (s 0))) [(#3 Nat) ; (#3 (sort 0))]): (sort (s (s 0))) | [(#3 Nat) ; (#3 (sort 0))]

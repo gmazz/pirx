@@ -1,0 +1,104 @@
+-- tester's reference implementation of shelf (for validating the tests only)
+use core.kernel
+use lib.terms as terms
+
+pub type Origin := Seed | Found
+
+pub Entry := record {
+  name: str,
+  statement: Term,
+  normal: Term,
+  proof: Option Term,
+  origin: Origin,
+  usable: bool,
+  cost: nat,
+  size: nat,
+  uses: List str,
+  used_by: nat,
+  hash: nat
+}
+
+pub Shelf := record { env: Env, entries: List Entry }
+
+nfo (t: Term, env: Env) : Term := results.or_else t (terms.normal Nil t env)
+
+is_usable (n: str, env: Env) : bool :=
+  match kernel.kind n env:
+    Some Theorem => lists.is_empty (kernel.level_params n env)
+    _ => false
+
+size_of (pf: Option Term) : nat :=
+  match pf:
+    None => 0
+    Some p => terms.size p
+
+hash_of (stmt: Term, pf: Option Term) : nat :=
+  match pf:
+    None => kernel.hash stmt
+    Some p => kernel.hash (App stmt p)
+
+seed_entry (env: Env, n: str) : Entry :=
+  stmt := options.or_else (Sort LZero) (kernel.type_of n env)
+  pf := kernel.value_of n env
+  isu := is_usable n env
+  {name := n, statement := stmt, normal := (if isu then nfo stmt env else stmt), proof := pf, origin := Seed,
+   usable := isu, cost := 0, size := size_of pf, uses := Nil, used_by := 0, hash := hash_of stmt pf}
+
+pub seed (text: str) : Result str Shelf :=
+  match kernel.load text kernel.empty:
+    Err m => Err m
+    Ok env => Ok {env := env, entries := lists.map (fn (n: str): seed_entry env n) (kernel.names env)}
+
+pub find (name: str, s: Shelf) : Option Entry := lists.find (fn (e: Entry): prim.eq_str e.name name) s.entries
+
+pub usable (s: Shelf) : List Entry := lists.filter (fn (e: Entry): e.usable) s.entries
+
+occ (name: str, t: Term) : bool :=
+  match t:
+    Const s _ => prim.eq_str s name
+    App f a => occ name f or occ name a
+    Lam a b => occ name a or occ name b
+    Pi a b => occ name a or occ name b
+    Let a v b => occ name a or occ name v or occ name b
+    _ => false
+
+pub mentions (t: Term, s: Shelf) : List str :=
+  lists.map (fn (e: Entry): e.name) (lists.filter (fn (e: Entry): occ e.name t) (usable s))
+
+is_prop (st: Term, env: Env) : bool :=
+  match kernel.infer Nil st env:
+    Err _ => false
+    Ok ty => results.or_else false (kernel.is_def_eq Nil ty (Sort LZero) env)
+
+same_pf (o: Option Term, pf: Term) : bool :=
+  match o:
+    None => false
+    Some p => kernel.same p pf
+
+dup (st: Term, pf: Term, s: Shelf) : bool :=
+  lists.any (fn (e: Entry): kernel.same e.statement st and same_pf e.proof pf) s.entries
+
+incr (e: Entry) : Entry :=
+  {name := e.name, statement := e.statement, normal := e.normal, proof := e.proof, origin := e.origin,
+   usable := e.usable, cost := e.cost, size := e.size, uses := e.uses, used_by := e.used_by + 1, hash := e.hash}
+
+bump (uses: List str, e: Entry) : Entry :=
+  if lists.member (fn (a: str, b: str): prim.eq_str a b) e.name uses then incr e else e
+
+admit2 (name: str, statement: Term, proof: Term, cost: nat, s: Shelf) : Result str Shelf :=
+  match kernel.add_def name statement proof s.env:
+    Err m => Err m
+    Ok env =>
+      uses := mentions proof s
+      e : Entry := {name := name, statement := statement, normal := nfo statement s.env, proof := Some proof, origin := Found,
+                    usable := true, cost := cost, size := terms.size proof, uses := uses, used_by := 0,
+                    hash := kernel.hash (App statement proof)}
+      Ok {env := env, entries := lists.append (lists.map (fn (x: Entry): bump uses x) s.entries) (Cons e Nil)}
+
+pub admit (name: str, statement: Term, proof: Term, cost: nat, s: Shelf) : Result str Shelf :=
+  match is_prop statement s.env:
+    false => Err "not a proposition"
+    true =>
+      match dup statement proof s:
+        true => Err "duplicate"
+        false => admit2 name statement proof cost s

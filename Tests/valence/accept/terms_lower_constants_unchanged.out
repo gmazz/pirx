@@ -1,0 +1,7 @@
+lower 3 0 Nat: some Nat
+lower 1 2 (sort (s 0)): some (sort (s 0))
+lower 1 0 4: some 4
+lower 1 0 'q': some 'q'
+lower 2 0 (f a): some (f a)
+lower 1 0 (fn Nat #0): some (fn Nat #0)
+lower 1 0 (fn Nat (fn Nat #1)): some (fn Nat (fn Nat #1))

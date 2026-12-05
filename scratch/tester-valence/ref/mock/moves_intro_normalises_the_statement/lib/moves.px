@@ -1,0 +1,9 @@
+use core.kernel
+use lib.shelf (Shelf)
+pub Goal := record { ctx: List Term, prop: Term }
+pub Step := record { label: str, goals: List Goal, build: List Term -> Term }
+pub goal (ctx: List Term, prop: Term) : Goal := {ctx := ctx, prop := prop}
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+mk (l: str, gs: List Goal, f: List Term -> Term) : Step := {label := l, goals := gs, build := f}
+pub of (g: Goal, s: Shelf) : List Step := (Cons (mk "intro" (Cons (goal (Cons (c "Nat") Nil) (App (App (App (c1 "Eq") (c "Nat")) (Var 0)) (Var 0))) Nil) (fn (ps: List Term): (Lam (c "Nat") (App (App (c1 "Eq.refl") (c "Nat")) (Var 0))))) Nil)

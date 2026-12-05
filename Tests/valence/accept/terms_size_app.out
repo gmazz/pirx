@@ -1,0 +1,5 @@
+size (f a): 3
+size ((f a) b): 5
+size (f (g (a b))): 7
+size (((f #0) #1) #2): 7
+size ((f a) ((g a) b)): 9

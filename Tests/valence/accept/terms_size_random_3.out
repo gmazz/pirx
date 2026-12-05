@@ -1,0 +1,6 @@
+size (fn ((pi #3 #3) (fn 3 'b')) Nat): 9
+size ((sort 0) ((pi (@ Nat (s 0)) (@ Nat.zero (imax (s 0) (s 0)))) #0)): 7
+size (fn 'a' ((Nat (sort (s (s 0)))) 0)): 7
+size #3: 1
+size (pi Nat.zero (pi (let g 0 g) (pi #0 #1))): 10
+size (let ((#1 'a') (let a f a)) ((fn #3 3) (fn Nat.zero g)) (pi (let #0 (sort (max (s (s (s 0))) (imax (s (s 0)) 0))) (sort (s (max (s (s 0)) (s 0))))) (g #3))): 24

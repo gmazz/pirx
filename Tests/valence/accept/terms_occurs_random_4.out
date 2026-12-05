@@ -1,0 +1,6 @@
+occurs 0 (fn #3 (((#4 #2) (0 a)) (@ Nat (s (s (s 0)))))): false
+occurs 1 (Nat.zero ((fn f #2) #1)): true
+occurs 4 0: false
+occurs 4 (let ((fn (#2 Nat) 3) (#1 (let (@ f (s (s 0))) Nat #0))) #3 #0): false
+occurs 0 ((((pi #2 (sort (max (max (s 0) (s 0)) (max (s (s 0)) (s (s 0)))))) (fn Nat 'xy')) (sort (s (s 0)))) ((('b' #1) (2 'a')) ((#4 #4) (let (@ Nat.zero (max (s 0) (s (s 0)))) #3 a)))): false
+occurs 4 g: false

@@ -1,0 +1,6 @@
+spine (apps f []): f | []
+spine (apps f [a]): f | [a]
+spine (apps (@ Eq (s 0)) [Nat ; Nat.zero ; Nat.zero]): (@ Eq (s 0)) | [Nat ; Nat.zero ; Nat.zero]
+spine (apps #2 [#0 ; #1]): #2 | [#0 ; #1]
+spine (apps (fn Nat #0) [a ; b]): (fn Nat #0) | [a ; b]
+spine (apps (sort (s 0)) [a]): (sort (s 0)) | [a]

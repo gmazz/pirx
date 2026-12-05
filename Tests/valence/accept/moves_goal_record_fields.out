@@ -1,0 +1,3 @@
+ctx: [Nat ; Nat]
+prop: P
+length: 2

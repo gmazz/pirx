@@ -1,0 +1,7 @@
+apps f []: f
+apps f [a]: (f a)
+apps f [a ; b]: ((f a) b)
+apps f [a ; b ; #0]: (((f a) b) #0)
+apps (f a) [b]: ((f a) b)
+apps #0 [#1 ; #2]: ((#0 #1) #2)
+apps (fn Nat #0) [a]: ((fn Nat #0) a)

@@ -1,0 +1,3 @@
+subterms (let Nat Nat.zero #0): [(let Nat Nat.zero #0) ; Nat ; Nat.zero]
+subterms (let (f a) (g b) (f a)): [(let (f a) (g b) (f a)) ; (f a) ; f ; a ; (g b) ; g ; b]
+subterms ((let Nat (f a) #0) a): [((let Nat (f a) #0) a) ; (let Nat (f a) #0) ; Nat ; (f a) ; f ; a ; a]

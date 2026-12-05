@@ -1,0 +1,6 @@
+p0 | out of budget | 300
+p1 | out of budget | 300
+p2 | out of budget | 300
+p3 | found | 4 | 10 | 25 | intro; intro; intro; apply zero_add | zero_add | ok
+p4 | found | 2 | 3 | 7 | intro; refl |  | ok
+p5 | out of budget | 300

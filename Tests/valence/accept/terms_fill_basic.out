@@ -1,0 +1,8 @@
+fill [a] #0: a
+fill [a ; b] #0: a
+fill [a ; b] #1: b
+fill [a ; b] #2: #0
+fill [a ; b] #5: #3
+fill [] #3: #3
+fill [] (f #0): (f #0)
+fill [a ; b ; #7] ((#2 #1) #0): ((#7 b) a)

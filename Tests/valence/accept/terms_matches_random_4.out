@@ -1,0 +1,6 @@
+matches 2 (pi (let #0 f (pi #0 #2)) (let ('b' g) (let 0 Nat.zero 2) ((@ f (s 0)) #0))) #0: none
+matches 2 (fn ((#3 #1) #1) ((pi (sort (imax (s 0) (max (s 0) 0))) #0) ((sort (s 0)) (@ f (s (s (s 0))))))) (fn ((#0 (g #0)) (g #0)) ((pi (sort (imax (s 0) (max (s 0) 0))) #0) ((sort (s 0)) (@ f (s (s (s 0))))))): none
+matches 3 (((let #4 f 3) #2) (fn (fn #1 1) Nat.zero)) (((let #1 b 3) (#2 Nat)) (fn (fn ((@ Nat (s (s 0))) #0) 1) Nat.zero)): none
+matches 1 ((a (pi Nat.zero #2)) (pi (fn 'a' (@ f (imax 0 0))) Nat)) b: none
+matches 0 ((sort (s (max 0 (s (s 0))))) (fn (#0 #1) (fn f Nat.zero))) ((sort (s (max 0 (s (s 0))))) (fn (#0 #1) (fn f Nat.zero))): some []
+matches 0 f f: some []

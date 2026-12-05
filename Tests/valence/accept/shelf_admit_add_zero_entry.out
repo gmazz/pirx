@@ -1,0 +1,4 @@
+entry: add_zero origin=Found usable=true cost=2 size=7 uses=[] used_by=0
+count: 21
+last: add_zero
+usable: [cong sym trans add_zero]

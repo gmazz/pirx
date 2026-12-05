@@ -1,0 +1,76 @@
+-- lead probe (generated from the lead's model of docs/search.md): the moves
+-- of goals reached from a statement by (step, sub-goal) paths
+use core.kernel
+use lib.terms as terms
+use lib.shelf as shelf
+use lib.moves as moves
+use lib.engine as engine
+use lib.goals as goals
+
+nth_step (i: nat, xs: List moves.Step) : Option moves.Step := lists.nth i xs
+nth_goal (i: nat, xs: List moves.Goal) : Option moves.Goal := lists.nth i xs
+
+descend (path: List (nat, nat), g: moves.Goal, s: shelf.Shelf) : Option moves.Goal :=
+  match path:
+    Nil => Some g
+    Cons ij rest =>
+      match ij:
+        (i, j) =>
+          match nth_step i (moves.of g s):
+            None => None
+            Some st =>
+              match nth_goal j st.goals:
+                None => None
+                Some g2 => descend rest g2 s
+
+goal_text (g: moves.Goal) : str :=
+  strings.concat (Cons (prim.show_nat (lists.length g.ctx)) (Cons "/" (Cons (prim.show_nat (terms.size g.prop)) Nil)))
+
+step_text (st: moves.Step) : str :=
+  strings.concat (Cons "  " (Cons st.label (Cons " [" (Cons (strings.join " " (lists.map goal_text st.goals)) (Cons "]" Nil)))))
+
+tag_part (ij: (nat, nat)) : str :=
+  match ij:
+    (i, j) => strings.concat (Cons (prim.show_nat i) (Cons "." (Cons (prim.show_nat j) Nil)))
+
+tag (path: List (nat, nat)) : str :=
+  match path:
+    Nil => "root"
+    Cons _ _ => strings.join " " (lists.map tag_part path)
+
+at (path: List (nat, nat), root: moves.Goal, s: shelf.Shelf) : str :=
+  match descend path root s:
+    None => strings.concat (Cons (tag path) (Cons ": no such goal" Nil))
+    Some g =>
+      strings.join "\n" (Cons (strings.concat (Cons (tag path) (Cons ": " (Cons (prim.show_nat (lists.length g.ctx)) (Cons " variables, " (Cons (prim.show_nat (lists.length (moves.of g s))) (Cons " moves" Nil)))))))
+        (lists.map step_text (moves.of g s)))
+
+statement : str := "(pi (A Type) (pi (a A) (pi (b A) (pi (c A) (-> ((@ Eq 1) A a b) (-> ((@ Eq 1) A b c) ((@ Eq 1) A a c)))))))"
+path0 : List (nat, nat) := Nil
+path1 : List (nat, nat) := Cons (0, 0) Nil
+path2 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) Nil)
+path3 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (1, 0) Nil))))))
+path4 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (1, 0) (Cons (4, 0) Nil)))))))
+path5 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (2, 0) (Cons (3, 0) Nil)))))))
+path6 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (1, 0) (Cons (1, 0) Nil)))))))
+path7 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) Nil))))))
+path8 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) Nil)))))))
+path9 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) Nil)))))
+path10 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (1, 0) (Cons (3, 0) Nil)))))))
+path11 : List (nat, nat) := Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (0, 0) (Cons (1, 0) Nil)))))))
+paths : List (List (nat, nat)) := Cons path0 (Cons path1 (Cons path2 (Cons path3 (Cons path4 (Cons path5 (Cons path6 (Cons path7 (Cons path8 (Cons path9 (Cons path10 (Cons path11 Nil)))))))))))
+
+report (s: shelf.Shelf) : str :=
+  match kernel.parse statement s.env:
+    Err m => m
+    Ok t => strings.join "\n" (lists.map (fn (p: List (nat, nat)): at p (moves.goal Nil t) s) paths)
+
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s0 =>
+      match goals.read goals.tier1 s0.env:
+        Err m => m
+        Ok t1 =>
+          match engine.run 20000 t1 s0:
+            (s1, _) => report s1

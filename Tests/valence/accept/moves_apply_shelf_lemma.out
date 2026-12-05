@@ -1,0 +1,22 @@
+steps: 4
+labels: apply sym | apply zero_add | rewrite zero_add -> left 0 | induction #0
+step 0: apply sym
+step 0 goals: 1
+step 0 goal 0 ctx: [Nat]
+step 0 goal 0 prop: ((((@ Eq (s 0)) Nat) #0) (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #0))
+step 0 build: true
+step 1: apply zero_add
+step 1 goals: 0
+step 1 build: true
+step 2: rewrite zero_add -> left 0
+step 2 goals: 1
+step 2 goal 0 ctx: [Nat]
+step 2 goal 0 prop: ((((@ Eq (s 0)) Nat) #0) #0)
+step 2 build: true
+step 3: induction #0
+step 3 goals: 2
+step 3 goal 0 ctx: [Nat]
+step 3 goal 0 prop: ((((@ Eq (s 0)) Nat) Nat.zero) Nat.zero)
+step 3 goal 1 ctx: [((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #0)) #0) ; Nat ; Nat]
+step 3 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #1))) (Nat.succ #1))
+step 3 build: true

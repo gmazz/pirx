@@ -1,0 +1,6 @@
+replace (#1 (sort (imax 0 (s (s (s 0)))))) (Nat.zero g) (((g #2) g) (pi (#3 #2) (sort (s (s 0))))): (((g #2) g) (pi (#3 #2) (sort (s (s 0)))))
+replace #2 (let #2 #3 #2) (((pi #2 #2) (#1 #2)) (pi (#2 #1) (let #3 #2 Nat.zero))): (((pi (let #2 #3 #2) #2) (#1 (let #2 #3 #2))) (pi ((let #2 #3 #2) #1) (let (let #3 #4 #3) #2 Nat.zero)))
+replace #3 (pi #3 a) #3: (pi #3 a)
+replace (2 #0) (#3 #3) ((fn (a #3) (#0 (sort (s (s (s 0)))))) (#1 (pi #1 f))): ((fn (a #3) (#0 (sort (s (s (s 0)))))) (#1 (pi #1 f)))
+replace 'b' (#3 a) (#3 'b'): (#3 (#3 a))
+replace ('a' g) (sort (imax (imax (s 0) (s 0)) (imax (s (s 0)) (s 0)))) (a ((pi 'b' #1) (#1 2))): (a ((pi 'b' #1) (#1 2)))

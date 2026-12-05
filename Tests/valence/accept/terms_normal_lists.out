@@ -1,0 +1,2 @@
+normal [] ((length Nat) (((List.cons Nat) Nat.zero) (List.nil Nat))): ok (Nat.succ Nat.zero)
+normal [] (((append Nat) (((List.cons Nat) Nat.zero) (List.nil Nat))) (((List.cons Nat) 1) (List.nil Nat))): ok (((List.cons Nat) Nat.zero) (((List.cons Nat) (Nat.succ Nat.zero)) (List.nil Nat)))

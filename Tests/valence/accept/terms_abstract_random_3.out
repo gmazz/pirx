@@ -1,0 +1,6 @@
+abstract ((fn (@ Nat (s (s (s 0)))) #3) (fn 'b' 3)) (((fn (@ Nat (s (s (s 0)))) #3) (fn 'b' 3)) ((fn #1 Nat) (3 a))): (#0 ((fn #2 Nat) (3 a)))
+abstract #0 #0: #0
+abstract 'b' 'b': #0
+abstract (fn (#1 Nat) (a #2)) ((fn (#1 Nat) (a #2)) f): (#0 f)
+abstract #1 (pi (fn (#1 #1) #0) ((#0 #3) (sort (imax (s (s 0)) 0)))): (pi (fn (#0 #0) #0) ((#0 #4) (sort (imax (s (s 0)) 0))))
+abstract g g: #0

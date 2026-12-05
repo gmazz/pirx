@@ -1,0 +1,6 @@
+p0 | found | 4 | 10 | 47 | intro; intro; intro; refl |  | ok
+p1 | found | 4 | 11 | 377 | intro; intro; rewrite zero_add -> right 0; refl | cong sym trans zero_add | ok
+p2 | found | 3 | 6 | 9 | intro; intro; refl |  | ok
+p3 | found | 5 | 16 | 63 | intro; intro; induction #1; refl; apply #0 |  | ok
+p4 | exhausted | 41
+p5 | out of budget | 300

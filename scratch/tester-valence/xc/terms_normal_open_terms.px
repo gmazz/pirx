@@ -1,0 +1,85 @@
+-- nfn: kernel.normalize then expand. Expected values from the tester model (checked against the real kernel by scratch/tester-valence/xcheck.py)
+use core.kernel
+use lib.terms as terms
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+ptm (s: str) : Term := results.or_else (StrLit "PARSE-ERR") (kernel.parse s seedenv)
+expd (t: Term) : Term :=
+  match t:
+    NatLit k => numeral k
+    App f a => App (expd f) (expd a)
+    Lam a b => Lam (expd a) (expd b)
+    Pi a b => Pi (expd a) (expd b)
+    Let a v b => Let (expd a) (expd v) (expd b)
+    _ => t
+numeral (k: nat) : Term :=
+  match k:
+    0 => c "Nat.zero"
+    j + 1 => App (c "Nat.succ") (numeral j)
+nfm (ctx: List Term, t: Term, env: Env) : Term :=
+  match kernel.normalize ctx t env:
+    Ok r => expd r
+    Err m => StrLit (cat (Cons "NF-ERR " (Cons m Nil)))
+nfs (t: Term) : Term := nfm Nil t seedenv
+tele (n: nat, t: Term) : (List Term, Term) :=
+  match n:
+    0 => (Nil, t)
+    k + 1 =>
+      match t:
+        Pi a b =>
+          match tele k b:
+            (cx, body) => (lists.append cx (Cons a Nil), body)
+        _ => (Nil, StrLit "TELE-ERR")
+tctx (n: nat, t: Term) : List Term :=
+  match tele n t:
+    (cx, _) => cx
+tprop (n: nat, t: Term) : Term :=
+  match tele n t:
+    (_, p) => p
+rr (r: Result str Term) : str :=
+  match r:
+    Ok t => cat (Cons "ok " (Cons (rt t) Nil))
+    Err _ => "err"
+
+main : str := strings.join "\n" (Cons (lab "normal [Nat] ((add #0) Nat.zero)" (rr (nfn (Cons (c "Nat") Nil) (App (App (c "add") (Var 0)) (c "Nat.zero")) seedenv))) (Cons (lab "normal [Nat] ((add Nat.zero) #0)" (rr (nfn (Cons (c "Nat") Nil) (App (App (c "add") (c "Nat.zero")) (Var 0)) seedenv))) (Cons (lab "normal [Nat] ((add #0) (Nat.succ Nat.zero))" (rr (nfn (Cons (c "Nat") Nil) (App (App (c "add") (Var 0)) (App (c "Nat.succ") (c "Nat.zero"))) seedenv))) (Cons (lab "normal [Nat ; Nat] ((add #0) #1)" (rr (nfn (Cons (c "Nat") (Cons (c "Nat") Nil)) (App (App (c "add") (Var 0)) (Var 1)) seedenv))) (Cons (lab "normal [Nat] ((mul #0) Nat.zero)" (rr (nfn (Cons (c "Nat") Nil) (App (App (c "mul") (Var 0)) (c "Nat.zero")) seedenv))) (Cons (lab "normal [Nat] (pred (Nat.succ #0))" (rr (nfn (Cons (c "Nat") Nil) (App (c "pred") (App (c "Nat.succ") (Var 0))) seedenv))) Nil))))))
+nfn (ctx: List Term, t: Term, env: Env) : Result str Term := results.map expd (kernel.normalize ctx t env)

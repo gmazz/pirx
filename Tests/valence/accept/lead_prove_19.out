@@ -1,0 +1,6 @@
+p0 | found | 2 | 3 | 7 | intro; refl |  | ok
+p1 | found | 5 | 17 | 449 | intro; intro; intro; rewrite add_comm -> left 1; apply add_assoc | cong trans add_comm add_assoc | ok
+p2 | found | 2 | 3 | 37 | intro; refl |  | ok
+p3 | found | 4 | 10 | 55 | intro; intro; intro; refl |  | ok
+p4 | found | 4 | 21 | 319 | intro; intro; rewrite add_assoc -> right 0; refl | cong sym trans add_assoc | ok
+p5 | found | 5 | 15 | 19 | intro; intro; intro; intro; refl |  | ok

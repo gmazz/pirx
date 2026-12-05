@@ -1,0 +1,7 @@
+subterms f: [f]
+subterms (f a): [(f a) ; f ; a]
+subterms ((f a) b): [((f a) b) ; (f a) ; f ; a ; b]
+subterms (f (g a)): [(f (g a)) ; f ; (g a) ; g ; a]
+subterms ((f (g a)) (f a)): [((f (g a)) (f a)) ; (f (g a)) ; f ; (g a) ; g ; a ; (f a) ; f ; a]
+subterms #0: [#0]
+subterms (#0 #0): [(#0 #0) ; #0 ; #0]

@@ -1,0 +1,43 @@
+use core.kernel
+
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+main : str := strings.join "\n" (Cons (kernel.show (Pi (c "Nat") (Pi (c "Nat") (Pi (c "Nat") (App (App (App (c1 "Eq") (c "Nat")) (App (App (c "add") (App (App (c "add") (Var 2)) (Var 1))) (Var 0))) (App (App (c "add") (Var 2)) (App (App (c "add") (Var 1)) (Var 0)))))))) (Cons (kernel.show (Lam (c "Nat") (Lam (c "Nat") (Lam (c "Nat") (App (App (App (App (Const "Nat.rec" (Cons LZero Nil)) (Lam (c "Nat") (App (App (App (c1 "Eq") (c "Nat")) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 2))) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 0))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 2)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 0)))))) (App (App (c1 "Eq.refl") (c "Nat")) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 2)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1)))) (Lam (c "Nat") (Lam (App (App (App (c1 "Eq") (c "Nat")) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 2))) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 0))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 2)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 0)))) (App (App (App (App (App (App (c "trans") (c "Nat")) (App (c "Nat.succ") (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 3))) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1)))) (App (c "Nat.succ") (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1))))) (App (c "Nat.succ") (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1))))) (App (App (App (App (App (App (c "cong") (c "Nat")) (c "Nat")) (Lam (c "Nat") (App (c "Nat.succ") (Var 0)))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 3))) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1)))) (Var 0))) (App (App (c1 "Eq.refl") (c "Nat")) (App (c "Nat.succ") (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 4)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (App (App (App (App (c1 "Nat.rec") (Lam (c "Nat") (c "Nat"))) (Var 3)) (Lam (c "Nat") (Lam (c "Nat") (App (c "Nat.succ") (Var 0))))) (Var 1))))))))) (Var 0)))))) Nil))

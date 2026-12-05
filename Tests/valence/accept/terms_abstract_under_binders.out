@@ -1,0 +1,7 @@
+abstract #0 (fn Nat (#0 #1)): (fn Nat (#0 #1))
+abstract #0 (fn Nat (#1 #1)): (fn Nat (#1 #1))
+abstract a (fn Nat (#0 a)): (fn Nat (#0 #1))
+abstract (#0 a) (fn Nat (#1 a)): (fn Nat #1)
+abstract (#0 a) (fn Nat (#0 a)): (fn Nat (#0 a))
+abstract #1 (fn Nat (fn Nat (#3 #2))): (fn Nat (fn Nat (#2 #3)))
+abstract #0 (pi #0 #1): (pi #0 #1)

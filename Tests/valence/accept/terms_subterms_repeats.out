@@ -1,0 +1,3 @@
+subterms ((f a) ((f a) a)): [((f a) ((f a) a)) ; (f a) ; f ; a ; ((f a) a) ; (f a) ; f ; a ; a]
+subterms (#0 #0): [(#0 #0) ; #0 ; #0]
+subterms (((add Nat.zero) Nat.zero) Nat.zero): [(((add Nat.zero) Nat.zero) Nat.zero) ; ((add Nat.zero) Nat.zero) ; (add Nat.zero) ; add ; Nat.zero ; Nat.zero ; Nat.zero]

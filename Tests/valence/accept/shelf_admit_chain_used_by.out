@@ -1,0 +1,8 @@
+cong: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=2
+sym: sym origin=Seed usable=true cost=0 size=47 uses=[] used_by=0
+trans: trans origin=Seed usable=true cost=0 size=53 uses=[] used_by=0
+add_zero: add_zero origin=Found usable=true cost=2 size=7 uses=[] used_by=0
+add_succ: add_succ origin=Found usable=true cost=3 size=15 uses=[] used_by=0
+zero_add: zero_add origin=Found usable=true cost=5 size=57 uses=[cong] used_by=0
+succ_add: succ_add origin=Found usable=true cost=6 size=85 uses=[cong] used_by=0
+order: Nat Nat.zero Nat.succ Nat.rec Eq Eq.refl Eq.rec add mul pred cong sym trans List List.nil List.cons List.rec append length rev add_zero add_succ zero_add succ_add

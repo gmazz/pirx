@@ -1,0 +1,12 @@
+matches 0 f f: some []
+matches 0 f g: none
+matches 0 (@ f (s 0)) (@ f (s 0)): some []
+matches 0 (@ f (s 0)) (@ f 0): none
+matches 0 (@ f (s 0)) f: none
+matches 0 (sort (s 0)) (sort (s 0)): some []
+matches 0 (sort (s 0)) (sort 0): none
+matches 0 3 3: some []
+matches 0 3 4: none
+matches 0 'a' 'a': some []
+matches 0 'a' 'b': none
+matches 0 3 '3': none

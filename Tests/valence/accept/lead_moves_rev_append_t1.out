@@ -1,0 +1,45 @@
+root: 0 variables, 1 moves
+  intro [1/285]
+0.0: 1 variables, 1 moves
+  intro [2/281]
+0.0 0.0: 2 variables, 1 moves
+  intro [3/277]
+0.0 0.0 0.0: 3 variables, 3 moves
+  apply sym [3/277]
+  induction #0 [3/179 6/323]
+  induction #1 [3/179 6/357]
+0.0 0.0 0.0 1.1 1.0: 6 variables, 2 moves
+  apply sym [6/191]
+  induction #4 [6/25 9/271]
+0.0 0.0 0.0 1.1: 6 variables, 3 moves
+  apply sym [6/323]
+  induction #1 [6/191 9/369]
+  induction #4 [6/259 9/403]
+0.0 0.0 0.0 2.1 2.0: 6 variables, 1 moves
+  refl []
+0.0 0.0 0.0 1.0 1.0: 3 variables, 1 moves
+  refl []
+0.0 0.0 0.0 2.0: 3 variables, 2 moves
+  apply sym [3/179]
+  induction #0 [3/13 6/259]
+0.0 0.0 0.0 2.0 1.1: 6 variables, 4 moves
+  apply sym [6/259]
+  rewrite #0 -> left 0 [6/293]
+  rewrite #0 -> right 0 [6/293]
+  induction #1 [6/25 9/339]
+0.0 0.0 0.0 0.0: 3 variables, 3 moves
+  apply sym [3/277]
+  induction #0 [3/179 6/323]
+  induction #1 [3/179 6/357]
+0.0 0.0 0.0 2.1 0.0: 6 variables, 4 moves
+  apply sym [6/357]
+  rewrite #0 -> right 0 [6/425]
+  induction #1 [6/225 9/437]
+  induction #3 [6/259 9/403]
+0.0 0.0 0.0 2.1 2.1: 9 variables, 3 moves
+  apply sym [9/437]
+  induction #1 [9/271 12/517]
+  induction #6 [9/339 12/483]
+0.0 0.0 0.0 1.1 2.0: 6 variables, 2 moves
+  apply sym [6/259]
+  induction #1 [6/25 9/339]

@@ -1,0 +1,11 @@
+matches 1 (fn Nat (#1 #0)) (fn Nat (f #0)): some [f]
+matches 1 (fn Nat (#1 #0)) (fn Nat (#0 #0)): none
+matches 1 (fn Nat (#1 #0)) (fn Nat (#1 #0)): some [#0]
+matches 1 (fn Nat #1) (fn Nat #1): some [#0]
+matches 1 (fn Nat #1) (fn Nat #0): none
+matches 1 (fn Nat #1) (fn Nat f): some [f]
+matches 1 (pi #0 #1) (pi Nat f): none
+matches 1 (pi #0 #1) (pi Nat #0): none
+matches 2 (fn #1 #1) (fn Nat #0): none
+matches 1 (fn Nat (fn Nat (#2 #0))) (fn Nat (fn Nat (f #0))): some [f]
+matches 1 (fn Nat (fn Nat (#2 #0))) (fn Nat (fn Nat (f #1))): none

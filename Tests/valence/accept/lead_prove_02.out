@@ -1,0 +1,6 @@
+p0 | found | 3 | 6 | 9 | intro; intro; refl |  | ok
+p1 | found | 1 | 1 | 5 | refl |  | ok
+p2 | found | 2 | 3 | 7 | intro; refl |  | ok
+p3 | found | 4 | 10 | 37 | intro; intro; apply sym; apply zero_add | sym zero_add | ok
+p4 | exhausted | 5
+p5 | found | 4 | 10 | 19 | intro; intro; intro; refl |  | ok

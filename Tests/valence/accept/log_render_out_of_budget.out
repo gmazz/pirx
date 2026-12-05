@@ -1,0 +1,4 @@
+goal add_absorbs
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) x0)))
+  result out of budget
+  nodes 7

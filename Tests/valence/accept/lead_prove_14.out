@@ -1,0 +1,6 @@
+p0 | exhausted | 49
+p1 | found | 2 | 3 | 5 | intro; apply zero_add | zero_add | ok
+p2 | found | 4 | 11 | 79 | intro; intro; rewrite zero_add -> left 0; refl | cong trans zero_add | ok
+p3 | found | 2 | 3 | 7 | intro; refl |  | ok
+p4 | out of budget | 300
+p5 | found | 3 | 6 | 9 | intro; intro; refl |  | ok

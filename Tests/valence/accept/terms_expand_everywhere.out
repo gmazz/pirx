@@ -1,0 +1,6 @@
+expand (fn Nat 2): (fn Nat (Nat.succ (Nat.succ Nat.zero)))
+expand (pi 1 1): (pi (Nat.succ Nat.zero) (Nat.succ Nat.zero))
+expand (let Nat 2 0): (let Nat (Nat.succ (Nat.succ Nat.zero)) Nat.zero)
+expand ((((@ Eq (s 0)) Nat) 3) ((add 1) #0)): ((((@ Eq (s 0)) Nat) (Nat.succ (Nat.succ (Nat.succ Nat.zero)))) ((add (Nat.succ Nat.zero)) #0))
+expand ((f 1) (g 2)): ((f (Nat.succ Nat.zero)) (g (Nat.succ (Nat.succ Nat.zero))))
+expand (fn (fn Nat 0) #0): (fn (fn Nat Nat.zero) #0)

@@ -1,0 +1,214 @@
+-- tester's reference implementation of terms (for validating the tests only)
+use core.kernel
+
+pub size (t: Term) : nat :=
+  match t:
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    Pi a b => 1 + size a + size b
+    Let a v b => 1 + size a + size v + size b
+    _ => 1
+
+shiftk (d: nat, c: nat, k: nat, t: Term) : Term :=
+  match t:
+    Var i => if i >= c + k then Var (i + d) else t
+    App f a => App (shiftk d c k f) (shiftk d c k a)
+    Lam a b => Lam (shiftk d c k a) (shiftk d c (k + 1) b)
+    Pi a b => Pi (shiftk d c k a) (shiftk d c (k + 1) b)
+    Let a v b => Let (shiftk d c k a) (shiftk d c k v) (shiftk d c (k + 1) b)
+    _ => t
+
+pub shift (d: nat, c: nat, t: Term) : Term := shiftk d c 0 t
+
+lowerk (d: nat, c: nat, k: nat, t: Term) : Option Term :=
+  match t:
+    Var i =>
+      if i >= c + k + d then Some (Var (i - d))
+      else if i >= c + k then None
+      else Some t
+    App f a =>
+      match lowerk d c k f:
+        None => None
+        Some f2 =>
+          match lowerk d c k a:
+            None => None
+            Some a2 => Some (App f2 a2)
+    Lam a b =>
+      match lowerk d c k a:
+        None => None
+        Some a2 =>
+          match lowerk d c (k + 1) b:
+            None => None
+            Some b2 => Some (Lam a2 b2)
+    Pi a b =>
+      match lowerk d c k a:
+        None => None
+        Some a2 =>
+          match lowerk d c (k + 1) b:
+            None => None
+            Some b2 => Some (Pi a2 b2)
+    Let a v b =>
+      match lowerk d c k a:
+        None => None
+        Some a2 =>
+          match lowerk d c k v:
+            None => None
+            Some v2 =>
+              match lowerk d c (k + 1) b:
+                None => None
+                Some b2 => Some (Let a2 v2 b2)
+    _ => Some t
+
+pub lower (d: nat, c: nat, t: Term) : Option Term := lowerk d c 0 t
+
+substk (v: Term, k: nat, t: Term) : Term :=
+  match t:
+    Var i => if i < k then t else if i == k then shiftk k 0 0 v else Var (i - 1)
+    App f a => App (substk v k f) (substk v k a)
+    Lam a b => Lam (substk v k a) (substk v (k + 1) b)
+    Pi a b => Pi (substk v k a) (substk v (k + 1) b)
+    Let a x b => Let (substk v k a) (substk v k x) (substk v (k + 1) b)
+    _ => t
+
+pub subst (v: Term, t: Term) : Term := substk v 0 t
+
+occk (i: nat, k: nat, t: Term) : bool :=
+  match t:
+    Var j => j == i + k
+    App f a => occk i k f or occk i k a
+    Lam a b => occk i k a or occk i (k + 1) b
+    Pi a b => occk i k a or occk i (k + 1) b
+    Let a v b => occk i k a or occk i k v or occk i (k + 1) b
+    _ => false
+
+pub occurs (i: nat, t: Term) : bool := occk i 0 t
+
+absk (target: Term, k: nat, t: Term) : Term :=
+  if kernel.same t (shiftk k 0 0 target) then Var k
+  else
+    match t:
+      Var i => if i >= k then Var (i + 1) else t
+      App f a => App (absk target k f) (absk target k a)
+      Lam a b => Lam (absk target k a) (absk target (k + 1) b)
+      Pi a b => Pi (absk target k a) (absk target (k + 1) b)
+      Let a v b => Let (absk target k a) (absk target k v) (absk target (k + 1) b)
+      _ => t
+
+pub abstract (target: Term, t: Term) : Term := absk target 0 t
+pub replace (target: Term, new: Term, t: Term) : Term := subst new (abstract target t)
+
+pub apps (head: Term, args: List Term) : Term :=
+  match args:
+    Nil => head
+    Cons a rest => apps (App head a) rest
+
+spk (t: Term, acc: List Term) : (Term, List Term) :=
+  match t:
+    App f a => spk f (Cons a acc)
+    _ => (t, acc)
+
+pub spine (t: Term) : (Term, List Term) := spk t Nil
+
+pub subterms (t: Term) : List Term :=
+  match t:
+    App f a => Cons t (lists.append (subterms f) (subterms a))
+    Lam a _ => Cons t (subterms a)
+    Pi a _ => Cons t (subterms a)
+    Let a v _ => Cons t (lists.append (subterms a) (subterms v))
+    _ => Cons t Nil
+
+setn (j: nat, v: Option Term, xs: List (Option Term)) : List (Option Term) :=
+  match xs:
+    Nil => Nil
+    Cons x r =>
+      match j:
+        0 => Cons v r
+        m + 1 => Cons x (setn m v r)
+
+getn (j: nat, xs: List (Option Term)) : Option Term :=
+  match lists.nth j xs:
+    None => None
+    Some o => o
+
+bindv (n: nat, k: nat, i: nat, t: Term, bs: List (Option Term)) : Option (List (Option Term)) :=
+  match lowerk k 0 0 t:
+    None => None
+    Some u =>
+      match getn (i - k) bs:
+        None => Some (setn (i - k) (Some u) bs)
+        Some old => if kernel.same old u then Some bs else None
+
+mt (n: nat, k: nat, p: Term, t: Term, bs: List (Option Term)) : Option (List (Option Term)) :=
+  match p:
+    Var i =>
+      if i < k then (if kernel.same t p then Some bs else None)
+      else if i < k + n then bindv n k i t bs
+      else (if kernel.same t (Var (i - n)) then Some bs else None)
+    App f a =>
+      match t:
+        App g b =>
+          match mt n k f g bs:
+            None => None
+            Some bs2 => mt n k a b bs2
+        _ => None
+    Lam a b =>
+      match t:
+        Lam a2 b2 =>
+          match mt n k a a2 bs:
+            None => None
+            Some bs2 => mt n (k + 1) b b2 bs2
+        _ => None
+    Pi a b =>
+      match t:
+        Pi a2 b2 =>
+          match mt n k a a2 bs:
+            None => None
+            Some bs2 => mt n (k + 1) b b2 bs2
+        _ => None
+    Let a v b =>
+      match t:
+        Let a2 v2 b2 =>
+          match mt n k a a2 bs:
+            None => None
+            Some bs2 =>
+              match mt n k v v2 bs2:
+                None => None
+                Some bs3 => mt n (k + 1) b b2 bs3
+        _ => None
+    _ => if kernel.same p t then Some bs else None
+
+pub matches (n: nat, pattern: Term, t: Term) : Option (List (Option Term)) :=
+  mt n 0 pattern t (lists.repeat n None)
+
+fillk (bs: List Term, n: nat, k: nat, t: Term) : Term :=
+  match t:
+    Var i =>
+      if i < k then t
+      else
+        match lists.nth (i - k) bs:
+          Some b => if i - k < n then shiftk k 0 0 b else Var (i - n)
+          None => Var (i - n)
+    App f a => App (fillk bs n k f) (fillk bs n k a)
+    Lam a b => Lam (fillk bs n k a) (fillk bs n (k + 1) b)
+    Pi a b => Pi (fillk bs n k a) (fillk bs n (k + 1) b)
+    Let a v b => Let (fillk bs n k a) (fillk bs n k v) (fillk bs n (k + 1) b)
+    _ => t
+
+pub fill (bindings: List Term, t: Term) : Term := fillk bindings (lists.length bindings) 0 t
+
+numeral (k: nat) : Term :=
+  match k:
+    0 => Const "Nat.zero" Nil
+    j + 1 => App (Const "Nat.succ" Nil) (numeral j)
+
+pub expand (t: Term) : Term :=
+  match t:
+    NatLit k => numeral k
+    App f a => App (expand f) (expand a)
+    Lam a b => Lam (expand a) (expand b)
+    Pi a b => Pi (expand a) (expand b)
+    Let a v b => Let (expand a) (expand v) (expand b)
+    _ => t
+
+pub normal (ctx: List Term, t: Term, env: Env) : Result str Term :=
+  results.map expand (kernel.normalize ctx t env)

@@ -1,0 +1,4 @@
+mul 3 4 = 12: found cost=1 nodes=1 moves=refl check=true
+pred 5 = 4: found cost=1 nodes=1 moves=refl check=true
+0 = 0: found cost=1 nodes=1 moves=refl check=true
+2 + 2 = 4 by constructors: found cost=1 nodes=1 moves=refl check=true

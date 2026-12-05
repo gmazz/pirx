@@ -1,0 +1,7 @@
+expand #3: #3
+expand (sort (s 0)): (sort (s 0))
+expand f: f
+expand (@ f (s 0) 0): (@ f (s 0) 0)
+expand '7': '7'
+expand (f #0): (f #0)
+expand (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) ((add #1) #0)) ((add #0) #1)))): (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) ((add #1) #0)) ((add #0) #1))))

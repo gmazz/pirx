@@ -1,0 +1,45 @@
+steps: 9
+labels: apply #0 | apply #1 | apply sym | rewrite #0 -> left 0 | rewrite #0 <- right 0 | rewrite #1 -> left 0 | rewrite #1 <- right 0 | induction #2 | induction #3
+step 0: apply #0
+step 0 goals: 0
+step 0 build: true
+step 1: apply #1
+step 1 goals: 0
+step 1 build: true
+step 2: apply sym
+step 2 goals: 1
+step 2 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 2 goal 0 prop: ((((@ Eq (s 0)) Nat) #2) #3)
+step 2 build: true
+step 3: rewrite #0 -> left 0
+step 3 goals: 1
+step 3 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 3 goal 0 prop: ((((@ Eq (s 0)) Nat) #2) #2)
+step 3 build: true
+step 4: rewrite #0 <- right 0
+step 4 goals: 1
+step 4 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 4 goal 0 prop: ((((@ Eq (s 0)) Nat) #3) #3)
+step 4 build: true
+step 5: rewrite #1 -> left 0
+step 5 goals: 1
+step 5 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 5 goal 0 prop: ((((@ Eq (s 0)) Nat) #2) #2)
+step 5 build: true
+step 6: rewrite #1 <- right 0
+step 6 goals: 1
+step 6 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 6 goal 0 prop: ((((@ Eq (s 0)) Nat) #3) #3)
+step 6 build: true
+step 7: induction #2
+step 7 goals: 2
+step 7 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 7 goal 0 prop: ((((@ Eq (s 0)) Nat) #3) Nat.zero)
+step 7 goal 1 ctx: [((((@ Eq (s 0)) Nat) #4) #0) ; Nat ; ((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 7 goal 1 prop: ((((@ Eq (s 0)) Nat) #5) (Nat.succ #1))
+step 8: induction #3
+step 8 goals: 2
+step 8 goal 0 ctx: [((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 8 goal 0 prop: ((((@ Eq (s 0)) Nat) Nat.zero) #2)
+step 8 goal 1 ctx: [((((@ Eq (s 0)) Nat) #0) #3) ; Nat ; ((((@ Eq (s 0)) Nat) #2) #1) ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 8 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #1)) #4)

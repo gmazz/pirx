@@ -1,0 +1,62 @@
+root: 0 variables, 1 moves
+  intro [1/23]
+0.0: 1 variables, 6 moves
+  apply sym [1/23]
+  apply zero_add []
+  rewrite zero_add -> left 0 [1/7]
+  rewrite add_comm -> left 0 [1/7]
+  rewrite add_comm <- left 0 [1/7]
+  induction #0 [1/7 3/27]
+0.0 0.0: 1 variables, 5 moves
+  apply sym [1/23]
+  rewrite zero_add -> right 0 [1/7]
+  rewrite add_comm -> right 0 [1/7]
+  rewrite add_comm <- right 0 [1/7]
+  induction #0 [1/7 3/27]
+0.0 5.1 1.0: 3 variables, 1 moves
+  refl []
+0.0 5.1 7.0: 3 variables, 1 moves
+  refl []
+0.0 0.0 0.0: 1 variables, 6 moves
+  apply sym [1/23]
+  apply zero_add []
+  rewrite zero_add -> left 0 [1/7]
+  rewrite add_comm -> left 0 [1/7]
+  rewrite add_comm <- left 0 [1/7]
+  induction #0 [1/7 3/27]
+0.0 0.0 1.0: 1 variables, 1 moves
+  refl []
+0.0 5.1 8.0: 3 variables, 1 moves
+  refl []
+0.0 5.1 6.0: 3 variables, 1 moves
+  refl []
+0.0 4.0: 1 variables, 1 moves
+  refl []
+0.0 0.0 4.1: 3 variables, 9 moves
+  apply sym [3/27]
+  rewrite #0 -> left 0 [3/43]
+  rewrite #0 -> right 0 [3/43]
+  rewrite #0 <- right 0 [3/11]
+  rewrite zero_add -> right 0 [3/11]
+  rewrite succ_add <- right 0 [3/27]
+  rewrite add_comm -> right 0 [3/11]
+  rewrite add_comm <- right 0 [3/11]
+  induction #1 [3/11 5/31]
+0.0 5.1 2.0: 3 variables, 13 moves
+  apply sym [3/43]
+  rewrite #0 -> left 0 [3/27]
+  rewrite #0 <- left 0 [3/59]
+  rewrite #0 <- right 0 [3/59]
+  rewrite zero_add -> left 0 [3/27]
+  rewrite zero_add -> left 1 [3/27]
+  rewrite succ_add <- left 0 [3/43]
+  rewrite add_comm -> left 0 [3/27]
+  rewrite add_comm -> left 1 [3/27]
+  rewrite add_comm <- left 0 [3/27]
+  rewrite add_comm <- left 1 [3/27]
+  rewrite add_assoc <- left 0 [3/27]
+  induction #1 [3/11 5/47]
+0.0 3.0: 1 variables, 1 moves
+  refl []
+0.0 5.1 3.0: 3 variables, 1 moves
+  refl []

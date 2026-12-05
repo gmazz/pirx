@@ -1,0 +1,26 @@
+goal add_zero
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0))
+  result found
+  cost 2
+  nodes 3
+  size 7
+  uses
+  moves intro; refl
+  theorem (theorem add_zero () (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0)) (fn (x0 Nat) ((@ Eq.refl 1) Nat x0)))
+goal zero_add
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (add Nat.zero x0) x0))
+  result found
+  cost 5
+  nodes 20
+  size 137
+  uses cong trans
+  moves intro; induction #0; refl; rewrite #0 -> left 0; refl
+  theorem (theorem zero_add () (pi (x0 Nat) ((@ Eq 1) Nat (add Nat.zero x0) x0)) (fn (x0 Nat) ((@ Nat.rec 0) (fn (x1 Nat) ((@ Eq 1) Nat ((@ Nat.rec 1) (fn (x2 Nat) Nat) Nat.zero (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1) x1)) ((@ Eq.refl 1) Nat Nat.zero) (fn (x1 Nat) (fn (x2 ((@ Eq 1) Nat ((@ Nat.rec 1) (fn (x2 Nat) Nat) Nat.zero (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1) x1)) (trans Nat (Nat.succ ((@ Nat.rec 1) (fn (x3 Nat) Nat) Nat.zero (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x1)) (Nat.succ x1) (Nat.succ x1) (cong Nat Nat (fn (x3 Nat) (Nat.succ x3)) ((@ Nat.rec 1) (fn (x3 Nat) Nat) Nat.zero (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x1) x1 x2) ((@ Eq.refl 1) Nat (Nat.succ x1))))) x0)))
+goal zero_is_one
+  statement ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero))
+  result exhausted
+  nodes 5
+goal add_absorbs
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) x0)))
+  result out of budget
+  nodes 50

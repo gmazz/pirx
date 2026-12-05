@@ -1,0 +1,27 @@
+goal add_zero
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0))
+  result found
+  cost 2
+  nodes 3
+  size 7
+  uses
+  moves intro; refl
+  theorem (theorem add_zero () (pi (x0 Nat) ((@ Eq 1) Nat (add x0 Nat.zero) x0)) (fn (x0 Nat) ((@ Eq.refl 1) Nat x0)))
+goal zero_is_one
+  statement ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero))
+  result exhausted
+  nodes 5
+goal add_absorbs
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) x0)))
+  result out of budget
+  nodes 20
+goal add_succ
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 (Nat.succ x1)) (Nat.succ (add x0 x1)))))
+  result found
+  cost 3
+  nodes 6
+  size 27
+  uses
+  moves intro; intro; refl
+  theorem (theorem add_succ () (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 (Nat.succ x1)) (Nat.succ (add x0 x1))))) (fn (x0 Nat) (fn (x1 Nat) ((@ Eq.refl 1) Nat (Nat.succ ((@ Nat.rec 1) (fn (x2 Nat) Nat) x0 (fn (x2 Nat) (fn (x3 Nat) (Nat.succ x3))) x1))))))
+log equals the blocks joined by newline: true

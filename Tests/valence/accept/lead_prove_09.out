@@ -1,0 +1,6 @@
+p0 | found | 9 | 97 | 259 | intro; intro; intro; induction #0; induction #1; refl; rewrite #0 -> left 0; refl; apply #0 | cong trans | ok
+p1 | found | 4 | 11 | 61 | intro; induction #0; refl; apply #0 |  | ok
+p2 | found | 7 | 33 | 173 | intro; intro; intro; induction #0; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p3 | found | 6 | 26 | 171 | intro; intro; induction #1; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p4 | found | 2 | 3 | 43 | intro; refl |  | ok
+p5 | exhausted | 5

@@ -1,0 +1,29 @@
+steps: 5
+labels: apply sym | rewrite #0 -> left 0 | rewrite #0 <- right 0 | induction #1 | induction #2
+step 0: apply sym
+step 0 goals: 1
+step 0 goal 0 ctx: [((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 0 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #1)) (Nat.succ #2))
+step 0 build: true
+step 1: rewrite #0 -> left 0
+step 1 goals: 1
+step 1 goal 0 ctx: [((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 1 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #1)) (Nat.succ #1))
+step 1 build: true
+step 2: rewrite #0 <- right 0
+step 2 goals: 1
+step 2 goal 0 ctx: [((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 2 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #2)) (Nat.succ #2))
+step 2 build: true
+step 3: induction #1
+step 3 goals: 2
+step 3 goal 0 ctx: [((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 3 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #2)) (Nat.succ Nat.zero))
+step 3 goal 1 ctx: [((((@ Eq (s 0)) Nat) (Nat.succ #3)) (Nat.succ #0)) ; Nat ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 3 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ #4)) (Nat.succ (Nat.succ #1)))
+step 4: induction #2
+step 4 goals: 2
+step 4 goal 0 ctx: [((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 4 goal 0 prop: ((((@ Eq (s 0)) Nat) (Nat.succ Nat.zero)) (Nat.succ #1))
+step 4 goal 1 ctx: [((((@ Eq (s 0)) Nat) (Nat.succ #0)) (Nat.succ #2)) ; Nat ; ((((@ Eq (s 0)) Nat) #1) #0) ; Nat ; Nat]
+step 4 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ (Nat.succ #1))) (Nat.succ #3))

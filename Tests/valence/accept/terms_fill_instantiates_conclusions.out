@@ -1,0 +1,4 @@
+fill [Nat.zero ; (Nat.succ Nat.zero)] (Nat.succ ((add #1) #0)): (Nat.succ ((add (Nat.succ Nat.zero)) Nat.zero))
+fill [#0 ; #1] (Nat.succ ((add #1) #0)): (Nat.succ ((add #1) #0))
+fill [(Nat.succ Nat.zero)] ((((@ Eq (s 0)) Nat) #0) #0): ((((@ Eq (s 0)) Nat) (Nat.succ Nat.zero)) (Nat.succ Nat.zero))
+fill [Nat ; Nat.zero] ((((@ Eq (s 0)) #1) #0) #0): ((((@ Eq (s 0)) Nat.zero) Nat) Nat)

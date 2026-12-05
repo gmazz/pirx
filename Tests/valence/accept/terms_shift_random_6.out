@@ -1,0 +1,6 @@
+shift 3 2 (pi (pi #4 (pi (fn #0 'b') (3 #2))) f): (pi (pi #7 (pi (fn #0 'b') (3 #2))) f)
+shift 2 2 (((let (let #4 #0 (sort (s 0))) (pi 'a' (sort (imax (s 0) (max 0 0)))) (fn #5 'b')) #3) ((f (#5 #1)) (fn (f (sort (s 0))) #2))): (((let (let #6 #0 (sort (s 0))) (pi 'a' (sort (imax (s 0) (max 0 0)))) (fn #7 'b')) #5) ((f (#7 #1)) (fn (f (sort (s 0))) #2)))
+shift 2 2 #3: #5
+shift 3 2 (let g 2 ((fn (sort 0) (Nat 0)) (#0 (f #5)))): (let g 2 ((fn (sort 0) (Nat 0)) (#0 (f #8))))
+shift 0 0 ((let #3 ((fn (sort (max (s (s 0)) (max (s 0) 0))) #2) ((sort (s (s 0))) a)) ((pi Nat.zero a) (Nat (sort (s 0))))) (((fn (@ f (s (s 0))) #1) (fn f a)) (let #3 3 (#2 #5)))): ((let #3 ((fn (sort (max (s (s 0)) (max (s 0) 0))) #2) ((sort (s (s 0))) a)) ((pi Nat.zero a) (Nat (sort (s 0))))) (((fn (@ f (s (s 0))) #1) (fn f a)) (let #3 3 (#2 #5))))
+shift 2 0 (fn Nat.zero (fn 'b' ((fn 1 #5) (#4 f)))): (fn Nat.zero (fn 'b' ((fn 1 #7) (#6 f))))

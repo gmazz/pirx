@@ -1,0 +1,6 @@
+p0 | found | 4 | 10 | 31 | intro; intro; apply sym; apply zero_add | sym zero_add | ok
+p1 | found | 4 | 10 | 11 | intro; intro; intro; refl |  | ok
+p2 | found | 6 | 24 | 93 | intro; intro; intro; intro; rewrite zero_add -> left 0; refl | cong trans zero_add | ok
+p3 | found | 3 | 7 | 301 | intro; rewrite zero_add -> left 0; refl | cong trans zero_add | ok
+p4 | found | 1 | 1 | 7 | refl |  | ok
+p5 | out of budget | 300

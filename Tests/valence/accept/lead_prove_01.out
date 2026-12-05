@@ -1,0 +1,6 @@
+p0 | found | 2 | 3 | 41 | intro; refl |  | ok
+p1 | out of budget | 150
+p2 | found | 5 | 55 | 605 | intro; intro; rewrite succ_add -> left 0; rewrite add_assoc <- right 0; refl | cong sym trans succ_add add_assoc | ok
+p3 | out of budget | 150
+p4 | found | 6 | 27 | 173 | intro; intro; intro; induction #1; refl; apply #0 |  | ok
+p5 | found | 2 | 3 | 7 | intro; refl |  | ok

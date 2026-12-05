@@ -1,0 +1,2 @@
+zero_add: found cost=5 nodes=20 moves=intro; induction #0; refl; rewrite #0 -> left 0; refl check=true admitted=true
+on the shelf: zero_add origin=Found usable=true cost=5 size=137 uses=[cong trans] used_by=0

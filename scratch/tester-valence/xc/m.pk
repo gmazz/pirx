@@ -1,0 +1,7 @@
+(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))
+(theorem eq_self (u) (pi (A (sort u)) (pi (a A) ((@ Eq u) A a a))) (fn (A (sort u)) (fn (a A) ((@ Eq.refl u) A a))))
+(theorem eq_nat () (pi (n Nat) ((@ Eq 1) Nat n n)) (fn (n Nat) ((@ Eq.refl 1) Nat n)))
+(axiom ax () (pi (n Nat) ((@ Eq 1) Nat n Nat.zero)))
+(opaque op () Nat Nat.zero)
+(def d () Nat Nat.zero)

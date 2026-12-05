@@ -1,0 +1,7 @@
+occurs 0 (fn Nat #0): false
+occurs 0 (fn Nat #1): true
+occurs 1 (fn Nat #1): false
+occurs 1 (fn Nat #2): true
+occurs 0 (fn Nat (fn Nat #2)): true
+occurs 1 (fn Nat (fn Nat #2)): false
+occurs 2 (fn Nat (fn Nat #2)): false

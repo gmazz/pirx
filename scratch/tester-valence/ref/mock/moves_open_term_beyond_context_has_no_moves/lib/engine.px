@@ -1,0 +1,122 @@
+-- tester's reference implementation of engine (validates the tests; written from the contract)
+use core.kernel
+use lib.shelf as shelf
+use lib.moves as moves
+use lib.terms as terms
+
+pub type Outcome :=
+  Found (proof: Term, cost: nat, nodes: nat, moves: List str)
+  | Exhausted (nodes: nat)
+  | OutOfBudget (nodes: nat)
+  | Refused (proof: Term, nodes: nat)
+
+pub Report := record { name: str, statement: Term, outcome: Outcome, admitted: bool }
+
+type R := RProof Term nat (List str) | RFail bool | ROob
+type SR := Done (List Term) nat (List str) | SFail bool | SOob
+
+nfp (g: moves.Goal, s: shelf.Shelf) : Term := results.or_else g.prop (terms.normal g.ctx g.prop s.env)
+
+anc_has (anc: List (nat, Term), n: nat, p: Term) : bool :=
+  lists.any (fn (x: (nat, Term)): anc_eq x n p) anc
+
+anc_eq (x: (nat, Term), n: nat, p: Term) : bool :=
+  match x:
+    (m, q) => m == n and kernel.same q p
+
+partial solve (g: moves.Goal, bound: nat, anc: List (nat, Term), nodes: nat, budget: nat, s: shelf.Shelf) : (R, nat) :=
+  p := nfp g s
+  n := lists.length g.ctx
+  if anc_has anc n p then (RFail false, nodes)
+  else if nodes == budget then (ROob, nodes)
+  else try_steps (moves.of g s) bound (Cons (n, p) anc) (nodes + 1) false budget s
+
+partial try_steps (steps: List moves.Step, bound: nat, anc: List (nat, Term), nodes: nat, cut: bool, budget: nat, s: shelf.Shelf) : (R, nat) :=
+  match steps:
+    Nil => (RFail cut, nodes)
+    Cons st rest =>
+      k := lists.length st.goals
+      if 1 + k > bound then try_steps rest bound anc nodes true budget s
+      else
+        match run_goals st.goals 0 (bound - 1) k anc nodes budget s Nil 0 Nil:
+          (SFail c2, n2) => try_steps rest bound anc n2 (cut or c2) budget s
+          (SOob, n2) => (ROob, n2)
+          (Done ps c ls, n2) => (RProof (st.build ps) (1 + c) (Cons st.label ls), n2)
+
+partial run_goals (gs: List moves.Goal, j: nat, rest: nat, k: nat, anc: List (nat, Term), nodes: nat, budget: nat, s: shelf.Shelf, ps: List Term, costs: nat, labs: List str) : (SR, nat) :=
+  match gs:
+    Nil => (Done ps costs labs, nodes)
+    Cons g more =>
+      limit := rest - (k - 1 - j)
+      r := if j + 1 < k then smallest g 1 limit anc nodes budget s else solve g limit anc nodes budget s
+      match r:
+        (RProof p c ls, n2) => run_goals more (j + 1) (rest - c) k anc n2 budget s (lists.append ps (Cons p Nil)) (costs + c) (lists.append labs ls)
+        (RFail ct, n2) => (SFail ct, n2)
+        (ROob, n2) => (SOob, n2)
+
+partial smallest (g: moves.Goal, b: nat, limit: nat, anc: List (nat, Term), nodes: nat, budget: nat, s: shelf.Shelf) : (R, nat) :=
+  r := solve g b anc nodes budget s
+  match r:
+    (RProof _ _ _, _) => r
+    (ROob, _) => r
+    (RFail ct, _) => if not ct or b >= limit then r else smallest g (b + 1) limit anc (second r) budget s
+
+second (r: (R, nat)) : nat :=
+  match r:
+    (_, n) => n
+
+is_prop (st: Term, env: Env) : bool :=
+  match kernel.infer Nil st env:
+    Err _ => false
+    Ok ty => results.or_else false (kernel.is_def_eq Nil ty (Sort LZero) env)
+
+partial deepen (bound: nat, nodes: nat, budget: nat, st: Term, s: shelf.Shelf) : Outcome :=
+  match solve (moves.goal Nil st) bound Nil nodes budget s:
+    (RProof p c ls, n) =>
+      match kernel.check st p s.env:
+        Ok _ => Found p c n ls
+        Err _ => Refused p n
+    (RFail ct, n) => if ct then deepen (bound + 1) n budget st s else Exhausted n
+    (ROob, n) => OutOfBudget n
+
+pub prove (budget: nat, statement: Term, s: shelf.Shelf) : Outcome :=
+  if is_prop statement s.env then deepen 1 0 budget statement s else Exhausted 0
+
+partial run_all (budget: nat, goals: List (str, Term), s: shelf.Shelf) : (shelf.Shelf, List Report) :=
+  match goals:
+    Nil => (s, Nil)
+    Cons (name, st) rest =>
+      o := prove budget st s
+      match o:
+        Found p c _ _ =>
+          match shelf.admit name st p c s:
+            Ok s2 =>
+              match run_all budget rest s2:
+                (sf, rs) => (sf, Cons {name := name, statement := st, outcome := o, admitted := true} rs)
+            Err _ =>
+              match run_all budget rest s:
+                (sf, rs) => (sf, Cons {name := name, statement := st, outcome := o, admitted := false} rs)
+        _ =>
+          match run_all budget rest s:
+            (sf, rs) => (sf, Cons {name := name, statement := st, outcome := o, admitted := false} rs)
+
+pub run (budget: nat, goals: List (str, Term), s: shelf.Shelf) : (shelf.Shelf, List Report) := run_all budget goals s
+
+pub render (r: Report, s: shelf.Shelf) : str :=
+  strings.join "\n" (lines r s)
+
+lines (r: Report, s: shelf.Shelf) : List str :=
+  head := Cons (strings.concat (Cons "goal " (Cons r.name Nil))) (Cons (strings.concat (Cons "  statement " (Cons (kernel.show r.statement) Nil))) Nil)
+  match r.outcome:
+    Found p c n ms => lists.append head (lists.append (Cons "  result found" (Cons (strings.concat (Cons "  cost " (Cons (prim.show_nat c) Nil))) (Cons (strings.concat (Cons "  nodes " (Cons (prim.show_nat n) Nil))) (Cons (strings.concat (Cons "  size " (Cons (prim.show_nat (terms.size p)) Nil))) (Cons (uses_line (shelf.mentions p s)) (Cons (strings.concat (Cons "  moves " (Cons (strings.join "; " ms) Nil))) (Cons (strings.concat (Cons "  theorem (theorem " (Cons r.name (Cons " () " (Cons (kernel.show r.statement) (Cons " " (Cons (kernel.show p) (Cons ")" Nil)))))))) Nil))))))) (if r.admitted then Nil else Cons "  not admitted" Nil))
+    Exhausted n => lists.append head (Cons "  result exhausted" (Cons (strings.concat (Cons "  nodes " (Cons (prim.show_nat n) Nil))) Nil))
+    OutOfBudget n => lists.append head (Cons "  result out of budget" (Cons (strings.concat (Cons "  nodes " (Cons (prim.show_nat n) Nil))) Nil))
+    Refused p n => lists.append head (Cons "  result refused" (Cons (strings.concat (Cons "  nodes " (Cons (prim.show_nat n) Nil))) (Cons (strings.concat (Cons "  term " (Cons (kernel.show p) Nil))) Nil)))
+
+uses_line (us: List str) : str :=
+  match us:
+    Nil => "  uses"
+    Cons _ _ => strings.concat (Cons "  uses " (Cons (strings.join " " us) Nil))
+
+pub log (reports: List Report, s: shelf.Shelf) : str :=
+  strings.join "\n" (lists.map (fn (r: Report): render r s) reports)

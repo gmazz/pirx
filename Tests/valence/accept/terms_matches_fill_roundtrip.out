@@ -1,0 +1,6 @@
+matches/fill #2 #1: some [_]
+matches/fill 1 1: some [_ ; _ ; _]
+matches/fill (pi ((let Nat.zero (sort (s (s 0))) #2) (fn a #0)) ((fn #3 3) ('xy' Nat))) (pi ((let Nat.zero (sort (s (s 0))) ((sort 0) g)) (fn a #0)) ((fn #1 3) ('xy' Nat))): some [_ ; ((sort 0) g)]
+matches/fill (fn ((pi #4 #3) Nat) (let ('xy' (sort (max (imax (s (s 0)) (s (s 0))) (imax 0 0)))) (fn Nat #0) (#1 #2))) (fn ((pi #1 Nat.zero) Nat) (let ('xy' (sort (max (imax (s (s 0)) (s (s 0))) (imax 0 0)))) (fn Nat #0) (#1 (1 3)))): some [(1 3) ; _ ; Nat.zero]
+matches/fill (a ((let Nat.zero a #2) #0)) (a ((let Nat.zero a ((sort (imax 0 (s 0))) a)) #0)): some [#0 ; ((sort (imax 0 (s 0))) a) ; _]
+matches/fill (fn g ((fn #2 Nat) (#3 (sort (max (imax (s (s 0)) 0) (s 0)))))) (fn g ((fn (#2 #1) Nat) ((#3 Nat) (sort (max (imax (s (s 0)) 0) (s 0)))))): some [_ ; (#1 #0) ; (#2 Nat)]

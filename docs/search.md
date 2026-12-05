@@ -470,3 +470,111 @@ S10. `induction` is allowed when hypotheses mention the variable (they stay
     as they are). The draft forbade it; with it the ablation finds a proof.
 S11. A term the kernel refuses at the gate ends that search as `refused`
     (the draft went on searching).
+
+## Results of the first run (2026-12-05)
+
+The implementation (about 1,000 lines of Pirx in `valence/lib`, plus the drivers)
+and the lead's independent model (Python, `scratch/lead-valence/model.py`)
+give the same four driver logs, line for line, proof terms included, and
+agree on 159 further searches of generated statements with their exact node
+counts (`Tests/valence/accept/lead_prove_*`) and on the moves of goals along
+paths through all 23 goals (`lead_moves_*`). The independent
+tester's corpus (263 programs, written from this file against the stubs,
+with a second model and a second implementation of its own) passes without
+a change. The expected logs are in `Tests/valence/logs`;
+`Tests/run_valence.sh` runs everything (343 programs, the drivers,
+`verify.sh`).
+
+All eight required properties hold. `tiers.px`, one curriculum, budget
+20,000 nodes per goal:
+
+| Goal | Result | Cost | Nodes | Size | Shelf entries used (beside `cong`, `sym`, `trans`) |
+| --- | --- | --- | --- | --- | --- |
+| `add_zero` | found | 2 | 3 | 7 | |
+| `add_succ` | found | 3 | 6 | 27 | |
+| `zero_add` | found | 5 | 20 | 137 | |
+| `succ_add` | found | 6 | 28 | 257 | |
+| `add_comm` | found | 6 | 32 | 299 | `zero_add`, `succ_add` |
+| `add_assoc` | found | 7 | 677 | 413 | |
+| `succ_inj` | out of budget | | 20,000 | | |
+| `add_right_cancel` | out of budget | | 20,000 | | |
+| `zero_mul` | found | 4 | 11 | 61 | |
+| `mul_one` | found | 2 | 3 | 5 | `zero_add` |
+| `one_mul` | found | 2 | 3 | 5 | `zero_add` |
+| `mul_add` | found | 7 | 145 | 787 | `add_assoc` |
+| `mul_assoc` | found | 8 | 61 | 1,269 | `mul_add` |
+| `succ_mul` | found | 9 | 2,193 | 1,627 | `succ_add`, `add_comm`, `add_assoc` |
+| `mul_comm` | found | 6 | 32 | 551 | `zero_mul`, `succ_mul` |
+| `add_mul` (open) | found | 7 | 405 | 1,307 | `mul_add`, `mul_comm` |
+| `add_left_cancel` (open) | out of budget | | 20,000 | | |
+| `append_nil` | found | 6 | 26 | 259 | |
+| `append_assoc` | found | 8 | 56 | 801 | |
+| `length_append` | found | 8 | 89 | 1,089 | `zero_add`, `succ_add` |
+| `rev_append` (open) | found | 8 | 67 | 1,887 | `append_nil`, `append_assoc` |
+| `rev_rev` (open) | found | 7 | 54 | 2,375 | `rev_append` |
+| `length_rev` (open) | found | 7 | 44 | 1,769 | `length_append` |
+
+- 20 of 23 found, among them four of the five goals that had no reference
+  proof. All 20 pass the Pirx kernel and Lean.
+- The three that fail need a step the moves do not have: `succ_inj` needs
+  `cong` with a function that is not in the goal (`pred`), and both
+  cancellation laws need `succ_inj`.
+- The ablation: `add_comm` takes 32 nodes (cost 6) with `zero_add` and
+  `succ_add` on the shelf, and 483 nodes (cost 12, two nested inductions)
+  from the seeds alone.
+- Reuse: of the 16 goals found after `succ_add`, 12 use an entry that search
+  found earlier. Proofs that mention each found entry: `zero_add` 4,
+  `succ_add` 3, `add_assoc` 2, `mul_add` 2, and 1 each for `add_comm`,
+  `zero_mul`, `succ_mul`, `mul_comm`, `append_nil`, `append_assoc`,
+  `length_append`, `rev_append`.
+- Against the hypothesis: every usable entry adds moves to every goal.
+  `add_assoc` needs no found entry and takes 677 nodes, most of them spent
+  on rewrites by `add_comm` and `succ_add`.
+- False statements (`false.px`, budget 500): three are exhausted (5, 41 and
+  41 nodes), seven run out of budget, none is found.
+- Wall time on the development machine: `tier1.px` 4 s, `ablation.px` 1 s,
+  `false.px` 17 s, `tiers.px` about 3 minutes (60,000 of its 64,000 nodes
+  are the three failures). A node costs about 1.6 ms, most of it in the
+  analysis for `induction`, which is repeated at every node.
+
+## Clarifications added after the first round
+
+Readings chosen by the implementation where this file was silent; the model
+agrees with all of them on every case run.
+
+- **"Equal to `Sort LZero`"** (in `admit`, for an unbound argument of
+  `apply`, and for the statement given to `prove`) means
+  `kernel.is_def_eq` with `Sort LZero`: `kernel.infer` gives the type of a
+  `pi` that ends in an equation as `(sort (imax 1 0))`.
+- **A term the kernel cannot normalize.** A hypothesis whose statement
+  cannot be normalized is not a source. A sub-goal that cannot be
+  normalized gives no step (for `rewrite` the instance number is still used
+  up). In `solve`, a goal that cannot be normalized has no moves. None of
+  this happens on the benchmark.
+- **`intro`**: the sub-goal is the body of the normal form's `Pi`, as it is.
+- **`induction`**: the number of parameters is read from the recursor's
+  type (the first binder that mentions the type is the motive); the type
+  qualifies when its own type has exactly that many `Pi`s and the variable's
+  type has exactly that many arguments. The recursor is the constant
+  `NAME.rec`, with the levels `LZero` followed by the type's own. Field
+  types are taken from the constructor's type with the parameters put in,
+  and hypotheses from the motive's body, neither reduced further.
+- **Matching** compares `Sort`, `Const`, `NatLit` and `StrLit` with
+  `kernel.same`, so levels are compared as written.
+- **The shelf.** A seed entry with a value has that value's size, whatever
+  its kind. An admitted entry is a definition for the kernel (`kernel.kind`
+  gives `Def`). The same statement with the same proof is refused under any
+  name; the same statement with another proof is accepted.
+- **The ancestor rule** is applied before the node is counted: a goal it
+  stops counts no node.
+- On the seed shelf only `sym` ever gives an `apply`, and no entry gives a
+  `rewrite`: `cong` and `trans` leave an argument unbound that is not a
+  proposition.
+- **`verify.sh`** on a log without theorems checks the seed alone and exits
+  with 0. Two theorems of one name in a log are refused by the kernel; this
+  is why the ablation's second goal has its own name.
+- **Names in programs that use the modules.** `shelf.Origin` and
+  `engine.Outcome` both have a constructor `Found`; with both modules
+  imported, write `engine.Found` and `shelf.Found`. `block`, `shape` and
+  `by` cannot be names of definitions or parameters (the reader keeps them),
+  which is why the log function of one report is `render`.

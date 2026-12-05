@@ -1,0 +1,2 @@
+add_assoc, five lemmas on the shelf: found cost=7 nodes=677 moves=intro; intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true
+succ_add: found cost=3 nodes=6 moves=intro; intro; apply succ_add check=true

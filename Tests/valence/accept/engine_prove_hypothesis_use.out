@@ -1,0 +1,1 @@
+a = b -> b = a: found cost=5 nodes=15 moves=intro; intro; intro; apply sym; apply #0 check=true

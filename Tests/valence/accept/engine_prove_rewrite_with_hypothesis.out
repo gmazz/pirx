@@ -1,0 +1,1 @@
+congruence by rewrite: found cost=5 nodes=16 moves=intro; intro; intro; rewrite #0 -> left 0; refl check=true

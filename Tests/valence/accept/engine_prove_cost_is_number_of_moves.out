@@ -1,0 +1,4 @@
+zero_add: true
+succ_add: true
+add_comm: true
+not found counts as ok: true

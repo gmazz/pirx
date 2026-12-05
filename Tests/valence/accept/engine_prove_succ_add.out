@@ -1,0 +1,1 @@
+succ_add: found cost=6 nodes=28 moves=intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true

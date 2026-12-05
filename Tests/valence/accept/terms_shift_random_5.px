@@ -1,0 +1,45 @@
+-- shift on random terms
+use core.kernel
+use lib.terms as terms
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+
+main : str := strings.join "\n" (Cons (lab "shift 0 2 #1" (rt (terms.shift 0 2 (Var 1)))) (Cons (lab "shift 0 3 ((fn (let (sort (imax 0 0)) #0 (sort 0)) (pi f f)) (pi ((sort (imax (max (s (s 0)) (s (s 0))) (s 0))) #4) (fn #4 #5)))" (rt (terms.shift 0 3 (App (Lam (Let (Sort (LIMax LZero LZero)) (Var 0) (Sort LZero)) (Pi (c "f") (c "f"))) (Pi (App (Sort (LIMax (LMax (LSucc (LSucc LZero)) (LSucc (LSucc LZero))) (LSucc LZero))) (Var 4)) (Lam (Var 4) (Var 5))))))) (Cons (lab "shift 1 2 (pi (2 (#3 (sort (s (s 0))))) ((a g) (@ g (s (s 0)))))" (rt (terms.shift 1 2 (Pi (App (NatLit 2) (App (Var 3) (Sort (LSucc (LSucc LZero))))) (App (App (c "a") (c "g")) (Const "g" (Cons (LSucc (LSucc LZero)) Nil))))))) (Cons (lab "shift 1 1 (let (Nat Nat.zero) #0 (fn #4 (pi Nat #3)))" (rt (terms.shift 1 1 (Let (App (c "Nat") (c "Nat.zero")) (Var 0) (Lam (Var 4) (Pi (c "Nat") (Var 3))))))) (Cons (lab "shift 0 1 (pi Nat.zero (let #1 (#5 #3) (Nat.zero #2)))" (rt (terms.shift 0 1 (Pi (c "Nat.zero") (Let (Var 1) (App (Var 5) (Var 3)) (App (c "Nat.zero") (Var 2))))))) (Cons (lab "shift 2 2 (fn (f (g #5)) ('a' #1))" (rt (terms.shift 2 2 (Lam (App (c "f") (App (c "g") (Var 5))) (App (StrLit "a") (Var 1)))))) Nil))))))

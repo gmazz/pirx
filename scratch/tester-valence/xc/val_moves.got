@@ -1,0 +1,313 @@
+moves_intro_pi step 0 build: true
+moves_intro_pi goal typed: true
+moves_intro_pi/goalprop (0, 0) normal: true
+moves_intro_arrow_hypothesis/goalprop (0, 0) normal: true
+moves_intro_normalises_the_statement step 0 build: true
+moves_intro_normalises_the_statement goal typed: true
+moves_intro_normalises_the_statement/goalprop (0, 0) normal: true
+moves_intro_beats_refl_and_the_rest step 0 build: true
+moves_intro_beats_refl_and_the_rest goal typed: true
+moves_intro_beats_refl_and_the_rest/goalprop (0, 0) normal: true
+moves_intro_after_beta/goalprop (0, 0) normal: true
+moves_refl_closed_numbers step 0 build: true
+moves_refl_closed_numbers goal typed: true
+moves_refl_open_term step 0 build: true
+moves_refl_open_term goal typed: true
+moves_refl_excludes_other_moves step 0 build: true
+moves_refl_excludes_other_moves goal typed: true
+moves_refl_through_definitions step 0 build: true
+moves_refl_through_definitions goal typed: true
+moves_not_refl_only_sym/goalprop (0, 0) normal: true
+moves_goal_normalised_before_apply/goalprop (0, 0) normal: true
+moves_apply_hypothesis_exact step 0 build: true
+moves_apply_hypothesis_exact goal typed: true
+moves_apply_hypothesis_exact step 1 build: true
+moves_apply_hypothesis_exact goal typed: true
+moves_apply_hypothesis_exact/goalprop (1, 0) normal: true
+moves_apply_hypothesis_exact step 2 build: true
+moves_apply_hypothesis_exact goal typed: true
+moves_apply_hypothesis_exact/goalprop (2, 0) normal: true
+moves_apply_hypothesis_exact step 3 build: true
+moves_apply_hypothesis_exact goal typed: true
+moves_apply_hypothesis_exact/goalprop (3, 0) normal: true
+moves_apply_hypothesis_exact/goalprop (4, 0) normal: true
+moves_apply_hypothesis_exact/goalprop (4, 1) normal: true
+moves_apply_hypothesis_exact/goalprop (5, 0) normal: true
+moves_apply_hypothesis_exact/goalprop (5, 1) normal: true
+moves_apply_hypothesis_with_premise/goalprop (0, 0) normal: true
+moves_apply_hypothesis_with_premise/goalprop (1, 0) normal: true
+moves_apply_hypothesis_with_premise/goalprop (2, 0) normal: true
+moves_apply_hypothesis_with_premise/goalprop (2, 1) normal: true
+moves_apply_hypothesis_with_premise/goalprop (3, 0) normal: true
+moves_apply_hypothesis_with_premise/goalprop (3, 1) normal: true
+moves_apply_hypothesis_binds_arguments step 0 build: true
+moves_apply_hypothesis_binds_arguments goal typed: true
+moves_apply_hypothesis_binds_arguments step 1 build: true
+moves_apply_hypothesis_binds_arguments goal typed: true
+moves_apply_hypothesis_binds_arguments/goalprop (1, 0) normal: true
+moves_apply_hypothesis_binds_arguments step 2 build: true
+moves_apply_hypothesis_binds_arguments goal typed: true
+moves_apply_hypothesis_binds_arguments/goalprop (2, 0) normal: true
+moves_apply_unbound_not_a_proposition_gives_no_move/goalprop (0, 0) normal: true
+moves_apply_sources_in_order step 0 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order step 1 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order step 2 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order/goalprop (2, 0) normal: true
+moves_apply_sources_in_order step 3 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order/goalprop (3, 0) normal: true
+moves_apply_sources_in_order step 4 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order/goalprop (4, 0) normal: true
+moves_apply_sources_in_order step 5 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order/goalprop (5, 0) normal: true
+moves_apply_sources_in_order step 6 build: true
+moves_apply_sources_in_order goal typed: true
+moves_apply_sources_in_order/goalprop (6, 0) normal: true
+moves_apply_sources_in_order/goalprop (7, 0) normal: true
+moves_apply_sources_in_order/goalprop (7, 1) normal: true
+moves_apply_sources_in_order/goalprop (8, 0) normal: true
+moves_apply_sources_in_order/goalprop (8, 1) normal: true
+moves_apply_seed_lemmas_never_match/goalprop (0, 0) normal: true
+moves_apply_seed_lemmas_never_match/goalprop (1, 0) normal: true
+moves_apply_seed_lemmas_never_match/goalprop (1, 1) normal: true
+moves_apply_seed_lemmas_never_match/goalprop (2, 0) normal: true
+moves_apply_seed_lemmas_never_match/goalprop (2, 1) normal: true
+moves_hypothesis_statement_is_normalised step 0 build: true
+moves_hypothesis_statement_is_normalised goal typed: true
+moves_hypothesis_statement_is_normalised step 1 build: true
+moves_hypothesis_statement_is_normalised goal typed: true
+moves_hypothesis_statement_is_normalised/goalprop (1, 0) normal: true
+moves_hypothesis_statement_is_normalised step 2 build: true
+moves_hypothesis_statement_is_normalised goal typed: true
+moves_hypothesis_statement_is_normalised/goalprop (2, 0) normal: true
+moves_hypothesis_statement_is_normalised step 3 build: true
+moves_hypothesis_statement_is_normalised goal typed: true
+moves_hypothesis_statement_is_normalised/goalprop (3, 0) normal: true
+moves_hypothesis_statement_is_normalised/goalprop (4, 0) normal: true
+moves_hypothesis_statement_is_normalised/goalprop (4, 1) normal: true
+moves_hypothesis_statement_is_normalised/goalprop (5, 0) normal: true
+moves_hypothesis_statement_is_normalised/goalprop (5, 1) normal: true
+moves_apply_shelf_lemma step 0 build: true
+moves_apply_shelf_lemma goal typed: true
+moves_apply_shelf_lemma/goalprop (0, 0) normal: true
+moves_apply_shelf_lemma step 1 build: true
+moves_apply_shelf_lemma goal typed: true
+moves_apply_shelf_lemma step 2 build: true
+moves_apply_shelf_lemma goal typed: true
+moves_apply_shelf_lemma/goalprop (2, 0) normal: true
+moves_apply_shelf_lemma step 3 build: true
+moves_apply_shelf_lemma goal typed: true
+moves_apply_shelf_lemma/goalprop (3, 0) normal: true
+moves_apply_shelf_lemma/goalprop (3, 1) normal: true
+moves_apply_shelf_lemma_binds_both_arguments step 0 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (0, 0) normal: true
+moves_apply_shelf_lemma_binds_both_arguments step 1 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments step 2 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (2, 0) normal: true
+moves_apply_shelf_lemma_binds_both_arguments step 3 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (3, 0) normal: true
+moves_apply_shelf_lemma_binds_both_arguments step 4 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (4, 0) normal: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (4, 1) normal: true
+moves_apply_shelf_lemma_binds_both_arguments step 5 build: true
+moves_apply_shelf_lemma_binds_both_arguments goal typed: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (5, 0) normal: true
+moves_apply_shelf_lemma_binds_both_arguments/goalprop (5, 1) normal: true
+moves_apply_shelf_lemma_with_premise step 0 build: true
+moves_apply_shelf_lemma_with_premise goal typed: true
+moves_apply_shelf_lemma_with_premise/goalprop (0, 0) normal: true
+moves_apply_shelf_lemma_with_premise step 1 build: true
+moves_apply_shelf_lemma_with_premise goal typed: true
+moves_apply_shelf_lemma_with_premise/goalprop (1, 0) normal: true
+moves_apply_shelf_lemma_with_premise/goalprop (2, 0) normal: true
+moves_apply_shelf_lemma_with_premise/goalprop (2, 1) normal: true
+moves_apply_shelf_lemma_with_premise/goalprop (3, 0) normal: true
+moves_apply_shelf_lemma_with_premise/goalprop (3, 1) normal: true
+moves_rewrite_hypothesis_directions step 0 build: true
+moves_rewrite_hypothesis_directions goal typed: true
+moves_rewrite_hypothesis_directions/goalprop (0, 0) normal: true
+moves_rewrite_hypothesis_directions step 1 build: true
+moves_rewrite_hypothesis_directions goal typed: true
+moves_rewrite_hypothesis_directions/goalprop (1, 0) normal: true
+moves_rewrite_hypothesis_directions step 2 build: true
+moves_rewrite_hypothesis_directions goal typed: true
+moves_rewrite_hypothesis_directions/goalprop (2, 0) normal: true
+moves_rewrite_hypothesis_directions/goalprop (3, 0) normal: true
+moves_rewrite_hypothesis_directions/goalprop (3, 1) normal: true
+moves_rewrite_hypothesis_directions/goalprop (4, 0) normal: true
+moves_rewrite_hypothesis_directions/goalprop (4, 1) normal: true
+moves_rewrite_instances_numbered step 0 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (0, 0) normal: true
+moves_rewrite_instances_numbered step 1 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (1, 0) normal: true
+moves_rewrite_instances_numbered step 2 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (2, 0) normal: true
+moves_rewrite_instances_numbered step 3 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (3, 0) normal: true
+moves_rewrite_instances_numbered step 4 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (4, 0) normal: true
+moves_rewrite_instances_numbered/goalprop (4, 1) normal: true
+moves_rewrite_instances_numbered step 5 build: true
+moves_rewrite_instances_numbered goal typed: true
+moves_rewrite_instances_numbered/goalprop (5, 0) normal: true
+moves_rewrite_instances_numbered/goalprop (5, 1) normal: true
+moves_rewrite_skips_variable_lhs step 0 build: true
+moves_rewrite_skips_variable_lhs goal typed: true
+moves_rewrite_skips_variable_lhs step 1 build: true
+moves_rewrite_skips_variable_lhs goal typed: true
+moves_rewrite_skips_variable_lhs/goalprop (1, 0) normal: true
+moves_rewrite_skips_variable_lhs step 2 build: true
+moves_rewrite_skips_variable_lhs goal typed: true
+moves_rewrite_skips_variable_lhs/goalprop (2, 0) normal: true
+moves_rewrite_skips_variable_lhs/goalprop (2, 1) normal: true
+moves_rewrite_needs_every_pattern_variable_in_lhs/goalprop (0, 0) normal: true
+moves_rewrite_needs_every_pattern_variable_in_lhs/goalprop (1, 0) normal: true
+moves_rewrite_needs_every_pattern_variable_in_lhs/goalprop (1, 1) normal: true
+moves_rewrite_same_sides_excluded step 0 build: true
+moves_rewrite_same_sides_excluded goal typed: true
+moves_rewrite_same_sides_excluded/goalprop (0, 0) normal: true
+moves_rewrite_same_sides_excluded step 1 build: true
+moves_rewrite_same_sides_excluded goal typed: true
+moves_rewrite_same_sides_excluded/goalprop (1, 0) normal: true
+moves_rewrite_same_sides_excluded/goalprop (1, 1) normal: true
+moves_rewrite_with_shelf_lemma step 0 build: true
+moves_rewrite_with_shelf_lemma goal typed: true
+moves_rewrite_with_shelf_lemma/goalprop (0, 0) normal: true
+moves_rewrite_with_shelf_lemma step 1 build: true
+moves_rewrite_with_shelf_lemma goal typed: true
+moves_rewrite_with_shelf_lemma/goalprop (1, 0) normal: true
+moves_rewrite_with_shelf_lemma/goalprop (1, 1) normal: true
+moves_rewrite_with_shelf_lemma step 2 build: true
+moves_rewrite_with_shelf_lemma goal typed: true
+moves_rewrite_with_shelf_lemma/goalprop (2, 0) normal: true
+moves_rewrite_with_shelf_lemma/goalprop (2, 1) normal: true
+moves_induction_nat_zero_add step 0 build: true
+moves_induction_nat_zero_add goal typed: true
+moves_induction_nat_zero_add/goalprop (0, 0) normal: true
+moves_induction_nat_zero_add step 1 build: true
+moves_induction_nat_zero_add goal typed: true
+moves_induction_nat_zero_add/goalprop (1, 0) normal: true
+moves_induction_nat_zero_add/goalprop (1, 1) normal: true
+moves_induction_two_variables_in_order step 0 build: true
+moves_induction_two_variables_in_order goal typed: true
+moves_induction_two_variables_in_order/goalprop (0, 0) normal: true
+moves_induction_two_variables_in_order step 1 build: true
+moves_induction_two_variables_in_order goal typed: true
+moves_induction_two_variables_in_order/goalprop (1, 0) normal: true
+moves_induction_two_variables_in_order/goalprop (1, 1) normal: true
+moves_induction_two_variables_in_order step 2 build: true
+moves_induction_two_variables_in_order goal typed: true
+moves_induction_two_variables_in_order/goalprop (2, 0) normal: true
+moves_induction_two_variables_in_order/goalprop (2, 1) normal: true
+moves_induction_variable_must_occur step 0 build: true
+moves_induction_variable_must_occur goal typed: true
+moves_induction_variable_must_occur/goalprop (0, 0) normal: true
+moves_induction_variable_must_occur step 1 build: true
+moves_induction_variable_must_occur goal typed: true
+moves_induction_variable_must_occur/goalprop (1, 0) normal: true
+moves_induction_variable_must_occur/goalprop (1, 1) normal: true
+moves_induction_skips_types_and_equations step 0 build: true
+moves_induction_skips_types_and_equations goal typed: true
+moves_induction_skips_types_and_equations/goalprop (0, 0) normal: true
+moves_induction_skips_types_and_equations step 1 build: true
+moves_induction_skips_types_and_equations goal typed: true
+moves_induction_skips_types_and_equations/goalprop (1, 0) normal: true
+moves_induction_skips_types_and_equations step 2 build: true
+moves_induction_skips_types_and_equations goal typed: true
+moves_induction_skips_types_and_equations/goalprop (2, 0) normal: true
+moves_induction_skips_types_and_equations step 3 build: true
+moves_induction_skips_types_and_equations goal typed: true
+moves_induction_skips_types_and_equations/goalprop (3, 0) normal: true
+moves_induction_skips_types_and_equations step 4 build: true
+moves_induction_skips_types_and_equations goal typed: true
+moves_induction_skips_types_and_equations/goalprop (4, 0) normal: true
+moves_induction_skips_types_and_equations/goalprop (4, 1) normal: true
+moves_induction_keeps_hypotheses step 0 build: true
+moves_induction_keeps_hypotheses goal typed: true
+moves_induction_keeps_hypotheses/goalprop (0, 0) normal: true
+moves_induction_keeps_hypotheses step 1 build: true
+moves_induction_keeps_hypotheses goal typed: true
+moves_induction_keeps_hypotheses/goalprop (1, 0) normal: true
+moves_induction_keeps_hypotheses/goalprop (1, 1) normal: true
+moves_induction_list_append_nil step 0 build: true
+moves_induction_list_append_nil goal typed: true
+moves_induction_list_append_nil/goalprop (0, 0) normal: true
+moves_induction_list_append_nil step 1 build: true
+moves_induction_list_append_nil goal typed: true
+moves_induction_list_append_nil/goalprop (1, 0) normal: true
+moves_induction_list_append_nil/goalprop (1, 1) normal: true
+moves_induction_three_lists/goalprop (0, 0) normal: true
+moves_induction_three_lists/goalprop (1, 0) normal: true
+moves_induction_three_lists/goalprop (1, 1) normal: true
+moves_induction_three_lists/goalprop (2, 0) normal: true
+moves_induction_three_lists/goalprop (2, 1) normal: true
+moves_induction_three_lists/goalprop (3, 0) normal: true
+moves_induction_three_lists/goalprop (3, 1) normal: true
+moves_induction_nat_succ_case_context step 0 build: true
+moves_induction_nat_succ_case_context goal typed: true
+moves_induction_nat_succ_case_context/goalprop (0, 0) normal: true
+moves_induction_nat_succ_case_context step 1 build: true
+moves_induction_nat_succ_case_context goal typed: true
+moves_induction_nat_succ_case_context/goalprop (1, 0) normal: true
+moves_induction_nat_succ_case_context/goalprop (1, 1) normal: true
+moves_induction_nat_succ_case_context step 2 build: true
+moves_induction_nat_succ_case_context goal typed: true
+moves_induction_nat_succ_case_context/goalprop (2, 0) normal: true
+moves_induction_nat_succ_case_context/goalprop (2, 1) normal: true
+moves_add_comm_zero_case step 0 build: true
+moves_add_comm_zero_case goal typed: true
+moves_add_comm_zero_case/goalprop (0, 0) normal: true
+moves_add_comm_zero_case step 1 build: true
+moves_add_comm_zero_case goal typed: true
+moves_add_comm_zero_case step 2 build: true
+moves_add_comm_zero_case goal typed: true
+moves_add_comm_zero_case/goalprop (2, 0) normal: true
+moves_add_comm_zero_case step 3 build: true
+moves_add_comm_zero_case goal typed: true
+moves_add_comm_zero_case/goalprop (3, 0) normal: true
+moves_add_comm_zero_case/goalprop (3, 1) normal: true
+moves_add_comm_succ_case/goalprop (0, 0) normal: true
+moves_add_comm_succ_case/goalprop (1, 0) normal: true
+moves_add_comm_succ_case/goalprop (2, 0) normal: true
+moves_add_comm_succ_case/goalprop (3, 0) normal: true
+moves_add_comm_succ_case/goalprop (4, 0) normal: true
+moves_add_comm_succ_case/goalprop (4, 1) normal: true
+moves_add_comm_succ_case/goalprop (5, 0) normal: true
+moves_add_comm_succ_case/goalprop (5, 1) normal: true
+moves_add_assoc_root_with_shelf/goalprop (0, 0) normal: true
+moves_add_assoc_root_with_shelf/goalprop (1, 0) normal: true
+moves_add_assoc_root_with_shelf/goalprop (1, 1) normal: true
+moves_add_assoc_root_with_shelf/goalprop (2, 0) normal: true
+moves_add_assoc_root_with_shelf/goalprop (2, 1) normal: true
+moves_add_assoc_root_with_shelf/goalprop (3, 0) normal: true
+moves_add_assoc_root_with_shelf/goalprop (3, 1) normal: true
+moves_after_intro_two_vars_add_comm/goalprop (0, 0) normal: true
+moves_after_intro_two_vars_add_comm/goalprop (1, 0) normal: true
+moves_after_intro_two_vars_add_comm/goalprop (1, 1) normal: true
+moves_after_intro_two_vars_add_comm/goalprop (2, 0) normal: true
+moves_after_intro_two_vars_add_comm/goalprop (2, 1) normal: true
+moves_ill_typed_context_has_no_moves step 0 build: false
+moves_ill_typed_context_has_no_moves goal typed: false
+moves_unknown_constant_has_no_moves/goalprop (0, 0) normal: false
+moves_unknown_constant_has_no_moves/goalprop (1, 0) normal: false
+moves_unknown_constant_has_no_moves/goalprop (1, 1) normal: false
+moves_open_term_beyond_context_has_no_moves/goalprop (0, 0) normal: false
+moves_open_term_beyond_context_has_no_moves/goalprop (1, 0) normal: false
+moves_open_term_beyond_context_has_no_moves/goalprop (1, 1) normal: false
+moves_direct_context_items step 0 build: true
+moves_direct_context_items goal typed: true

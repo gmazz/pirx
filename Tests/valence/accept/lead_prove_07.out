@@ -1,0 +1,6 @@
+p0 | found | 3 | 6 | 27 | intro; intro; refl |  | ok
+p1 | found | 2 | 3 | 27 | intro; refl |  | ok
+p2 | found | 3 | 6 | 9 | intro; intro; apply add_comm | add_comm | ok
+p3 | exhausted | 5
+p4 | found | 5 | 27 | 325 | intro; intro; intro; rewrite add_assoc <- left 0; refl | cong sym trans add_assoc | ok
+p5 | exhausted | 5

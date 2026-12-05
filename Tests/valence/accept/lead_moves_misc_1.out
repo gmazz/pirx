@@ -1,0 +1,40 @@
+root: 0 variables, 1 moves
+  intro [1/29]
+0.0: 1 variables, 1 moves
+  intro [2/27]
+0.0 0.0: 2 variables, 1 moves
+  intro [3/25]
+0.0 0.0 0.0 0.0 0.0 0.0 1.0: 6 variables, 5 moves
+  apply #1 []
+  apply sym [6/7]
+  rewrite #0 -> right 0 [6/7]
+  rewrite #1 -> left 0 [6/7]
+  rewrite #1 <- right 0 [6/7]
+0.0 0.0 0.0 0.0 0.0 0.0 1.0 4.0: 6 variables, 1 moves
+  refl []
+0.0 0.0 0.0 0.0 0.0 0.0 2.0 3.0: 6 variables, 1 moves
+  refl []
+0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0: 6 variables, 4 moves
+  apply sym [6/7]
+  rewrite #0 -> left 0 [6/7]
+  rewrite #1 -> right 0 [6/7]
+  rewrite #1 <- left 0 [6/7]
+0.0 0.0 0.0 0.0 0.0 0.0 0.0: 6 variables, 3 moves
+  apply sym [6/7]
+  rewrite #0 <- left 0 [6/7]
+  rewrite #1 -> right 0 [6/7]
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0: 6 variables, 3 moves
+  apply sym [6/7]
+  rewrite #0 <- right 0 [6/7]
+  rewrite #1 -> left 0 [6/7]
+0.0 0.0 0.0 0.0 0.0 0.0: 6 variables, 3 moves
+  apply sym [6/7]
+  rewrite #0 <- right 0 [6/7]
+  rewrite #1 -> left 0 [6/7]
+0.0 0.0 0.0 0.0 0.0 0.0 1.0 3.0: 6 variables, 1 moves
+  refl []
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0: 6 variables, 4 moves
+  apply sym [6/7]
+  rewrite #0 -> left 0 [6/7]
+  rewrite #1 -> right 0 [6/7]
+  rewrite #1 <- left 0 [6/7]

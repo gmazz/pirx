@@ -1,0 +1,6 @@
+p0 | found | 5 | 16 | 69 | intro; intro; induction #1; refl; apply #0 |  | ok
+p1 | out of budget | 150
+p2 | found | 6 | 136 | 847 | intro; intro; intro; rewrite add_comm -> left 1; rewrite add_assoc <- right 0; refl | cong sym trans add_comm add_assoc | ok
+p3 | exhausted | 5
+p4 | found | 4 | 10 | 43 | intro; intro; intro; apply add_comm | add_comm | ok
+p5 | found | 3 | 6 | 23 | intro; intro; apply zero_add | zero_add | ok

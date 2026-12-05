@@ -1,0 +1,18 @@
+-- Tools on kernel terms (docs/search.md, "Terms"). INTERFACE STUB: the
+-- signatures are the contract; the bodies are placeholders.
+use core.kernel
+
+pub size (t: Term) : nat := 0
+pub shift (d: nat, c: nat, t: Term) : Term := t
+pub lower (d: nat, c: nat, t: Term) : Option Term := None
+pub subst (v: Term, t: Term) : Term := t
+pub occurs (i: nat, t: Term) : bool := false
+pub abstract (target: Term, t: Term) : Term := t
+pub replace (target: Term, new: Term, t: Term) : Term := t
+pub apps (head: Term, args: List Term) : Term := head
+pub spine (t: Term) : (Term, List Term) := (t, Nil)
+pub subterms (t: Term) : List Term := Nil
+pub matches (n: nat, pattern: Term, t: Term) : Option (List (Option Term)) := None
+pub fill (bindings: List Term, t: Term) : Term := t
+pub expand (t: Term) : Term := t
+pub normal (ctx: List Term, t: Term, env: Env) : Result str Term := Ok t

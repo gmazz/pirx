@@ -1,0 +1,3 @@
+add_comm ok: ok
+add_comm without the lemmas: err
+lemma unknown to the parser: PARSE-ERR

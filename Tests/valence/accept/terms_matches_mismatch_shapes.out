@@ -1,0 +1,8 @@
+matches 0 (f a) (fn Nat #0): none
+matches 0 (fn Nat #0) (pi Nat #0): none
+matches 1 #0 (fn Nat #0): some [(fn Nat #0)]
+matches 1 (let #0 #0 #1) (let Nat Nat.zero #0): none
+matches 0 (let Nat Nat.zero #0) (let Nat Nat.zero #0): some []
+matches 0 (let Nat Nat.zero #0) (let Nat (Nat.succ Nat.zero) #0): none
+matches 1 (f #0) a: none
+matches 1 a (f #0): none

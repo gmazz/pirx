@@ -1,0 +1,2 @@
+a = b -> a = b: found cost=4 nodes=10 moves=intro; intro; intro; apply #0 check=true
+p -> p (implication): found cost=3 nodes=6 moves=intro; intro; refl check=true

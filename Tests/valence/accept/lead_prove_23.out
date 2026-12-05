@@ -1,0 +1,6 @@
+p0 | found | 3 | 6 | 17 | intro; intro; refl |  | ok
+p1 | found | 1 | 1 | 5 | refl |  | ok
+p2 | found | 2 | 3 | 7 | intro; refl |  | ok
+p3 | found | 3 | 6 | 9 | intro; intro; refl |  | ok
+p4 | found | 5 | 111 | 671 | intro; intro; rewrite succ_add -> right 0; rewrite add_comm -> left 0; refl | cong sym trans succ_add add_comm | ok
+p5 | found | 4 | 10 | 73 | intro; intro; intro; refl |  | ok

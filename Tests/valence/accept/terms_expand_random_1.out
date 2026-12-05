@@ -1,0 +1,6 @@
+expand 0: Nat.zero
+expand (let (('b' #3) (#3 #3)) ((let #2 g (@ f (s (s 0)))) (#0 0)) (((sort (s (s 0))) #2) (#0 #3))): (let (('b' #3) (#3 #3)) ((let #2 g (@ f (s (s 0)))) (#0 Nat.zero)) (((sort (s (s 0))) #2) (#0 #3)))
+expand (((pi #0 a) (fn #0 #1)) (let (Nat.zero #0) (pi 1 a) #0)): (((pi #0 a) (fn #0 #1)) (let (Nat.zero #0) (pi (Nat.succ Nat.zero) a) #0))
+expand 2: (Nat.succ (Nat.succ Nat.zero))
+expand (let Nat.zero #3 (pi (let 'xy' #1 Nat.zero) g)): (let Nat.zero #3 (pi (let 'xy' #1 Nat.zero) g))
+expand (#0 (@ a 0)): (#0 (@ a 0))

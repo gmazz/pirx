@@ -1,0 +1,310 @@
+-- tester's reference implementation of moves (validates the tests against the real kernel; written from the contract)
+use core.kernel
+use lib.shelf as shelf
+use lib.terms as terms
+
+pub Goal := record { ctx: List Term, prop: Term }
+pub Step := record { label: str, goals: List Goal, build: List Term -> Term }
+
+pub goal (ctx: List Term, prop: Term) : Goal := {ctx := ctx, prop := prop}
+
+nfc (ctx: List Term, t: Term, env: Env) : Term := results.or_else t (terms.normal ctx t env)
+
+cn (s: str) : Term := Const s Nil
+one : Level := LSucc LZero
+
+strip (t: Term) : (nat, Term, List Term) :=
+  match t:
+    Pi a b =>
+      match strip b:
+        (n, c, ds) => (n + 1, c, Cons a ds)
+    _ => (0, t, Nil)
+
+eqparts (t: Term) : Option (Level, Term, Term, Term) :=
+  match terms.spine t:
+    (h, args) =>
+      match h:
+        Const nm ls =>
+          match ls:
+            Cons u Nil =>
+              match args:
+                Cons a (Cons x (Cons y Nil)) => if prim.eq_str nm "Eq" then Some (u, a, x, y) else None
+                _ => None
+            _ => None
+        _ => None
+
+lvl1 (u: Level) : bool :=
+  match u:
+    LSucc LZero => true
+    _ => false
+
+isprop (ctx: List Term, ty: Term, env: Env) : bool :=
+  match kernel.infer ctx ty env:
+    Err _ => false
+    Ok s => results.or_else false (kernel.is_def_eq ctx s (Sort LZero) env)
+
+-- sources: (label, term, statement)
+hyps (i: nat, cx: List Term, env: Env) : List (str, Term, Term) :=
+  match cx:
+    Nil => Nil
+    Cons a rest => Cons (strings.concat (Cons "#" (Cons (prim.show_nat i) Nil)), Var i, terms.shift (i + 1) 0 (nfc rest a env)) (hyps (i + 1) rest env)
+
+ents (es: List shelf.Entry) : List (str, Term, Term) :=
+  match es:
+    Nil => Nil
+    Cons e rest => Cons (e.name, Const e.name Nil, e.normal) (ents rest)
+
+dep (m: nat, flags: List bool, d: Term) : bool :=
+  match flags:
+    Nil => false
+    Cons u rest => (u and terms.occurs m d) or dep (m + 1) rest d
+
+partial collect (ds: List Term, bsr: List (Option Term), filled: List Term, flags: List bool, ctx: List Term, env: Env) : Option (List Goal, List (Option Term)) :=
+  match ds:
+    Nil => Some (Nil, Nil)
+    Cons d rest =>
+      match bsr:
+        Nil => None
+        Cons b brest =>
+          match b:
+            Some v =>
+              match collect rest brest (Cons v filled) (Cons false flags) ctx env:
+                None => None
+                Some (gs, slots) => Some (gs, Cons (Some v) slots)
+            None => collect_unbound d rest brest filled flags ctx env
+
+partial collect_unbound (d: Term, rest: List Term, brest: List (Option Term), filled: List Term, flags: List bool, ctx: List Term, env: Env) : Option (List Goal, List (Option Term)) :=
+  match dep 0 flags d:
+    true => None
+    false =>
+      match nfc ctx (terms.fill filled d) env:
+        ty =>
+          match isprop ctx ty env:
+            false => None
+            true =>
+              match collect rest brest (Cons (Var 0) filled) (Cons true flags) ctx env:
+                None => None
+                Some (gs, slots) => Some (Cons (goal ctx ty) gs, Cons None slots)
+
+bld (tm: Term, slots: List (Option Term), ps: List Term) : Term :=
+  match slots:
+    Nil => tm
+    Cons s rest =>
+      match s:
+        Some v => bld (App tm v) rest ps
+        None =>
+          match ps:
+            Cons p prest => bld (App tm p) rest prest
+            Nil => tm
+
+apply_move (g: Goal, p: Term, src: (str, Term, Term), env: Env) : List Step :=
+  match src:
+    (lab, tm, stmt) =>
+      match strip stmt:
+        (n, concl, ds) =>
+          match terms.matches n concl p:
+            None => Nil
+            Some bs =>
+              match collect ds (lists.rev bs) Nil Nil g.ctx env:
+                None => Nil
+                Some (gs, slots) => Cons {label := strings.concat (Cons "apply " (Cons lab Nil)), goals := gs, build := fn (ps: List Term): bld tm slots ps} Nil
+
+apply_moves (g: Goal, p: Term, srcs: List (str, Term, Term), env: Env) : List Step :=
+  match srcs:
+    Nil => Nil
+    Cons s rest => lists.append (apply_move g p s env) (apply_moves g p rest env)
+
+-- rewrite
+insts (n: nat, lhs: Term, ts: List Term, seen: List Term) : List (Term, List Term) :=
+  match ts:
+    Nil => Nil
+    Cons t rest =>
+      if lists.member (fn (a: Term, b: Term): kernel.same a b) t seen then insts n lhs rest seen
+      else
+        match terms.matches n lhs t:
+          None => insts n lhs rest seen
+          Some bs => Cons (t, lists.map (fn (o: Option Term): options.or_else (Var 0) o) bs) (insts n lhs rest (Cons t seen))
+
+applyargs (h: Term, bs: List Term) : Term :=
+  match bs:
+    Nil => h
+    Cons b rest => App (applyargs h rest) b
+
+rw_inst (g: Goal, u: Level, ty: Term, a: Term, b: Term, lab: str, tm: Term, n: nat, tT: Term, l: Term, r: Term, fwd: bool, left: bool, idx: nat, inst: (Term, List Term), env: Env) : List Step :=
+  match inst:
+    (t, bb) =>
+      match left:
+        true => rw_fin g u ty a b lab tm tT l r fwd left idx t bb (if left then a else b) env
+        false => rw_fin g u ty a b lab tm tT l r fwd left idx t bb (if left then a else b) env
+
+rw_fin (g: Goal, u: Level, ty: Term, a: Term, b: Term, lab: str, tm: Term, tT: Term, l: Term, r: Term, fwd: bool, left: bool, idx: nat, t: Term, bb: List Term, s: Term, env: Env) : List Step :=
+  match (if fwd then r else l):
+    rhs =>
+      match terms.fill bb rhs:
+        t2 =>
+          match terms.replace t t2 s:
+            s2 =>
+              if kernel.same s2 s then Nil
+              else
+                match (if left then eq3 u ty s2 b else eq3 u ty a s2):
+                  sub =>
+                    Cons {label := rw_label lab fwd left idx, goals := Cons (goal g.ctx (nfc g.ctx sub env)) Nil,
+                          build := fn (ps: List Term): rw_build tm bb tT l r fwd left t t2 s s2 ty a b ps} Nil
+
+eq3 (u: Level, ty: Term, x: Term, y: Term) : Term := App (App (App (Const "Eq" (Cons u Nil)) ty) x) y
+
+rw_label (lab: str, fwd: bool, left: bool, idx: nat) : str :=
+  strings.concat (Cons "rewrite " (Cons lab (Cons (if fwd then " -> " else " <- ") (Cons (if left then "left " else "right ") (Cons (prim.show_nat idx) Nil)))))
+
+rw_build (tm: Term, bb: List Term, tT: Term, l: Term, r: Term, fwd: bool, left: bool, t: Term, t2: Term, s: Term, s2: Term, ty: Term, a: Term, b: Term, ps: List Term) : Term :=
+  match terms.fill bb tT:
+    ti =>
+      match applyargs tm (lists.rev bb):
+        h0 =>
+          match (if fwd then h0 else App (App (App (App (cn "sym") ti) (terms.fill bb l)) (terms.fill bb r)) h0):
+            h2 =>
+              match App (App (App (App (App (App (cn "cong") ti) ty) (Lam ti (terms.abstract t s))) t) t2) h2:
+                e =>
+                  match ps:
+                    Cons p _ =>
+                      if left then App (App (App (App (App (App (cn "trans") ty) a) s2) b) e) p
+                      else App (App (App (App (App (App (cn "trans") ty) a) s2) b) p) (App (App (App (App (cn "sym") ty) b) s2) e)
+                    Nil => e
+
+rw_list (g: Goal, p: Term, parts: (Level, Term, Term, Term), src: (str, Term, Term), fwd: bool, left: bool, env: Env) : List Step :=
+  match parts:
+    (u, ty, a, b) =>
+      match src:
+        (lab, tm, stmt) =>
+          match strip stmt:
+            (n, concl, ds) =>
+              match eqparts concl:
+                None => Nil
+                Some (cu, tT, l, r) =>
+                  if not (lvl1 cu) or kernel.same l r then Nil
+                  else rw_dirs g u ty a b lab tm n tT l r fwd left env
+
+isvar_below (t: Term, n: nat) : bool :=
+  match t:
+    Var i => i < n
+    _ => false
+
+allocc (j: nat, n: nat, t: Term) : bool :=
+  match n:
+    0 => true
+    k + 1 => terms.occurs k t and allocc j k t
+
+rw_dirs (g: Goal, u: Level, ty: Term, a: Term, b: Term, lab: str, tm: Term, n: nat, tT: Term, l: Term, r: Term, fwd: bool, left: bool, env: Env) : List Step :=
+  match (if fwd then l else r):
+    lhs =>
+      if isvar_below lhs n or not (allocc 0 n lhs) then Nil
+      else rw_numbered g u ty a b lab tm n tT l r fwd left (insts n lhs (terms.subterms (if left then a else b)) Nil) 0 (if left then a else b) env
+
+rw_numbered (g: Goal, u: Level, ty: Term, a: Term, b: Term, lab: str, tm: Term, n: nat, tT: Term, l: Term, r: Term, fwd: bool, left: bool, is: List (Term, List Term), idx: nat, s: Term, env: Env) : List Step :=
+  match is:
+    Nil => Nil
+    Cons i rest =>
+      match i:
+        (t, bb) => lists.append (rw_fin g u ty a b lab tm tT l r fwd left idx t bb s env) (rw_numbered g u ty a b lab tm n tT l r fwd left rest (idx + 1) s env)
+
+rw_src (g: Goal, p: Term, parts: (Level, Term, Term, Term), src: (str, Term, Term), env: Env) : List Step :=
+  lists.concat (Cons (rw_list g p parts src true true env) (Cons (rw_list g p parts src true false env) (Cons (rw_list g p parts src false true env) (Cons (rw_list g p parts src false false env) Nil))))
+
+rw_all (g: Goal, p: Term, parts: (Level, Term, Term, Term), srcs: List (str, Term, Term), env: Env) : List Step :=
+  match srcs:
+    Nil => Nil
+    Cons s rest => lists.append (rw_src g p parts s env) (rw_all g p parts rest env)
+
+-- induction
+qd (d: nat, v: Term, body: Term) : Term := terms.subst v (terms.shift d 1 body)
+
+ind_nat (g: Goal, p: Term, i: nat, tT: Term, env: Env) : List Step :=
+  match terms.abstract (Var i) p:
+    body =>
+      match qd 1 (Var 0) body:
+        ihty =>
+          Cons {label := strings.concat (Cons "induction #" (Cons (prim.show_nat i) Nil)),
+                goals := Cons (goal g.ctx (nfc g.ctx (qd 0 (cn "Nat.zero") body) env)) (Cons (goal (Cons ihty (Cons (cn "Nat") g.ctx)) (nfc (Cons ihty (Cons (cn "Nat") g.ctx)) (qd 2 (App (cn "Nat.succ") (Var 1)) body) env)) Nil),
+                build := fn (ps: List Term): ind_build_nat (Const "Nat.rec" (Cons LZero Nil)) (Lam tT body) ihty i ps} Nil
+
+ind_build_nat (rc: Term, m: Term, ihty: Term, i: nat, ps: List Term) : Term :=
+  match ps:
+    Cons z (Cons s Nil) => App (App (App (App rc m) z) (Lam (cn "Nat") (Lam ihty s))) (Var i)
+    _ => Var 0
+
+ind_list (g: Goal, p: Term, i: nat, aa: Term, tT: Term, env: Env) : List Step :=
+  match terms.abstract (Var i) p:
+    body =>
+      match qd 2 (Var 0) body:
+        ihty =>
+          match App (cn "List") (terms.shift 1 0 aa):
+            tty =>
+              match Cons ihty (Cons tty (Cons aa g.ctx)):
+                cx1 =>
+                  Cons {label := strings.concat (Cons "induction #" (Cons (prim.show_nat i) Nil)),
+                        goals := Cons (goal g.ctx (nfc g.ctx (qd 0 (App (cn "List.nil") aa) body) env)) (Cons (goal cx1 (nfc cx1 (qd 3 (App (App (App (cn "List.cons") (terms.shift 3 0 aa)) (Var 2)) (Var 1)) body) env)) Nil),
+                        build := fn (ps: List Term): ind_build_list (App (Const "List.rec" (Cons LZero Nil)) aa) (Lam tT body) aa tty ihty i ps} Nil
+
+ind_build_list (rc: Term, m: Term, aa: Term, tty: Term, ihty: Term, i: nat, ps: List Term) : Term :=
+  match ps:
+    Cons nl (Cons cs Nil) => App (App (App (App rc m) nl) (Lam aa (Lam tty (Lam ihty cs)))) (Var i)
+    _ => Var 0
+
+ind_at (i: nat, cx: List Term, g: Goal, p: Term, env: Env) : List Step :=
+  match cx:
+    Nil => Nil
+    Cons a rest =>
+      lists.append (ind_one i (terms.shift (i + 1) 0 (nfc rest a env)) g p env) (ind_at (i + 1) rest g p env)
+
+ind_one (i: nat, tT: Term, g: Goal, p: Term, env: Env) : List Step :=
+  if not (terms.occurs i p) then Nil
+  else
+    match terms.spine tT:
+      (h, args) =>
+        match h:
+          Const nm Nil =>
+            if prim.eq_str nm "Nat" and lists.is_empty args then ind_nat g p i tT env
+            else if prim.eq_str nm "List" then
+              match args:
+                Cons aa Nil => ind_list g p i aa tT env
+                _ => Nil
+            else Nil
+          _ => Nil
+
+has_lemmas (s: shelf.Shelf) : bool :=
+  lists.all (fn (n: str): options.is_some (shelf.find n s)) (Cons "cong" (Cons "sym" (Cons "trans" Nil)))
+
+pub of (g: Goal, s: shelf.Shelf) : List Step :=
+  match kernel.infer g.ctx g.prop s.env:
+    Err _ => Nil
+    Ok _ => moves_of g (nfc g.ctx g.prop s.env) s
+
+moves_of (g: Goal, p: Term, s: shelf.Shelf) : List Step :=
+  match p:
+    Pi a b => Cons {label := "intro", goals := Cons (goal (Cons a g.ctx) b) Nil, build := fn (ps: List Term): Lam a (options.or_else (Var 0) (lists.head ps))} Nil
+    _ => moves2 g p s (eqparts p)
+
+moves2 (g: Goal, p: Term, s: shelf.Shelf, eq: Option (Level, Term, Term, Term)) : List Step :=
+  match eq:
+    Some (u, ty, a, b) =>
+      if results.or_else false (kernel.is_def_eq g.ctx a b s.env) then
+        Cons {label := "refl", goals := Nil, build := fn (ps: List Term): App (App (Const "Eq.refl" (Cons u Nil)) ty) a} Nil
+      else moves3 g p s eq
+    None => moves3 g p s eq
+
+moves3 (g: Goal, p: Term, s: shelf.Shelf, eq: Option (Level, Term, Term, Term)) : List Step :=
+  match lists.append (hyps 0 g.ctx s.env) (ents (shelf.usable s)):
+    srcs =>
+      lists.concat (Cons (apply_moves g p srcs s.env) (Cons (rw_top g p srcs s eq) (Cons (ind_at 0 g.ctx g p s.env) Nil)))
+
+rw_top (g: Goal, p: Term, srcs: List (str, Term, Term), s: shelf.Shelf, eq: Option (Level, Term, Term, Term)) : List Step :=
+  match eq:
+    Some (u, ty, a, b) => if lvl1 u and has_lemmas s then rw_all g p (u, ty, a, b) srcs s.env else Nil
+    None => Nil
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+emptysh : shelf.Shelf := {env := seedenv, entries := Nil}
+sh0 : shelf.Shelf := results.or_else emptysh (shelf.seed (embed "lib/seed.pk"))
+natt : Term := Const "Nat" Nil
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons (LSucc LZero) Nil)) natt) a) b
+gg : Goal := goal (Cons natt Nil) (eqn (Var 0) (Var 0))
+main : nat := lists.length (lists.concat (Cons (apply_moves gg (nfc gg.ctx gg.prop sh0.env) Nil sh0.env) (Cons Nil (Cons (ind_at 0 gg.ctx gg (nfc gg.ctx gg.prop sh0.env) sh0.env) Nil))))

@@ -1,0 +1,1 @@
+add_comm: found cost=12 nodes=483 moves=intro; intro; induction #0; induction #1; refl; rewrite #0 -> left 0; refl; rewrite #0 -> left 0; induction #3; refl; rewrite #0 -> left 0; refl check=true

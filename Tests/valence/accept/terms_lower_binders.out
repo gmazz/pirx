@@ -1,0 +1,7 @@
+lower 1 0 (fn Nat #0): some (fn Nat #0)
+lower 1 0 (fn Nat #1): none
+lower 1 0 (fn Nat #2): some (fn Nat #1)
+lower 2 0 (fn Nat #2): none
+lower 2 0 (fn Nat #3): some (fn Nat #1)
+lower 1 0 (fn Nat (fn Nat (#0 (#1 #3)))): some (fn Nat (fn Nat (#0 (#1 #2))))
+lower 1 0 (fn Nat (fn Nat (#0 (#1 #2)))): none

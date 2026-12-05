@@ -1,0 +1,6 @@
+Nat: Nat origin=Seed usable=false cost=0 size=0 uses=[] used_by=0
+Eq.rec: Eq.rec origin=Seed usable=false cost=0 size=0 uses=[] used_by=0
+add: add origin=Seed usable=false cost=0 size=21 uses=[] used_by=0
+cong: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=0
+trans: trans origin=Seed usable=true cost=0 size=53 uses=[] used_by=0
+rev: rev origin=Seed usable=false cost=0 size=49 uses=[] used_by=0

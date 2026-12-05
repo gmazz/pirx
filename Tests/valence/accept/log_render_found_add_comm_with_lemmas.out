@@ -1,0 +1,9 @@
+goal add_comm
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) (add x1 x0))))
+  result found
+  cost 6
+  nodes 32
+  size 299
+  uses cong sym trans zero_add succ_add
+  moves intro; intro; induction #1; apply zero_add; rewrite #0 <- right 0; apply succ_add
+  theorem (theorem add_comm () (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) (add x1 x0)))) (fn (x0 Nat) (fn (x1 Nat) ((@ Nat.rec 0) (fn (x2 Nat) ((@ Eq 1) Nat ((@ Nat.rec 1) (fn (x3 Nat) Nat) x2 (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x1) ((@ Nat.rec 1) (fn (x3 Nat) Nat) x1 (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x2))) (zero_add x1) (fn (x2 Nat) (fn (x3 ((@ Eq 1) Nat ((@ Nat.rec 1) (fn (x3 Nat) Nat) x2 (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x1) ((@ Nat.rec 1) (fn (x3 Nat) Nat) x1 (fn (x3 Nat) (fn (x4 Nat) (Nat.succ x4))) x2))) (trans Nat ((@ Nat.rec 1) (fn (x4 Nat) Nat) (Nat.succ x2) (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x1) (Nat.succ ((@ Nat.rec 1) (fn (x4 Nat) Nat) x2 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x1)) (Nat.succ ((@ Nat.rec 1) (fn (x4 Nat) Nat) x1 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x2)) (succ_add x2 x1) (sym Nat (Nat.succ ((@ Nat.rec 1) (fn (x4 Nat) Nat) x1 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x2)) (Nat.succ ((@ Nat.rec 1) (fn (x4 Nat) Nat) x2 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x1)) (cong Nat Nat (fn (x4 Nat) (Nat.succ x4)) ((@ Nat.rec 1) (fn (x4 Nat) Nat) x1 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x2) ((@ Nat.rec 1) (fn (x4 Nat) Nat) x2 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x1) (sym Nat ((@ Nat.rec 1) (fn (x4 Nat) Nat) x2 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x1) ((@ Nat.rec 1) (fn (x4 Nat) Nat) x1 (fn (x4 Nat) (fn (x5 Nat) (Nat.succ x5))) x2) x3)))))) x0))))

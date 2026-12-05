@@ -1,0 +1,3 @@
+fill [a] (let #0 #0 #1): (let a a a)
+fill [a] (let #1 #2 #1): (let #0 #1 a)
+fill [a ; b] (let #0 #1 #2): (let a b b)

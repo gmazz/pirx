@@ -1,0 +1,6 @@
+lower 2 2 (pi (sort (max (s (s 0)) (imax (s 0) 0))) (fn ((fn #3 g) (pi (sort (s (s (s 0)))) (sort (s (imax 0 0))))) #3)): none
+lower 2 0 (sort (s (s (s 0)))): some (sort (s (s (s 0))))
+lower 2 2 (sort (imax 0 (imax 0 (s 0)))): some (sort (imax 0 (imax 0 (s 0))))
+lower 0 0 ((let (@ a (imax 0 (s (s 0)))) #1 (fn #0 (#0 Nat))) 3): some ((let (@ a (imax 0 (s (s 0)))) #1 (fn #0 (#0 Nat))) 3)
+lower 1 0 (fn #0 (g (fn 0 (fn 0 'b')))): none
+lower 2 2 ((fn #1 g) ((#0 #5) (fn (Nat.zero #1) #4))): none

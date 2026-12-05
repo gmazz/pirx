@@ -1,0 +1,7 @@
+old count: 20
+new count: 21
+old cong: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=0
+new cong: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=1
+old has no zero_add: none
+old env has no zero_add: true
+new env has it: true

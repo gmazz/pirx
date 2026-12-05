@@ -1,0 +1,5 @@
+budget 10: out of budget nodes=10
+budget 100: out of budget nodes=100
+budget 250: out of budget nodes=250
+budget 482: out of budget nodes=482
+budget 483: found cost=12 nodes=483 moves=intro; intro; induction #0; induction #1; refl; rewrite #0 -> left 0; refl; rewrite #0 -> left 0; induction #3; refl; rewrite #0 -> left 0; refl check=true

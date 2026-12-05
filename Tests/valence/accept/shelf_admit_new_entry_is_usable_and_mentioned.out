@@ -1,0 +1,4 @@
+usable: [cong sym trans zero_add succ_add]
+mentions zero_add: [zero_add succ_add]
+mentions on old shelf: []
+mentions mixed: [cong zero_add]

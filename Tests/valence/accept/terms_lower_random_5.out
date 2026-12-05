@@ -1,0 +1,6 @@
+lower 1 2 (((#0 #2) (pi 'a' #0)) f): none
+lower 1 0 (#5 ((fn 'b' 0) (a g))): some (#4 ((fn 'b' 0) (a g)))
+lower 1 0 (pi Nat.zero (pi (fn #3 #2) #2)): none
+lower 0 2 (fn (fn (fn f #5) f) (let (fn #2 Nat.zero) (pi #1 #2) (pi 'b' #1))): some (fn (fn (fn f #5) f) (let (fn #2 Nat.zero) (pi #1 #2) (pi 'b' #1)))
+lower 1 2 ((fn (let 'a' #5 #2) (fn #4 #4)) (fn (#4 f) (a Nat.zero))): none
+lower 0 1 (let (sort (s (s 0))) #4 #3): some (let (sort (s (s 0))) #4 #3)

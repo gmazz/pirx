@@ -1,0 +1,17 @@
+use core.kernel
+use lib.terms as terms
+eqparts (t: Term) : Option (Level, Term, Term, Term) :=
+  match terms.spine t:
+    (h, args) =>
+      match h:
+        Const nm ls =>
+          match ls:
+            Cons u Nil =>
+              match args:
+                Cons a (Cons x (Cons y Nil)) => if prim.eq_str nm "Eq" then Some (u, a, x, y) else None
+                _ => None
+            _ => None
+        _ => None
+nat : Term := Const "Nat" Nil
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons (LSucc LZero) Nil)) nat) a) b
+main : bool := options.is_some (eqparts (eqn (Var 0) (Var 0)))

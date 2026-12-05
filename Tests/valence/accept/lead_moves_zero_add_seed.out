@@ -1,0 +1,50 @@
+root: 0 variables, 1 moves
+  intro [1/23]
+0.0: 1 variables, 2 moves
+  apply sym [1/23]
+  induction #0 [1/7 3/27]
+0.0 0.0: 1 variables, 2 moves
+  apply sym [1/23]
+  induction #0 [1/7 3/27]
+0.0 1.0: 1 variables, 1 moves
+  refl []
+0.0 1.1: 3 variables, 5 moves
+  apply sym [3/27]
+  rewrite #0 -> left 0 [3/11]
+  rewrite #0 <- left 0 [3/43]
+  rewrite #0 <- right 0 [3/43]
+  induction #1 [3/11 5/31]
+0.0 0.0 0.0: 1 variables, 2 moves
+  apply sym [1/23]
+  induction #0 [1/7 3/27]
+0.0 0.0 1.0: 1 variables, 1 moves
+  refl []
+0.0 0.0 1.1: 3 variables, 5 moves
+  apply sym [3/27]
+  rewrite #0 -> left 0 [3/43]
+  rewrite #0 -> right 0 [3/43]
+  rewrite #0 <- right 0 [3/11]
+  induction #1 [3/11 5/31]
+0.0 1.1 0.0: 3 variables, 5 moves
+  apply sym [3/27]
+  rewrite #0 -> right 0 [3/11]
+  rewrite #0 <- left 0 [3/43]
+  rewrite #0 <- right 0 [3/43]
+  induction #1 [3/11 5/31]
+0.0 1.1 1.0: 3 variables, 1 moves
+  refl []
+0.0 1.1 2.0: 3 variables, 5 moves
+  apply sym [3/43]
+  rewrite #0 -> left 0 [3/27]
+  rewrite #0 <- left 0 [3/59]
+  rewrite #0 <- right 0 [3/59]
+  induction #1 [3/11 5/47]
+0.0 1.1 3.0: 3 variables, 1 moves
+  refl []
+0.0 1.1 4.0: 3 variables, 1 moves
+  refl []
+0.0 1.1 4.1: 5 variables, 4 moves
+  apply sym [5/31]
+  rewrite #0 -> left 0 [5/15]
+  rewrite #0 <- right 0 [5/47]
+  induction #1 [5/15 7/35]

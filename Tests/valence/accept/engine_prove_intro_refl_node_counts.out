@@ -1,0 +1,5 @@
+Eq Nat (add 2 2) 4: found cost=1 nodes=1 moves=refl check=true
+pi n, n = n: found cost=2 nodes=3 moves=intro; refl check=true
+pi a b, a = a: found cost=3 nodes=6 moves=intro; intro; refl check=true
+pi a b c, a = a: found cost=4 nodes=10 moves=intro; intro; intro; refl check=true
+pi a b c d, a = a: found cost=5 nodes=15 moves=intro; intro; intro; intro; refl check=true

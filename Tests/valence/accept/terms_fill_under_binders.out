@@ -1,0 +1,7 @@
+fill [#0] (fn Nat (#0 #1)): (fn Nat (#0 #1))
+fill [#3] (fn Nat (#0 #1)): (fn Nat (#0 #4))
+fill [#3 ; #4] (fn Nat (fn Nat (#2 #3))): (fn Nat (fn Nat (#5 #6)))
+fill [a] (fn Nat #2): (fn Nat #1)
+fill [a] (pi #0 #1): (pi a a)
+fill [a] (pi Nat #1): (pi Nat a)
+fill [(#0 #1)] (fn Nat #1): (fn Nat (#1 #2))

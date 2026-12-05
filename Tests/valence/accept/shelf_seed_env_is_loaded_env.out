@@ -1,0 +1,4 @@
+names equal: true
+add is a def: true
+cong is a theorem: true
+add_comm absent: true

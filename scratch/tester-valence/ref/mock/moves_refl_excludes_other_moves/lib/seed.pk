@@ -1,0 +1,67 @@
+-- Seed shelf: the definitions search starts from. No theorem is given;
+-- finding them is the experiment. Addition and multiplication recurse on
+-- their second argument, as in Lean.
+
+(inductive Nat () () Type
+  (Nat.zero Nat)
+  (Nat.succ (-> Nat Nat)))
+
+(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop)
+  (Eq.refl ((@ Eq u) A a a)))
+
+(def add () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (Nat.succ r))) n))))
+
+(def mul () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) (add r m))) n))))
+
+(def pred () (-> Nat Nat)
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) k)) n)))
+
+-- Equality helpers.
+(theorem cong () (pi (A Type) (pi (B Type) (pi (f (-> A B)) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) B (f a) (f b))))))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A B)) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) B (f a) (f x))))
+      ((@ Eq.refl 1) B (f a)) b h))))))))
+
+(theorem sym () (pi (A Type) (pi (a A) (pi (b A)
+    (-> ((@ Eq 1) A a b) ((@ Eq 1) A b a)))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (h ((@ Eq 1) A a b))
+    ((@ Eq.rec 0 1) A a (fn (x A) (fn (e ((@ Eq 1) A a x)) ((@ Eq 1) A x a)))
+      ((@ Eq.refl 1) A a) b h))))))
+
+(theorem trans () (pi (A Type) (pi (a A) (pi (b A) (pi (c A)
+    (-> ((@ Eq 1) A a b) (-> ((@ Eq 1) A b c) ((@ Eq 1) A a c)))))))
+  (fn (A Type) (fn (a A) (fn (b A) (fn (c A) (fn (h1 ((@ Eq 1) A a b)) (fn (h2 ((@ Eq 1) A b c))
+    ((@ Eq.rec 0 1) A b (fn (x A) (fn (e ((@ Eq 1) A b x)) ((@ Eq 1) A a x)))
+      h1 c h2))))))))
+
+-- Lists, for the harder goals.
+(inductive List () ((A Type)) Type
+  (List.nil (List A))
+  (List.cons (-> A (-> (List A) (List A)))))
+
+(def append () (pi (A Type) (-> (List A) (-> (List A) (List A))))
+  (fn (A Type) (fn (xs (List A)) (fn (ys (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) ys
+      (fn (x A) (fn (t (List A)) (fn (r (List A)) (List.cons A x r)))) xs)))))
+
+(def length () (pi (A Type) (-> (List A) Nat))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) Nat) Nat.zero
+      (fn (x A) (fn (t (List A)) (fn (r Nat) (Nat.succ r)))) xs))))
+
+(def rev () (pi (A Type) (-> (List A) (List A)))
+  (fn (A Type) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List A)) (List.nil A)
+      (fn (x A) (fn (t (List A)) (fn (r (List A))
+        (append A r (List.cons A x (List.nil A)))))) xs))))
+
+-- Sanity checks on the seeds.
+(check-eq () (add (Nat.succ (Nat.succ Nat.zero)) (Nat.succ Nat.zero)) (Nat.succ (Nat.succ (Nat.succ Nat.zero))))
+(check-eq () (mul (Nat.succ (Nat.succ Nat.zero)) (Nat.succ (Nat.succ Nat.zero))) (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))))
+(check-eq () (pred (Nat.succ (Nat.succ Nat.zero))) (Nat.succ Nat.zero))

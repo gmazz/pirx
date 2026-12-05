@@ -1,0 +1,6 @@
+abstract f (fn (((pi #0 #1) (f #1)) ((#3 #1) (#3 'a'))) #3): (fn (((pi #1 #2) (#0 #2)) ((#4 #2) (#4 'a'))) #4)
+abstract (fn #2 (sort (s (s 0)))) #1: #2
+abstract #3 (((let 2 Nat.zero (fn #1 g)) #0) #3): (((let 2 Nat.zero (fn #2 g)) #1) #0)
+abstract #1 ((pi (#1 (#3 3)) (#0 (let #1 f #3))) ((#3 ((@ g (imax (s 0) 0)) #3)) (#2 (#1 0)))): ((pi (#0 (#4 3)) (#0 (let #2 f #2))) ((#4 ((@ g (imax (s 0) 0)) #4)) (#3 (#0 0))))
+abstract a (let (let ((fn (sort (imax (s (s 0)) (s (s 0)))) (sort (imax (s 0) (imax (s (s 0)) 0)))) (fn #0 Nat)) ((pi 'b' #1) (Nat.zero 1)) (let (1 (@ Nat (s (s 0)))) (#3 Nat) (@ a (s (s 0))))) ((fn (a 'a') #0) (let (#1 #2) (Nat #3) (3 a))) ((0 #0) (3 #2))): (let (let ((fn (sort (imax (s (s 0)) (s (s 0)))) (sort (imax (s 0) (imax (s (s 0)) 0)))) (fn #1 Nat)) ((pi 'b' #2) (Nat.zero 1)) (let (1 (@ Nat (s (s 0)))) (#4 Nat) (@ a (s (s 0))))) ((fn (#0 'a') #0) (let (#2 #3) (Nat #4) (3 #1))) ((0 #0) (3 #3)))
+abstract #1 #1: #0

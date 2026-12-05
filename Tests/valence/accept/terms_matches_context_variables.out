@@ -1,0 +1,8 @@
+matches 2 #2 #0: some [_ ; _]
+matches 2 #3 #1: some [_ ; _]
+matches 2 #2 #1: none
+matches 2 (#0 #2) (a #0): some [a ; _]
+matches 2 (#0 #2) (a #1): none
+matches 0 #0 #0: some []
+matches 0 #0 #1: none
+matches 1 (#0 #1) (#5 #0): some [#5]

@@ -1,0 +1,7 @@
+lower 1 0 (#1 #0): none
+lower 1 0 (#0 #1): none
+lower 1 0 (pi #0 #2): none
+lower 1 0 (pi #1 #0): some (pi #0 #0)
+lower 1 0 (let #1 #1 #1): none
+lower 1 0 (let #1 #0 #1): none
+lower 1 0 (let #1 #1 #0): some (let #0 #0 #0)

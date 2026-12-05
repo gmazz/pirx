@@ -1,0 +1,6 @@
+spine (let ((pi Nat.zero Nat) (#2 #0)) (let (sort (s (s 0))) (pi #0 1) #2) Nat.zero): (let ((pi Nat.zero Nat) (#2 #0)) (let (sort (s (s 0))) (pi #0 1) #2) Nat.zero) | []
+spine ((fn (1 (@ a (max (s 0) (s 0)))) (Nat.zero #0)) (fn (pi (sort 0) f) (pi #3 #0))): (fn (1 (@ a (max (s 0) (s 0)))) (Nat.zero #0)) | [(fn (pi (sort 0) f) (pi #3 #0))]
+spine (f (let (let (@ f (s (s 0))) Nat #2) (#2 'xy') (2 #0))): f | [(let (let (@ f (s (s 0))) Nat #2) (#2 'xy') (2 #0))]
+spine (fn (let (#0 (sort (s 0))) ('xy' #2) #3) (((sort (s (max 0 (s 0)))) (@ Nat (s (s (s 0))))) g)): (fn (let (#0 (sort (s 0))) ('xy' #2) #3) (((sort (s (max 0 (s 0)))) (@ Nat (s (s (s 0))))) g)) | []
+spine (('b' (#2 #3)) (let (pi #0 (sort 0)) (#0 #1) ('b' #2))): 'b' | [(#2 #3) ; (let (pi #0 (sort 0)) (#0 #1) ('b' #2))]
+spine #0: #0 | []

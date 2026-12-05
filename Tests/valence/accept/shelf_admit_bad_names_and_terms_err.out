@@ -1,0 +1,7 @@
+empty name: err
+name with space: err
+reserved word: err
+open statement: err
+unknown constant: err
+ill-typed statement: err
+good name: ok

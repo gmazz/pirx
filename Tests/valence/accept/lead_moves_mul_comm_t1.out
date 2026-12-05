@@ -1,0 +1,75 @@
+root: 0 variables, 1 moves
+  intro [1/69]
+0.0: 1 variables, 1 moves
+  intro [2/67]
+0.0 0.0: 2 variables, 3 moves
+  apply sym [2/67]
+  induction #0 [2/21 4/85]
+  induction #1 [2/21 4/85]
+0.0 0.0 2.0 0.0: 2 variables, 2 moves
+  apply sym [2/21]
+  induction #0 [2/7 4/21]
+0.0 0.0 2.1 0.0: 4 variables, 6 moves
+  apply sym [4/85]
+  rewrite #0 <- left 0 [4/85]
+  rewrite add_comm -> left 0 [4/85]
+  rewrite add_comm <- left 0 [4/85]
+  induction #1 [4/39 6/103]
+  induction #2 [4/21 6/107]
+0.0 0.0 2.1: 4 variables, 6 moves
+  apply sym [4/85]
+  rewrite #0 <- right 0 [4/85]
+  rewrite add_comm -> right 0 [4/85]
+  rewrite add_comm <- right 0 [4/85]
+  induction #1 [4/39 6/103]
+  induction #2 [4/21 6/107]
+0.0 0.0 2.0 1.1: 4 variables, 6 moves
+  apply #0 []
+  apply sym [4/21]
+  rewrite #0 -> left 0 [4/7]
+  rewrite #0 <- left 0 [4/35]
+  rewrite #0 <- right 0 [4/35]
+  induction #1 [4/7 6/21]
+0.0 0.0 1.0 0.0: 2 variables, 2 moves
+  apply sym [2/21]
+  induction #1 [2/7 4/21]
+0.0 0.0 2.1 4.1: 6 variables, 9 moves
+  apply sym [6/103]
+  rewrite #0 <- right 0 [6/89]
+  rewrite add_comm -> right 0 [6/103]
+  rewrite add_comm -> right 1 [6/103]
+  rewrite add_comm <- right 0 [6/103]
+  rewrite add_comm <- right 1 [6/103]
+  rewrite add_assoc -> right 0 [6/103]
+  induction #1 [6/57 8/121]
+  induction #4 [6/21 8/129]
+0.0 0.0 0.0 2.1: 4 variables, 6 moves
+  apply sym [4/85]
+  rewrite #0 -> left 0 [4/85]
+  rewrite add_comm -> left 0 [4/85]
+  rewrite add_comm <- left 0 [4/85]
+  induction #1 [4/39 6/103]
+  induction #2 [4/21 6/107]
+0.0 0.0 1.1 0.0: 4 variables, 6 moves
+  apply sym [4/85]
+  rewrite #0 -> right 0 [4/85]
+  rewrite add_comm -> right 0 [4/85]
+  rewrite add_comm <- right 0 [4/85]
+  induction #1 [4/39 6/103]
+  induction #3 [4/21 6/107]
+0.0 0.0 0.0 2.0: 2 variables, 2 moves
+  apply sym [2/21]
+  induction #0 [2/7 4/21]
+0.0 0.0 1.1 4.1: 6 variables, 9 moves
+  apply sym [6/103]
+  rewrite #0 -> left 0 [6/89]
+  rewrite add_comm -> left 0 [6/103]
+  rewrite add_comm -> left 1 [6/103]
+  rewrite add_comm <- left 0 [6/103]
+  rewrite add_comm <- left 1 [6/103]
+  rewrite add_assoc -> left 0 [6/103]
+  induction #1 [6/57 8/121]
+  induction #5 [6/21 8/129]
+0.0 0.0 1.0: 2 variables, 2 moves
+  apply sym [2/21]
+  induction #1 [2/7 4/21]

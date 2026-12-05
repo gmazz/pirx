@@ -1,0 +1,3 @@
+add_succ: add_succ origin=Found usable=true cost=3 size=15 uses=[] used_by=0
+add_zero: add_zero origin=Found usable=true cost=2 size=7 uses=[] used_by=0
+cong untouched: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=0

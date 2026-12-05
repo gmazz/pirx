@@ -1,0 +1,7 @@
+lam body: [sym]
+lam type: [trans]
+pi: [cong sym]
+let type: [sym]
+let value: [trans]
+let body: [cong]
+deep: [cong trans]

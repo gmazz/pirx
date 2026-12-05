@@ -1,0 +1,7 @@
+none: []
+cong: [cong]
+sym trans: [sym trans]
+twice: [cong]
+shelf order not term order: [cong sym trans]
+not usable: []
+a variable is not a constant: []

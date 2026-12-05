@@ -1,0 +1,5 @@
+garbage: err
+unknown command: err
+type error: err
+good then bad: err
+good: ok

@@ -1,0 +1,4 @@
+subst #7 (let #0 #0 #1): (let #7 #7 #8)
+subst #7 (let #1 #2 #1): (let #0 #1 #8)
+subst #7 (let #0 #1 #2): (let #7 #0 #1)
+subst #7 (let #5 #5 #0): (let #4 #4 #0)

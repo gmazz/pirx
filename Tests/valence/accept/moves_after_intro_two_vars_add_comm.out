@@ -1,0 +1,18 @@
+steps: 3
+labels: apply sym | induction #0 | induction #1
+step 0: apply sym
+step 0 goals: 1
+step 0 goal 0 ctx: [Nat ; Nat]
+step 0 goal 0 prop: ((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #0) (fn Nat (fn Nat (Nat.succ #0)))) #1)) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #1) (fn Nat (fn Nat (Nat.succ #0)))) #0))
+step 1: induction #0
+step 1 goals: 2
+step 1 goal 0 ctx: [Nat ; Nat]
+step 1 goal 0 prop: ((((@ Eq (s 0)) Nat) #1) (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #1))
+step 1 goal 1 ctx: [((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #2) (fn Nat (fn Nat (Nat.succ #0)))) #0)) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #0) (fn Nat (fn Nat (Nat.succ #0)))) #2)) ; Nat ; Nat ; Nat]
+step 1 goal 1 prop: ((((@ Eq (s 0)) Nat) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) #3) (fn Nat (fn Nat (Nat.succ #0)))) #1))) (((((@ Nat.rec (s 0)) (fn Nat Nat)) (Nat.succ #1)) (fn Nat (fn Nat (Nat.succ #0)))) #3))
+step 2: induction #1
+step 2 goals: 2
+step 2 goal 0 ctx: [Nat ; Nat]
+step 2 goal 0 prop: ((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #0)) #0)
+step 2 goal 1 ctx: [((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #0) (fn Nat (fn Nat (Nat.succ #0)))) #1)) (((((@ Nat.rec (s 0)) (fn Nat Nat)) #1) (fn Nat (fn Nat (Nat.succ #0)))) #0)) ; Nat ; Nat ; Nat]
+step 2 goal 1 prop: ((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) (Nat.succ #1)) (fn Nat (fn Nat (Nat.succ #0)))) #2)) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) #2) (fn Nat (fn Nat (Nat.succ #0)))) #1)))

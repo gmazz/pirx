@@ -1,0 +1,5 @@
+p0 | found | 3 | 6 | 13 | intro; intro; refl |  | ok
+p1 | found | 6 | 26 | 259 | intro; intro; induction #0; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p2 | found | 4 | 10 | 39 | intro; intro; intro; refl |  | ok
+p3 | found | 4 | 11 | 233 | intro; intro; rewrite p1 -> left 0; refl | cong trans p1 | ok
+p4 | found | 3 | 6 | 19 | intro; intro; refl |  | ok

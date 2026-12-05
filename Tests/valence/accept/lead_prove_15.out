@@ -1,0 +1,6 @@
+p0 | found | 6 | 26 | 171 | intro; intro; induction #1; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p1 | found | 4 | 10 | 29 | intro; intro; intro; refl |  | ok
+p2 | found | 1 | 1 | 5 | refl |  | ok
+p3 | found | 8 | 55 | 257 | intro; intro; induction #0; refl; induction #1; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p4 | out of budget | 150
+p5 | out of budget | 150

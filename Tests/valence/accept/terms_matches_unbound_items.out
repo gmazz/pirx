@@ -1,0 +1,6 @@
+matches 2 #0 a: some [a ; _]
+matches 2 #1 a: some [_ ; a]
+matches 3 (f #1) (f a): some [_ ; a ; _]
+matches 3 (#2 #0) (f a): some [a ; _ ; f]
+matches 1 (f a) (f a): some [_]
+matches 4 (#3 #0) (f b): some [b ; _ ; _ ; f]

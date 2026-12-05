@@ -1,0 +1,6 @@
+normal [] ((add 2) 3): ok (Nat.succ (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))))
+normal [] ((mul 2) 3): ok (Nat.succ (Nat.succ (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero))))))
+normal [] (pred 4): ok (Nat.succ (Nat.succ (Nat.succ Nat.zero)))
+normal [] 3: ok (Nat.succ (Nat.succ (Nat.succ Nat.zero)))
+normal [] (Nat.succ 1): ok (Nat.succ (Nat.succ Nat.zero))
+normal [] ((add Nat.zero) Nat.zero): ok Nat.zero

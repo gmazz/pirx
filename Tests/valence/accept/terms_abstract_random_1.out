@@ -1,0 +1,6 @@
+abstract (pi 2 #3) ((f (pi 2 #3)) #0): ((f #0) #1)
+abstract (0 (1 (sort (s (s 0))))) ((pi (#2 #2) (pi 3 Nat)) (0 (1 (sort (s (s 0)))))): ((pi (#3 #3) (pi 3 Nat)) #0)
+abstract #2 #2: #0
+abstract (sort (imax (max (s (s 0)) 0) (s (s (s 0))))) ((pi Nat.zero (fn #2 1)) (sort (imax (max (s (s 0)) 0) (s (s (s 0)))))): ((pi Nat.zero (fn #3 1)) #0)
+abstract ('b' Nat.zero) (fn (fn (Nat.zero Nat.zero) (#1 #2)) (let ((sort (s (s 0))) #0) ((sort (s 0)) (sort (max (s 0) (imax (s 0) (s (s 0)))))) (#2 #2))): (fn (fn (Nat.zero Nat.zero) (#2 #3)) (let ((sort (s (s 0))) #0) ((sort (s 0)) (sort (max (s 0) (imax (s 0) (s (s 0)))))) (#3 #3)))
+abstract (fn f (sort (s 0))) ((a (fn f (sort (s 0)))) (pi (let 'b' 3 f) (f #1))): ((a #0) (pi (let 'b' 3 f) (f #2)))

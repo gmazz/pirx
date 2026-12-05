@@ -1,0 +1,1 @@
+add_assoc: found cost=7 nodes=677 moves=intro; intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true

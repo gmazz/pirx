@@ -1,0 +1,7 @@
+use core.kernel
+use lib.terms as terms
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+nat : Term := Const "Nat" Nil
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons (LSucc LZero) Nil)) nat) a) b
+t : Term := eqn (Var 0) (Var 0)
+main : (bool, bool, bool) := (results.is_ok (kernel.infer (Cons nat Nil) t seedenv), results.is_ok (terms.normal (Cons nat Nil) t seedenv), results.or_else false (kernel.is_def_eq (Cons nat Nil) (Var 0) (Var 0) seedenv))

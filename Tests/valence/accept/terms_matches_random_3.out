@@ -1,0 +1,6 @@
+matches 0 ((fn ((sort (s (s 0))) g) (fn #0 #1)) (fn ((sort (s 0)) 2) (let #1 #0 g))) ((fn ((sort (s (s 0))) g) (fn #0 #1)) (fn ((sort (s 0)) 2) (let #1 #0 g))): some []
+matches 1 (let (pi (2 2) (g f)) (fn (f #0) (a (sort (s (s 0))))) (pi (@ g (imax 0 (s 0))) (fn (sort (s (s 0))) (sort 0)))) (let (pi (f f) (g f)) (fn (f ('a' 0)) (a (sort (s (s 0))))) (pi (@ g (imax 0 (s 0))) (fn (sort (s (s 0))) (sort 0)))): none
+matches 1 (pi ((a (sort (s (s 0)))) (pi a g)) (fn (let #0 (sort (s 0)) (sort (max (s 0) (s 0)))) (fn 3 g))) (pi ((a (sort (s (s 0)))) (pi a g)) (fn (let #0 (sort (s 0)) (sort (max (s 0) (s 0)))) (fn 3 g))): some [_]
+matches 0 ((pi (pi #0 1) (let (sort (imax (s (s (s 0))) (max (s (s 0)) (s 0)))) (@ a (imax (s 0) (s 0))) a)) #0) ((pi (pi #0 1) (let (sort (imax (s (s (s 0))) (max (s (s 0)) (s 0)))) (@ a (imax (s 0) (s 0))) a)) #0): some []
+matches 3 (fn (((sort (s (max (s 0) 0))) Nat) (Nat.zero Nat)) Nat.zero) (fn (((sort (s (max (s 0) 0))) Nat) (Nat.zero Nat)) Nat.zero): some [_ ; _ ; _]
+matches 1 (pi Nat.zero (@ Nat (s 0))) (pi b (@ Nat (s 0))): none

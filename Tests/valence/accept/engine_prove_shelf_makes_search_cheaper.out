@@ -1,0 +1,3 @@
+succ_add: found cost=6 nodes=28 moves=intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true
+mul_one: found cost=2 nodes=3 moves=intro; apply zero_add check=true
+one_mul: found cost=2 nodes=3 moves=intro; apply zero_add check=true

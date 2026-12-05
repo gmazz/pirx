@@ -1,0 +1,3 @@
+normal [] ((fn Nat (Nat.succ #0)) 2): ok (Nat.succ (Nat.succ (Nat.succ Nat.zero)))
+normal [Nat] (let Nat Nat.zero ((add #0) #1)): ok (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #0)
+normal [] ((fn Nat #0) ((fn Nat #0) Nat.zero)): ok Nat.zero

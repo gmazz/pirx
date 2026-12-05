@@ -1,0 +1,6 @@
+lower 0 0 Nat.zero: some Nat.zero
+lower 0 2 (let (a (let (sort 0) (sort 0) (@ g (s 0)))) 1 ((let (@ Nat 0) Nat.zero g) (fn Nat 'xy'))): some (let (a (let (sort 0) (sort 0) (@ g (s 0)))) 1 ((let (@ Nat 0) Nat.zero g) (fn Nat 'xy')))
+lower 1 0 #2: some #1
+lower 2 1 (@ Nat.zero (s (s 0))): some (@ Nat.zero (s (s 0)))
+lower 0 0 (@ Nat.zero (imax 0 0)): some (@ Nat.zero (imax 0 0))
+lower 2 0 a: some a

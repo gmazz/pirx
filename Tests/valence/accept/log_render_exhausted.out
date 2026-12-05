@@ -1,0 +1,4 @@
+goal zero_is_one
+  statement ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero))
+  result exhausted
+  nodes 5

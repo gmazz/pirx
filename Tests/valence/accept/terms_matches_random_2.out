@@ -1,0 +1,6 @@
+matches 0 ((pi ((sort (s 0)) (sort (s 0))) (pi 'a' Nat)) ((Nat 'xy') ('b' 'a'))) ((pi f (pi 'a' Nat)) ((Nat 'xy') ('b' 'a'))): none
+matches 2 #2 #0: some [_ ; _]
+matches 2 ((('a' f) ((@ f 0) 'b')) (fn (3 Nat.zero) Nat.zero)) ((('a' f) ((@ f 0) 'b')) (fn (3 Nat.zero) Nat.zero)): some [_ ; _]
+matches 0 ((fn (Nat.zero (sort (imax (s (s 0)) (s 0)))) (fn Nat.zero Nat.zero)) ((#0 'a') 2)) ((fn (Nat.zero (sort (imax (s (s 0)) (s 0)))) (fn Nat.zero Nat.zero)) ((#0 'a') 2)): some []
+matches 2 (sort 0) #0: none
+matches 1 #2 #1: some [_]

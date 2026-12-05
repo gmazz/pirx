@@ -1,0 +1,4 @@
+zero_add: zero_add origin=Found usable=true cost=5 size=57 uses=[cong] used_by=0
+cong: cong origin=Seed usable=true cost=0 size=59 uses=[] used_by=1
+sym: sym origin=Seed usable=true cost=0 size=47 uses=[] used_by=0
+trans: trans origin=Seed usable=true cost=0 size=53 uses=[] used_by=0

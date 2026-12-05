@@ -1,0 +1,10 @@
+-- The five moves (docs/search.md, "Moves"). INTERFACE STUB: the signatures
+-- are the contract; the bodies are placeholders.
+use core.kernel
+use lib.shelf (Shelf)
+
+pub Goal := record { ctx: List Term, prop: Term }
+pub Step := record { label: str, goals: List Goal, build: List Term -> Term }
+
+pub goal (ctx: List Term, prop: Term) : Goal := {ctx := ctx, prop := prop}
+pub of (g: Goal, s: Shelf) : List Step := Nil

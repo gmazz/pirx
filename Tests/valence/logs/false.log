@@ -1,0 +1,40 @@
+goal no_fixpoint
+  statement (pi (x0 Nat) ((@ Eq 1) Nat x0 (Nat.succ x0)))
+  result exhausted
+  nodes 41
+goal zero_is_one
+  statement ((@ Eq 1) Nat Nat.zero (Nat.succ Nat.zero))
+  result exhausted
+  nodes 5
+goal add_absorbs
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 x1) x0)))
+  result out of budget
+  nodes 500
+goal mul_zero_id
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (mul x0 Nat.zero) x0))
+  result out of budget
+  nodes 500
+goal all_equal
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat x0 x1)))
+  result out of budget
+  nodes 500
+goal rev_id
+  statement (pi (x0 (sort 1)) (pi (x1 (List x0)) ((@ Eq 1) (List x0) (rev x0 x1) x1)))
+  result out of budget
+  nodes 500
+goal add_succ_drop
+  statement (pi (x0 Nat) (pi (x1 Nat) ((@ Eq 1) Nat (add x0 (Nat.succ x1)) (add x0 x1))))
+  result out of budget
+  nodes 500
+goal pred_succ_wrong
+  statement (pi (x0 Nat) ((@ Eq 1) Nat (pred (Nat.succ x0)) (Nat.succ x0)))
+  result exhausted
+  nodes 41
+goal length_zero
+  statement (pi (x0 (sort 1)) (pi (x1 (List x0)) ((@ Eq 1) Nat (length x0 x1) Nat.zero)))
+  result out of budget
+  nodes 500
+goal cancel_wrong
+  statement (pi (x0 Nat) (pi (x1 Nat) (pi (x2 ((@ Eq 1) Nat (add x0 x1) x0)) ((@ Eq 1) Nat x1 x0))))
+  result out of budget
+  nodes 500

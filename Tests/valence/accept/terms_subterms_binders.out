@@ -1,0 +1,6 @@
+subterms (fn Nat (f a)): [(fn Nat (f a)) ; Nat]
+subterms (pi Nat Nat): [(pi Nat Nat) ; Nat]
+subterms (fn (f a) #0): [(fn (f a) #0) ; (f a) ; f ; a]
+subterms (pi (g #0) (f a)): [(pi (g #0) (f a)) ; (g #0) ; g ; #0]
+subterms ((fn Nat (f a)) b): [((fn Nat (f a)) b) ; (fn Nat (f a)) ; Nat ; b]
+subterms (fn (fn Nat Nat) Nat): [(fn (fn Nat Nat) Nat) ; (fn Nat Nat) ; Nat]

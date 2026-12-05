@@ -1,0 +1,7 @@
+size (fn Nat #0): 3
+size (pi Nat Nat): 3
+size (pi (sort (s 0)) (pi #0 #1)): 5
+size (let Nat Nat.zero #0): 4
+size (let Nat (Nat.succ Nat.zero) ((add #0) #0)): 10
+size (fn Nat (fn Nat (fn Nat #2))): 7
+size (fn (List Nat) ((length Nat) #0)): 9

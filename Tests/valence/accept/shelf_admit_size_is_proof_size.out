@@ -1,0 +1,7 @@
+add_zero: 7
+add_succ: 15
+zero_add: 57
+succ_add: 85
+add_comm: 135
+zero_add size = sz proof: true
+add_comm size = sz proof: true

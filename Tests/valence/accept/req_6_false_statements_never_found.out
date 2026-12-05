@@ -1,0 +1,13 @@
+no_fixpoint: exhausted admitted=false
+zero_is_one: exhausted admitted=false
+add_absorbs: out of budget admitted=false
+mul_zero_id: out of budget admitted=false
+all_equal: out of budget admitted=false
+rev_id: out of budget admitted=false
+add_succ_drop: out of budget admitted=false
+pred_succ_wrong: exhausted admitted=false
+length_zero: out of budget admitted=false
+cancel_wrong: out of budget admitted=false
+count found: 0
+reports: 10
+shelf size unchanged: true

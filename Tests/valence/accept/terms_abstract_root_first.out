@@ -1,0 +1,5 @@
+abstract (f a) (f a): #0
+abstract (f a) ((f a) (f a)): (#0 #0)
+abstract (f a) ((f (f a)) a): ((f #0) a)
+abstract (a a) ((a a) (a a)): (#0 #0)
+abstract (a a) ((a a) b): (#0 b)

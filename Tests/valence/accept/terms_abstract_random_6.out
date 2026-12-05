@@ -1,0 +1,6 @@
+abstract #2 #2: #0
+abstract (let (sort (imax (s (s (s 0))) (s 0))) #0 2) (((fn (fn (@ a 0) (sort (max 0 (max (s (s 0)) (s (s 0)))))) ((sort 0) (sort (s 0)))) (fn Nat (sort (max (s 0) (s (s 0)))))) a): (((fn (fn (@ a 0) (sort (max 0 (max (s (s 0)) (s (s 0)))))) ((sort 0) (sort (s 0)))) (fn Nat (sort (max (s 0) (s (s 0)))))) a)
+abstract (('a' (let (sort (imax (imax (s 0) 0) (s (s 0)))) #1 a)) (let (fn #3 0) (fn #3 'a') (fn #1 #3))) (fn (('a' (let (sort (imax (imax (s 0) 0) (s (s 0)))) #1 a)) (let (fn #3 0) (fn #3 'a') (fn #1 #3))) (fn ((Nat (@ Nat.zero (imax (s (s 0)) (s 0)))) (fn a 2)) (#0 (@ a (s (s 0)))))): (fn #0 (fn ((Nat (@ Nat.zero (imax (s (s 0)) (s 0)))) (fn a 2)) (#0 (@ a (s (s 0))))))
+abstract #0 ((((fn #2 0) (fn #0 1)) ((fn Nat.zero #1) (let #0 #0 #0))) g): ((((fn #3 0) (fn #0 1)) ((fn Nat.zero #1) (let #0 #0 #0))) g)
+abstract 'b' ((fn ((let #0 (@ Nat (s (s 0))) #2) (pi 'b' #2)) (@ f (max (s 0) (s (s 0))))) ((fn (#1 (@ Nat.zero (s 0))) (pi #0 'a')) (fn (2 (sort (imax (s (s (s 0))) (max (s (s 0)) (s (s 0)))))) (Nat (@ Nat.zero (s (s 0))))))): ((fn ((let #1 (@ Nat (s (s 0))) #3) (pi #0 #3)) (@ f (max (s 0) (s (s 0))))) ((fn (#2 (@ Nat.zero (s 0))) (pi #0 'a')) (fn (2 (sort (imax (s (s (s 0))) (max (s (s 0)) (s (s 0)))))) (Nat (@ Nat.zero (s (s 0)))))))
+abstract 'b' 'b': #0

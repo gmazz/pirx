@@ -1,0 +1,6 @@
+replace a b (a (f a)): (b (f b))
+replace a b f: f
+replace (f a) b ((f a) (f a)): (b b)
+replace #0 #1 (#0 #0): (#1 #1)
+replace #0 a (#0 #1): (a #1)
+replace #1 #0 (#0 #1): (#0 #0)

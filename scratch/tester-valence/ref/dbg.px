@@ -1,0 +1,13 @@
+use core.kernel
+use lib.terms as terms
+use lib.shelf as shelf
+use lib.moves as moves
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+emptysh : shelf.Shelf := {env := seedenv, entries := Nil}
+sh0 : shelf.Shelf := results.or_else emptysh (shelf.seed (embed "lib/seed.pk"))
+natt : Term := Const "Nat" Nil
+eqn (a: Term, b: Term) : Term := App (App (App (Const "Eq" (Cons (LSucc LZero) Nil)) natt) a) b
+main : str :=
+  match moves.of (moves.goal (Cons natt Nil) (eqn (Var 0) (Var 0))) sh0:
+    Nil => "none"
+    Cons s _ => s.label

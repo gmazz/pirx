@@ -1,0 +1,6 @@
+fill [(pi #0 #0)] (fn ((fn 'a' (@ a (max (s (s 0)) (s 0)))) (3 #4)) (sort (s (max (s (s 0)) 0)))): (fn ((fn 'a' (@ a (max (s (s 0)) (s 0)))) (3 #3)) (sort (s (max (s (s 0)) 0))))
+fill [(#0 (sort (s (s (s 0))))) ; (let (sort (s (s (s 0)))) #2 Nat.zero) ; #2] Nat: Nat
+fill [(0 #3) ; (let f 2 #2) ; (#1 #3)] g: g
+fill [(fn #3 Nat)] (pi 0 ((fn (sort (s 0)) Nat) (#1 #3))): (pi 0 ((fn (sort (s 0)) Nat) ((fn #4 Nat) #2)))
+fill [] (#5 #2): (#5 #2)
+fill [Nat ; (pi a #2) ; (#2 f)] (((fn f #0) (g (@ Nat.zero (s 0)))) (fn (#4 #3) (fn g 'b'))): (((fn f #0) (g (@ Nat.zero (s 0)))) (fn (#1 #0) (fn g 'b')))

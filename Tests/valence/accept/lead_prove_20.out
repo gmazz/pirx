@@ -1,0 +1,6 @@
+p0 | out of budget | 300
+p1 | out of budget | 300
+p2 | found | 2 | 3 | 25 | intro; refl |  | ok
+p3 | found | 5 | 27 | 371 | intro; intro; rewrite #0 <- left 0; rewrite #0 <- right 0; refl | cong sym trans | ok
+p4 | found | 3 | 6 | 57 | intro; intro; apply add_assoc | add_assoc | ok
+p5 | out of budget | 300

@@ -1,0 +1,4 @@
+add_absorbs 7: out of budget nodes=7
+add_absorbs 60: out of budget nodes=60
+all_equal 25: out of budget nodes=25
+mul_zero_id 100: out of budget nodes=100

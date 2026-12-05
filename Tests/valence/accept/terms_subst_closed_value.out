@@ -1,0 +1,4 @@
+subst Nat.zero ((add #0) #0): ((add Nat.zero) Nat.zero)
+subst Nat.zero (pi Nat (#1 #0)): (pi Nat (Nat.zero #0))
+subst (Nat.succ Nat.zero) (fn Nat ((add #1) #0)): (fn Nat ((add (Nat.succ Nat.zero)) #0))
+subst Nat.zero ((((@ Eq (s 0)) Nat) ((add #0) #1)) #1): ((((@ Eq (s 0)) Nat) ((add Nat.zero) #0)) #0)

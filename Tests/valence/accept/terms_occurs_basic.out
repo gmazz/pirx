@@ -1,0 +1,8 @@
+occurs 0 #0: true
+occurs 1 #0: false
+occurs 0 (#1 #2): false
+occurs 2 (#1 #2): true
+occurs 3 (#1 #2): false
+occurs 0 Nat: false
+occurs 0 (sort (s 0)): false
+occurs 0 0: false

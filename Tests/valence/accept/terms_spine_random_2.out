@@ -1,0 +1,6 @@
+spine (@ g (imax (s (s 0)) (s 0))): (@ g (imax (s (s 0)) (s 0))) | []
+spine (pi (#2 (fn #2 (sort (imax (s (s 0)) 0)))) 0): (pi (#2 (fn #2 (sort (imax (s (s 0)) 0)))) 0) | []
+spine (pi (fn (#1 #2) (pi (sort (s (s (s 0)))) Nat.zero)) ((#0 'xy') (#2 #0))): (pi (fn (#1 #2) (pi (sort (s (s (s 0)))) Nat.zero)) ((#0 'xy') (#2 #0))) | []
+spine a: a | []
+spine (pi (pi ((sort (s (s 0))) Nat) 2) ((fn (sort (s 0)) #2) (let (sort (s (s 0))) g Nat))): (pi (pi ((sort (s (s 0))) Nat) 2) ((fn (sort (s 0)) #2) (let (sort (s (s 0))) g Nat))) | []
+spine (let ((pi (sort (s 0)) Nat) (fn (sort (s 0)) #2)) ((sort (max (s (s 0)) (s (s 0)))) (g #0)) (f (@ a (s 0)))): (let ((pi (sort (s 0)) Nat) (fn (sort (s 0)) #2)) ((sort (max (s (s 0)) (s (s 0)))) (g #0)) (f (@ a (s 0)))) | []

@@ -1,0 +1,138 @@
+-- tier 1, the contract table: add_zero from the seed shelf: cost 2, nodes 3, moves intro; refl (nodes by hand: 1 + 2)
+use core.kernel
+use lib.shelf as shelf
+use lib.moves as moves
+use lib.engine as engine
+use lib.terms as terms
+use lib.goals as goals
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+ptm (s: str) : Term := results.or_else (StrLit "PARSE-ERR") (kernel.parse s seedenv)
+expd (t: Term) : Term :=
+  match t:
+    NatLit k => numeral k
+    App f a => App (expd f) (expd a)
+    Lam a b => Lam (expd a) (expd b)
+    Pi a b => Pi (expd a) (expd b)
+    Let a v b => Let (expd a) (expd v) (expd b)
+    _ => t
+numeral (k: nat) : Term :=
+  match k:
+    0 => c "Nat.zero"
+    j + 1 => App (c "Nat.succ") (numeral j)
+nfm (ctx: List Term, t: Term, env: Env) : Term :=
+  match kernel.normalize ctx t env:
+    Ok r => expd r
+    Err m => StrLit (cat (Cons "NF-ERR " (Cons m Nil)))
+nfs (t: Term) : Term := nfm Nil t seedenv
+tele (n: nat, t: Term) : (List Term, Term) :=
+  match n:
+    0 => (Nil, t)
+    k + 1 =>
+      match t:
+        Pi a b =>
+          match tele k b:
+            (cx, body) => (lists.append cx (Cons a Nil), body)
+        _ => (Nil, StrLit "TELE-ERR")
+tctx (n: nat, t: Term) : List Term :=
+  match tele n t:
+    (cx, _) => cx
+tprop (n: nat, t: Term) : Term :=
+  match tele n t:
+    (_, p) => p
+emptysh : shelf.Shelf := {env := seedenv, entries := Nil}
+sh0 : shelf.Shelf := results.or_else emptysh (shelf.seed (embed "lib/seed.pk"))
+ob (o: shelf.Origin) : str :=
+  match o:
+    shelf.Seed => "Seed"
+    shelf.Found => "Found"
+nm (e: shelf.Entry) : str := e.name
+nmsof (s: shelf.Shelf) : str := strings.join " " (lists.map nm s.entries)
+ustr (xs: List str) : str := cat (Cons "[" (Cons (strings.join " " xs) (Cons "]" Nil)))
+fent (o: Option shelf.Entry) : str :=
+  match o:
+    None => "none"
+    Some e => cat (Cons e.name (Cons " origin=" (Cons (ob e.origin) (Cons " usable=" (Cons (bs e.usable) (Cons " cost=" (Cons (ns e.cost) (Cons " size=" (Cons (ns e.size) (Cons " uses=" (Cons (ustr e.uses) (Cons " used_by=" (Cons (ns e.used_by) Nil)))))))))))))
+pe (s: shelf.Shelf, text: str) : Term := results.or_else (StrLit "PARSE-ERR") (kernel.parse text s.env)
+adm (name: str, st: str, pf: str, cost: nat, s: shelf.Shelf) : shelf.Shelf :=
+  results.or_else s (shelf.admit name (pe s st) (pe s pf) cost s)
+isok (r: Result str shelf.Shelf) : str := if results.is_ok r then "ok" else "err"
+count (s: shelf.Shelf) : str := ns (lists.length s.entries)
+sz (t: Term) : nat :=
+  match t:
+    App f a => 1 + sz f + sz a
+    Lam a b => 1 + sz a + sz b
+    Pi a b => 1 + sz a + sz b
+    Let a v b => 1 + sz a + sz v + sz b
+    _ => 1
+fnd (name: str, s: shelf.Shelf) : str := fent (shelf.find name s)
+
+oline (o: engine.Outcome, st: Term, env: Env) : str :=
+  match o:
+    engine.Found p c n ms => cat (Cons "found cost=" (Cons (ns c) (Cons " nodes=" (Cons (ns n) (Cons " moves=" (Cons (strings.join "; " ms) (Cons " check=" (Cons (bs (results.is_ok (kernel.check st p env))) Nil))))))))
+    engine.Exhausted n => cat (Cons "exhausted nodes=" (Cons (ns n) Nil))
+    engine.OutOfBudget n => cat (Cons "out of budget nodes=" (Cons (ns n) Nil))
+    engine.Refused p n => cat (Cons "refused nodes=" (Cons (ns n) Nil))
+pv (budget: nat, text: str, s: shelf.Shelf) : str := oline (engine.prove budget (ptm text) s) (ptm text) s.env
+pvt (budget: nat, t: Term, s: shelf.Shelf) : str := oline (engine.prove budget t s) t s.env
+rline (r: engine.Report, env: Env) : str :=
+  cat (Cons r.name (Cons ": " (Cons (oline r.outcome r.statement env) (Cons " admitted=" (Cons (bs r.admitted) Nil)))))
+rlines (rs: List engine.Report, env: Env) : List str := lists.map (fn (r: engine.Report): rline r env) rs
+gs (xs: List (str, str)) : List (str, Term) :=
+  match xs:
+    Nil => Nil
+    Cons p rest =>
+      match p:
+        (n, t) => Cons (n, ptm t) (gs rest)
+goalt (n: str) : (str, Term) :=
+  match lists.find (fn (p: (str, str)): prim.eq_str (first p) n) goals.all:
+    Some p => (n, ptm (second p))
+    None => (n, StrLit "NO-SUCH-GOAL")
+first (p: (str, str)) : str :=
+  match p:
+    (a, _) => a
+second (p: (str, str)) : str :=
+  match p:
+    (_, b) => b
+
+main : str := strings.join "\n" (Cons (lab "add_zero" (pv 20000 "(pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n))" sh0)) Nil)

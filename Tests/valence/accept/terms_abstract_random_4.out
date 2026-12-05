@@ -1,0 +1,6 @@
+abstract (pi 'xy' #0) (pi (a ((2 g) (fn #1 #1))) #3): (pi (a ((2 g) (fn #2 #2))) #4)
+abstract ((((@ g 0) #3) (fn #3 #1)) (#0 #1)) (let ((((@ g 0) #3) (fn #3 #1)) (#0 #1)) (((let 'xy' 3 (sort (s (s 0)))) #3) ((fn #2 #0) (pi Nat #0))) ((sort (imax (s 0) (s (s 0)))) ((#1 #1) ('xy' f)))): (let #0 (((let 'xy' 3 (sort (s (s 0)))) #4) ((fn #3 #0) (pi Nat #0))) ((sort (imax (s 0) (s (s 0)))) ((#2 #2) ('xy' f))))
+abstract 1 1: #0
+abstract #1 (pi #1 (((pi 'b' (sort (max (imax (s 0) (s (s 0))) (s (s 0))))) (g #3)) a)): (pi #0 (((pi 'b' (sort (max (imax (s 0) (s (s 0))) (s (s 0))))) (g #4)) a))
+abstract f (let (#3 ((g 2) (sort (s (max 0 (s (s 0))))))) ((let (fn a #0) #3 (fn (@ Nat (s (s 0))) Nat)) (fn (#1 f) (fn (sort (s (s 0))) 2))) (fn ((Nat f) ((sort (s 0)) 3)) g)): (let (#4 ((g 2) (sort (s (max 0 (s (s 0))))))) ((let (fn a #0) #4 (fn (@ Nat (s (s 0))) Nat)) (fn (#2 #0) (fn (sort (s (s 0))) 2))) (fn ((Nat #1) ((sort (s 0)) 3)) g))
+abstract ((let #0 (sort 0) (sort (s (s 0)))) 3) (fn (#2 ((let #0 (sort 0) (sort (s (s 0)))) 3)) ('b' #1)): (fn (#3 #0) ('b' #2))

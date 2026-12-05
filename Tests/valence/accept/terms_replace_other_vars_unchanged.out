@@ -1,0 +1,4 @@
+replace a b (f g): (f g)
+replace #0 #3 (f #1): (f #1)
+replace (f a) a (a f): (a f)
+replace #2 a (fn Nat #1): (fn Nat #1)

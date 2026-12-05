@@ -1,0 +1,6 @@
+p0 | out of budget | 150
+p1 | found | 5 | 20 | 297 | intro; induction #0; refl; rewrite #0 -> left 0; refl | cong trans | ok
+p2 | found | 3 | 6 | 61 | intro; apply sym; apply p1 | sym p1 | ok
+p3 | out of budget | 150
+p4 | found | 2 | 3 | 7 | intro; refl |  | ok
+p5 | found | 2 | 3 | 21 | intro; apply p2 | p2 | ok

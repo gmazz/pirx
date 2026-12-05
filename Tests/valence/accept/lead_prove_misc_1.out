@@ -1,0 +1,5 @@
+p0 | out of budget | 400
+p1 | out of budget | 400
+p2 | exhausted | 20
+p3 | found | 6 | 21 | 23 | intro; intro; intro; intro; apply sym; apply #0 | sym | ok
+p4 | found | 8 | 38 | 67 | intro; intro; intro; intro; intro; intro; rewrite #0 <- right 0; apply #1 | cong sym trans | ok

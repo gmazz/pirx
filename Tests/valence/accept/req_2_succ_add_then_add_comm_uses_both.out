@@ -1,0 +1,5 @@
+zero_add: found cost=5 nodes=20 moves=intro; induction #0; refl; rewrite #0 -> left 0; refl check=true admitted=true
+succ_add: found cost=6 nodes=28 moves=intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true admitted=true
+add_comm: found cost=6 nodes=32 moves=intro; intro; induction #1; apply zero_add; rewrite #0 <- right 0; apply succ_add check=true admitted=true
+add_comm uses both: true
+add_comm entry: add_comm origin=Found usable=true cost=6 size=299 uses=[cong sym trans zero_add succ_add] used_by=0

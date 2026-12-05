@@ -1,0 +1,7 @@
+use core.kernel
+use lib.terms as terms
+use lib.shelf as shelf
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+emptysh : shelf.Shelf := {env := seedenv, entries := Nil}
+sh0 : shelf.Shelf := results.or_else emptysh (shelf.seed (embed "lib/seed.pk"))
+main : nat := lists.length sh0.entries

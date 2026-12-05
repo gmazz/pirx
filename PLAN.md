@@ -190,20 +190,27 @@ Steps:
       `is_def_eq`, `show`, `parse` and more; `embed` brings a file in as
       text. The whole shelf benchmark runs through it from a Pirx program.
    Traits (M1 step 7) are not needed for this and move after it.
-4. [ ] The system in Pirx, stage 1, on trees: term type, shelf, size-ordered
-   search with holes, repair of a failed `refl` by shelf lemmas, run logs.
-   Tests, as in the prototype: `zero_add` found unaided; `succ_add`; then
-   `add_comm` with those two on the shelf, and again without them (ablation,
-   comparing nodes explored). Every proof found passes the kernel and Lean.
+4. [x] The system in Pirx, stage 1, on trees (contract and results:
+   `docs/search.md`; code in `valence/`; tests `Tests/run_valence.sh`): a
+   shelf with bookkeeping, five moves (`intro`, `refl`, `apply`, `rewrite`,
+   `induction`), iterative deepening on the number of moves with a node
+   budget, the kernel as the gate, run logs, and `valence/verify.sh` to the
+   Pirx kernel and Lean. `zero_add` is found unaided, then `succ_add`, then
+   `add_comm` with both (32 nodes) and without them (483 nodes). In one
+   curriculum 20 of the 23 goals are found, four of the five open ones among
+   them; `succ_inj` and the two cancellation laws are not (they need a step
+   the moves do not have). Every proof passes the kernel and Lean. The logs
+   equal those of an independent model, node for node.
 5. [ ] Net IR: an interaction-combinator reducer written in Pirx; erasure and
    `dup` insertion from checked terms; tested against the kernel's reducer on
    the same terms.
 6. [ ] Superposed search: candidates fused in one term, a fast filter on the
    net, the kernel gate on the survivors. Compared with step 4 on the same
    goals.
-7. [ ] Harder goals: tiers 2 and 3, the open goals (`add_mul`,
-   `add_left_cancel`, `rev_append`, `rev_rev`, `length_rev`), then properties
-   of Pirx programs once arrays exist.
+7. [ ] Harder goals. Stage 1 already finds tiers 2 and 3 except `succ_inj`,
+   `add_right_cancel` and `add_left_cancel`; those three, a larger benchmark
+   on which the shelf's cost shows (every entry adds moves to every goal),
+   then properties of Pirx programs once arrays exist.
 8. [ ] Library learning (repeated sub-proofs become shelf entries) and a
    learned guide for the search.
 
@@ -252,3 +259,9 @@ for a ruling are listed at the end of `docs/reader.md` and in
   and `embed` implemented against an independent corpus; the trusted kernel
   files are unchanged. Corpora: read 180, desugar 53, resolve 154,
   kernel 367, elab 2486, shelf 14, export 392, run 1390.
+- 2026-12-05: proof search stage 1 written in Pirx (`valence/`, track V
+  step 4) against an exact contract, an independent model and an independent
+  corpus: 20 of 23 goals found, all accepted by the kernel and Lean. No
+  change to the compiler. New corpus: valence 343 programs and 4 driver
+  logs. Found on the way: `pirx run` is slow to prepare a structurally
+  recursive definition with many parameters (`docs/run.md`).

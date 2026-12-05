@@ -1,0 +1,6 @@
+p0 | found | 3 | 9 | 173 | intro; rewrite add_comm -> right 0; refl | cong sym trans add_comm | ok
+p1 | found | 3 | 6 | 29 | intro; intro; refl |  | ok
+p2 | exhausted | 5
+p3 | found | 5 | 15 | 131 | intro; intro; intro; apply sym; apply zero_add | sym zero_add | ok
+p4 | found | 2 | 3 | 41 | intro; refl |  | ok
+p5 | found | 2 | 3 | 9 | intro; refl |  | ok

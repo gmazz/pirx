@@ -1,0 +1,6 @@
+replace (fn (#0 f) (#1 Nat.zero)) (let #2 2 'xy') ((fn (#0 f) (#1 Nat.zero)) ((let Nat 'b' (sort (s (s 0)))) (#0 (sort 0)))): ((let #2 2 'xy') ((let Nat 'b' (sort (s (s 0)))) (#0 (sort 0))))
+replace (#2 #1) (#0 g) (pi (fn (#2 #1) ((sort (s (s 0))) a)) Nat.zero): (pi (fn (#0 g) ((sort (s (s 0))) a)) Nat.zero)
+replace (sort (s (s 0))) (#0 Nat) (fn ((pi #1 #2) (let #2 (sort (s (s 0))) Nat)) #0): (fn ((pi #1 #2) (let #2 (#0 Nat) Nat)) #0)
+replace (sort (imax (s 0) (imax (s 0) 0))) (sort (s (s (s 0)))) (sort (imax (s 0) (imax (s 0) 0))): (sort (s (s (s 0))))
+replace (sort (s 0)) ('xy' 'a') ('a' ((fn (sort (s 0)) Nat.zero) (pi a #0))): ('a' ((fn ('xy' 'a') Nat.zero) (pi a #0)))
+replace ('b' #1) (fn 'xy' #1) (let Nat.zero (let (Nat.zero (sort (s 0))) (fn #0 #2) ((@ a 0) #0)) ((pi (sort (max (s 0) 0)) (sort (imax (s 0) (s (s (s 0)))))) (let #3 g #1))): (let Nat.zero (let (Nat.zero (sort (s 0))) (fn #0 #2) ((@ a 0) #0)) ((pi (sort (max (s 0) 0)) (sort (imax (s 0) (s (s (s 0)))))) (let #3 g #1)))

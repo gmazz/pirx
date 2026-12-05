@@ -1,0 +1,6 @@
+root: 0 variables, 1 moves
+  intro [1/45]
+0.0: 1 variables, 1 moves
+  intro [2/43]
+0.0 0.0: 2 variables, 1 moves
+  refl []

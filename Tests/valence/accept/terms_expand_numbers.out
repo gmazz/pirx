@@ -1,0 +1,7 @@
+expand 0: Nat.zero
+expand 1: (Nat.succ Nat.zero)
+expand 2: (Nat.succ (Nat.succ Nat.zero))
+expand 5: (Nat.succ (Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))))
+expand ((add 2) 1): ((add (Nat.succ (Nat.succ Nat.zero))) (Nat.succ Nat.zero))
+expand Nat.zero: Nat.zero
+expand (Nat.succ Nat.zero): (Nat.succ Nat.zero)

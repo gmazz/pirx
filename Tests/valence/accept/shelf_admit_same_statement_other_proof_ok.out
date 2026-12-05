@@ -1,0 +1,4 @@
+ok: ok
+entry: zero_add_b origin=Found usable=true cost=2 size=5 uses=[zero_add] used_by=0
+zero_add used: zero_add origin=Found usable=true cost=5 size=57 uses=[cong] used_by=1
+now a third copy of it: err

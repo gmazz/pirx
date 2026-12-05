@@ -1,0 +1,10 @@
+no_fixpoint: exhausted nodes=41
+zero_is_one: exhausted nodes=5
+add_absorbs: out of budget nodes=500
+mul_zero_id: out of budget nodes=500
+all_equal: out of budget nodes=500
+rev_id: out of budget nodes=500
+add_succ_drop: exhausted nodes=418
+pred_succ_wrong: exhausted nodes=41
+length_zero: out of budget nodes=500
+cancel_wrong: out of budget nodes=500

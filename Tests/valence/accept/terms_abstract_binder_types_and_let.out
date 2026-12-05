@@ -1,0 +1,6 @@
+abstract Nat (fn Nat Nat): (fn #0 #1)
+abstract Nat (pi Nat (pi Nat Nat)): (pi #0 (pi #1 #2))
+abstract #0 (fn #0 #1): (fn #0 #1)
+abstract #0 (let #0 #0 #1): (let #0 #0 #1)
+abstract #0 (let #1 #1 #0): (let #2 #2 #0)
+abstract a (let a f a): (let #0 f #1)

@@ -1,0 +1,6 @@
+expand ((0 (let #2 (@ a (s 0)) #1)) (fn (fn (@ a (s 0)) #3) (pi #1 #1))): ((Nat.zero (let #2 (@ a (s 0)) #1)) (fn (fn (@ a (s 0)) #3) (pi #1 #1)))
+expand (fn (fn a (#3 0)) (((@ a (max 0 0)) Nat) (fn #0 'a'))): (fn (fn a (#3 Nat.zero)) (((@ a (max 0 0)) Nat) (fn #0 'a')))
+expand ((#2 (#3 'xy')) f): ((#2 (#3 'xy')) f)
+expand (fn #2 g): (fn #2 g)
+expand (fn ((pi 'xy' g) #0) 2): (fn ((pi 'xy' g) #0) (Nat.succ (Nat.succ Nat.zero)))
+expand (fn (pi ('a' #0) (pi Nat.zero 3)) (let #0 (#1 #1) #2)): (fn (pi ('a' #0) (pi Nat.zero (Nat.succ (Nat.succ (Nat.succ Nat.zero))))) (let #0 (#1 #1) #2))

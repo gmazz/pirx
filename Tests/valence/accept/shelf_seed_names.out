@@ -1,0 +1,4 @@
+names: Nat Nat.zero Nat.succ Nat.rec Eq Eq.refl Eq.rec add mul pred cong sym trans List List.nil List.cons List.rec append length rev
+count: 20
+same as kernel.names: true
+seed is ok: ok

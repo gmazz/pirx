@@ -1,0 +1,41 @@
+-- lead probe (generated from the lead's model of docs/search.md)
+use core.kernel
+use lib.terms as terms
+use lib.shelf as shelf
+use lib.moves as moves
+use lib.engine as engine
+use lib.goals as goals
+
+accepted (r: engine.Report, p: Term, s: shelf.Shelf) : str :=
+  match kernel.check r.statement p s.env:
+    Ok _ => "ok"
+    Err _ => "REFUSED BY KERNEL"
+
+summary (r: engine.Report, s: shelf.Shelf) : str :=
+  match r.outcome:
+    engine.Found p c n ms => strings.join " | " (Cons r.name (Cons "found" (Cons (prim.show_nat c) (Cons (prim.show_nat n) (Cons (prim.show_nat (terms.size p)) (Cons (strings.join "; " ms) (Cons (strings.join " " (shelf.mentions p s)) (Cons (accepted r p s) Nil))))))))
+    engine.Exhausted n => strings.join " | " (Cons r.name (Cons "exhausted" (Cons (prim.show_nat n) Nil)))
+    engine.OutOfBudget n => strings.join " | " (Cons r.name (Cons "out of budget" (Cons (prim.show_nat n) Nil)))
+    engine.Refused p n => strings.join " | " (Cons r.name (Cons "refused" (Cons (prim.show_nat n) Nil)))
+
+summaries (rs: List engine.Report, s: shelf.Shelf) : List str := lists.map (fn (r: engine.Report): summary r s) rs
+
+s0 : (str, str) := ("p0", "(pi (a Nat) ((@ Eq 1) Nat (add (add (mul a Nat.zero) Nat.zero) (Nat.succ Nat.zero)) (add (mul a Nat.zero) (add Nat.zero (Nat.succ Nat.zero)))))")
+s1 : (str, str) := ("p1", "(pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (add (Nat.succ (add Nat.zero b)) (Nat.succ a)) (Nat.succ (add (Nat.succ a) (add Nat.zero b))))))")
+s2 : (str, str) := ("p2", "(pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat (add a a) (pred (Nat.succ (add a a))))))")
+s3 : (str, str) := ("p3", "(pi (a Nat) (pi (b Nat) ((@ Eq 1) Nat a b)))")
+s4 : (str, str) := ("p4", "(pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat a b) ((@ Eq 1) Nat (add (pred Nat.zero) (Nat.succ (pred Nat.zero))) (Nat.succ (add (pred Nat.zero) (pred Nat.zero)))))))")
+s5 : (str, str) := ("p5", "((@ Eq 1) Nat (mul (Nat.succ Nat.zero) (mul Nat.zero (Nat.succ Nat.zero))) (add (add Nat.zero (Nat.succ Nat.zero)) Nat.zero))")
+probes : List (str, str) := Cons s0 (Cons s1 (Cons s2 (Cons s3 (Cons s4 (Cons s5 Nil)))))
+
+go (s0: shelf.Shelf) : str :=
+  match goals.read probes s0.env:
+    Err m => m
+    Ok ps =>
+      match engine.run 150 ps s0:
+        (s2, rs) => strings.join "\n" (summaries rs s2)
+
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s0 => go s0

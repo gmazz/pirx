@@ -1,0 +1,14 @@
+use core.kernel
+seedenv : Env := results.or_else kernel.empty (kernel.load (embed "lib/seed.pk") kernel.empty)
+kn (o: Option Kind) : str :=
+  match o:
+    None => "none"
+    Some Axiom => "axiom"
+    Some Def => "def"
+    Some Theorem => "theorem"
+    Some Opaque => "opaque"
+    Some Inductive => "inductive"
+    Some Constructor => "constructor"
+    Some Recursor => "recursor"
+    Some Quot => "quot"
+main : str := strings.join "\n" (lists.map (fn (n: str): strings.join " " (Cons n (Cons (kn (kernel.kind n seedenv)) (Cons (strings.join "," (kernel.level_params n seedenv)) (Cons (prim.show_bool (options.is_some (kernel.value_of n seedenv))) Nil))))) (kernel.names seedenv))

@@ -1,0 +1,8 @@
+matches 2 ((add #1) (Nat.succ #0)) ((add Nat.zero) (Nat.succ (Nat.succ Nat.zero))): some [(Nat.succ Nat.zero) ; Nat.zero]
+matches 2 ((add #1) (Nat.succ #0)) ((add Nat.zero) Nat.zero): none
+matches 2 ((add #1) (Nat.succ #0)) ((add (Nat.succ Nat.zero)) #0): none
+matches 2 ((add #1) (Nat.succ #0)) ((add (Nat.succ Nat.zero)) (Nat.succ #0)): some [#0 ; (Nat.succ Nat.zero)]
+matches 1 (Nat.succ #0) (Nat.succ (Nat.succ Nat.zero)): some [(Nat.succ Nat.zero)]
+matches 1 (Nat.succ #0) Nat.zero: none
+matches 2 ((((@ Eq (s 0)) Nat) #1) #0) ((((@ Eq (s 0)) Nat) Nat.zero) Nat.zero): some [Nat.zero ; Nat.zero]
+matches 2 ((((@ Eq (s 0)) Nat) #1) #0) ((((@ Eq 0) Nat) Nat.zero) Nat.zero): none

@@ -1,0 +1,4 @@
+normal [] (pi Nat ((((@ Eq (s 0)) Nat) ((add Nat.zero) #0)) #0)): ok (pi Nat ((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) Nat.zero) (fn Nat (fn Nat (Nat.succ #0)))) #0)) #0))
+normal [] (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) ((add #1) (Nat.succ #0))) (Nat.succ ((add #1) #0))))): ok (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) #1) (fn Nat (fn Nat (Nat.succ #0)))) #0))) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) #1) (fn Nat (fn Nat (Nat.succ #0)))) #0)))))
+normal [] (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) ((add (Nat.succ #1)) #0)) (Nat.succ ((add #1) #0))))): ok (pi Nat (pi Nat ((((@ Eq (s 0)) Nat) (((((@ Nat.rec (s 0)) (fn Nat Nat)) (Nat.succ #1)) (fn Nat (fn Nat (Nat.succ #0)))) #0)) (Nat.succ (((((@ Nat.rec (s 0)) (fn Nat Nat)) #1) (fn Nat (fn Nat (Nat.succ #0)))) #0)))))
+normal [] (pi Nat ((((@ Eq (s 0)) Nat) ((add #0) Nat.zero)) #0)): ok (pi Nat ((((@ Eq (s 0)) Nat) #0) #0))

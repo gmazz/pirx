@@ -1,0 +1,45 @@
+-- size on random terms (generator seed fixed in scratch/tester-valence/gen_terms.py)
+use core.kernel
+use lib.terms as terms
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+
+main : str := strings.join "\n" (Cons (lab "size (pi (((#0 #0) (fn #0 'b')) ((pi #2 'a') (g (@ f (max (s (s 0)) (s 0)))))) ((pi (sort (s 0)) (pi (sort (s (s 0))) #3)) (let Nat.zero ((@ Nat (s (s 0))) (@ f (s (s 0)))) (let #2 Nat.zero 3))))" (ns (terms.size (Pi (App (App (App (Var 0) (Var 0)) (Lam (Var 0) (StrLit "b"))) (App (Pi (Var 2) (StrLit "a")) (App (c "g") (Const "f" (Cons (LMax (LSucc (LSucc LZero)) (LSucc LZero)) Nil))))) (App (Pi (Sort (LSucc LZero)) (Pi (Sort (LSucc (LSucc LZero))) (Var 3))) (Let (c "Nat.zero") (App (Const "Nat" (Cons (LSucc (LSucc LZero)) Nil)) (Const "f" (Cons (LSucc (LSucc LZero)) Nil))) (Let (Var 2) (c "Nat.zero") (NatLit 3)))))))) (Cons (lab "size (pi (((3 (sort (s (s (s 0))))) ('xy' Nat.zero)) f) 3)" (ns (terms.size (Pi (App (App (App (NatLit 3) (Sort (LSucc (LSucc (LSucc LZero))))) (App (StrLit "xy") (c "Nat.zero"))) (c "f")) (NatLit 3))))) (Cons (lab "size ((fn 1 g) (sort (s (s 0))))" (ns (terms.size (App (Lam (NatLit 1) (c "g")) (Sort (LSucc (LSucc LZero))))))) (Cons (lab "size (sort (imax 0 (s 0)))" (ns (terms.size (Sort (LIMax LZero (LSucc LZero)))))) (Cons (lab "size (fn ((let (let (sort (max (max (s (s 0)) (s (s 0))) 0)) #4 #2) g (let #2 2 #2)) #3) (sort (max (s 0) (s 0))))" (ns (terms.size (Lam (App (Let (Let (Sort (LMax (LMax (LSucc (LSucc LZero)) (LSucc (LSucc LZero))) LZero)) (Var 4) (Var 2)) (c "g") (Let (Var 2) (NatLit 2) (Var 2))) (Var 3)) (Sort (LMax (LSucc LZero) (LSucc LZero))))))) (Cons (lab "size (fn ((fn (1 'xy') #0) ('a' (2 #3))) (((pi #1 #2) 2) (fn #4 (Nat.zero a))))" (ns (terms.size (Lam (App (Lam (App (NatLit 1) (StrLit "xy")) (Var 0)) (App (StrLit "a") (App (NatLit 2) (Var 3)))) (App (App (Pi (Var 1) (Var 2)) (NatLit 2)) (Lam (Var 4) (App (c "Nat.zero") (c "a")))))))) Nil))))))

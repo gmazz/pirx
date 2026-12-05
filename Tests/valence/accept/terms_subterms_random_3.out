@@ -1,0 +1,5 @@
+subterms #2: [#2]
+subterms (((fn 0 Nat.zero) (fn #3 #1)) (fn (3 f) (#0 (sort (max 0 (imax (s 0) (s 0))))))): [(((fn 0 Nat.zero) (fn #3 #1)) (fn (3 f) (#0 (sort (max 0 (imax (s 0) (s 0))))))) ; ((fn 0 Nat.zero) (fn #3 #1)) ; (fn 0 Nat.zero) ; 0 ; (fn #3 #1) ; #3 ; (fn (3 f) (#0 (sort (max 0 (imax (s 0) (s 0)))))) ; (3 f) ; 3 ; f]
+subterms ((fn (pi #2 #0) ('xy' 'a')) 'a'): [((fn (pi #2 #0) ('xy' 'a')) 'a') ; (fn (pi #2 #0) ('xy' 'a')) ; (pi #2 #0) ; #2 ; 'a']
+subterms #2: [#2]
+subterms (pi f (f (let #2 'b' #0))): [(pi f (f (let #2 'b' #0))) ; f]

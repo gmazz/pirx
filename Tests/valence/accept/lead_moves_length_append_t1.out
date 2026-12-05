@@ -1,0 +1,70 @@
+root: 0 variables, 1 moves
+  intro [1/135]
+0.0: 1 variables, 1 moves
+  intro [2/131]
+0.0 0.0: 2 variables, 1 moves
+  intro [3/127]
+0.0 0.0 0.0 0.0 4.1: 6 variables, 7 moves
+  apply sym [6/131]
+  rewrite #0 <- right 0 [6/139]
+  rewrite succ_add -> left 0 [6/131]
+  rewrite add_comm -> left 0 [6/131]
+  rewrite add_comm <- left 0 [6/131]
+  induction #1 [6/75 9/135]
+  induction #3 [6/93 9/139]
+0.0 0.0 0.0 3.1: 6 variables, 7 moves
+  apply sym [6/135]
+  rewrite #0 <- right 0 [6/127]
+  rewrite succ_add <- right 0 [6/135]
+  rewrite add_comm -> right 0 [6/135]
+  rewrite add_comm <- right 0 [6/135]
+  induction #1 [6/97 9/143]
+  induction #4 [6/75 9/139]
+0.0 0.0 0.0 4.0 0.0: 3 variables, 6 moves
+  apply sym [3/71]
+  apply zero_add []
+  rewrite zero_add -> left 0 [3/55]
+  rewrite add_comm -> left 0 [3/55]
+  rewrite add_comm <- left 0 [3/55]
+  induction #0 [3/7 6/75]
+0.0 0.0 0.0 3.0 0.0: 3 variables, 2 moves
+  apply sym [3/89]
+  induction #1 [3/7 6/93]
+0.0 0.0 0.0 0.0: 3 variables, 5 moves
+  apply sym [3/127]
+  rewrite add_comm -> left 0 [3/127]
+  rewrite add_comm <- left 0 [3/127]
+  induction #0 [3/89 6/135]
+  induction #1 [3/71 6/131]
+0.0 0.0 0.0 0.0 0.0: 3 variables, 5 moves
+  apply sym [3/127]
+  rewrite add_comm -> right 0 [3/127]
+  rewrite add_comm <- right 0 [3/127]
+  induction #0 [3/89 6/135]
+  induction #1 [3/71 6/131]
+0.0 0.0 0.0 1.0 3.1: 6 variables, 6 moves
+  apply sym [6/135]
+  rewrite succ_add -> right 0 [6/135]
+  rewrite add_comm -> right 0 [6/135]
+  rewrite add_comm <- right 0 [6/135]
+  induction #1 [6/113 9/143]
+  induction #4 [6/59 9/139]
+0.0 0.0 0.0 4.0 4.0: 3 variables, 1 moves
+  refl []
+0.0 0.0 0.0 4.1 4.0: 6 variables, 7 moves
+  apply sym [6/131]
+  rewrite #0 -> left 0 [6/139]
+  rewrite succ_add <- right 0 [6/131]
+  rewrite add_comm -> right 0 [6/131]
+  rewrite add_comm <- right 0 [6/131]
+  induction #1 [6/59 9/135]
+  induction #3 [6/109 9/139]
+0.0 0.0 0.0 4.0 2.0: 3 variables, 1 moves
+  refl []
+0.0 0.0 0.0 3.1 6.0: 6 variables, 6 moves
+  apply sym [6/75]
+  rewrite zero_add -> right 0 [6/59]
+  rewrite succ_add <- right 0 [6/75]
+  rewrite add_comm -> right 0 [6/59]
+  rewrite add_comm <- right 0 [6/59]
+  induction #1 [6/11 9/79]

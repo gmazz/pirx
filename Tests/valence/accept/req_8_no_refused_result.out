@@ -1,0 +1,13 @@
+refused: 0
+found: 5
+add_zero: found cost=2 nodes=3 moves=intro; refl check=true admitted=true
+add_succ: found cost=3 nodes=6 moves=intro; intro; refl check=true admitted=true
+zero_add: found cost=5 nodes=20 moves=intro; induction #0; refl; rewrite #0 -> left 0; refl check=true admitted=true
+succ_add: found cost=6 nodes=28 moves=intro; intro; induction #0; refl; rewrite #0 -> left 0; refl check=true admitted=true
+add_comm: found cost=6 nodes=32 moves=intro; intro; induction #1; apply zero_add; rewrite #0 <- right 0; apply succ_add check=true admitted=true
+no_fixpoint: exhausted nodes=41 admitted=false
+zero_is_one: exhausted nodes=5 admitted=false
+add_absorbs: out of budget nodes=300 admitted=false
+mul_zero_id: out of budget nodes=300 admitted=false
+all_equal: out of budget nodes=300 admitted=false
+rev_id: out of budget nodes=300 admitted=false

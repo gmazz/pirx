@@ -1,0 +1,1 @@
+add_comm: found cost=6 nodes=32 moves=intro; intro; induction #1; apply zero_add; rewrite #0 <- right 0; apply succ_add check=true

@@ -1,0 +1,45 @@
+-- abstract on random terms (the target is often a subterm of the term)
+use core.kernel
+use lib.terms as terms
+c (s: str) : Term := Const s Nil
+c1 (s: str) : Term := Const s (Cons (LSucc LZero) Nil)
+cat (xs: List str) : str := strings.concat xs
+lab (n: str, v: str) : str := cat (Cons n (Cons ": " (Cons v Nil)))
+bs (b: bool) : str := if b then "true" else "false"
+ns (n: nat) : str := prim.show_nat n
+rl (l: Level) : str :=
+  match l:
+    LZero => "0"
+    LSucc a => cat (Cons "(s " (Cons (rl a) (Cons ")" Nil)))
+    LMax a b => cat (Cons "(max " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LIMax a b => cat (Cons "(imax " (Cons (rl a) (Cons " " (Cons (rl b) (Cons ")" Nil)))))
+    LParam s => s
+rt (t: Term) : str :=
+  match t:
+    Var i => cat (Cons "#" (Cons (prim.show_nat i) Nil))
+    Sort l => cat (Cons "(sort " (Cons (rl l) (Cons ")" Nil)))
+    Const s ls =>
+      match ls:
+        Nil => s
+        Cons _ _ => cat (Cons "(@ " (Cons s (Cons " " (Cons (strings.join " " (lists.map rl ls)) (Cons ")" Nil)))))
+    App f a => cat (Cons "(" (Cons (rt f) (Cons " " (Cons (rt a) (Cons ")" Nil)))))
+    Lam a b => cat (Cons "(fn " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Pi a b => cat (Cons "(pi " (Cons (rt a) (Cons " " (Cons (rt b) (Cons ")" Nil)))))
+    Let a v b => cat (Cons "(let " (Cons (rt a) (Cons " " (Cons (rt v) (Cons " " (Cons (rt b) (Cons ")" Nil)))))))
+    NatLit n => prim.show_nat n
+    StrLit s => cat (Cons "'" (Cons s (Cons "'" Nil)))
+rts (xs: List Term) : str := cat (Cons "[" (Cons (strings.join " ; " (lists.map rt xs)) (Cons "]" Nil)))
+ro (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => cat (Cons "some " (Cons (rt t) Nil))
+rb (o: Option Term) : str :=
+  match o:
+    None => "_"
+    Some t => rt t
+rm (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "none"
+    Some xs => cat (Cons "some [" (Cons (strings.join " ; " (lists.map rb xs)) (Cons "]" Nil)))
+
+main : str := strings.join "\n" (Cons (lab "abstract (pi a Nat) (pi ((3 3) (fn 2 #1)) (pi (#3 (@ f (s 0))) (#0 #1)))" (rt (terms.abstract (Pi (c "a") (c "Nat")) (Pi (App (App (NatLit 3) (NatLit 3)) (Lam (NatLit 2) (Var 1))) (Pi (App (Var 3) (c1 "f")) (App (Var 0) (Var 1))))))) (Cons (lab "abstract Nat (fn (fn (pi Nat 0) ((@ a (s (s 0))) 1)) ((fn g #2) (let Nat (sort (max (imax (s (s 0)) (s 0)) (s (s 0)))) #0)))" (rt (terms.abstract (c "Nat") (Lam (Lam (Pi (c "Nat") (NatLit 0)) (App (Const "a" (Cons (LSucc (LSucc LZero)) Nil)) (NatLit 1))) (App (Lam (c "g") (Var 2)) (Let (c "Nat") (Sort (LMax (LIMax (LSucc (LSucc LZero)) (LSucc LZero)) (LSucc (LSucc LZero)))) (Var 0))))))) (Cons (lab "abstract #2 (fn ((sort (s (max (s (s 0)) 0))) (#0 #2)) ((pi Nat (sort (imax (max (s (s 0)) (s 0)) (s (s 0))))) (fn Nat.zero #2)))" (rt (terms.abstract (Var 2) (Lam (App (Sort (LSucc (LMax (LSucc (LSucc LZero)) LZero))) (App (Var 0) (Var 2))) (App (Pi (c "Nat") (Sort (LIMax (LMax (LSucc (LSucc LZero)) (LSucc LZero)) (LSucc (LSucc LZero))))) (Lam (c "Nat.zero") (Var 2))))))) (Cons (lab "abstract 0 0" (rt (terms.abstract (NatLit 0) (NatLit 0)))) (Cons (lab "abstract #1 #1" (rt (terms.abstract (Var 1) (Var 1)))) (Cons (lab "abstract (f (@ f (s (s 0)))) (pi (fn (f (@ f (s (s 0)))) (pi #2 #1)) (let (f g) (g a) (#0 #3)))" (rt (terms.abstract (App (c "f") (Const "f" (Cons (LSucc (LSucc LZero)) Nil))) (Pi (Lam (App (c "f") (Const "f" (Cons (LSucc (LSucc LZero)) Nil))) (Pi (Var 2) (Var 1))) (Let (App (c "f") (c "g")) (App (c "g") (c "a")) (App (Var 0) (Var 3))))))) Nil))))))

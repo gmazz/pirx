@@ -1,0 +1,74 @@
+root: 0 variables, 1 moves
+  intro [1/41]
+0.0: 1 variables, 1 moves
+  intro [2/39]
+0.0 0.0: 2 variables, 8 moves
+  apply sym [2/39]
+  apply add_comm []
+  rewrite add_comm -> left 0 [2/39]
+  rewrite add_comm -> right 0 [2/39]
+  rewrite add_comm <- left 0 [2/39]
+  rewrite add_comm <- right 0 [2/39]
+  induction #0 [2/23 4/43]
+  induction #1 [2/23 4/43]
+0.0 0.0 3.0: 2 variables, 1 moves
+  refl []
+0.0 0.0 6.0 4.1: 4 variables, 9 moves
+  apply sym [4/27]
+  rewrite #0 -> left 0 [4/43]
+  rewrite #0 -> right 0 [4/43]
+  rewrite #0 <- right 0 [4/11]
+  rewrite zero_add -> right 0 [4/11]
+  rewrite succ_add <- right 0 [4/27]
+  rewrite add_comm -> right 0 [4/11]
+  rewrite add_comm <- right 0 [4/11]
+  induction #1 [4/11 6/31]
+0.0 0.0 7.0 2.0: 2 variables, 1 moves
+  refl []
+0.0 0.0 7.0 3.0: 2 variables, 1 moves
+  refl []
+0.0 0.0 2.0: 2 variables, 1 moves
+  refl []
+0.0 0.0 0.0 6.0: 2 variables, 6 moves
+  apply sym [2/23]
+  apply zero_add []
+  rewrite zero_add -> left 0 [2/7]
+  rewrite add_comm -> left 0 [2/7]
+  rewrite add_comm <- left 0 [2/7]
+  induction #1 [2/7 4/27]
+0.0 0.0 6.1 8.0: 4 variables, 5 moves
+  apply sym [4/27]
+  rewrite succ_add -> right 0 [4/27]
+  rewrite add_comm -> right 0 [4/11]
+  rewrite add_comm <- right 0 [4/11]
+  induction #3 [4/11 6/31]
+0.0 0.0 6.0 2.0: 2 variables, 1 moves
+  refl []
+0.0 0.0 6.1 6.0: 4 variables, 10 moves
+  apply sym [4/43]
+  rewrite #0 <- left 0 [4/43]
+  rewrite succ_add -> right 0 [4/43]
+  rewrite succ_add <- left 0 [4/43]
+  rewrite add_comm -> left 0 [4/43]
+  rewrite add_comm -> right 0 [4/43]
+  rewrite add_comm <- left 0 [4/43]
+  rewrite add_comm <- right 0 [4/43]
+  induction #1 [4/43 6/47]
+  induction #3 [4/11 6/47]
+0.0 0.0 6.0 0.0: 2 variables, 6 moves
+  apply sym [2/23]
+  apply zero_add []
+  rewrite zero_add -> left 0 [2/7]
+  rewrite add_comm -> left 0 [2/7]
+  rewrite add_comm <- left 0 [2/7]
+  induction #1 [2/7 4/27]
+0.0 0.0 6.1 3.0: 4 variables, 9 moves
+  apply sym [4/43]
+  rewrite succ_add -> left 0 [4/43]
+  rewrite succ_add -> right 0 [4/43]
+  rewrite add_comm -> left 0 [4/43]
+  rewrite add_comm -> right 0 [4/43]
+  rewrite add_comm <- left 0 [4/43]
+  rewrite add_comm <- right 0 [4/43]
+  induction #1 [4/27 6/47]
+  induction #3 [4/27 6/47]

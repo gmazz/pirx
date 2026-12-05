@@ -1,0 +1,5 @@
+unbound var: err
+bad application: err
+unknown const: err
+var in ctx: ok #0
+wrong level count: err

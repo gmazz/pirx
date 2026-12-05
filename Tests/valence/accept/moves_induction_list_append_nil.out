@@ -1,0 +1,14 @@
+steps: 2
+labels: apply sym | induction #0
+step 0: apply sym
+step 0 goals: 1
+step 0 goal 0 ctx: [(List #0) ; (sort (s 0))]
+step 0 goal 0 prop: ((((@ Eq (s 0)) (List #1)) #0) ((((((@ List.rec (s 0)) #1) (fn (List #1) (List #2))) (List.nil #1)) (fn #1 (fn (List #2) (fn (List #3) (((List.cons #4) #2) #0))))) #0))
+step 0 build: true
+step 1: induction #0
+step 1 goals: 2
+step 1 goal 0 ctx: [(List #0) ; (sort (s 0))]
+step 1 goal 0 prop: ((((@ Eq (s 0)) (List #1)) (List.nil #1)) (List.nil #1))
+step 1 goal 1 ctx: [((((@ Eq (s 0)) (List #3)) ((((((@ List.rec (s 0)) #3) (fn (List #3) (List #4))) (List.nil #3)) (fn #3 (fn (List #4) (fn (List #5) (((List.cons #6) #2) #0))))) #0)) #0) ; (List #2) ; #1 ; (List #0) ; (sort (s 0))]
+step 1 goal 1 prop: ((((@ Eq (s 0)) (List #4)) (((List.cons #4) #2) ((((((@ List.rec (s 0)) #4) (fn (List #4) (List #5))) (List.nil #4)) (fn #4 (fn (List #5) (fn (List #6) (((List.cons #7) #2) #0))))) #1))) (((List.cons #4) #2) #1))
+step 1 build: true

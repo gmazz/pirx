@@ -1,0 +1,6 @@
+p0 | found | 2 | 3 | 27 | intro; refl |  | ok
+p1 | exhausted | 5
+p2 | found | 4 | 10 | 59 | intro; intro; intro; refl |  | ok
+p3 | exhausted | 5
+p4 | found | 3 | 6 | 97 | intro; intro; refl |  | ok
+p5 | exhausted | 5
