@@ -1,0 +1,180 @@
+-- Definitions for the net benchmark (docs/net.md), on top of seed.pk:
+-- booleans, more arithmetic, higher-order functions, trees, pairs, a type
+-- with an index, and two uses of an equality proof in a computation.
+
+(inductive Bool () () Type
+  (Bool.false Bool)
+  (Bool.true Bool))
+
+(def not () (-> Bool Bool)
+  (fn (b Bool) ((@ Bool.rec 1) (fn (x Bool) Bool) Bool.true Bool.false b)))
+
+(def even () (-> Nat Bool)
+  (fn (n Nat) ((@ Nat.rec 1) (fn (k Nat) Bool) Bool.true (fn (k Nat) (fn (r Bool) (not r))) n)))
+
+(def sub () (-> Nat (-> Nat Nat))
+  (fn (m Nat) (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) m (fn (k Nat) (fn (r Nat) (pred r))) n))))
+
+-- m <= n, by recursion on m with a result that is a function of n.
+(def leb () (-> Nat (-> Nat Bool))
+  (fn (m Nat)
+    ((@ Nat.rec 1) (fn (k Nat) (-> Nat Bool)) (fn (n Nat) Bool.true)
+      (fn (k Nat) (fn (r (-> Nat Bool)) (fn (n Nat)
+        ((@ Nat.rec 1) (fn (j Nat) Bool) Bool.false (fn (j Nat) (fn (q Bool) (r j))) n))))
+      m)))
+
+(def double () (-> Nat Nat) (fn (n Nat) (add n n)))
+
+(def fact () (-> Nat Nat)
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) (Nat.succ Nat.zero)
+      (fn (k Nat) (fn (r Nat) (mul (Nat.succ k) r))) n)))
+
+(def pow () (-> Nat (-> Nat Nat))
+  (fn (b Nat) (fn (e Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Nat) (Nat.succ Nat.zero) (fn (k Nat) (fn (r Nat) (mul r b))) e))))
+
+-- Ackermann's function: the result of the outer recursion is a function
+-- that the inner recursion uses twice.
+(def ack () (-> Nat (-> Nat Nat))
+  (fn (m Nat)
+    ((@ Nat.rec 1) (fn (k Nat) (-> Nat Nat)) (fn (n Nat) (Nat.succ n))
+      (fn (k Nat) (fn (f (-> Nat Nat)) (fn (n Nat)
+        ((@ Nat.rec 1) (fn (j Nat) Nat) (f (Nat.succ Nat.zero)) (fn (j Nat) (fn (r Nat) (f r))) n))))
+      m)))
+
+(def iter () (pi (A Type) (-> Nat (-> (-> A A) (-> A A))))
+  (fn (A Type) (fn (n Nat) (fn (f (-> A A)) (fn (x A)
+    ((@ Nat.rec 1) (fn (k Nat) A) x (fn (k Nat) (fn (r A) (f r))) n))))))
+
+(def twice () (pi (A Type) (-> (-> A A) (-> A A)))
+  (fn (A Type) (fn (f (-> A A)) (fn (x A) (f (f x))))))
+
+(def compose () (pi (A Type) (pi (B Type) (pi (C Type) (-> (-> B C) (-> (-> A B) (-> A C))))))
+  (fn (A Type) (fn (B Type) (fn (C Type) (fn (g (-> B C)) (fn (f (-> A B)) (fn (x A) (g (f x)))))))))
+
+(def map () (pi (A Type) (pi (B Type) (-> (-> A B) (-> (List A) (List B)))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A B)) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) (List B)) (List.nil B)
+      (fn (x A) (fn (t (List A)) (fn (r (List B)) (List.cons B (f x) r)))) xs))))))
+
+(def foldr () (pi (A Type) (pi (B Type) (-> (-> A (-> B B)) (-> B (-> (List A) B)))))
+  (fn (A Type) (fn (B Type) (fn (f (-> A (-> B B))) (fn (z B) (fn (xs (List A))
+    ((@ List.rec 1) A (fn (l (List A)) B) z
+      (fn (x A) (fn (t (List A)) (fn (r B) (f x r)))) xs)))))))
+
+(def sum () (-> (List Nat) Nat)
+  (fn (xs (List Nat)) (foldr Nat Nat add Nat.zero xs)))
+
+-- n - 1, ..., 1, 0
+(def range () (-> Nat (List Nat))
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) (List Nat)) (List.nil Nat)
+      (fn (k Nat) (fn (r (List Nat)) (List.cons Nat k r))) n)))
+
+(def insert () (-> Nat (-> (List Nat) (List Nat)))
+  (fn (a Nat) (fn (xs (List Nat))
+    ((@ List.rec 1) Nat (fn (l (List Nat)) (List Nat)) (List.cons Nat a (List.nil Nat))
+      (fn (x Nat) (fn (t (List Nat)) (fn (r (List Nat))
+        ((@ Bool.rec 1) (fn (b Bool) (List Nat))
+          (List.cons Nat x r)
+          (List.cons Nat a (List.cons Nat x t))
+          (leb a x)))))
+      xs))))
+
+(def isort () (-> (List Nat) (List Nat))
+  (fn (xs (List Nat)) (foldr Nat (List Nat) insert (List.nil Nat) xs)))
+
+-- Binary trees with a number at each node.
+(inductive Tree () () Type
+  (Tree.leaf Tree)
+  (Tree.node (-> Tree (-> Nat (-> Tree Tree)))))
+
+-- The full tree of depth n; both sides are the same tree.
+(def full () (-> Nat Tree)
+  (fn (n Nat)
+    ((@ Nat.rec 1) (fn (k Nat) Tree) Tree.leaf (fn (k Nat) (fn (r Tree) (Tree.node r k r))) n)))
+
+(def tsize () (-> Tree Nat)
+  (fn (t Tree)
+    ((@ Tree.rec 1) (fn (x Tree) Nat) Nat.zero
+      (fn (l Tree) (fn (v Nat) (fn (r Tree) (fn (a Nat) (fn (b Nat) (Nat.succ (add a b)))))))
+      t)))
+
+(def tsum () (-> Tree Nat)
+  (fn (t Tree)
+    ((@ Tree.rec 1) (fn (x Tree) Nat) Nat.zero
+      (fn (l Tree) (fn (v Nat) (fn (r Tree) (fn (a Nat) (fn (b Nat) (add a (add v b)))))))
+      t)))
+
+(def mirror () (-> Tree Tree)
+  (fn (t Tree)
+    ((@ Tree.rec 1) (fn (x Tree) Tree) Tree.leaf
+      (fn (l Tree) (fn (v Nat) (fn (r Tree) (fn (a Tree) (fn (b Tree) (Tree.node b v a))))))
+      t)))
+
+(def flatten () (-> Tree (List Nat))
+  (fn (t Tree)
+    ((@ Tree.rec 1) (fn (x Tree) (List Nat)) (List.nil Nat)
+      (fn (l Tree) (fn (v Nat) (fn (r Tree) (fn (a (List Nat)) (fn (b (List Nat))
+        (append Nat a (List.cons Nat v b)))))))
+      t)))
+
+-- Pairs, and Fibonacci numbers through a pair.
+(inductive Pair () ((A Type) (B Type)) Type
+  (Pair.mk (-> A (-> B (Pair A B)))))
+
+(def fst () (pi (A Type) (pi (B Type) (-> (Pair A B) A)))
+  (fn (A Type) (fn (B Type) (fn (p (Pair A B))
+    ((@ Pair.rec 1) A B (fn (x (Pair A B)) A) (fn (a A) (fn (b B) a)) p)))))
+
+(def snd () (pi (A Type) (pi (B Type) (-> (Pair A B) B)))
+  (fn (A Type) (fn (B Type) (fn (p (Pair A B))
+    ((@ Pair.rec 1) A B (fn (x (Pair A B)) B) (fn (a A) (fn (b B) b)) p)))))
+
+(def fib () (-> Nat Nat)
+  (fn (n Nat)
+    (fst Nat Nat
+      ((@ Nat.rec 1) (fn (k Nat) (Pair Nat Nat)) (Pair.mk Nat Nat Nat.zero (Nat.succ Nat.zero))
+        (fn (k Nat) (fn (r (Pair Nat Nat))
+          (Pair.mk Nat Nat (snd Nat Nat r) (add (fst Nat Nat r) (snd Nat Nat r)))))
+        n))))
+
+-- Lists with their length in the type.
+(inductive Vec () ((A Type)) (-> Nat Type)
+  (Vec.nil (Vec A Nat.zero))
+  (Vec.cons (pi (n Nat) (-> A (-> (Vec A n) (Vec A (Nat.succ n)))))))
+
+(def vrep () (pi (n Nat) (-> Nat (Vec Nat n)))
+  (fn (n Nat) (fn (a Nat)
+    ((@ Nat.rec 1) (fn (k Nat) (Vec Nat k)) (Vec.nil Nat)
+      (fn (k Nat) (fn (r (Vec Nat k)) (Vec.cons Nat k a r))) n))))
+
+(def vsum () (pi (n Nat) (-> (Vec Nat n) Nat))
+  (fn (n Nat) (fn (v (Vec Nat n))
+    ((@ Vec.rec 1) Nat (fn (k Nat) (fn (w (Vec Nat k)) Nat)) Nat.zero
+      (fn (k Nat) (fn (x Nat) (fn (t (Vec Nat k)) (fn (r Nat) (add x r)))))
+      n v))))
+
+-- A value carried along an equality proof.
+(theorem zero_add () (pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))
+  (fn (n Nat)
+    ((@ Nat.rec 0) (fn (k Nat) ((@ Eq 1) Nat (add Nat.zero k) k))
+      ((@ Eq.refl 1) Nat Nat.zero)
+      (fn (k Nat) (fn (ih ((@ Eq 1) Nat (add Nat.zero k) k))
+        (cong Nat Nat Nat.succ (add Nat.zero k) k ih)))
+      n)))
+
+(def vcast () (pi (a Nat) (pi (b Nat) (-> ((@ Eq 1) Nat a b) (-> (Vec Nat a) (Vec Nat b)))))
+  (fn (a Nat) (fn (b Nat) (fn (h ((@ Eq 1) Nat a b)) (fn (v (Vec Nat a))
+    ((@ Eq.rec 1 1) Nat a (fn (y Nat) (fn (e ((@ Eq 1) Nat a y)) (Vec Nat y))) v b h))))))
+
+-- Church numerals: functions that use their argument several times.
+(def Church () (Type 1) (pi (A Type) (-> (-> A A) (-> A A))))
+
+(def c2 () Church (fn (A Type) (fn (f (-> A A)) (fn (x A) (f (f x))))))
+
+(def c3 () Church (fn (A Type) (fn (f (-> A A)) (fn (x A) (f (f (f x)))))))
+
+(def cnat () (-> Church Nat) (fn (c Church) (c Nat Nat.succ Nat.zero)))

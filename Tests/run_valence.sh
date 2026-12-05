@@ -7,7 +7,9 @@
 #
 # 1. Tests/valence/accept: test programs, through Tests/run_interp.sh.
 # 2. Each driver valence/NAME.px must print exactly Tests/valence/logs/NAME.log.
-# 3. Each of those logs must pass valence/verify.sh (the Pirx kernel and Lean).
+# 3. Each log of the search (docs/search.md) must pass valence/verify.sh (the
+#    Pirx kernel and Lean). The logs of the net drivers (docs/net.md: nets,
+#    sups) hold no theorems and are only compared.
 
 PIRX="${PIRX:-.lake/build/bin/pirx}"
 export PIRX
@@ -26,6 +28,14 @@ for d in $drivers; do
     echo "FAIL driver $d: log differs from Tests/valence/logs/$d.log"; fail=1
   fi
   valence/verify.sh "Tests/valence/logs/$d.log" || fail=1
+done
+for d in nets sups; do
+  [ -e "valence/$d.px" ] || continue
+  if "$PIRX" run "valence/$d.px" > "$tmp/$d.log" 2> "$tmp/$d.err" && cmp -s "$tmp/$d.log" "Tests/valence/logs/$d.log"; then
+    echo "driver $d: log as expected"
+  else
+    echo "FAIL driver $d: log differs from Tests/valence/logs/$d.log"; fail=1
+  fi
 done
 [ "$fail" -eq 0 ] && echo "valence tests: all passed"
 exit "$fail"
