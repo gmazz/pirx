@@ -80,7 +80,7 @@ prints as `(end)` or `(more A B)`.
 pub chain (xs: List Net) : Net              -- More x0 (More x1 ... End)
 pub items (n: Net) : List Net               -- the elements of a chain; Nil for anything else
 pub con (tag: nat, fields: List Net) : Net
-pub mat (s: Net, branches: List Net) : Net
+pub cases (s: Net, branches: List Net) : Net   -- Mat s (chain branches); `mat` cannot be a definition name in Pirx
 pub apps (head: Net, args: List Net) : Net
 pub lams (xs: List nat, body: Net) : Net
 pub number (n: nat) : Net                   -- n as (con 1 (con 1 ... (con 0)))
