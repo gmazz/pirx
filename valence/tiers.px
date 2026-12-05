@@ -1,0 +1,14 @@
+-- One curriculum: the 23 goals of tiers 1 to 3, in order, on one shelf.
+use lib.shelf as shelf
+use lib.engine as engine
+use lib.goals as goals
+
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      match goals.read goals.all s.env:
+        Err m => m
+        Ok gs =>
+          (last, reports) := engine.run 20000 gs s
+          engine.log reports last

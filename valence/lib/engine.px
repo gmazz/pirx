@@ -1,8 +1,17 @@
 -- The strategy, the run loop and the log (docs/search.md, "Strategy" and
--- "Running goals"). INTERFACE STUB: the signatures are the contract; the
--- bodies are placeholders.
+-- "Running goals").
+--
+-- `prove` deepens a bound on the cost, 1, 2, 3, ...; `solve` explores one
+-- goal within a bound, trying its moves in order and giving each sub-goal but
+-- the last its smallest proof (`smallest`). The node counter is threaded
+-- through every call, over the whole search; reaching the budget when a node
+-- is needed stops everything.
 use core.kernel
 use lib.shelf (Shelf)
+use lib.shelf as shelf
+use lib.moves (Goal, Step)
+use lib.moves as moves
+use lib.terms as terms
 
 pub type Outcome :=
   Found (proof: Term, cost: nat, nodes: nat, moves: List str)
@@ -12,7 +21,120 @@ pub type Outcome :=
 
 pub Report := record { name: str, statement: Term, outcome: Outcome, admitted: bool }
 
-pub prove (budget: nat, statement: Term, s: Shelf) : Outcome := Exhausted 0
-pub run (budget: nat, goals: List (str, Term), s: Shelf) : (Shelf, List Report) := (s, Nil)
-pub render (r: Report, s: Shelf) : str := ""
-pub log (reports: List Report, s: Shelf) : str := ""
+-- The result of `solve`: a proof with its cost and its labels in pre-order;
+-- a failure, cut or not; or the budget reached.
+type Solved := Proved (proof: Term, cost: nat, labels: List str) | Failed (cut: bool) | Stopped
+
+-- The result of the sub-goals of one step.
+type Subs := AllProved (proofs: List Term, cost: nat, labels: List str) | SubFailed (cut: bool) | SubStopped
+
+-- The search's fixed parts.
+Search := record { budget: nat, shelf: Shelf }
+
+is_prop (t: Term, env: Env) : bool :=
+  match infer Nil t env:
+    Err m => false
+    Ok ty =>
+      match is_def_eq Nil ty (Sort LZero) env:
+        Ok x => x
+        Err m => false
+
+-- An ancestor with as many context variables and the same proposition.
+same_goal (depth: nat, p: Term, a: (nat, Term)) : bool :=
+  match a:
+    (d, q) => d == depth and same q p
+
+partial solve (sr: Search, g: Goal, bound: nat, anc: List (nat, Term), nodes: nat) : (Solved, nat) :=
+  p := results.or_else g.prop (terms.normal g.ctx g.prop sr.shelf.env)
+  depth := lists.length g.ctx
+  if lists.any (fn (a: (nat, Term)): same_goal depth p a) anc then (Failed false, nodes)
+  else if nodes >= sr.budget then (Stopped, nodes)
+  else
+    steps := moves.of (moves.goal g.ctx p) sr.shelf
+    try_steps sr steps bound (Cons (depth, p) anc) (nodes + 1) false
+
+partial try_steps (sr: Search, steps: List Step, bound: nat, anc: List (nat, Term), nodes: nat, cut: bool) : (Solved, nat) :=
+  match steps:
+    Nil => (Failed cut, nodes)
+    Cons st rest =>
+      k := lists.length st.goals
+      if 1 + k > bound then try_steps sr rest bound anc nodes true
+      else
+        (r, n2) := try_subgoals sr st.goals k 0 (bound - 1) anc nodes Nil 0 Nil
+        match r:
+          SubStopped => (Stopped, n2)
+          SubFailed c => try_steps sr rest bound anc n2 (cut or c)
+          AllProved ps c ls => (Proved (st.build ps) (1 + c) (Cons st.label ls), n2)
+
+partial try_subgoals (sr: Search, gs: List Goal, k: nat, j: nat, rest: nat, anc: List (nat, Term), nodes: nat, ps: List Term, cost: nat, labels: List str) : (Subs, nat) :=
+  match gs:
+    Nil => (AllProved (lists.rev ps) cost labels, nodes)
+    Cons g more =>
+      limit := rest - (k - 1 - j)
+      (r, n2) := if j + 1 < k then smallest sr g limit anc nodes 1 else solve sr g limit anc nodes
+      match r:
+        Stopped => (SubStopped, n2)
+        Failed c => (SubFailed c, n2)
+        Proved pf c ls => try_subgoals sr more k (j + 1) (rest - c) anc n2 (Cons pf ps) (cost + c) (lists.append labels ls)
+
+partial smallest (sr: Search, g: Goal, limit: nat, anc: List (nat, Term), nodes: nat, b: nat) : (Solved, nat) :=
+  (r, n2) := solve sr g b anc nodes
+  match r:
+    Failed c => if c and b < limit then smallest sr g limit anc n2 (b + 1) else (r, n2)
+    _ => (r, n2)
+
+partial deepen (sr: Search, statement: Term, bound: nat, nodes: nat) : Outcome :=
+  (r, n2) := solve sr (moves.goal Nil statement) bound Nil nodes
+  match r:
+    Stopped => OutOfBudget sr.budget
+    Failed c => if c then deepen sr statement (bound + 1) n2 else Exhausted n2
+    Proved pf c ls =>
+      match check statement pf sr.shelf.env:
+        Ok u => Found pf c n2 ls
+        Err m => Refused pf n2
+
+pub prove (budget: nat, statement: Term, s: Shelf) : Outcome :=
+  if is_prop statement s.env then deepen {budget := budget, shelf := s} statement 1 0
+  else Exhausted 0
+
+run_go (budget: nat, goals: List (str, Term), s: Shelf, acc: List Report) : (Shelf, List Report) :=
+  match goals:
+    Nil => (s, lists.rev acc)
+    Cons g rest =>
+      (name, st) := g
+      o := prove budget st s
+      match o:
+        Found pf c n ls =>
+          match shelf.admit name st pf c s:
+            Ok s2 => run_go budget rest s2 (Cons {name := name, statement := st, outcome := o, admitted := true} acc)
+            Err m => run_go budget rest s (Cons {name := name, statement := st, outcome := o, admitted := false} acc)
+        _ => run_go budget rest s (Cons {name := name, statement := st, outcome := o, admitted := false} acc)
+
+pub run (budget: nat, goals: List (str, Term), s: Shelf) : (Shelf, List Report) := run_go budget goals s Nil
+
+line (key: str, value: str) : str := strings.concat (Cons "  " (Cons key (Cons " " (Cons value Nil))))
+
+uses_line (names: List str) : str :=
+  match names:
+    Nil => "  uses"
+    Cons n rest => line "uses" (strings.join " " names)
+
+theorem_text (name: str, statement: Term, proof: Term) : str :=
+  strings.concat (Cons "(theorem " (Cons name (Cons " () " (Cons (show statement) (Cons " " (Cons (show proof) (Cons ")" Nil)))))))
+
+body_lines (r: Report, s: Shelf) : List str :=
+  match r.outcome:
+    Found pf c n ls =>
+      tail := if r.admitted then Nil else Cons "  not admitted" Nil
+      thm := Cons (line "theorem" (theorem_text r.name r.statement pf)) tail
+      mvs := Cons (line "moves" (strings.join "; " ls)) thm
+      uss := Cons (uses_line (shelf.mentions pf s)) mvs
+      Cons (line "result" "found") (Cons (line "cost" (prim.show_nat c)) (Cons (line "nodes" (prim.show_nat n)) (Cons (line "size" (prim.show_nat (terms.size pf))) uss)))
+    Exhausted n => Cons (line "result" "exhausted") (Cons (line "nodes" (prim.show_nat n)) Nil)
+    OutOfBudget n => Cons (line "result" "out of budget") (Cons (line "nodes" (prim.show_nat n)) Nil)
+    Refused pf n => Cons (line "result" "refused") (Cons (line "nodes" (prim.show_nat n)) (Cons (line "term" (show pf)) Nil))
+
+pub render (r: Report, s: Shelf) : str :=
+  strings.join "\n" (Cons (prim.append_str "goal " r.name) (Cons (line "statement" (show r.statement)) (body_lines r s)))
+
+pub log (reports: List Report, s: Shelf) : str := strings.join "\n" (lists.map (fn (r: Report): render r s) reports)

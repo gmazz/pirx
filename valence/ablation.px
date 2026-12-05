@@ -1,0 +1,51 @@
+-- The ablation: `add_comm` after `zero_add` and `succ_add` are on the shelf,
+-- then `add_comm` alone from the seed shelf, and the two node counts.
+use lib.shelf as shelf
+use lib.shelf (Shelf)
+use lib.engine as engine
+use lib.engine (Report, Outcome)
+use lib.goals as goals
+use core.kernel as kernel
+
+named (names: List str, gs: List (str, kernel.Term)) : List (str, kernel.Term) :=
+  lists.filter (fn (g: (str, kernel.Term)): pick names g) gs
+
+pick (names: List str, g: (str, kernel.Term)) : bool :=
+  match g:
+    (n, t) => lists.member prim.eq_str n names
+
+renamed (name: str, gs: List (str, kernel.Term)) : List (str, kernel.Term) :=
+  lists.map (fn (g: (str, kernel.Term)): rename name g) gs
+
+rename (name: str, g: (str, kernel.Term)) : (str, kernel.Term) :=
+  match g:
+    (n, t) => (name, t)
+
+nodes_of (o: Outcome) : nat :=
+  match o:
+    engine.Found pf c n ls => n
+    engine.Exhausted n => n
+    engine.OutOfBudget n => n
+    engine.Refused pf n => n
+
+-- The nodes of the last report.
+last_nodes (rs: List Report) : nat :=
+  match lists.last rs:
+    None => 0
+    Some r => nodes_of r.outcome
+
+report (s: Shelf, gs: List (str, kernel.Term)) : str :=
+  (s1, r1) := engine.run 20000 (named (Cons "zero_add" (Cons "succ_add" (Cons "add_comm" Nil))) gs) s
+  (s2, r2) := engine.run 20000 (renamed "add_comm_unaided" (named (Cons "add_comm" Nil) gs)) s
+  n1 := last_nodes r1
+  n2 := last_nodes r2
+  summary := strings.concat (Cons "ablation add_comm: " (Cons (prim.show_nat n1) (Cons " nodes with the shelf, " (Cons (prim.show_nat n2) (Cons " without" Nil)))))
+  strings.join "\n" (Cons (engine.log r1 s1) (Cons (engine.log r2 s2) (Cons summary Nil)))
+
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      match goals.read goals.tier1 s.env:
+        Err m => m
+        Ok gs => report s gs

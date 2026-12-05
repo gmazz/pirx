@@ -1,0 +1,14 @@
+-- Tier 1: the six goals of addition, in one run on the seed shelf.
+use lib.shelf as shelf
+use lib.engine as engine
+use lib.goals as goals
+
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      match goals.read goals.tier1 s.env:
+        Err m => m
+        Ok gs =>
+          (last, reports) := engine.run 20000 gs s
+          engine.log reports last
