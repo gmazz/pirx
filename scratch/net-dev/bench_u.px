@@ -1,0 +1,17 @@
+R := record { a: nat, b: nat, c: nat, d: nat, e: nat, f: nat, g: nat, h: nat, i: nat, j: nat, k: nat, l: nat, m: nat }
+type U := MkU nat nat nat nat nat nat nat nat nat nat nat nat nat
+
+bump_r (r: R) : R := {a := r.a + 1, b := r.b, c := r.c, d := r.d, e := r.e, f := r.f, g := r.g, h := r.h, i := r.i, j := r.j, k := r.k, l := r.l, m := r.m}
+
+bump_u (u: U) : U :=
+  match u:
+    MkU a b c d e f g h i j k l m => MkU (a + 1) b c d e f g h i j k l m
+
+partial loop_r (n: nat, r: R) : nat := if n == 0 then r.a else loop_r (n - 1) (bump_r r)
+partial loop_u (n: nat, u: U) : nat :=
+  if n == 0 then
+    match u:
+      MkU a b c d e f g h i j k l m => a
+  else loop_u (n - 1) (bump_u u)
+
+main : nat := loop_u 1000000 (MkU 0 0 0 0 0 0 0 0 0 0 0 0 0)

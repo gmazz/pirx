@@ -1,15 +1,22 @@
 -- The reducer of nets (docs/net.md, "The reducer").
 --
 -- A run works on its own form of terms, `Tm`: the nets of `lib.net` with
--- variables renamed to places of one store, and one more form, a waiting
+-- variables renamed to places of one store, and two more forms: a waiting
 -- reference with its arguments at hand (newest first), so that adding an
--- argument costs one step. The store maps a place to what it received: a
--- net, or the pending `dup` node it is a name of.
+-- argument costs one step, and a name of a `dup` node made by a rule. The
+-- store maps a place to what it received, or to a `dup` node (a node made
+-- by a rule has a place of its own; a node of a loaded `Dup` is kept at the
+-- place of its first name).
 --
 -- Loading a tree renames its variables by adding a base (the next free place)
 -- and its labels by adding `F`; a `Dup` of a loaded tree becomes a node when
 -- head reduction meets it (no step), which is the same as at loading, since
--- its names occur only in its body.
+-- its names occur only in its body. At a CALL the arguments are put in place
+-- of the parameters while the entry is copied (see `call`).
+--
+-- Places are never emptied: every variable occurs once in the whole run (no
+-- rule copies a term; copies are made only through `dup` nodes), so each
+-- place is read at most once.
 use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
 use lib.net as net
 
@@ -49,21 +56,34 @@ pub show_stats (s: Stats) : str := strings.join " " (lists.map show_pair (lists.
 
 type Rule := AppLam | AppSup | AppEra | DupLam | DupSup | DupSwap | DupCon | DupEra | DupRef | MatCon | MatSup | MatEra | Call
 
-bump (r: Rule, s: Stats) : Stats :=
-  match r:
-    AppLam => {app_lam := s.app_lam + 1, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    AppSup => {app_lam := s.app_lam, app_sup := s.app_sup + 1, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    AppEra => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era + 1, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupLam => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam + 1, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupSup => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup + 1, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupSwap => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap + 1, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupCon => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con + 1, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupEra => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era + 1, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    DupRef => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref + 1, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    MatCon => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con + 1, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call}
-    MatSup => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup + 1, mat_era := s.mat_era, call := s.call}
-    MatEra => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era + 1, call := s.call}
-    Call => {app_lam := s.app_lam, app_sup := s.app_sup, app_era := s.app_era, dup_lam := s.dup_lam, dup_sup := s.dup_sup, dup_swap := s.dup_swap, dup_con := s.dup_con, dup_era := s.dup_era, dup_ref := s.dup_ref, mat_con := s.mat_con, mat_sup := s.mat_sup, mat_era := s.mat_era, call := s.call + 1}
+-- The counters during a run, in the order of `Stats`.
+type Cnt := MkCnt nat nat nat nat nat nat nat nat nat nat nat nat nat
+
+zero_cnt : Cnt := MkCnt 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+bump (r: Rule, k: Cnt) : Cnt :=
+  match k:
+    MkCnt a b c d e f g h i j k l m =>
+      match r:
+        AppLam => MkCnt (a + 1) b c d e f g h i j k l m
+        AppSup => MkCnt a (b + 1) c d e f g h i j k l m
+        AppEra => MkCnt a b (c + 1) d e f g h i j k l m
+        DupLam => MkCnt a b c (d + 1) e f g h i j k l m
+        DupSup => MkCnt a b c d (e + 1) f g h i j k l m
+        DupSwap => MkCnt a b c d e (f + 1) g h i j k l m
+        DupCon => MkCnt a b c d e f (g + 1) h i j k l m
+        DupEra => MkCnt a b c d e f g (h + 1) i j k l m
+        DupRef => MkCnt a b c d e f g h (i + 1) j k l m
+        MatCon => MkCnt a b c d e f g h i (j + 1) k l m
+        MatSup => MkCnt a b c d e f g h i j (k + 1) l m
+        MatEra => MkCnt a b c d e f g h i j k (l + 1) m
+        Call => MkCnt a b c d e f g h i j k l (m + 1)
+
+to_stats (k: Cnt) : Stats :=
+  match k:
+    MkCnt a b c d e f g h i j k l m =>
+      {app_lam := a, app_sup := b, app_era := c, dup_lam := d, dup_sup := e, dup_swap := f, dup_con := g, dup_era := h, dup_ref := i, mat_con := j, mat_sup := k, mat_era := l, call := m}
+
 
 -- Terms of a run ---------------------------------------------------------------
 
@@ -80,10 +100,13 @@ type Tm :=
   | TEnd
   | TMore Tm Tm
   | TWait str nat nat Tm   -- name, arity, number of arguments, the arguments newest first
+  | TDp nat nat            -- a name of the `dup` node kept at a place: first (0) or second (1)
 
--- What a place holds: nothing yet, a net, a pending `dup` node (label, value,
--- its two names), or a node that is firing.
-type Slot := Hole | Got Tm | Pend nat Tm nat nat | Busy
+-- What a place holds: nothing yet; the net it received; a `dup` node that has
+-- not fired (label, value); the second name of the node kept at another
+-- place; a node that is firing; a node that has fired, with what its two
+-- names received.
+type Slot := Hole | Got Tm | Node nat Tm | Second nat | Busy | Fired Tm Tm
 
 -- The store: a trie with four branches, place `k` at the root when `k` is 0,
 -- otherwise place `(k - 1) / 4` of branch `(k - 1) % 4`.
@@ -103,70 +126,75 @@ partial st_get (k: nat, m: Store) : Slot :=
         else if r == 2 then st_get q c
         else st_get q d
 
-is_hole (v: Slot) : bool :=
-  match v:
-    Hole => true
-    _ => false
-
-is_leaf (m: Store) : bool :=
-  match m:
-    SLeaf => true
-    _ => false
-
-node_of (v: Slot, a: Store, b: Store, c: Store, d: Store) : Store :=
-  if is_hole v and is_leaf a and is_leaf b and is_leaf c and is_leaf d then SLeaf
-  else SNode v a b c d
-
 partial st_put (k: nat, x: Slot, m: Store) : Store :=
   match m:
-    SLeaf =>
-      if is_hole x then SLeaf
-      else if k == 0 then SNode x SLeaf SLeaf SLeaf SLeaf
-      else
-        j := k - 1
-        q := j / 4
-        r := j % 4
-        if r == 0 then SNode Hole (st_put q x SLeaf) SLeaf SLeaf SLeaf
-        else if r == 1 then SNode Hole SLeaf (st_put q x SLeaf) SLeaf SLeaf
-        else if r == 2 then SNode Hole SLeaf SLeaf (st_put q x SLeaf) SLeaf
-        else SNode Hole SLeaf SLeaf SLeaf (st_put q x SLeaf)
+    SLeaf => st_put k x (SNode Hole SLeaf SLeaf SLeaf SLeaf)
     SNode v a b c d =>
-      if k == 0 then node_of x a b c d
+      if k == 0 then SNode x a b c d
       else
         j := k - 1
         q := j / 4
         r := j % 4
-        if r == 0 then node_of v (st_put q x a) b c d
-        else if r == 1 then node_of v a (st_put q x b) c d
-        else if r == 2 then node_of v a b (st_put q x c) d
-        else node_of v a b c (st_put q x d)
+        if r == 0 then SNode v (st_put q x a) b c d
+        else if r == 1 then SNode v a (st_put q x b) c d
+        else if r == 2 then SNode v a b (st_put q x c) d
+        else SNode v a b c (st_put q x d)
 
 -- An entry of the book, ready to load: its arity, one more than its largest
 -- variable and one more than its largest label (0 when it has none).
 Info := record { body: Net, arity: nat, vars: nat, labels: nat }
 
--- The fixed parts of a run.
-Ctx := record { budget: nat, book: Map str Info }
+-- The fixed parts of a run: the budget and the book.
+type Ctx := MkCtx nat (Map str Info)
 
--- The changing parts: the store, the next free place, `F`, the counters and
--- their sum.
-St := record { store: Store, next: nat, fresh: nat, done: nat, stats: Stats }
+-- The changing parts: the store, the next free place, `F`, the number of
+-- interactions so far and the counters. (Unions rather than records: taking
+-- all the fields of a union is one match, which matters at every step.)
+type St := MkSt Store nat nat nat Cnt
 
 type Res := Hd (t: Tm, s: St) | Fail (reason: str, s: St) | Spent (s: St)
 
-put (k: nat, x: Slot, s: St) : St :=
-  {store := st_put k x s.store, next := s.next, fresh := s.fresh, done := s.done, stats := s.stats}
+-- Whether the budget is used up.
+over (c: Ctx, s: St) : bool :=
+  match c:
+    MkCtx budget book =>
+      match s:
+        MkSt st n f d k => d >= budget
+
+entry (c: Ctx, name: str) : Option Info :=
+  match c:
+    MkCtx budget book => maps.get prim.lt_str name book
+
+store_of (s: St) : Store :=
+  match s:
+    MkSt st n f d k => st
+
+next_of (s: St) : nat :=
+  match s:
+    MkSt st n f d k => n
+
+cnt_of (s: St) : Cnt :=
+  match s:
+    MkSt st n f d k => k
+
+put (x: nat, v: Slot, s: St) : St :=
+  match s:
+    MkSt st n f d k => MkSt (st_put x v st) n f d k
 
 count (r: Rule, s: St) : St :=
-  {store := s.store, next := s.next, fresh := s.fresh, done := s.done + 1, stats := bump r s.stats}
+  match s:
+    MkSt st n f d k => MkSt st n f (d + 1) (bump r k)
 
--- A new `dup` node with label `l` and value `v`: its two names.
-node (l: nat, v: Tm, s: St) : (nat, nat, St) :=
-  n0 := s.next
-  n1 := s.next + 1
-  p := Pend l v n0 n1
-  st := st_put n1 p (st_put n0 p s.store)
-  (n0, n1, {store := st, next := s.next + 2, fresh := s.fresh, done := s.done, stats := s.stats})
+-- `x` receives `t`, and one interaction `r`.
+step (r: Rule, x: nat, t: Tm, s: St) : St :=
+  match s:
+    MkSt st n f d k => MkSt (st_put x (Got t) st) n f (d + 1) (bump r k)
+
+-- A new `dup` node with label `l` and value `v`, at a new place: its two
+-- names.
+node (l: nat, v: Tm, s: St) : (Tm, Tm, St) :=
+  match s:
+    MkSt st n f d k => (TDp n 0, TDp n 1, MkSt (st_put n (Node l v) st) (n + 1) f d k)
 
 -- Each item of a chain through a new node with label `l`: the chains of the
 -- first names and of the second names.
@@ -175,24 +203,33 @@ partial split (l: nat, c: Tm, s: St) : (Tm, Tm, St) :=
     TMore a rest =>
       (n0, n1, s2) := node l a s
       (r0, r1, s3) := split l rest s2
-      (TMore (TVar n0) r0, TMore (TVar n1) r1, s3)
+      (TMore n0 r0, TMore n1 r1, s3)
     _ => (TEnd, TEnd, s)
 
 -- Loading --------------------------------------------------------------------
 
-partial load (n: Net, b: nat, f: nat) : Tm :=
+-- A copy of `n` with variables moved by `b` and labels by `f`; a variable of
+-- `sub` is replaced by its term.
+partial load (n: Net, b: nat, f: nat, sub: List (nat, Tm)) : Tm :=
   match n:
-    Var x => TVar (b + x)
+    Var x => lookup x b sub
     Era => TEra
-    Lam x body => TLam (b + x) (load body b f)
-    App g a => TApp (load g b f) (load a b f)
-    Sup l x y => TSup (f + l) (load x b f) (load y b f)
-    Dup l x y v body => TDup (f + l) (b + x) (b + y) (load v b f) (load body b f)
+    Lam x body => TLam (b + x) (load body b f sub)
+    App g a => TApp (load g b f sub) (load a b f sub)
+    Sup l x y => TSup (f + l) (load x b f sub) (load y b f sub)
+    Dup l x y v body => TDup (f + l) (b + x) (b + y) (load v b f sub) (load body b f sub)
     Ref name => TRef name
-    Con t fs => TCon t (load fs b f)
-    Mat x bs => TMat (load x b f) (load bs b f)
+    Con t fs => TCon t (load fs b f sub)
+    Mat x bs => TMat (load x b f sub) (load bs b f sub)
     End => TEnd
-    More x rest => TMore (load x b f) (load rest b f)
+    More x rest => TMore (load x b f sub) (load rest b f sub)
+
+lookup (x: nat, b: nat, sub: List (nat, Tm)) : Tm :=
+  match sub:
+    Nil => TVar (b + x)
+    Cons p rest =>
+      (y, t) := p
+      if x == y then t else lookup x b rest
 
 -- One more than the largest variable (or label) of a net; 0 when it has none.
 partial var_bound (n: Net) : nat :=
@@ -225,15 +262,15 @@ max_nat (a: nat, b: nat) : nat := if a < b then b else a
 partial whnf (c: Ctx, t: Tm, s: St) : Res :=
   match t:
     TVar x => read c x s
+    TDp n i => side c n i s
     TDup l x y v b =>
-      p := Pend l v x y
-      whnf c b (put y p (put x p s))
+      whnf c b (put y (Second x) (put x (Node l v) s))
     TRef f =>
-      match maps.get prim.lt_str f c.book:
+      match entry c f:
         None => Fail (prim.append_str "unknown reference " f) s
         Some e =>
           if e.arity == 0 then
-            if s.done >= c.budget then Spent s
+            if over c s then Spent s
             else call c e Nil (count Call s)
           else Hd (TWait f e.arity 0 TEnd) s
     TApp f a =>
@@ -249,36 +286,46 @@ partial whnf (c: Ctx, t: Tm, s: St) : Res :=
     _ => Hd t s
 
 partial read (c: Ctx, x: nat, s: St) : Res :=
-  match st_get x s.store:
-    Got t => whnf c t (put x Hole s)
-    Pend l v x0 x1 =>
-      match fire c l v x0 x1 s:
-        Hd h s2 => read c x s2
+  match st_get x (store_of s):
+    Got t => whnf c t s
+    Node l v => side c x 0 s
+    Fired t0 t1 => whnf c t0 s
+    Second n => side c n 1 s
+    _ => Fail "unbound variable" s
+
+-- Name `i` of the node at place `n`.
+partial side (c: Ctx, n: nat, i: nat, s: St) : Res :=
+  match st_get n (store_of s):
+    Fired t0 t1 => if i == 0 then whnf c t0 s else whnf c t1 s
+    Node l v =>
+      match fire c n l v s:
+        Hd h s2 => side c n i s2
         r => r
     _ => Fail "unbound variable" s
 
 -- A fresh copy of entry `e`, applied to `args` (in order). The CALL is
--- already counted.
+-- already counted; the `arity` APP_LAM steps that follow are counted one by
+-- one, each after its budget check. The entry starts with as many `Lam`s as
+-- there are arguments, and each parameter occurs at most once in it, so the
+-- copy is made with the arguments put in place of the parameters: the same
+-- as each parameter receiving its argument, without going through the store.
 partial call (c: Ctx, e: Info, args: List Tm, s: St) : Res :=
-  t := load e.body s.next s.fresh
-  f2 := if e.labels == 0 then s.fresh else s.fresh + e.labels
-  s2 : St := {store := s.store, next := s.next + e.vars, fresh := f2, done := s.done, stats := s.stats}
-  feed c t args s2
+  feed c e e.body args Nil s
 
-partial feed (c: Ctx, t: Tm, args: List Tm, s: St) : Res :=
+partial feed (c: Ctx, e: Info, body: Net, args: List Tm, sub: List (nat, Tm), s: St) : Res :=
   match args:
-    Nil => whnf c t s
+    Nil =>
+      match s:
+        MkSt st n f d k =>
+          t := load body n f sub
+          f2 := if e.labels == 0 then f else f + e.labels
+          whnf c t (MkSt st (n + e.vars) f2 d k)
     Cons a rest =>
-      match t:
-        TLam x b =>
-          if s.done >= c.budget then Spent s
-          else feed c b rest (count AppLam (put x (Got a) s))
-        _ => feed_slow c t args s
-
-partial feed_slow (c: Ctx, t: Tm, args: List Tm, s: St) : Res :=
-  match args:
-    Nil => whnf c t s
-    Cons a rest => feed_slow c (TApp t a) rest s
+      match body:
+        Lam x b =>
+          if over c s then Spent s
+          else feed c e b rest (Cons (x, a) sub) (count AppLam s)
+        _ => Fail "ill-formed entry" s
 
 partial chain_onto (args: Tm, acc: List Tm) : List Tm :=
   match args:
@@ -289,23 +336,23 @@ partial chain_onto (args: Tm, acc: List Tm) : List Tm :=
 partial apply (c: Ctx, h: Tm, a: Tm, s: St) : Res :=
   match h:
     TLam x b =>
-      if s.done >= c.budget then Spent s
-      else whnf c b (count AppLam (put x (Got a) s))
+      if over c s then Spent s
+      else whnf c b (step AppLam x a s)
     TWait f ar k args =>
       if k + 1 < ar then Hd (TWait f ar (k + 1) (TMore a args)) s
       else
-        match maps.get prim.lt_str f c.book:
+        match entry c f:
           None => Fail (prim.append_str "unknown reference " f) s
           Some e =>
-            if s.done >= c.budget then Spent s
+            if over c s then Spent s
             else call c e (chain_onto (TMore a args) Nil) (count Call s)
     TSup l g x =>
-      if s.done >= c.budget then Spent s
+      if over c s then Spent s
       else
         (n0, n1, s2) := node l a s
-        Hd (TSup l (TApp g (TVar n0)) (TApp x (TVar n1))) (count AppSup s2)
+        Hd (TSup l (TApp g n0) (TApp x n1)) (count AppSup s2)
     TEra =>
-      if s.done >= c.budget then Spent s
+      if over c s then Spent s
       else Hd TEra (count AppEra s)
     _ => Fail "apply constructor" s
 
@@ -326,51 +373,58 @@ partial select (c: Ctx, h: Tm, bs: Tm, s: St) : Res :=
       match branch t bs:
         None => Fail "bad match" s
         Some b =>
-          if s.done >= c.budget then Spent s
+          if over c s then Spent s
           else whnf c (apps_chain b fs) (count MatCon s)
     TSup l u v =>
-      if s.done >= c.budget then Spent s
+      if over c s then Spent s
       else
         (b0, b1, s2) := split l bs s
         Hd (TSup l (TMat u b0) (TMat v b1)) (count MatSup s2)
     TEra =>
-      if s.done >= c.budget then Spent s
+      if over c s then Spent s
       else Hd TEra (count MatEra s)
     _ => Fail "match function" s
 
--- Firing the node with label `l`, value `v` and names `x0`, `x1`.
-partial fire (c: Ctx, l: nat, v: Tm, x0: nat, x1: nat, s: St) : Res :=
-  match whnf c v (put x1 Busy (put x0 Busy s)):
+-- Firing the node at place `n`, with label `l` and value `v`. While it
+-- fires, reading one of its names is reading a variable that received
+-- nothing (this happens only in a run that has already gone wrong).
+partial fire (c: Ctx, n: nat, l: nat, v: Tm, s: St) : Res :=
+  match whnf c v (put n Busy s):
     Hd h s2 =>
-      if s2.done >= c.budget then Spent s2
-      else spread l h x0 x1 s2
+      if over c s2 then Spent s2
+      else spread l h n s2
     r => r
 
-two (x0: nat, t0: Tm, x1: nat, t1: Tm, r: Rule, s: St) : Res :=
-  Hd TEra (count r (put x1 (Got t1) (put x0 (Got t0) s)))
+-- The node at place `n` has fired: its names receive `t0` and `t1`.
+two (n: nat, t0: Tm, t1: Tm, r: Rule, s: St) : Res :=
+  match s:
+    MkSt st m f d k => Hd TEra (MkSt (st_put n (Fired t0 t1) st) m f (d + 1) (bump r k))
 
-partial spread (l: nat, h: Tm, x0: nat, x1: nat, s: St) : Res :=
+-- Two new places.
+skip2 (s: St) : St :=
+  match s:
+    MkSt st n f d k => MkSt st (n + 2) f d k
+
+partial spread (l: nat, h: Tm, n: nat, s: St) : Res :=
   match h:
-    TEra => two x0 TEra x1 TEra DupEra s
+    TEra => two n TEra TEra DupEra s
     TCon t fs =>
       (f0, f1, s2) := split l fs s
-      two x0 (TCon t f0) x1 (TCon t f1) DupCon s2
+      two n (TCon t f0) (TCon t f1) DupCon s2
     TWait f ar k args =>
       (a0, a1, s2) := split l args s
-      two x0 (TWait f ar k a0) x1 (TWait f ar k a1) DupRef s2
+      two n (TWait f ar k a0) (TWait f ar k a1) DupRef s2
     TSup m a b =>
-      if m == l then two x0 a x1 b DupSup s
+      if m == l then two n a b DupSup s
       else
         (a0, a1, s2) := node l a s
         (b0, b1, s3) := node l b s2
-        two x0 (TSup m (TVar a0) (TVar b0)) x1 (TSup m (TVar a1) (TVar b1)) DupSwap s3
+        two n (TSup m a0 b0) (TSup m a1 b1) DupSwap s3
     TLam z b =>
-      z0 := s.next
-      z1 := s.next + 1
-      s2 : St := {store := st_put z (Got (TSup l (TVar z0) (TVar z1))) s.store, next := s.next + 2,
-                  fresh := s.fresh, done := s.done, stats := s.stats}
-      (b0, b1, s3) := node l b s2
-      two x0 (TLam z0 (TVar b0)) x1 (TLam z1 (TVar b1)) DupLam s3
+      z0 := next_of s
+      z1 := z0 + 1
+      (b0, b1, s3) := node l b (put z (Got (TSup l (TVar z0) (TVar z1))) (skip2 s))
+      two n (TLam z0 b0) (TLam z1 b1) DupLam s3
     _ => Fail "ill-formed net" s
 
 -- The result ------------------------------------------------------------------
@@ -426,9 +480,9 @@ pub run (budget: nat, book: List (str, Net), main: Net) : Outcome :=
       match first_bad book:
         Some name => NotData (prim.append_str "ill-formed entry " name) zero_stats
         None =>
-          c : Ctx := {budget := budget, book := lists.fold add_entry maps.empty book}
-          s : St := {store := SLeaf, next := var_bound main, fresh := label_bound main, done := 0, stats := zero_stats}
-          match normal c (load main 0 0) s:
-            Value v s2 => Data v s2.stats
-            NFail r s2 => NotData r s2.stats
-            NSpent s2 => OutOfBudget s2.stats
+          c := MkCtx budget (lists.fold add_entry maps.empty book)
+          s := MkSt SLeaf (var_bound main) (label_bound main) 0 zero_cnt
+          match normal c (load main 0 0 Nil) s:
+            Value v s2 => Data v (to_stats (cnt_of s2))
+            NFail r s2 => NotData r (to_stats (cnt_of s2))
+            NSpent s2 => OutOfBudget (to_stats (cnt_of s2))
