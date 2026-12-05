@@ -1,0 +1,6 @@
+numbering lifted:
+main (con 0 @:0 @:1)
+@:0 (fn x0 (con 0 (con 1 (con 0)) x0))
+@:1 (fn x0 x0)
+numbering direct:
+main (con 0 (fn x0 (con 0 (con 1 (con 0)) x0)) (fn x1 x1))

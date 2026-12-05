@@ -1,0 +1,4 @@
+term twice_twice
+  kernel 4
+  lifted agree, 29 interactions, 2 entries: app_lam 16 dup_ref 5 call 8
+  direct agree, 31 interactions, 1 entries: app_lam 16 dup_lam 3 dup_sup 3 dup_con 3 dup_ref 2 call 4

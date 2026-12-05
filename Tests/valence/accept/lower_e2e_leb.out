@@ -1,0 +1,8 @@
+term leb_2_3
+  kernel Bool.true
+  lifted agree, 80 interactions, 7 entries: app_lam 48 dup_con 4 dup_ref 7 mat_con 5 call 16
+  direct agree, 109 interactions, 2 entries: app_lam 42 app_sup 12 dup_lam 23 dup_sup 10 dup_swap 3 dup_con 6 mat_con 5 mat_sup 3 call 5
+term leb_3_2
+  kernel Bool.false
+  lifted agree, 95 interactions, 7 entries: app_lam 57 dup_con 6 dup_ref 8 mat_con 6 call 18
+  direct agree, 154 interactions, 2 entries: app_lam 47 app_sup 18 dup_lam 36 dup_sup 20 dup_swap 5 dup_con 11 mat_con 6 mat_sup 6 call 5

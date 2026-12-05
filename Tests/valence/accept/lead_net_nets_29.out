@@ -1,0 +1,30 @@
+net n0 budget 20000
+  result (sup 1 (con 1 (con 1 (con 1 (con 1 (con 0))))) (con 1 (con 1 (con 0))))
+  interactions 60: app_lam 35 dup_con 6 dup_ref 3 mat_con 4 call 12
+net n1 budget 40
+  result out of budget
+  interactions 40: app_lam 26 dup_con 1 dup_ref 1 mat_con 2 call 10
+net n2 budget 300
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))
+  interactions 71: app_lam 36 dup_con 14 dup_ref 3 mat_con 4 call 14
+net n3 budget 20000
+  result (con 1 *)
+  interactions 0
+net n4 budget 20000
+  result (con 0)
+  interactions 0
+net n5 budget 20000
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))
+  interactions 187: app_lam 98 dup_con 35 dup_ref 9 mat_con 11 call 34
+net n6 budget 300
+  result out of budget
+  interactions 300: app_lam 162 dup_con 49 dup_ref 16 mat_con 17 call 56
+net n7 budget 3000
+  result not data (function)
+  interactions 50: app_lam 26 app_sup 2 dup_lam 1 dup_con 4 dup_ref 4 mat_con 3 mat_sup 1 call 9
+net n8 budget 40
+  result out of budget
+  interactions 40: app_lam 26 dup_con 1 dup_ref 1 mat_con 2 call 10
+net n9 budget 3000
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+  interactions 127: app_lam 70 dup_con 19 dup_ref 3 mat_con 9 call 26

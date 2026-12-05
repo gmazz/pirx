@@ -1,0 +1,5 @@
+-- nested dups
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (net.canon (Dup 3 10 11 Era (Dup 4 12 13 (Var 10) (Con 0 (More (Var 11) (More (Var 12) (More (Var 13) End)))))))) (Cons (net.show (net.canon (Dup 3 10 11 Era (Dup 3 12 13 (Var 10) (Con 0 (More (Var 11) (More (Var 12) (More (Var 13) End)))))))) Nil))

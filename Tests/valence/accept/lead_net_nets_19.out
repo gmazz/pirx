@@ -1,0 +1,30 @@
+net n0 budget 7
+  result (con 0)
+  interactions 0
+net n1 budget 3000
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))))))))))))))))))))))))))))))))
+  interactions 921: app_lam 391 dup_lam 1 dup_sup 1 dup_con 313 dup_ref 39 mat_con 43 call 133
+net n2 budget 3000
+  result (con 0)
+  interactions 83: app_lam 52 dup_con 5 dup_ref 2 mat_con 6 call 18
+net n3 budget 7
+  result out of budget
+  interactions 7: app_lam 5 call 2
+net n4 budget 20000
+  result (sup 0 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))))))))))))))))))))))
+  interactions 5588: app_lam 2125 app_sup 8 dup_sup 2 dup_swap 4 dup_con 2271 dup_ref 218 mat_con 241 mat_sup 4 call 715
+net n5 budget 20000
+  result (sup 2 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 1 (con 1 (con 0))))))
+  interactions 271: app_lam 152 app_sup 2 dup_con 33 dup_ref 11 mat_con 18 mat_sup 1 call 54
+net n6 budget 40
+  result out of budget
+  interactions 40: app_lam 22 dup_con 3 dup_ref 2 mat_con 3 call 10
+net n7 budget 3000
+  result (con 1 (con 1 (con 1 (con 1 (con 0)))))
+  interactions 87: app_lam 52 dup_con 7 dup_ref 4 mat_con 6 call 18
+net n8 budget 300
+  result (con 1 (con 1 (con 0)))
+  interactions 0
+net n9 budget 40
+  result (con 1 (con 1 (con 1 (con 0))))
+  interactions 1: call 1

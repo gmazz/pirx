@@ -1,0 +1,6 @@
+lifted:
+@Or.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 ((mat x5 @Or.rec:0 @Or.rec:1) x3 x4)))))))
+@Or.rec:0 (fn x0 (fn x1 (fn x2 (x1 x0))))
+@Or.rec:1 (fn x0 (fn x1 (fn x2 (x2 x0))))
+direct:
+@Or.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 ((mat x5 (fn x6 (fn x7 (fn x8 (x7 x6)))) (fn x9 (fn x10 (fn x11 (x11 x9))))) x3 x4)))))))

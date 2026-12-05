@@ -1,0 +1,7 @@
+app lifted:
+main (@apply1 @:0 (con 1 (con 1 (con 0))))
+@apply1 (fn x0 (fn x1 (x0 x1)))
+@:0 (fn x0 (con 1 x0))
+app direct:
+main (@apply1 (fn x0 (con 1 x0)) (con 1 (con 1 (con 0))))
+@apply1 (fn x0 (fn x1 (x0 x1)))

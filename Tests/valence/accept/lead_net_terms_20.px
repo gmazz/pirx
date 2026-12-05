@@ -1,0 +1,65 @@
+-- lead probe: random terms through both translations, against the kernel (docs/net.md); model: scratch/lead-net
+t0 : (str, str) := ("r0", "(range 1)")
+t1 : (str, str) := ("r1", "(map Nat Nat (iter Nat 1 fact) (append Nat (range 1) (map Nat Nat (fn (q Nat) q) (List.nil Nat))))")
+t2 : (str, str) := ("r2", "(let (v1 Nat (vsum 3 (vcast (add 0 3) 3 (zero_add 3) (vrep (add 0 3) ((fn (A Type) (fn (f (-> A A)) (fn (x A) (f x)))) Nat (ack 0) (mul (let (v2 Nat 1) 1) (pred 2))))))) (range 2))")
+t3 : (str, str) := ("r3", "(Pair.mk Nat Nat ((@ Bool.rec 1) (fn (b Bool) Nat) 0 2 Bool.true) (pred 2))")
+t4 : (str, str) := ("r4", "(range 2)")
+t5 : (str, str) := ("r5", "(Tree.node Tree.leaf ((fn (v1 Nat) (tsum (Tree.node Tree.leaf v1 Tree.leaf))) ((@ Bool.rec 1) (fn (b Bool) Nat) (double 2) (pred 2) Bool.false)) (full 2))")
+t6 : (str, str) := ("r6", "(Tree.node (full 2) (ack 1 2) (full 2))")
+t7 : (str, str) := ("r7", "((twice Nat (ack 0)) ((fn (v1 Nat) (c2 Nat pred v1)) (sub 0 2)))")
+terms : List (str, str) := Cons t0 (Cons t1 (Cons t2 (Cons t3 (Cons t4 (Cons t5 (Cons t6 (Cons t7 Nil)))))))
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce (Outcome, Data, NotData, OutOfBudget, Stats)
+use lib.reduce as reduce
+use lib.lower (Mode, Lifted, Direct, Program)
+use lib.lower as lower
+
+cat (xs: List str) : str := strings.concat xs
+ns (n: nat) : str := prim.show_nat n
+
+load : Result str kernel.Env := results.and_then (fn (e: kernel.Env): kernel.load (embed "lib/netdefs.pk") e) (kernel.load (embed "lib/seed.pk") kernel.empty)
+
+stats_of (o: Outcome) : Stats :=
+  match o:
+    Data v s => s
+    NotData r s => s
+    OutOfBudget s => s
+
+tail (s: Stats) : str := if reduce.total s == 0 then "" else prim.append_str ": " (reduce.show_stats s)
+
+verdict (o: Outcome, want: Option Net) : str :=
+  match o:
+    Data v s =>
+      match want:
+        None => "data"
+        Some d => if net.same v d then "agree" else "differ"
+    NotData r s => cat (Cons "not data (" (Cons r (Cons ")" Nil)))
+    OutOfBudget s => "out of budget"
+
+mode_line (label: str, mode: Mode, t: kernel.Term, want: Option Net, env: kernel.Env) : str :=
+  match lower.translate mode t env:
+    Err m => cat (Cons "  " (Cons label (Cons " translate error" Nil)))
+    Ok p =>
+      o := reduce.run 200000 p.book p.main
+      s := stats_of o
+      cat (Cons "  " (Cons label (Cons " " (Cons (verdict o want) (Cons ", " (Cons (ns (reduce.total s)) (Cons " interactions, " (Cons (ns (lists.length p.book)) (Cons " entries" (Cons (tail s) Nil))))))))))
+
+want_of (t: kernel.Term, env: kernel.Env) : Option Net :=
+  match kernel.normalize Nil t env:
+    Err m => None
+    Ok nf => lower.data nf env
+
+one (env: kernel.Env, p: (str, str)) : str :=
+  match p:
+    (name, text) =>
+      match kernel.parse text env:
+        Err m => cat (Cons "term " (Cons name (Cons "\n  parse error" Nil)))
+        Ok t =>
+          w := want_of t env
+          cat (Cons "term " (Cons name (Cons "\n" (Cons (mode_line "lifted" Lifted t w env) (Cons "\n" (Cons (mode_line "direct" Direct t w env) Nil))))))
+
+main : str :=
+  match load:
+    Err m => m
+    Ok env => strings.join "\n" (lists.map (fn (p: (str, str)): one env p) terms)

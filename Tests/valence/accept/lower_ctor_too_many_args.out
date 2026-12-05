@@ -1,0 +1,12 @@
+succ lifted:
+main ((con 1 (con 1 (con 0))) (con 1 (con 1 (con 0))))
+succ direct:
+main ((con 1 (con 1 (con 0))) (con 1 (con 1 (con 0))))
+zero lifted:
+main ((con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))
+zero direct:
+main ((con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))
+pair lifted:
+main ((con 0 (con 1 (con 0)) (con 1 (con 1 (con 0)))) (con 1 (con 1 (con 1 (con 0)))))
+pair direct:
+main ((con 0 (con 1 (con 0)) (con 1 (con 1 (con 0)))) (con 1 (con 1 (con 1 (con 0)))))

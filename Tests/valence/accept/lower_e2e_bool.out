@@ -1,0 +1,12 @@
+term not_true
+  kernel Bool.false
+  lifted agree, 11 interactions, 4 entries: app_lam 7 mat_con 1 call 3
+  direct agree, 10 interactions, 2 entries: app_lam 7 mat_con 1 call 2
+term even_6
+  kernel Bool.true
+  lifted agree, 182 interactions, 9 entries: app_lam 103 dup_con 21 dup_ref 6 mat_con 13 call 39
+  direct agree, 202 interactions, 4 entries: app_lam 78 app_sup 12 dup_lam 34 dup_sup 17 dup_con 32 mat_con 13 mat_sup 6 call 10
+term even_5
+  kernel Bool.false
+  lifted agree, 151 interactions, 9 entries: app_lam 87 dup_con 15 dup_ref 5 mat_con 11 call 33
+  direct agree, 168 interactions, 4 entries: app_lam 67 app_sup 10 dup_lam 28 dup_sup 14 dup_con 24 mat_con 11 mat_sup 5 call 9

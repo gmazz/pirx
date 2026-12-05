@@ -1,0 +1,16 @@
+inductive:
+Err
+constructor:
+Err
+axiom:
+Err
+opaque:
+Err
+unknown:
+Err
+def then axiom:
+Err
+theorem:
+@rfl1 (con 0)
+ok:
+@id1 (fn x0 x0)

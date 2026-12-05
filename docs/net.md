@@ -505,3 +505,39 @@ changes the expected logs.
   constructor of such a type alone translates.
 - **`data (NatLit n)`** is `net.number n`, whatever `Nat` is.
 - The lifted functions of the main term are named `:0`, `:1`, ...
+- **A node that is firing.** If one of the names of a `dup` node is read
+  while that node is firing (its value is still being reduced), the outcome
+  is `NotData "unbound variable"`. Only the `Direct` failures get there.
+- **What is not an interaction is decided before the budget.** `bad match`,
+  `apply constructor`, `match function` and `function` are reported even when
+  the budget is used up.
+- `show` of a `Con` or `Mat` whose second part is not a chain, and `canon` of
+  a net that `check` refuses, are not fixed.
+
+## Results of the first round (2026-12-05)
+
+The implementation (`valence/lib/net.px`, `reduce.px`, `lower.px`, 1,423
+lines of Pirx) was written from this text without the model. It prints both
+expected logs byte for byte; the implementer reports that its first complete
+version already did.
+
+- All six required properties hold. `nets.px` takes 13.7 s for 247,966
+  interactions in the two modes (about 18,000 a second); `sups.px` 0.4 s.
+- `Lifted`: 44 of the 44 terms with a data result agree with the kernel, as
+  do 960 random terms in test programs and 4,300 more in the model. No
+  DUP_LAM and no superposition appears in any of these runs.
+- `Direct`: fails on 3 of the 44 and on 26 of the 960 random terms, always as
+  `not data (unbound variable)`, never as a wrong value. It is not a safe
+  basis; it stays as a measure of what the sharing inside functions is worth
+  (`mul_12_12`: 670 interactions against 3,522).
+- Three independent versions agree: the implementation, the lead's model and
+  the tester's model (which reproduces both logs line for line). 795 programs
+  in `Tests/valence/accept` (343 from stage 1, 387 from the tester, 65 from
+  the lead's model); notes in `Tests/valence/NOTES-net.md`.
+- Costs seen: a reduction step is dear (about 55 microseconds), mostly the
+  store, a map that is read and written at every step. Numbers are unary, so
+  `fib 12` already takes 11,735 interactions.
+- Limits of Pirx met by the implementer: definitions that call each other
+  must all be `partial`; a record with 13 fields costs 4.7 microseconds to
+  copy with one field changed, against 1.3 for a union (so the reducer keeps
+  its state in unions).

@@ -1,0 +1,38 @@
+-- a number is an Err unless Nat is the inductive type with zero and succ in that order
+use core.kernel as kernel
+use lib.net as net
+use lib.lower as lower
+cat (xs: List str) : str := strings.concat xs
+sline (p: (str, net.Net)) : str :=
+  match p:
+    (n, b) => cat (Cons "@" (Cons n (Cons " " (Cons (net.show b) Nil))))
+pshow (p: lower.Program) : str := strings.join "\n" (Cons (cat (Cons "main " (Cons (net.show p.main) Nil))) (lists.map sline p.book))
+rshow (r: Result str lower.Program) : str :=
+  match r:
+    Err m => "Err"
+    Ok p => pshow p
+bshow (r: Result str (List (str, net.Net))) : str :=
+  match r:
+    Err m => "Err"
+    Ok b => if lists.is_empty b then "empty book" else strings.join "\n" (lists.map sline b)
+dshow (o: Option net.Net) : str :=
+  match o:
+    None => "none"
+    Some n => net.show n
+trt (m: lower.Mode, t: kernel.Term, e: kernel.Env) : str := rshow (lower.translate m t e)
+tr (m: lower.Mode, text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => trt m t e
+dt (text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => dshow (lower.data t e)
+step0 (e: kernel.Env) : Result str kernel.Env := kernel.load ("(inductive Unit () () Type (Unit.star Unit))\n(inductive Box () ((A Type)) Type (Box.mk (-> A (Box A))))\n") e
+env0 : Result str kernel.Env := Ok kernel.empty
+env1 : Result str kernel.Env := results.and_then step0 env0
+body (e: kernel.Env) : str := strings.join "\n" (Cons (cat (Cons "no Nat:" (Cons "\n" (Cons (trt lower.Lifted (kernel.NatLit 3) e) Nil)))) (Cons (cat (Cons "no Nat direct:" (Cons "\n" (Cons (trt lower.Direct (kernel.NatLit 0) e) Nil)))) Nil))
+main : str :=
+  match env1:
+    Err m => cat (Cons "LOAD ERROR " (Cons m Nil))
+    Ok e => body e

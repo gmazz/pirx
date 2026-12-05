@@ -1,0 +1,19 @@
+-- budget 0 with a net that needs an interaction
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Nil
+m0 : Net := App (Lam 0 (Var 0)) Era
+bk1 : List (str, Net) := Cons (("id", Lam 0 (Var 0))) Nil
+m1 : Net := Ref "id"
+bk2 : List (str, Net) := Cons (("one", Con 1 (More (Con 0 End) End))) Nil
+m2 : Net := Ref "one"
+bk3 : List (str, Net) := Nil
+m3 : Net := Dup 0 0 1 Era (Var 0)
+main : str := strings.join "\n" (Cons (sh (reduce.run 0 bk0 m0)) (Cons (sh (reduce.run 0 bk1 m1)) (Cons (sh (reduce.run 0 bk2 m2)) (Cons (sh (reduce.run 0 bk3 m3)) Nil))))

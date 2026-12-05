@@ -1,0 +1,22 @@
+apply1 lifted:
+main (@apply1 @id1 (con 1 (con 1 (con 0))))
+@apply1 (fn x0 (fn x1 (x0 x1)))
+@id1 (fn x0 x0)
+apply1 direct:
+main (@apply1 @id1 (con 1 (con 1 (con 0))))
+@apply1 (fn x0 (fn x1 (x0 x1)))
+@id1 (fn x0 x0)
+twice1 lifted:
+main (@twice1 @id1 (con 1 (con 1 (con 0))))
+@twice1 (fn x0 (fn x1 (dup 0 x2 x3 x0 (x2 (x3 x1)))))
+@id1 (fn x0 x0)
+twice1 direct:
+main (@twice1 @id1 (con 1 (con 1 (con 0))))
+@twice1 (fn x0 (fn x1 (dup 0 x2 x3 x0 (x2 (x3 x1)))))
+@id1 (fn x0 x0)
+dupl lifted:
+main (@dupl (con 1 (con 1 (con 1 (con 0)))))
+@dupl (fn x0 (dup 0 x1 x2 x0 (con 0 x1 x2)))
+dupl direct:
+main (@dupl (con 1 (con 1 (con 1 (con 0)))))
+@dupl (fn x0 (dup 0 x1 x2 x0 (con 0 x1 x2)))

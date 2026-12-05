@@ -1,0 +1,8 @@
+term map_add
+  kernel (List.cons Nat 4 (List.cons Nat 3 (List.cons Nat 2 (List.nil Nat))))
+  lifted agree, 232 interactions, 12 entries: app_lam 135 dup_con 29 dup_ref 12 mat_con 14 call 42
+  direct agree, 293 interactions, 5 entries: app_lam 116 app_sup 18 dup_lam 46 dup_sup 33 dup_swap 6 dup_con 40 mat_con 14 mat_sup 6 call 14
+term sum
+  kernel 6
+  lifted agree, 302 interactions, 13 entries: app_lam 176 dup_con 37 dup_ref 16 mat_con 18 call 55
+  direct agree, 374 interactions, 6 entries: app_lam 150 app_sup 24 dup_lam 58 dup_sup 43 dup_swap 8 dup_con 47 mat_con 18 mat_sup 8 call 18

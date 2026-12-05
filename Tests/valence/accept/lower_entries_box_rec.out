@@ -1,0 +1,5 @@
+lifted:
+@Box.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Box.rec:0) x2)))))
+@Box.rec:0 (fn x0 (fn x1 (x1 x0)))
+direct:
+@Box.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 (fn x4 (fn x5 (x5 x4)))) x2)))))

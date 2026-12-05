@@ -1,0 +1,2 @@
+(fn x0 (fn x1 (sup 0 x0 x1)))
+(dup 0 x0 x1 * (con 0 x0 x1))

@@ -1,0 +1,6 @@
+-- nested scopes
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+ok (r: Result str ()) : str := if results.is_ok r then "ok" else "err"
+main : str := strings.join "\n" (Cons (ok (net.check (Lam 0 (Lam 1 (App (App (Ref "f") (Var 0)) (Var 1)))))) (Cons (ok (net.check (Lam 0 (Sup 0 (Lam 1 (Var 1)) (Con 0 (More (Var 0) End)))))) (Cons (ok (net.check (App (Lam 0 (Var 0)) (Lam 1 (Var 1))))) Nil)))

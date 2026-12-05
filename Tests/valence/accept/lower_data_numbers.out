@@ -1,0 +1,10 @@
+literal 0:
+(con 0)
+literal 3:
+(con 1 (con 1 (con 1 (con 0))))
+zero:
+(con 0)
+succ chain:
+(con 1 (con 1 (con 0)))
+succ of literal:
+(con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))

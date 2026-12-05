@@ -1,0 +1,5 @@
+-- show of a dup
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (Dup 3 1 2 Era (Con 0 (More (Var 1) (More (Var 2) End))))) (Cons (net.show (Dup 0 7 8 (Ref "a") (App (App (Ref "f") (Var 7)) (Var 8)))) Nil))

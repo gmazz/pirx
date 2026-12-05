@@ -1,0 +1,4 @@
+term let_shared
+  kernel 12
+  lifted agree, 489 interactions, 10 entries: app_lam 274 dup_con 68 dup_ref 22 mat_con 31 call 94
+  direct agree, 517 interactions, 4 entries: app_lam 181 app_sup 40 dup_lam 85 dup_sup 58 dup_swap 17 dup_con 76 mat_con 25 mat_sup 13 call 22

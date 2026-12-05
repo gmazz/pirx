@@ -1,0 +1,5 @@
+-- show of the eraser and of references
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show Era) (Cons (net.show (Ref "add")) (Cons (net.show (Ref "Nat.rec:0")) (Cons (net.show (Ref ":0")) Nil))))

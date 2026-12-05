@@ -1,0 +1,4 @@
+term vsum_vrep
+  kernel 6
+  lifted agree, 294 interactions, 12 entries: app_lam 171 dup_con 43 dup_ref 12 mat_con 17 call 51
+  direct agree, 395 interactions, 5 entries: app_lam 148 app_sup 30 dup_lam 64 dup_sup 45 dup_swap 12 dup_con 54 mat_con 17 mat_sup 9 call 16

@@ -1,0 +1,36 @@
+zero lifted:
+main (con 0)
+zero direct:
+main (con 0)
+succ lifted:
+main (con 1 (con 0))
+succ direct:
+main (con 1 (con 0))
+Bool.true lifted:
+main (con 1)
+Bool.true direct:
+main (con 1)
+Unit.star lifted:
+main (con 0)
+Unit.star direct:
+main (con 0)
+Pair lifted:
+main (con 0 (con 1 (con 0)) (con 1 (con 1 (con 0))))
+Pair direct:
+main (con 0 (con 1 (con 0)) (con 1 (con 1 (con 0))))
+List.nil lifted:
+main (con 0)
+List.nil direct:
+main (con 0)
+List.cons lifted:
+main (con 1 (con 1 (con 0)) (con 0))
+List.cons direct:
+main (con 1 (con 1 (con 0)) (con 0))
+Tree.node lifted:
+main (con 1 (con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) (con 0))
+Tree.node direct:
+main (con 1 (con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) (con 0))
+Box lifted:
+main (con 0 (con 1 (con 0)))
+Box direct:
+main (con 0 (con 1 (con 0)))

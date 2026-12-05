@@ -1,0 +1,7 @@
+twice_twice lifted:
+main (@twice * (@twice *) @:0 (con 0))
+@twice (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x1 (x3 (x4 x2))))))
+@:0 (fn x0 (con 1 x0))
+twice_twice direct:
+main (@twice * (@twice *) (fn x0 (con 1 x0)) (con 0))
+@twice (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x1 (x3 (x4 x2))))))

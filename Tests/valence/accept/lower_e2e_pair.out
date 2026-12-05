@@ -1,0 +1,4 @@
+term pair
+  kernel (Pair.mk Nat Nat 2 3)
+  lifted agree, 36 interactions, 6 entries: app_lam 26 mat_con 2 call 8
+  direct agree, 32 interactions, 3 entries: app_lam 26 mat_con 2 call 4

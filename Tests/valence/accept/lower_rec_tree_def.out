@@ -1,0 +1,11 @@
+tsz lifted:
+main (@tsz (con 0))
+@tsz (fn x0 (@Tree.rec * (con 0) @tsz:0 x0))
+@Tree.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Tree.rec:0 @Tree.rec:1) x1 x2)))))
+@Tree.rec:0 (fn x0 (fn x1 x0))
+@Tree.rec:1 (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (dup 0 x5 x6 x0 (dup 1 x7 x8 x2 (dup 2 x9 x10 x3 (dup 3 x11 x12 x4 (dup 4 x13 x14 x12 (x11 x5 x1 x7 (@Tree.rec * x9 x13 x6) (@Tree.rec * x10 x14 x8))))))))))))
+@tsz:0 (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (con 1 x3))))))
+tsz direct:
+main (@tsz (con 0))
+@tsz (fn x0 (@Tree.rec * (con 0) (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 (con 1 x4)))))) x0))
+@Tree.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 (fn x4 (fn x5 x4)) (fn x6 (fn x7 (fn x8 (fn x9 (fn x10 (dup 0 x11 x12 x6 (dup 1 x13 x14 x8 (dup 2 x15 x16 x9 (dup 3 x17 x18 x10 (dup 4 x19 x20 x18 (x17 x11 x7 x13 (@Tree.rec * x15 x19 x12) (@Tree.rec * x16 x20 x14))))))))))))) x1 x2)))))

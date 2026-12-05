@@ -1,0 +1,4 @@
+lifted:
+@False.rec (fn x0 (fn x1 *))
+direct:
+@False.rec (fn x0 (fn x1 *))

@@ -1,0 +1,6 @@
+lifted:
+@Vec.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 ((mat x5 @Vec.rec:0 @Vec.rec:1) x2 x3)))))))
+@Vec.rec:0 (fn x0 (fn x1 x0))
+@Vec.rec:1 (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (dup 0 x5 x6 x2 (dup 1 x7 x8 x4 (x7 x0 x1 x5 (@Vec.rec * * x3 x8 * x6)))))))))
+direct:
+@Vec.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 ((mat x5 (fn x6 (fn x7 x6)) (fn x8 (fn x9 (fn x10 (fn x11 (fn x12 (dup 0 x13 x14 x10 (dup 1 x15 x16 x12 (x15 x8 x9 x13 (@Vec.rec * * x11 x16 * x14)))))))))) x2 x3)))))))

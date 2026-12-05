@@ -1,0 +1,8 @@
+term list
+  kernel (List.cons Nat 1 (List.nil Nat))
+  lifted agree, 0 interactions, 0 entries
+  direct agree, 0 interactions, 0 entries
+term tree
+  kernel (Tree.node Tree.leaf 2 Tree.leaf)
+  lifted agree, 0 interactions, 0 entries
+  direct agree, 0 interactions, 0 entries

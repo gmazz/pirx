@@ -1,0 +1,4 @@
+term fn_shared
+  kernel 25
+  lifted agree, 685 interactions, 8 entries: app_lam 359 dup_con 132 dup_ref 33 mat_con 40 call 121
+  direct agree, 291 interactions, 3 entries: app_lam 142 dup_lam 26 dup_sup 13 dup_con 75 mat_con 16 call 19

@@ -1,0 +1,3 @@
+data (con 1) ; 11 ; app_lam 7 mat_con 1 call 3
+data (con 0) ; 92 ; app_lam 55 dup_con 6 dup_ref 3 mat_con 7 call 21
+data (con 1) ; 121 ; app_lam 71 dup_con 10 dup_ref 4 mat_con 9 call 27

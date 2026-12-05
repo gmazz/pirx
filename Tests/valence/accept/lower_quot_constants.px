@@ -1,0 +1,38 @@
+-- Quot constants are the eraser applied to the arguments
+use core.kernel as kernel
+use lib.net as net
+use lib.lower as lower
+cat (xs: List str) : str := strings.concat xs
+sline (p: (str, net.Net)) : str :=
+  match p:
+    (n, b) => cat (Cons "@" (Cons n (Cons " " (Cons (net.show b) Nil))))
+pshow (p: lower.Program) : str := strings.join "\n" (Cons (cat (Cons "main " (Cons (net.show p.main) Nil))) (lists.map sline p.book))
+rshow (r: Result str lower.Program) : str :=
+  match r:
+    Err m => "Err"
+    Ok p => pshow p
+bshow (r: Result str (List (str, net.Net))) : str :=
+  match r:
+    Err m => "Err"
+    Ok b => if lists.is_empty b then "empty book" else strings.join "\n" (lists.map sline b)
+dshow (o: Option net.Net) : str :=
+  match o:
+    None => "none"
+    Some n => net.show n
+trt (m: lower.Mode, t: kernel.Term, e: kernel.Env) : str := rshow (lower.translate m t e)
+tr (m: lower.Mode, text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => trt m t e
+dt (text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => dshow (lower.data t e)
+step0 (e: kernel.Env) : Result str kernel.Env := kernel.load ("\n(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))\n(quot)\n(axiom A () Type)") e
+env0 : Result str kernel.Env := Ok kernel.empty
+env1 : Result str kernel.Env := results.and_then step0 env0
+body (e: kernel.Env) : str := strings.join "\n" (Cons (cat (Cons "Quot:" (Cons "\n" (Cons (tr lower.Lifted "(@ Quot 1)" e) Nil)))) (Cons (cat (Cons "Quot.mk:" (Cons "\n" (Cons (trt lower.Lifted (kernel.App (kernel.App (kernel.Const "Quot.mk" Nil) (kernel.Const "A" Nil)) (kernel.Const "A" Nil)) e) Nil)))) (Cons (cat (Cons "Quot.mk applied direct:" (Cons "\n" (Cons (trt lower.Direct (kernel.App (kernel.Const "Quot.mk" Nil) (kernel.Const "A" Nil)) e) Nil)))) Nil)))
+main : str :=
+  match env1:
+    Err m => cat (Cons "LOAD ERROR " (Cons m Nil))
+    Ok e => body e

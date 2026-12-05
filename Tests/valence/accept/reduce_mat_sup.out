@@ -1,0 +1,1 @@
+data (sup 0 (con 5) (con 6)) ; 5 ; dup_con 2 mat_con 2 mat_sup 1

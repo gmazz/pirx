@@ -1,0 +1,24 @@
+-- Tester's STUB of lib.reduce: real `total` and `show_stats`, `run` is a stub.
+use lib.net (Net)
+pub Stats := record { app_lam: nat, app_sup: nat, app_era: nat, dup_lam: nat, dup_sup: nat,
+                      dup_swap: nat, dup_con: nat, dup_era: nat, dup_ref: nat,
+                      mat_con: nat, mat_sup: nat, mat_era: nat, call: nat }
+pub type Outcome :=
+  Data (value: Net, stats: Stats)
+  | NotData (reason: str, stats: Stats)
+  | OutOfBudget (stats: Stats)
+
+pub total (s: Stats) : nat :=
+  s.app_lam + s.app_sup + s.app_era + s.dup_lam + s.dup_sup + s.dup_swap + s.dup_con + s.dup_era + s.dup_ref + s.mat_con + s.mat_sup + s.mat_era + s.call
+
+part (name: str, n: nat) : List str := if n == 0 then Nil else Cons (strings.concat (Cons name (Cons " " (Cons (prim.show_nat n) Nil)))) Nil
+
+pub show_stats (s: Stats) : str :=
+  strings.join " " (lists.concat (Cons (part "app_lam" s.app_lam) (Cons (part "app_sup" s.app_sup) (Cons (part "app_era" s.app_era)
+    (Cons (part "dup_lam" s.dup_lam) (Cons (part "dup_sup" s.dup_sup) (Cons (part "dup_swap" s.dup_swap) (Cons (part "dup_con" s.dup_con)
+    (Cons (part "dup_era" s.dup_era) (Cons (part "dup_ref" s.dup_ref) (Cons (part "mat_con" s.mat_con) (Cons (part "mat_sup" s.mat_sup)
+    (Cons (part "mat_era" s.mat_era) (Cons (part "call" s.call) Nil))))))))))))))
+
+zero : Stats := {app_lam := 0, app_sup := 0, app_era := 0, dup_lam := 0, dup_sup := 0, dup_swap := 0, dup_con := 0, dup_era := 0, dup_ref := 0, mat_con := 0, mat_sup := 0, mat_era := 0, call := 0}
+
+pub run (budget: nat, book: List (str, Net), main: Net) : Outcome := NotData "stub" zero

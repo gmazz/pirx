@@ -1,0 +1,22 @@
+ax lifted:
+main *
+ax direct:
+main *
+axf lifted:
+main (* (con 1 (con 0)))
+axf direct:
+main (* (con 1 (con 0)))
+axf args walked lifted:
+main (* (@id1 (con 1 (con 1 (con 0)))))
+@id1 (fn x0 x0)
+axf args walked direct:
+main (* (@id1 (con 1 (con 1 (con 0)))))
+@id1 (fn x0 x0)
+op lifted:
+main *
+op direct:
+main *
+op applied lifted:
+main (* (con 1 (con 0)) (con 1 (con 1 (con 0))))
+op applied direct:
+main (* (con 1 (con 0)) (con 1 (con 1 (con 0))))

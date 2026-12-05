@@ -1,0 +1,1 @@
+data (con 0 (con 2 (con 0) *) (con 2 (con 0) *)) ; 3 ; dup_con 2 dup_era 1

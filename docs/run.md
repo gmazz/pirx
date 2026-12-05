@@ -312,3 +312,8 @@ Known limits of this round:
   `imax a b` is read as `max a b` as soon as `b` is never `0`. A definition
   with 40 parameters prepares in 0.01 s (cases `rec_many_params_*` in
   `Tests/run`, `lvl_imax_chain` in `Tests/kernel`).
+- Changing one field of a record copies it: 4.7 microseconds for 13 fields,
+  against 1.3 for a union rebuilt after one match (measured 2026-12-05,
+  `scratch/net-dev/bench_rec.px`). A program that updates its state at every
+  step is faster with the state in a union.
+- Definitions that call each other must all be `partial`.

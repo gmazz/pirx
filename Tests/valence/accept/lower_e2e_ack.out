@@ -1,0 +1,4 @@
+term ack_2_2
+  kernel 7
+  lifted agree, 320 interactions, 7 entries: app_lam 179 dup_con 28 dup_ref 31 mat_con 18 call 64
+  direct not data (unbound variable), 186 interactions, 2 entries: app_lam 61 app_sup 25 dup_lam 40 dup_sup 20 dup_swap 8 dup_con 10 mat_con 8 mat_sup 7 call 7

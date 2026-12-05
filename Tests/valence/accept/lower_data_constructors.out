@@ -1,0 +1,18 @@
+Bool.true:
+(con 1)
+Unit:
+(con 0)
+Pair:
+(con 0 (con 1 (con 0)) (con 1 (con 1 (con 0))))
+List:
+(con 1 (con 1 (con 0)) (con 1 (con 0) (con 0)))
+nil:
+(con 0)
+Tree:
+(con 1 (con 0) (con 1 (con 1 (con 0))) (con 1 (con 0) (con 1 (con 0)) (con 0)))
+Vec:
+(con 1 (con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) (con 0))
+Eq.refl:
+(con 0)
+Box:
+(con 0 (con 1 (con 1 (con 1 (con 0)))))

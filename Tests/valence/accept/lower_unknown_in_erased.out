@@ -1,0 +1,4 @@
+unknown in type arg of Pair.mk:
+main (con 0 (con 1 (con 0)) (con 1 (con 1 (con 0))))
+unknown in a Pi:
+main *

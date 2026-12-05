@@ -1,0 +1,30 @@
+net n0 budget 7
+  result out of budget
+  interactions 7: app_lam 5 call 2
+net n1 budget 300
+  result (con 1 (con 1 (con 0)))
+  interactions 0
+net n2 budget 7
+  result not data (match function)
+  interactions 0
+net n3 budget 300
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))
+  interactions 294: app_lam 170 dup_con 35 dup_ref 13 mat_con 19 call 57
+net n4 budget 20000
+  result (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+  interactions 66: app_lam 36 dup_con 10 dup_ref 3 mat_con 4 call 13
+net n5 budget 7
+  result out of budget
+  interactions 7: app_lam 5 call 2
+net n6 budget 20000
+  result (sup 0 (sup 2 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (sup 2 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  interactions 7898: app_lam 2239 app_sup 9 dup_sup 4 dup_swap 5 dup_con 4383 dup_ref 247 mat_con 253 mat_sup 4 call 754
+net n7 budget 20000
+  result (sup 0 (sup 0 (con 1 (con 1 (con 0))) (con 0)) (con 0))
+  interactions 7: app_lam 2 dup_lam 1 dup_sup 1 mat_con 2 mat_sup 1
+net n8 budget 20000
+  result (con 1 (sup 2 (con 1 (con 1 (con 1 (con 0)))) (con 1 (con 1 (con 1 (con 0))))))
+  interactions 15: app_lam 4 dup_lam 1 dup_swap 1 dup_con 8 call 1
+net n9 budget 300
+  result not data (match function)
+  interactions 125: app_lam 77 dup_con 5 dup_ref 9 mat_con 8 call 26

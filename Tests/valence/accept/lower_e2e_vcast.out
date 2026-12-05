@@ -1,0 +1,4 @@
+term vcast_refl
+  kernel 6
+  lifted agree, 198 interactions, 14 entries: app_lam 121 dup_con 24 dup_ref 7 mat_con 11 call 35
+  direct agree, 255 interactions, 7 entries: app_lam 113 app_sup 16 dup_lam 35 dup_sup 24 dup_swap 6 dup_con 30 mat_con 11 mat_sup 5 call 15

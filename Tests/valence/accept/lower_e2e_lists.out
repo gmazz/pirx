@@ -1,0 +1,8 @@
+term append
+  kernel (List.cons Nat 2 (List.cons Nat 1 (List.cons Nat 0 (List.cons Nat 1 (List.cons Nat 0 (List.nil Nat))))))
+  lifted agree, 176 interactions, 10 entries: app_lam 105 dup_con 19 dup_ref 8 mat_con 11 call 33
+  direct agree, 192 interactions, 4 entries: app_lam 105 dup_lam 19 dup_sup 16 dup_con 27 mat_con 11 call 14
+term length_rev
+  kernel 4
+  lifted agree, 431 interactions, 14 entries: app_lam 273 dup_con 40 dup_ref 18 mat_con 25 call 75
+  direct agree, 558 interactions, 6 entries: app_lam 230 app_sup 38 dup_lam 103 dup_sup 52 dup_swap 12 dup_con 65 mat_con 25 mat_sup 10 call 23

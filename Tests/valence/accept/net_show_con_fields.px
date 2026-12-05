@@ -1,0 +1,5 @@
+-- a constructor with fields
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (Con 1 (More Era End))) (Cons (net.show (Con 0 (More Era (More (Ref "a") (More (Var 1) End))))) (Cons (net.show (Con 2 (More (Con 1 (More (Con 0 End) End)) (More (Lam 0 (Var 0)) End)))) Nil)))

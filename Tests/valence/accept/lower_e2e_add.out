@@ -1,0 +1,4 @@
+term add_2_3
+  kernel 5
+  lifted agree, 60 interactions, 5 entries: app_lam 35 dup_con 6 dup_ref 3 mat_con 4 call 12
+  direct agree, 62 interactions, 2 entries: app_lam 35 dup_lam 6 dup_sup 3 dup_con 9 mat_con 4 call 5

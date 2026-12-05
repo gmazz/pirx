@@ -1,0 +1,21 @@
+-- the counters in OutOfBudget are those at the moment of the decision
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Nil
+m0 : Net := Con 0 (More (App (Lam 0 (Var 0)) (Con 1 End)) (More (App (Lam 1 (Var 1)) (Con 1 End)) (More (App (Lam 2 (Var 2)) (Con 1 End)) End)))
+bk1 : List (str, Net) := Nil
+m1 : Net := Con 0 (More (App (Lam 0 (Var 0)) (Con 1 End)) (More (App (Lam 1 (Var 1)) (Con 1 End)) (More (App (Lam 2 (Var 2)) (Con 1 End)) End)))
+bk2 : List (str, Net) := Nil
+m2 : Net := Con 0 (More (App (Lam 0 (Var 0)) (Con 1 End)) (More (App (Lam 1 (Var 1)) (Con 1 End)) (More (App (Lam 2 (Var 2)) (Con 1 End)) End)))
+bk3 : List (str, Net) := Nil
+m3 : Net := Con 0 (More (App (Lam 0 (Var 0)) (Con 1 End)) (More (App (Lam 1 (Var 1)) (Con 1 End)) (More (App (Lam 2 (Var 2)) (Con 1 End)) End)))
+bk4 : List (str, Net) := Nil
+m4 : Net := Con 0 (More (App (Lam 0 (Var 0)) (Con 1 End)) (More (App (Lam 1 (Var 1)) (Con 1 End)) (More (App (Lam 2 (Var 2)) (Con 1 End)) End)))
+main : str := strings.join "\n" (Cons (sh (reduce.run 0 bk0 m0)) (Cons (sh (reduce.run 1 bk1 m1)) (Cons (sh (reduce.run 2 bk2 m2)) (Cons (sh (reduce.run 3 bk3 m3)) (Cons (sh (reduce.run 4 bk4 m4)) Nil)))))

@@ -1,0 +1,239 @@
+-- Tester's reference implementation of lib.net (written from docs/net.md).
+pub type Net :=
+  Var nat
+  | Era
+  | Lam nat Net
+  | App Net Net
+  | Sup nat Net Net
+  | Dup nat nat nat Net Net
+  | Ref str
+  | Con nat Net
+  | Mat Net Net
+  | End
+  | More Net Net
+
+cat (xs: List str) : str := strings.concat xs
+sn (n: nat) : str := prim.show_nat n
+
+pub chain (xs: List Net) : Net :=
+  match xs:
+    Nil => End
+    Cons x r => More x (chain r)
+
+pub items (n: Net) : List Net :=
+  match n:
+    More a r => Cons a (items r)
+    _ => Nil
+
+pub con (tag: nat, fields: List Net) : Net := Con tag (chain fields)
+pub cases (s: Net, branches: List Net) : Net := Mat s (chain branches)
+
+pub apps (head: Net, args: List Net) : Net :=
+  match args:
+    Nil => head
+    Cons a r => apps (App head a) r
+
+pub lams (xs: List nat, body: Net) : Net :=
+  match xs:
+    Nil => body
+    Cons x r => Lam x (lams r body)
+
+pub number (n: nat) : Net :=
+  match n:
+    0 => Con 0 End
+    k + 1 => Con 1 (More (number k) End)
+
+pub arity (n: Net) : nat :=
+  match n:
+    Lam _ b => 1 + arity b
+    _ => 0
+
+spine (n: Net, acc: List Net) : (Net, List Net) :=
+  match n:
+    App f a => spine f (Cons a acc)
+    _ => (n, acc)
+
+partial show_list (xs: List Net) : List str :=
+  match xs:
+    Nil => Nil
+    Cons x r => Cons (show x) (show_list r)
+
+pub partial show (n: Net) : str :=
+  match n:
+    Var x => cat (Cons "x" (Cons (sn x) Nil))
+    Era => "*"
+    Ref s => cat (Cons "@" (Cons s Nil))
+    Lam x b => cat (Cons "(fn x" (Cons (sn x) (Cons " " (Cons (show b) (Cons ")" Nil)))))
+    App _ _ =>
+      match spine n Nil:
+        (h, args) => cat (Cons "(" (Cons (strings.join " " (Cons (show h) (show_list args))) (Cons ")" Nil)))
+    Sup l a b => cat (Cons "(sup " (Cons (sn l) (Cons " " (Cons (show a) (Cons " " (Cons (show b) (Cons ")" Nil)))))))
+    Dup l x y v b => cat (Cons "(dup " (Cons (sn l) (Cons " x" (Cons (sn x) (Cons " x" (Cons (sn y) (Cons " " (Cons (show v) (Cons " " (Cons (show b) (Cons ")" Nil)))))))))))
+    Con t c => cat (Cons "(" (Cons (strings.join " " (Cons "con" (Cons (sn t) (show_list (items c))))) (Cons ")" Nil)))
+    Mat s c => cat (Cons "(" (Cons (strings.join " " (Cons "mat" (Cons (show s) (show_list (items c))))) (Cons ")" Nil)))
+    End => "(end)"
+    More a b => cat (Cons "(more " (Cons (show a) (Cons " " (Cons (show b) (Cons ")" Nil)))))
+
+pub partial same (a: Net, b: Net) : bool :=
+  match a:
+    Var x =>
+      match b:
+        Var y => x == y
+        _ => false
+    Era =>
+      match b:
+        Era => true
+        _ => false
+    Lam x p =>
+      match b:
+        Lam y q => x == y and same p q
+        _ => false
+    App f x =>
+      match b:
+        App g y => same f g and same x y
+        _ => false
+    Sup l p q =>
+      match b:
+        Sup m r s => l == m and same p r and same q s
+        _ => false
+    Dup l x y v p =>
+      match b:
+        Dup m x2 y2 w q => l == m and x == x2 and y == y2 and same v w and same p q
+        _ => false
+    Ref s =>
+      match b:
+        Ref t => prim.eq_str s t
+        _ => false
+    Con t c =>
+      match b:
+        Con u d => t == u and same c d
+        _ => false
+    Mat s c =>
+      match b:
+        Mat t d => same s t and same c d
+        _ => false
+    End =>
+      match b:
+        End => true
+        _ => false
+    More p q =>
+      match b:
+        More r s => same p r and same q s
+        _ => false
+
+-- check -------------------------------------------------------------
+has (x: nat, xs: List nat) : bool :=
+  match xs:
+    Nil => false
+    Cons y r => if x == y then true else has x r
+
+-- state: (bound anywhere, used)
+CS := record { all: List nat, used: List nat }
+
+partial walk (n: Net, scope: List nat, s: CS) : Option CS :=
+  match n:
+    End => None
+    More _ _ => None
+    Var x =>
+      if has x scope and not (has x s.used) then Some {all := s.all, used := Cons x s.used} else None
+    Era => Some s
+    Ref _ => Some s
+    Lam x b => if has x s.all then None else walk b (Cons x scope) {all := Cons x s.all, used := s.used}
+    App f a =>
+      match walk f scope s:
+        None => None
+        Some s2 => walk a scope s2
+    Sup _ a b =>
+      match walk a scope s:
+        None => None
+        Some s2 => walk b scope s2
+    Dup _ x y v b =>
+      if x == y or has x s.all or has y s.all then None
+      else
+        match walk v scope {all := Cons x (Cons y s.all), used := s.used}:
+          None => None
+          Some s2 => walk b (Cons x (Cons y scope)) s2
+    Con _ c => walk_chain c scope s
+    Mat sc c =>
+      match walk sc scope s:
+        None => None
+        Some s2 => walk_chain c scope s2
+
+partial walk_chain (c: Net, scope: List nat, s: CS) : Option CS :=
+  match c:
+    End => Some s
+    More a r =>
+      match walk a scope s:
+        None => None
+        Some s2 => walk_chain r scope s2
+    _ => None
+
+pub check (n: Net) : Result str () :=
+  match walk n Nil {all := Nil, used := Nil}:
+    None => Err "ill-formed"
+    Some _ => Ok ()
+
+-- canon -------------------------------------------------------------
+lookup (x: nat, m: List (nat, nat)) : Option nat :=
+  match m:
+    Nil => None
+    Cons (k, v) r => if k == x then Some v else lookup x r
+
+CN := record { vm: List (nat, nat), lm: List (nat, nat) }
+
+lab (l: nat, s: CN) : (nat, CN) :=
+  match lookup l s.lm:
+    Some v => (v, s)
+    None => (lists.length s.lm, {vm := s.vm, lm := Cons (l, lists.length s.lm) s.lm})
+
+bind (x: nat, s: CN) : (nat, CN) := (lists.length s.vm, {vm := Cons (x, lists.length s.vm) s.vm, lm := s.lm})
+
+partial canon_go (n: Net, s: CN) : (Net, CN) :=
+  match n:
+    Var x => (Var (options.or_else 0 (lookup x s.vm)), s)
+    Lam x b =>
+      match bind x s:
+        (x2, s1) =>
+          match canon_go b s1:
+            (b2, s2) => (Lam x2 b2, s2)
+    App f a =>
+      match canon_go f s:
+        (f2, s1) =>
+          match canon_go a s1:
+            (a2, s2) => (App f2 a2, s2)
+    Sup l a b =>
+      match lab l s:
+        (l2, s0) =>
+          match canon_go a s0:
+            (a2, s1) =>
+              match canon_go b s1:
+                (b2, s2) => (Sup l2 a2 b2, s2)
+    Dup l x y v b =>
+      match lab l s:
+        (l2, s0) =>
+          match bind x s0:
+            (x2, s1) =>
+              match bind y s1:
+                (y2, s2) =>
+                  match canon_go v s2:
+                    (v2, s3) =>
+                      match canon_go b s3:
+                        (b2, s4) => (Dup l2 x2 y2 v2 b2, s4)
+    Con t c =>
+      match canon_go c s:
+        (c2, s1) => (Con t c2, s1)
+    Mat sc c =>
+      match canon_go sc s:
+        (a2, s1) =>
+          match canon_go c s1:
+            (c2, s2) => (Mat a2 c2, s2)
+    More a b =>
+      match canon_go a s:
+        (a2, s1) =>
+          match canon_go b s1:
+            (b2, s2) => (More a2 b2, s2)
+    _ => (n, s)
+
+pub canon (n: Net) : Net :=
+  match canon_go n {vm := Nil, lm := Nil}:
+    (r, _) => r

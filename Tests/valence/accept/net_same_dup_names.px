@@ -1,0 +1,6 @@
+-- same distinguishes the names of a dup
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+sb (b: bool) : str := if b then "true" else "false"
+main : str := strings.join "\n" (Cons (sb (net.same (Dup 1 2 3 Era Era) (Dup 1 3 2 Era Era))) (Cons (sb (net.same (Dup 1 2 3 Era (Var 2)) (Dup 1 2 3 (Ref "a") (Var 2)))) Nil))

@@ -1,0 +1,6 @@
+out of budget ; 0 ; 
+out of budget ; 1 ; dup_con 1
+out of budget ; 2 ; dup_con 2
+data (con 0 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0)))) ; 3 ; dup_con 3
+data (con 0 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0)))) ; 3 ; dup_con 3
+data (con 0 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0)))) ; 3 ; dup_con 3

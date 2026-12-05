@@ -1,0 +1,10 @@
+pair lifted:
+main (@fst * * (con 0 (con 1 (con 1 (con 0))) (con 1 (con 0))))
+@fst (fn x0 (fn x1 (fn x2 (@Pair.rec * * * @fst:0 x2))))
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 @Pair.rec:0) x3))))))
+@Pair.rec:0 (fn x0 (fn x1 (fn x2 (x2 x0 x1))))
+@fst:0 (fn x0 (fn x1 x0))
+pair direct:
+main (@fst * * (con 0 (con 1 (con 1 (con 0))) (con 1 (con 0))))
+@fst (fn x0 (fn x1 (fn x2 (@Pair.rec * * * (fn x3 (fn x4 x3)) x2))))
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 (fn x5 (fn x6 (fn x7 (x7 x5 x6))))) x3))))))

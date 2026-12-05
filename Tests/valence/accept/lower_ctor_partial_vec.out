@@ -1,0 +1,15 @@
+Vec.cons A lifted:
+main @:0
+@:0 (fn x0 (fn x1 (fn x2 (con 1 x0 x1 x2))))
+Vec.cons A direct:
+main (fn x0 (fn x1 (fn x2 (con 1 x0 x1 x2))))
+Vec.cons A n lifted:
+main @:0
+@:0 (fn x0 (fn x1 (con 1 (con 1 (con 1 (con 0))) x0 x1)))
+Vec.cons A n direct:
+main (fn x0 (fn x1 (con 1 (con 1 (con 1 (con 0))) x0 x1)))
+Vec.cons A n x lifted:
+main @:0
+@:0 (fn x0 (con 1 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) x0))
+Vec.cons A n x direct:
+main (fn x0 (con 1 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) x0))

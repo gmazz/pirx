@@ -1,0 +1,23 @@
+-- the budget stops inside a dup chain
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Nil
+m0 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+bk1 : List (str, Net) := Nil
+m1 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+bk2 : List (str, Net) := Nil
+m2 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+bk3 : List (str, Net) := Nil
+m3 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+bk4 : List (str, Net) := Nil
+m4 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+bk5 : List (str, Net) := Nil
+m5 : Net := Dup 0 0 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 (More (Var 0) (More (Var 1) End)))
+main : str := strings.join "\n" (Cons (sh (reduce.run 0 bk0 m0)) (Cons (sh (reduce.run 1 bk1 m1)) (Cons (sh (reduce.run 2 bk2 m2)) (Cons (sh (reduce.run 3 bk3 m3)) (Cons (sh (reduce.run 4 bk4 m4)) (Cons (sh (reduce.run 5 bk5 m5)) Nil))))))

@@ -1,0 +1,6 @@
+-- two nets that differ only in names have the same canon
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+sb (b: bool) : str := if b then "true" else "false"
+main : str := strings.join "\n" (Cons (sb (net.same (net.canon (Lam 5 (Dup 9 7 3 (Var 5) (Sup 4 (Var 7) (Var 3))))) (net.canon (Lam 1 (Dup 2 8 9 (Var 1) (Sup 6 (Var 8) (Var 9))))))) (Cons (sb (net.same (Lam 5 (Dup 9 7 3 (Var 5) (Sup 4 (Var 7) (Var 3)))) (Lam 1 (Dup 2 8 9 (Var 1) (Sup 6 (Var 8) (Var 9)))))) Nil))

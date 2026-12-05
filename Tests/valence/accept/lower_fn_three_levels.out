@@ -1,0 +1,7 @@
+fn lifted:
+main @:0
+@:0 (fn x0 (con 0 (@:1 x0)))
+@:1 (fn x0 (fn x1 (con 0 (@:2 x0))))
+@:2 (fn x0 (fn x1 (con 0 x0 x1)))
+fn direct:
+main (fn x0 (con 0 (fn x1 (con 0 (fn x2 (con 0 x0 x2))))))

@@ -1,0 +1,24 @@
+term r0
+  lifted agree, 11 interactions, 5 entries: app_lam 7 mat_con 1 call 3
+  direct agree, 10 interactions, 2 entries: app_lam 7 mat_con 1 call 2
+term r1
+  lifted agree, 48 interactions, 27 entries: app_lam 33 mat_con 3 call 12
+  direct agree, 43 interactions, 11 entries: app_lam 33 mat_con 3 call 7
+term r2
+  lifted agree, 91 interactions, 6 entries: app_lam 53 dup_con 9 dup_ref 4 mat_con 6 call 19
+  direct agree, 93 interactions, 3 entries: app_lam 53 dup_lam 8 dup_sup 4 dup_con 13 mat_con 6 call 9
+term r3
+  lifted agree, 152 interactions, 13 entries: app_lam 94 dup_con 15 dup_ref 3 mat_con 9 call 31
+  direct agree, 258 interactions, 6 entries: app_lam 94 app_sup 27 dup_lam 45 dup_sup 31 dup_swap 8 dup_con 20 mat_con 9 mat_sup 9 call 15
+term r4
+  lifted agree, 690 interactions, 34 entries: app_lam 419 dup_con 56 dup_ref 32 mat_con 44 call 139
+  direct not data (unbound variable), 601 interactions, 15 entries: app_lam 281 app_sup 42 dup_lam 86 dup_sup 53 dup_swap 13 dup_con 40 mat_con 31 mat_sup 12 call 43
+term r5
+  lifted agree, 24 interactions, 18 entries: app_lam 15 mat_con 2 call 7
+  direct agree, 21 interactions, 7 entries: app_lam 15 mat_con 2 call 4
+term r6
+  lifted agree, 65 interactions, 13 entries: app_lam 42 dup_con 4 dup_ref 1 mat_con 4 call 14
+  direct agree, 74 interactions, 6 entries: app_lam 42 app_sup 3 dup_lam 7 dup_sup 4 dup_swap 1 dup_con 5 mat_con 4 mat_sup 1 call 7
+term r7
+  lifted agree, 50 interactions, 9 entries: app_lam 29 dup_con 4 dup_ref 2 mat_con 3 call 12
+  direct agree, 50 interactions, 3 entries: app_lam 28 dup_lam 4 dup_sup 4 dup_swap 1 dup_con 5 mat_con 3 call 5

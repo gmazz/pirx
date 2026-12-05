@@ -1,0 +1,5 @@
+data (con 1 (con 1 (con 0))) ; 27 ; app_lam 17 dup_con 1 dup_ref 1 mat_con 2 call 6
+out of budget ; 26 ; app_lam 16 dup_con 1 dup_ref 1 mat_con 2 call 6
+out of budget ; 13 ; app_lam 9 mat_con 1 call 3
+out of budget ; 1 ; call 1
+out of budget ; 0 ; 

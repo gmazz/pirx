@@ -1,0 +1,4 @@
+x1
+(fn x4 x4)
+(fn x3 (fn x1 (fn x2 (con 0 x1))))
+true

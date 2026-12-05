@@ -1,0 +1,6 @@
+let lifted:
+main (@:1 (@:0 (con 1 (con 0))))
+@:0 (fn x0 (con 1 x0))
+@:1 (fn x0 (dup 0 x1 x2 x0 (con 0 x1 x2)))
+let direct:
+main ((fn x0 (dup 0 x1 x2 x0 (con 0 x1 x2))) ((fn x3 (con 1 x3)) (con 1 (con 0))))

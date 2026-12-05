@@ -1,0 +1,8 @@
+Vec.nil lifted:
+main (con 0)
+Vec.nil direct:
+main (con 0)
+Vec.cons lifted:
+main (con 1 (con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) (con 0))
+Vec.cons direct:
+main (con 1 (con 0) (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))) (con 0))

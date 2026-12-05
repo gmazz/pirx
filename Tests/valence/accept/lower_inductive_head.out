@@ -1,0 +1,24 @@
+Nat lifted:
+main *
+Nat direct:
+main *
+List Nat lifted:
+main *
+List Nat direct:
+main *
+Pair lifted:
+main *
+Pair direct:
+main *
+Vec lifted:
+main *
+Vec direct:
+main *
+args not walked lifted:
+main *
+args not walked direct:
+main *
+Eq lifted:
+main *
+Eq direct:
+main *

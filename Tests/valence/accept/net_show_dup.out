@@ -1,0 +1,2 @@
+(dup 3 x1 x2 * (con 0 x1 x2))
+(dup 0 x7 x8 @a (@f x7 x8))

@@ -1,0 +1,3 @@
+(mat x1 @a (fn x2 x2))
+(mat (con 0) *)
+(mat * * * *)

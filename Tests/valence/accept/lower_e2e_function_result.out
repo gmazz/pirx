@@ -1,0 +1,8 @@
+term function
+  kernel (fn (x0 Nat) ((@ Nat.rec 1) (fn (x1 Nat) Nat) 2 (fn (x1 Nat) (fn (x2 Nat) (Nat.succ x2))) x0))
+  lifted not data (function), 0 interactions, 5 entries
+  direct not data (function), 0 interactions, 2 entries
+term lambda
+  kernel (fn (x0 Nat) (Nat.succ x0))
+  lifted not data (function), 0 interactions, 6 entries
+  direct not data (function), 0 interactions, 2 entries

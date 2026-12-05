@@ -1,0 +1,4 @@
+lifted:
+@Empty.rec (fn x0 (fn x1 (mat x1)))
+direct:
+@Empty.rec (fn x0 (fn x1 (mat x1)))

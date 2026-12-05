@@ -1,0 +1,6 @@
+-- Con and Mat with chains ending in End
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+ok (r: Result str ()) : str := if results.is_ok r then "ok" else "err"
+main : str := strings.join "\n" (Cons (ok (net.check (Con 0 End))) (Cons (ok (net.check (Con 1 (More Era (More Era (More Era End)))))) (Cons (ok (net.check (Mat Era End))) (Cons (ok (net.check (Mat Era (More Era (More (Lam 0 (Var 0)) End))))) (Cons (ok (net.check (Con 1 (More (Con 1 (More (Con 0 End) End)) End)))) Nil)))))

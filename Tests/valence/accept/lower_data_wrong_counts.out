@@ -1,0 +1,16 @@
+succ bare:
+none
+succ two:
+none
+cons one:
+none
+nil bare:
+none
+pair three:
+none
+pair five:
+none
+zero applied:
+none
+Pair.mk Nat:
+none

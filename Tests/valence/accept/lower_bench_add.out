@@ -1,0 +1,11 @@
+add_2_3 lifted:
+main (@add (con 1 (con 1 (con 0))) (con 1 (con 1 (con 1 (con 0)))))
+@add (fn x0 (fn x1 (@Nat.rec * x0 @add:0 x1)))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Nat.rec:0 @Nat.rec:1) x1 x2)))))
+@Nat.rec:0 (fn x0 (fn x1 x0))
+@Nat.rec:1 (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x0 (dup 1 x5 x6 x2 (x5 x3 (@Nat.rec * x1 x6 x4)))))))
+@add:0 (fn x0 (fn x1 (con 1 x1)))
+add_2_3 direct:
+main (@add (con 1 (con 1 (con 0))) (con 1 (con 1 (con 1 (con 0)))))
+@add (fn x0 (fn x1 (@Nat.rec * x0 (fn x2 (fn x3 (con 1 x3))) x1)))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 (fn x4 (fn x5 x4)) (fn x6 (fn x7 (fn x8 (dup 0 x9 x10 x6 (dup 1 x11 x12 x8 (x11 x9 (@Nat.rec * x7 x12 x10)))))))) x1 x2)))))

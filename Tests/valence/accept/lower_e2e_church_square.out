@@ -1,0 +1,4 @@
+term church_square
+  kernel 9
+  lifted agree, 53 interactions, 5 entries: app_lam 26 dup_ref 11 call 16
+  direct agree, 44 interactions, 1 entries: app_lam 15 app_sup 3 dup_lam 7 dup_sup 8 dup_swap 2 dup_con 8 call 1

@@ -1,0 +1,4 @@
+term fib_6
+  kernel 8
+  lifted agree, 736 interactions, 13 entries: app_lam 417 dup_con 125 dup_ref 18 mat_con 40 call 136
+  direct agree, 1088 interactions, 6 entries: app_lam 269 app_sup 134 dup_lam 219 dup_sup 167 dup_swap 46 dup_con 149 mat_con 40 mat_sup 41 call 23

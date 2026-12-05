@@ -1,0 +1,1 @@
+8191|app_lam 1 app_sup 2 app_era 4 dup_lam 8 dup_sup 16 dup_swap 32 dup_con 64 dup_era 128 dup_ref 256 mat_con 512 mat_sup 1024 mat_era 2048 call 4096

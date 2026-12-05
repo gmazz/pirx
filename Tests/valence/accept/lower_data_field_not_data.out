@@ -1,0 +1,8 @@
+field def:
+none
+field lambda:
+none
+nested:
+none
+type field is dropped:
+(con 0 (con 1 (con 0)) (con 1 (con 1 (con 0))))

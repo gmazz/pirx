@@ -1,0 +1,33 @@
+triple lifted:
+main (@triple (con 1 (con 1 (con 0))))
+@triple (fn x0 (dup 0 x1 x2 x0 (dup 1 x3 x4 x2 (@add x1 (@add x3 x4)))))
+@add (fn x0 (fn x1 (@Nat.rec * x0 @add:0 x1)))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Nat.rec:0 @Nat.rec:1) x1 x2)))))
+@Nat.rec:0 (fn x0 (fn x1 x0))
+@Nat.rec:1 (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x0 (dup 1 x5 x6 x2 (x5 x3 (@Nat.rec * x1 x6 x4)))))))
+@add:0 (fn x0 (fn x1 (con 1 x1)))
+triple direct:
+main (@triple (con 1 (con 1 (con 0))))
+@triple (fn x0 (dup 0 x1 x2 x0 (dup 1 x3 x4 x2 (@add x1 (@add x3 x4)))))
+@add (fn x0 (fn x1 (@Nat.rec * x0 (fn x2 (fn x3 (con 1 x3))) x1)))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 (fn x4 (fn x5 x4)) (fn x6 (fn x7 (fn x8 (dup 0 x9 x10 x6 (dup 1 x11 x12 x8 (x11 x9 (@Nat.rec * x7 x12 x10)))))))) x1 x2)))))
+swap lifted:
+main (@swap * * (con 0 (con 1 (con 0)) (con 1 (con 1 (con 0)))))
+@swap (fn x0 (fn x1 (fn x2 (@Pair.rec * * * @swap:0 x2))))
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 @Pair.rec:0) x3))))))
+@Pair.rec:0 (fn x0 (fn x1 (fn x2 (x2 x0 x1))))
+@swap:0 (fn x0 (fn x1 (con 0 x1 x0)))
+swap direct:
+main (@swap * * (con 0 (con 1 (con 0)) (con 1 (con 1 (con 0)))))
+@swap (fn x0 (fn x1 (fn x2 (@Pair.rec * * * (fn x3 (fn x4 (con 0 x4 x3))) x2))))
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 (fn x5 (fn x6 (fn x7 (x7 x5 x6))))) x3))))))
+bsel lifted:
+main (@bsel * (con 1) (con 1 (con 0)) (con 1 (con 1 (con 0))))
+@bsel (fn x0 (fn x1 (fn x2 (fn x3 (@Bool.rec * x3 x2 x1)))))
+@Bool.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Bool.rec:0 @Bool.rec:1) x1 x2)))))
+@Bool.rec:0 (fn x0 (fn x1 x0))
+@Bool.rec:1 (fn x0 (fn x1 x1))
+bsel direct:
+main (@bsel * (con 1) (con 1 (con 0)) (con 1 (con 1 (con 0))))
+@bsel (fn x0 (fn x1 (fn x2 (fn x3 (@Bool.rec * x3 x2 x1)))))
+@Bool.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 (fn x4 (fn x5 x4)) (fn x6 (fn x7 x7))) x1 x2)))))

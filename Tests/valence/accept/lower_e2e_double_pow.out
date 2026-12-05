@@ -1,0 +1,8 @@
+term double_6
+  kernel 12
+  lifted agree, 126 interactions, 6 entries: app_lam 63 dup_con 28 dup_ref 6 mat_con 7 call 22
+  direct agree, 131 interactions, 3 entries: app_lam 63 dup_lam 12 dup_sup 6 dup_con 34 mat_con 7 call 9
+term pow_2_3
+  kernel 8
+  lifted agree, 523 interactions, 9 entries: app_lam 296 dup_con 72 dup_ref 23 mat_con 33 call 99
+  direct agree, 392 interactions, 4 entries: app_lam 124 app_sup 34 dup_lam 63 dup_sup 53 dup_swap 26 dup_con 50 mat_con 17 mat_sup 10 call 15

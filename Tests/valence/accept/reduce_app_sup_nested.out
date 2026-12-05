@@ -1,0 +1,1 @@
+data (sup 0 (sup 1 (con 0) (con 1 (con 0))) (con 0 (con 0))) ; 7 ; app_lam 3 app_sup 2 dup_con 2

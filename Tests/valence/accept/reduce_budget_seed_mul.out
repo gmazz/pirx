@@ -1,0 +1,4 @@
+out of budget ; 0 ; 
+out of budget ; 30 ; app_lam 19 dup_con 1 dup_ref 1 mat_con 2 call 7
+out of budget ; 100 ; app_lam 60 dup_con 8 dup_ref 5 mat_con 6 call 21
+data (con 1 (con 1 (con 1 (con 1 (con 0))))) ; 137 ; app_lam 80 dup_con 15 dup_ref 6 mat_con 9 call 27

@@ -1,0 +1,5 @@
+lifted:
+@Unit.rec (fn x0 (fn x1 (fn x2 ((mat x2 @Unit.rec:0) x1))))
+@Unit.rec:0 (fn x0 x0)
+direct:
+@Unit.rec (fn x0 (fn x1 (fn x2 ((mat x2 (fn x3 x3)) x1))))

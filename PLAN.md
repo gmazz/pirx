@@ -201,9 +201,18 @@ Steps:
    them; `succ_inj` and the two cancellation laws are not (they need a step
    the moves do not have). Every proof passes the kernel and Lean. The logs
    equal those of an independent model, node for node.
-5. [ ] Net IR: an interaction-combinator reducer written in Pirx; erasure and
-   `dup` insertion from checked terms; tested against the kernel's reducer on
-   the same terms.
+5. [x] Net IR (contract and results: `docs/net.md`; code in
+   `valence/lib/net.px`, `reduce.px`, `lower.px`; drivers `valence/nets.px`,
+   `sups.px`): the interaction calculus with constructors, matches and
+   references, a reducer whose every step is counted, and the translation
+   of kernel terms by erasure and `dup` insertion. Every function is lifted
+   to a reference with an arity; in that form the net agrees with the
+   kernel on all 44 benchmark terms with a data result and on 5,260 random
+   terms. The plain translation (kept as `Direct`) fails on about 3% of
+   them, always with an error. Superpositions run: one sort of a list with a
+   superposed element costs 1,521 interactions against 1,781 for the two
+   lists apart. Not done: native numbers (they are unary), reading back
+   functions, a faster store.
 6. [ ] Superposed search: candidates fused in one term, a fast filter on the
    net, the kernel gate on the survivors. Compared with step 4 on the same
    goals.
@@ -269,3 +278,10 @@ for a ruling are listed at the end of `docs/reader.md` and in
   chain of `imax` on closed levels doubled at every link (`Level.mkIMaxCore`).
   Checked against a direct evaluator on 13,524 levels. Corpora: kernel 368,
   run 1392; all suites pass.
+- 2026-12-05: net IR written in Pirx (track V step 5) against an exact
+  contract, the lead's model and an independent corpus. A finding of the
+  model before the round: the plain translation into the interaction
+  calculus is not faithful (`ack`, Church numerals), so functions are lifted
+  to references. Both expected logs are matched byte for byte.
+  Corpus: valence 795 programs and 6 driver logs. `mat` joins the names a
+  definition cannot have.

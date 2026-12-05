@@ -1,0 +1,18 @@
+Eq.rec lifted:
+main (@Eq.rec * * * (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) * @rfl1)
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+@rfl1 (con 0)
+Eq.rec direct:
+main (@Eq.rec * * * (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) * @rfl1)
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+@rfl1 (con 0)
+castn lifted:
+main (@castn @rfl1)
+@castn (fn x0 (@Eq.rec * * * (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) * x0))
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+@rfl1 (con 0)
+castn direct:
+main (@castn @rfl1)
+@castn (fn x0 (@Eq.rec * * * (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0)))))))) * x0))
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+@rfl1 (con 0)

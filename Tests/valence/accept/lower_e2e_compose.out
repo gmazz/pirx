@@ -1,0 +1,4 @@
+term compose
+  kernel 14
+  lifted agree, 233 interactions, 7 entries: app_lam 122 dup_con 46 dup_ref 11 mat_con 13 call 41
+  direct agree, 242 interactions, 4 entries: app_lam 122 dup_lam 22 dup_sup 11 dup_con 57 mat_con 13 call 17

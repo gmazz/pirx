@@ -117,6 +117,8 @@ main : str :=
     Ok env => strings.join "\\n" (lists.map (fn (p: (str, str)): one env p) terms)
 '''
 
+SEED = int(os.environ.get("SEED", "0"))
+
 def write(outdir, name, comment, body, out):
     open(os.path.join(outdir, name + '.px'), 'w').write(f'-- {comment}\n' + body)
     open(os.path.join(outdir, name + '.out'), 'w').write('\n'.join(out) + '\n')
@@ -128,7 +130,7 @@ def terms_decl(terms):
 
 # ---------------------------------------------------------------- random terms
 def gen_terms(outdir, env, files=30, per=8, cap=15000):
-    rng = random.Random(20261205)
+    rng = random.Random(20261205 + SEED)
     for f in range(files):
         kept = []
         while len(kept) < per:
@@ -233,7 +235,7 @@ EXTRA = [
 NET_USES = ['add', 'mul', 'double', 'leb', 'twice', 'fact']
 
 def gen_nets(outdir, env, files=30, per=10):
-    rng = random.Random(51202612)
+    rng = random.Random(51202612 + SEED)
     tr = M.Translator(env)
     book = {n: M.parse(t) for n, t in EXTRA}
     book.update(tr.entries(NET_USES))

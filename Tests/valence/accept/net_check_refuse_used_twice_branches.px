@@ -1,0 +1,6 @@
+-- two uses in different branches count as two
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+ok (r: Result str ()) : str := if results.is_ok r then "ok" else "err"
+main : str := strings.join "\n" (Cons (ok (net.check (Lam 0 (Mat Era (More (Var 0) (More (Var 0) End)))))) (Cons (ok (net.check (Lam 0 (Mat (Var 0) (More (Var 0) End))))) (Cons (ok (net.check (Lam 0 (Dup 0 1 2 (Var 0) (Mat Era (More (Var 1) (More (Var 1) End))))))) Nil)))

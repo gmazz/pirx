@@ -1,0 +1,1 @@
+data (sup 5 (con 0) (sup 6 * (con 1))) ; 0 ; 

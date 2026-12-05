@@ -1,0 +1,13 @@
+-- full 2 then tsize (two recursions on trees, shared subtrees)
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Cons (("full", Lam 0 (App (App (App (App (Ref "Nat.rec") Era) (Con 0 End)) (Ref "full:0")) (Var 0)))) (Cons (("Nat.rec", Lam 0 (Lam 1 (Lam 2 (Lam 3 (App (App (Mat (Var 3) (More (Ref "Nat.rec:0") (More (Ref "Nat.rec:1") End))) (Var 1)) (Var 2))))))) (Cons (("Nat.rec:0", Lam 0 (Lam 1 (Var 0)))) (Cons (("Nat.rec:1", Lam 0 (Lam 1 (Lam 2 (Dup 0 3 4 (Var 0) (Dup 1 5 6 (Var 2) (App (App (Var 5) (Var 3)) (App (App (App (App (Ref "Nat.rec") Era) (Var 1)) (Var 6)) (Var 4))))))))) (Cons (("full:0", Lam 0 (Lam 1 (Dup 0 2 3 (Var 1) (Con 1 (More (Var 2) (More (Var 0) (More (Var 3) End)))))))) (Cons (("tsize", Lam 0 (App (App (App (App (Ref "Tree.rec") Era) (Con 0 End)) (Ref "tsize:0")) (Var 0)))) (Cons (("Tree.rec", Lam 0 (Lam 1 (Lam 2 (Lam 3 (App (App (Mat (Var 3) (More (Ref "Tree.rec:0") (More (Ref "Tree.rec:1") End))) (Var 1)) (Var 2))))))) (Cons (("Tree.rec:0", Lam 0 (Lam 1 (Var 0)))) (Cons (("Tree.rec:1", Lam 0 (Lam 1 (Lam 2 (Lam 3 (Lam 4 (Dup 0 5 6 (Var 0) (Dup 1 7 8 (Var 2) (Dup 2 9 10 (Var 3) (Dup 3 11 12 (Var 4) (Dup 4 13 14 (Var 12) (App (App (App (App (App (Var 11) (Var 5)) (Var 1)) (Var 7)) (App (App (App (App (Ref "Tree.rec") Era) (Var 9)) (Var 13)) (Var 6))) (App (App (App (App (Ref "Tree.rec") Era) (Var 10)) (Var 14)) (Var 8)))))))))))))) (Cons (("tsize:0", Lam 0 (Lam 1 (Lam 2 (Lam 3 (Lam 4 (Con 1 (More (App (App (Ref "add") (Var 3)) (Var 4)) End)))))))) (Cons (("add", Lam 0 (Lam 1 (App (App (App (App (Ref "Nat.rec") Era) (Var 0)) (Ref "add:0")) (Var 1))))) (Cons (("add:0", Lam 0 (Lam 1 (Con 1 (More (Var 1) End))))) Nil)))))))))))
+m0 : Net := App (Ref "tsize") (App (Ref "full") (Con 1 (More (Con 1 (More (Con 0 End) End)) End)))
+main : str := strings.join "\n" (Cons (sh (reduce.run 100000 bk0 m0)) Nil)

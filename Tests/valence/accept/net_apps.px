@@ -1,0 +1,6 @@
+-- apps h args applies left to right
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+sb (b: bool) : str := if b then "true" else "false"
+main : str := strings.join "\n" (Cons (net.show (net.apps (Ref "f") Nil)) (Cons (net.show (net.apps (Ref "f") (Cons (Var 1) Nil))) (Cons (net.show (net.apps (Ref "f") (Cons (Var 1) (Cons (Var 2) (Cons (Era) Nil))))) (Cons (sb (net.same (net.apps (Ref "f") (Cons (Var 1) (Cons (Var 2) Nil))) (App (App (Ref "f") (Var 1)) (Var 2)))) (Cons (net.show (net.apps (Lam 0 (Var 0)) (Cons (Era) Nil))) Nil)))))

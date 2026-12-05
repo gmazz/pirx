@@ -1,0 +1,10 @@
+node l lifted:
+main @:0
+@:0 (fn x0 (fn x1 (con 1 (con 0) x0 x1)))
+node l direct:
+main (fn x0 (fn x1 (con 1 (con 0) x0 x1)))
+node l v lifted:
+main @:0
+@:0 (fn x0 (con 1 (con 0) (con 1 (con 1 (con 1 (con 0)))) x0))
+node l v direct:
+main (fn x0 (con 1 (con 0) (con 1 (con 1 (con 1 (con 0)))) x0))

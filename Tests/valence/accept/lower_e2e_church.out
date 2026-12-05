@@ -1,0 +1,8 @@
+term church_refs
+  kernel 4
+  lifted agree, 29 interactions, 2 entries: app_lam 16 dup_ref 5 call 8
+  direct agree, 31 interactions, 1 entries: app_lam 16 dup_lam 3 dup_sup 3 dup_con 3 dup_ref 2 call 4
+term church_c3_c2
+  kernel 8
+  lifted agree, 65 interactions, 5 entries: app_lam 34 dup_ref 13 call 18
+  direct agree, 70 interactions, 3 entries: app_lam 34 dup_lam 7 dup_sup 7 dup_con 7 dup_ref 6 call 9

@@ -1,0 +1,5 @@
+lifted:
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 @Pair.rec:0) x3))))))
+@Pair.rec:0 (fn x0 (fn x1 (fn x2 (x2 x0 x1))))
+direct:
+@Pair.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 ((mat x4 (fn x5 (fn x6 (fn x7 (x7 x5 x6))))) x3))))))

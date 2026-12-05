@@ -1,0 +1,29 @@
+twice:
+@twice (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x1 (x3 (x4 x2))))))
+compose:
+@compose (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 (x3 (x4 x5))))))))
+vsum:
+@vsum (fn x0 (fn x1 (@Vec.rec * * (con 0) @vsum:0 * x1)))
+@Vec.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 ((mat x5 @Vec.rec:0 @Vec.rec:1) x2 x3)))))))
+@Vec.rec:0 (fn x0 (fn x1 x0))
+@Vec.rec:1 (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (dup 0 x5 x6 x2 (dup 1 x7 x8 x4 (x7 x0 x1 x5 (@Vec.rec * * x3 x8 * x6)))))))))
+@vsum:0 (fn x0 (fn x1 (fn x2 (fn x3 (@add x1 x3)))))
+@add (fn x0 (fn x1 (@Nat.rec * x0 @add:0 x1)))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Nat.rec:0 @Nat.rec:1) x1 x2)))))
+@Nat.rec:0 (fn x0 (fn x1 x0))
+@Nat.rec:1 (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x0 (dup 1 x5 x6 x2 (x5 x3 (@Nat.rec * x1 x6 x4)))))))
+@add:0 (fn x0 (fn x1 (con 1 x1)))
+vcast:
+@vcast (fn x0 (fn x1 (fn x2 (fn x3 (@Eq.rec * * * x3 * x2)))))
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+zero_add:
+@zero_add (fn x0 (@Nat.rec * (con 0) @zero_add:0 x0))
+@Nat.rec (fn x0 (fn x1 (fn x2 (fn x3 ((mat x3 @Nat.rec:0 @Nat.rec:1) x1 x2)))))
+@Nat.rec:0 (fn x0 (fn x1 x0))
+@Nat.rec:1 (fn x0 (fn x1 (fn x2 (dup 0 x3 x4 x0 (dup 1 x5 x6 x2 (x5 x3 (@Nat.rec * x1 x6 x4)))))))
+@zero_add:0 (fn x0 (fn x1 (dup 0 x2 x3 x0 (@cong * * @zero_add:1 (@add (con 0) x2) x3 x1))))
+@cong (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 (@Eq.rec * * * (con 0) * x5)))))))
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+@zero_add:1 (fn x0 (con 1 x0))
+@add (fn x0 (fn x1 (@Nat.rec * x0 @add:0 x1)))
+@add:0 (fn x0 (fn x1 (con 1 x1)))

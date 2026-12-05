@@ -1,0 +1,4 @@
+term fact_4
+  kernel 24
+  lifted agree, 1002 interactions, 9 entries: app_lam 552 dup_con 155 dup_ref 47 mat_con 62 call 186
+  direct agree, 737 interactions, 4 entries: app_lam 196 app_sup 80 dup_lam 138 dup_sup 106 dup_swap 36 dup_con 107 mat_con 30 mat_sup 24 call 20

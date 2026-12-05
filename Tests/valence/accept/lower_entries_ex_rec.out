@@ -1,0 +1,4 @@
+lifted:
+@Ex.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (x3 * *))))))
+direct:
+@Ex.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (x3 * *))))))

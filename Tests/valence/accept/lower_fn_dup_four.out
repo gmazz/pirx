@@ -1,0 +1,5 @@
+fn lifted:
+main @:0
+@:0 (fn x0 (dup 0 x1 x2 x0 (dup 1 x3 x4 x2 (dup 2 x5 x6 x4 (con 1 x1 (con 1 x3 (con 1 x5 (con 1 x6 (con 0)))))))))
+fn direct:
+main (fn x0 (dup 0 x1 x2 x0 (dup 1 x3 x4 x2 (dup 2 x5 x6 x4 (con 1 x1 (con 1 x3 (con 1 x5 (con 1 x6 (con 0)))))))))

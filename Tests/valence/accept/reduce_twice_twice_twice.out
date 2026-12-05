@@ -1,0 +1,1 @@
+data (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))) ; 48 ; app_lam 22 dup_ref 11 call 15

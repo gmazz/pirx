@@ -1,0 +1,8 @@
+-- Tester's STUB of lib.lower: every function is a stub.
+use core.kernel as kernel
+use lib.net (Net)
+pub type Mode := Lifted | Direct
+pub Program := record { main: Net, book: List (str, Net) }
+pub translate (mode: Mode, t: kernel.Term, env: kernel.Env) : Result str Program := Err "stub"
+pub entries (mode: Mode, names: List str, env: kernel.Env) : Result str (List (str, Net)) := Err "stub"
+pub data (t: kernel.Term, env: kernel.Env) : Option Net := None

@@ -1,0 +1,7 @@
+use lifted:
+main @withlet
+@withlet (@withlet:0 (con 1 (con 1 (con 1 (con 0)))))
+@withlet:0 (fn x0 (con 1 x0))
+use direct:
+main @withlet
+@withlet ((fn x0 (con 1 x0)) (con 1 (con 1 (con 1 (con 0)))))

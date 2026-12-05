@@ -1,0 +1,5 @@
+-- show_stats of all zeros is empty and total is 0
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+s0 : reduce.Stats := {app_lam := 0, app_sup := 0, app_era := 0, dup_lam := 0, dup_sup := 0, dup_swap := 0, dup_con := 0, dup_era := 0, dup_ref := 0, mat_con := 0, mat_sup := 0, mat_era := 0, call := 0}
+main : str := strings.join "\n" (Cons (cat (Cons (prim.show_nat (reduce.total s0)) (Cons "|" (Cons (reduce.show_stats s0) Nil)))) Nil)

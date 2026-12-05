@@ -1,0 +1,17 @@
+0 lifted:
+main (con 0)
+0 direct:
+main (con 0)
+1 lifted:
+main (con 1 (con 0))
+1 direct:
+main (con 1 (con 0))
+4 lifted:
+main (con 1 (con 1 (con 1 (con 1 (con 0)))))
+4 direct:
+main (con 1 (con 1 (con 1 (con 1 (con 0)))))
+in fn lifted:
+main @:0
+@:0 (fn x0 (con 0 x0 (con 1 (con 1 (con 0)))))
+in fn direct:
+main (fn x0 (con 0 x0 (con 1 (con 1 (con 0)))))

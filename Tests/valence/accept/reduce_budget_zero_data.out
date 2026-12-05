@@ -1,0 +1,3 @@
+data (con 1 (con 0)) ; 0 ; 
+data * ; 0 ; 
+data (sup 0 * *) ; 0 ; 

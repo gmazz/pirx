@@ -1,0 +1,4 @@
+lifted:
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))
+direct:
+@Eq.rec (fn x0 (fn x1 (fn x2 (fn x3 (fn x4 (fn x5 x3))))))

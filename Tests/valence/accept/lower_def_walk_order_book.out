@@ -1,0 +1,20 @@
+order lifted:
+main (@const2 (@id1 (con 1 (con 0))) @seven)
+@const2 (fn x0 (fn x1 x0))
+@id1 (fn x0 x0)
+@seven (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+order direct:
+main (@const2 (@id1 (con 1 (con 0))) @seven)
+@const2 (fn x0 (fn x1 x0))
+@id1 (fn x0 x0)
+@seven (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+order2 lifted:
+main (@const2 @seven (@id1 (con 1 (con 0))))
+@const2 (fn x0 (fn x1 x0))
+@seven (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+@id1 (fn x0 x0)
+order2 direct:
+main (@const2 @seven (@id1 (con 1 (con 0))))
+@const2 (fn x0 (fn x1 x0))
+@seven (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 1 (con 0))))))))
+@id1 (fn x0 x0)

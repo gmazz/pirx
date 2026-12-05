@@ -1,0 +1,12 @@
+term tsize_full_2
+  kernel 3
+  lifted agree, 206 interactions, 12 entries: app_lam 125 dup_con 21 dup_ref 7 mat_con 14 call 39
+  direct agree, 255 interactions, 5 entries: app_lam 113 app_sup 12 dup_lam 41 dup_sup 22 dup_swap 4 dup_con 29 mat_con 14 mat_sup 5 call 15
+term mirror_full_2
+  kernel (Tree.node (Tree.node Tree.leaf 0 Tree.leaf) 1 (Tree.node Tree.leaf 0 Tree.leaf))
+  lifted agree, 158 interactions, 10 entries: app_lam 92 dup_con 23 dup_ref 6 mat_con 10 call 27
+  direct agree, 187 interactions, 4 entries: app_lam 92 dup_lam 24 dup_sup 18 dup_swap 2 dup_con 29 mat_con 10 call 12
+term flatten_full_2
+  kernel (List.cons Nat 0 (List.cons Nat 1 (List.cons Nat 0 (List.nil Nat))))
+  lifted agree, 218 interactions, 15 entries: app_lam 134 dup_con 24 dup_ref 7 mat_con 14 call 39
+  direct agree, 276 interactions, 6 entries: app_lam 118 app_sup 13 dup_lam 44 dup_sup 31 dup_swap 4 dup_con 32 mat_con 14 mat_sup 5 call 15

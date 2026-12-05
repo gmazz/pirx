@@ -1,0 +1,1 @@
+(fn x0 (dup 4 x1 x2 x0 (mat (@f x1 (con 1 x2)) (sup 0 * (fn x3 x3)) (con 0))))

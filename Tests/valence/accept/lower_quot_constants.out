@@ -1,0 +1,6 @@
+Quot:
+main *
+Quot.mk:
+main (* * *)
+Quot.mk applied direct:
+main (* *)

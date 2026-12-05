@@ -1,0 +1,50 @@
+-- comp3 uses one function twice
+use core.kernel as kernel
+use lib.net as net
+use lib.lower as lower
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+verdict (o: reduce.Outcome, nf: kernel.Term, e: kernel.Env) : str :=
+  match o:
+    reduce.Data v s =>
+      match lower.data nf e:
+        Some d => if net.same v d then "agree" else "differ"
+        None => "data"
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ")" Nil)))
+    reduce.OutOfBudget s => "out of budget"
+stats (o: reduce.Outcome) : reduce.Stats :=
+  match o:
+    reduce.Data v s => s
+    reduce.NotData r s => s
+    reduce.OutOfBudget s => s
+mline (name: str, nf: kernel.Term, e: kernel.Env, m: lower.Mode, t: kernel.Term) : str :=
+  match lower.translate m t e:
+    Err msg => cat (Cons "  " (Cons name (Cons " translate error" Nil)))
+    Ok p =>
+      o := reduce.run 200000 p.book p.main
+      s := stats o
+      n := prim.show_nat (lists.length p.book)
+      tl := reduce.total s
+      tail := if tl == 0 then "" else cat (Cons ": " (Cons (reduce.show_stats s) Nil))
+      cat (Cons "  " (Cons name (Cons " " (Cons (verdict o nf e) (Cons ", " (Cons (prim.show_nat tl) (Cons " interactions, " (Cons n (Cons " entries" (Cons tail Nil))))))))))
+term (name: str, text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t =>
+      match kernel.normalize Nil t e:
+        Err msg => cat (Cons "NORMALIZE ERROR " (Cons msg Nil))
+        Ok nf =>
+          strings.join "\n" (Cons (cat (Cons "term " (Cons name Nil))) (Cons (cat (Cons "  kernel " (Cons (kernel.show nf) Nil)))
+            (Cons (mline "lifted" nf e lower.Lifted t) (Cons (mline "direct" nf e lower.Direct t) Nil))))
+step0 (e: kernel.Env) : Result str kernel.Env := kernel.load (embed "lib/seed.pk") e
+step1 (e: kernel.Env) : Result str kernel.Env := kernel.load (embed "lib/netdefs.pk") e
+step2 (e: kernel.Env) : Result str kernel.Env := kernel.load ("\n(def triple () (-> Nat Nat) (fn (n Nat) (add n (add n n))))\n(def sq () (-> Nat Nat) (fn (n Nat) (mul n n)))\n(def swap () (pi (A Type) (pi (B Type) (-> (Pair A B) (Pair B A))))\n  (fn (A Type) (fn (B Type) (fn (p (Pair A B))\n    ((@ Pair.rec 1) A B (fn (x (Pair A B)) (Pair B A)) (fn (a A) (fn (b B) (Pair.mk B A b a))) p)))))\n(def konst () (pi (A Type) (pi (B Type) (-> A (-> B A)))) (fn (A Type) (fn (B Type) (fn (a A) (fn (b B) a)))))\n(def sumto () (-> Nat Nat) (fn (n Nat) ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) (add (Nat.succ k) r))) n)))\n(def bsel () (pi (A Type) (-> Bool (-> A (-> A A)))) (fn (A Type) (fn (b Bool) (fn (t A) (fn (f A) ((@ Bool.rec 1) (fn (x Bool) A) f t b))))))\n(def lenl () (-> (List Nat) Nat) (fn (xs (List Nat)) (length Nat xs)))\n(def comp3 () (-> (-> Nat Nat) (-> (-> Nat Nat) (-> Nat Nat))) (fn (f (-> Nat Nat)) (fn (g (-> Nat Nat)) (fn (x Nat) (f (g (f x)))))))\n") e
+env0 : Result str kernel.Env := Ok kernel.empty
+env1 : Result str kernel.Env := results.and_then step0 env0
+env2 : Result str kernel.Env := results.and_then step1 env1
+env3 : Result str kernel.Env := results.and_then step2 env2
+body (e: kernel.Env) : str := strings.join "\n" (Cons (term "comp3" "(comp3 (add 1) (mul 2) 3)" e) (Cons (term "konst" "(konst Nat Nat 4 5)" e) Nil))
+main : str :=
+  match env3:
+    Err m => cat (Cons "LOAD ERROR " (Cons m Nil))
+    Ok e => body e

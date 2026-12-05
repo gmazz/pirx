@@ -1,0 +1,5 @@
+-- applications print flat: App (App (App f a) b) c is (f a b c)
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (App (App (App (Ref "f") (Var 1)) (Var 2)) (Var 3))) (Cons (net.show (App (App (App (App (Var 1) Era) Era) Era) Era)) Nil))

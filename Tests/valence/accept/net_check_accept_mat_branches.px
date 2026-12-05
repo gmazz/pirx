@@ -1,0 +1,6 @@
+-- every branch binds its own variables
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+ok (r: Result str ()) : str := if results.is_ok r then "ok" else "err"
+main : str := strings.join "\n" (Cons (ok (net.check (Mat Era (More (Lam 0 (Var 0)) (More (Lam 1 (Var 1)) End))))) (Cons (ok (net.check (Lam 9 (Mat (Var 9) (More (Lam 0 (Var 0)) (More (Lam 1 (Lam 2 (Var 1))) End)))))) Nil))

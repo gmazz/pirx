@@ -1,0 +1,4 @@
+not data (function) ; 0 ; 
+not data (bad match) ; 0 ; 
+not data (unknown reference nope) ; 0 ; 
+not data (apply constructor) ; 0 ; 

@@ -505,9 +505,9 @@ class Budget(Exception): pass
 class Stuck(Exception): pass
 
 class DupNode:
-    __slots__ = ('label', 'val', 'res')
+    __slots__ = ('label', 'val', 'res', 'busy')
     def __init__(self, label, val):
-        self.label = label; self.val = val; self.res = None
+        self.label = label; self.val = val; self.res = None; self.busy = False
 
 class Machine:
     def __init__(self, book, budget):
@@ -564,7 +564,11 @@ class Machine:
         if name not in self.ar: self.ar[name] = arity_of(self.book[name])
         return self.ar[name]
     def force(self, d):
+        # a name of a node read while the node is firing: its place is empty
+        if d.busy: raise Stuck('unbound variable')
+        d.busy = True
         v = self.whnf(d.val)
+        d.busy = False
         d.val = v
         k = v[0]; L = d.label
         if k in ('ref', 'app'):

@@ -1,0 +1,13 @@
+-- mul on superpositions with labels 0 and 1
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Cons (("mul", Lam 0 (Lam 1 (App (App (App (App (Ref "Nat.rec") Era) (Con 0 End)) (App (Ref "mul:0") (Var 0))) (Var 1))))) (Cons (("Nat.rec", Lam 0 (Lam 1 (Lam 2 (Lam 3 (App (App (Mat (Var 3) (More (Ref "Nat.rec:0") (More (Ref "Nat.rec:1") End))) (Var 1)) (Var 2))))))) (Cons (("Nat.rec:0", Lam 0 (Lam 1 (Var 0)))) (Cons (("Nat.rec:1", Lam 0 (Lam 1 (Lam 2 (Dup 0 3 4 (Var 0) (Dup 1 5 6 (Var 2) (App (App (Var 5) (Var 3)) (App (App (App (App (Ref "Nat.rec") Era) (Var 1)) (Var 6)) (Var 4))))))))) (Cons (("mul:0", Lam 0 (Lam 1 (Lam 2 (App (App (Ref "add") (Var 2)) (Var 0)))))) (Cons (("add", Lam 0 (Lam 1 (App (App (App (App (Ref "Nat.rec") Era) (Var 0)) (Ref "add:0")) (Var 1))))) (Cons (("add:0", Lam 0 (Lam 1 (Con 1 (More (Var 1) End))))) (Cons (("add", Lam 0 (Lam 1 (App (App (App (App (Ref "Nat.rec") Era) (Var 0)) (Ref "add:0")) (Var 1))))) (Cons (("Nat.rec", Lam 0 (Lam 1 (Lam 2 (Lam 3 (App (App (Mat (Var 3) (More (Ref "Nat.rec:0") (More (Ref "Nat.rec:1") End))) (Var 1)) (Var 2))))))) (Cons (("Nat.rec:0", Lam 0 (Lam 1 (Var 0)))) (Cons (("Nat.rec:1", Lam 0 (Lam 1 (Lam 2 (Dup 0 3 4 (Var 0) (Dup 1 5 6 (Var 2) (App (App (Var 5) (Var 3)) (App (App (App (App (Ref "Nat.rec") Era) (Var 1)) (Var 6)) (Var 4))))))))) (Cons (("add:0", Lam 0 (Lam 1 (Con 1 (More (Var 1) End))))) Nil)))))))))))
+m0 : Net := App (App (Ref "mul") (Sup 0 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 0 End))) (Sup 1 (Con 1 (More (Con 1 (More (Con 0 End) End)) End)) (Con 1 (More (Con 0 End) End)))
+main : str := strings.join "\n" (Cons (sh (reduce.run 100000 bk0 m0)) Nil)

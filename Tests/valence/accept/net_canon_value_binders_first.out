@@ -1,0 +1,1 @@
+(dup 0 x0 x1 (fn x2 x2) (fn x3 (con 0 x0 x1 x3)))

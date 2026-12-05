@@ -1,0 +1,5 @@
+-- labels and variables with several digits
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (Sup 123 (Var 4567) (Var 89))) (Cons (net.show (Lam 100 (Dup 20 101 102 (Var 100) (Con 0 (More (Var 101) (More (Var 102) End)))))) Nil))

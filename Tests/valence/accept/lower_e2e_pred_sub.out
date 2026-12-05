@@ -1,0 +1,8 @@
+term pred_4
+  kernel 3
+  lifted agree, 20 interactions, 5 entries: app_lam 10 dup_con 4 dup_ref 1 mat_con 1 call 4
+  direct agree, 20 interactions, 2 entries: app_lam 10 dup_lam 2 dup_sup 1 dup_con 4 mat_con 1 call 2
+term sub_6_2
+  kernel 4
+  lifted agree, 86 interactions, 7 entries: app_lam 46 dup_con 14 dup_ref 4 mat_con 5 call 17
+  direct agree, 108 interactions, 3 entries: app_lam 41 app_sup 8 dup_lam 18 dup_sup 10 dup_swap 4 dup_con 14 mat_con 5 mat_sup 2 call 6

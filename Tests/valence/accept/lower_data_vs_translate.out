@@ -1,0 +1,4 @@
+data:
+(con 0 (con 1 (con 1 (con 0))) (con 1 (con 0)))
+translate:
+main (con 0 (con 1 (con 1 (con 0))) (con 1 (con 0)))

@@ -1,0 +1,2 @@
+(dup 0 x0 x1 (sup 1 * *) (sup 0 x0 x1))
+(sup 0 (dup 1 x0 x1 * (con 0 x0 x1)) (sup 1 * *))

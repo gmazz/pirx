@@ -1,0 +1,4 @@
+term church_inline
+  kernel 4
+  lifted agree, 32 interactions, 3 entries: app_lam 17 dup_ref 6 call 9
+  direct not data (unbound variable), 20 interactions, 0 entries: app_lam 9 app_sup 2 dup_lam 5 dup_sup 3 dup_swap 1

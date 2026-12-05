@@ -1,0 +1,13 @@
+-- normal goes through the fields left to right (labels F+l show the order)
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Cons (("e", Sup 0 (Con 0 End) (Con 1 End))) Nil
+m0 : Net := Con 0 (More (Ref "e") (More (Con 1 (More (Ref "e") End)) (More (Ref "e") End)))
+main : str := strings.join "\n" (Cons (sh (reduce.run 100000 bk0 m0)) Nil)

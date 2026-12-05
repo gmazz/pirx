@@ -1,0 +1,4 @@
+(fn x0 (fn x1 x0))
+(fn x0 (fn x1 x1))
+(fn x0 (con 0 x0))
+(fn x0 *)

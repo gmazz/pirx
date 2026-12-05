@@ -1,0 +1,67 @@
+-- lead probe: random hand-built nets, results and counters (docs/net.md); model: scratch/lead-net
+e0 : (str, Net) := ("own", Lam 0 (Dup 0 1 2 (Var 0) (App (App (Ref "add") (Var 1)) (Dup 1 3 4 (Var 2) (App (App (Ref "add") (Var 3)) (Var 4))))))
+e1 : (str, Net) := ("three", net.number 3)
+e2 : (str, Net) := ("loop", Ref "loop")
+extra : List (str, Net) := Cons e0 (Cons e1 (Cons e2 Nil))
+uses : List str := Cons "add" (Cons "mul" (Cons "double" (Cons "leb" (Cons "twice" (Cons "fact" Nil)))))
+-- (@add (dup 3 x1 x2 (@add (dup 0 x3 x4 (con 1 (con 1 (con 1 (con 0)))) x3) (sup 1 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0))))) (dup 1 x5 x6 @three (@fact (con 1 (con 0))))) ((dup 1 x7 x8 (sup 2 @own @fact) (fn x9 (x7 (x8 (mat (con 0) (con 1 (con 1 (con 0))) (fn x10 x10)))))) (@double (sup 0 (con 1 (con 0)) (con 0)))))
+c0 : (str, nat, Net) := ("n0", 7, App (App (Ref "add") (Dup 3 1 2 (App (App (Ref "add") (Dup 0 3 4 (net.number 3) (Var 3))) (Sup 1 (net.number 2) (net.number 2))) (Dup 1 5 6 (Ref "three") (App (Ref "fact") (net.number 1))))) (App (Dup 1 7 8 (Sup 2 (Ref "own") (Ref "fact")) (Lam 9 (App (Var 7) (App (Var 8) (Mat (Con 0 End) (More (net.number 2) (More (Lam 10 (Var 10)) End))))))) (App (Ref "double") (Sup 0 (net.number 1) (Con 0 End)))))
+-- (con 1 (con 1 (con 0)))
+c1 : (str, nat, Net) := ("n1", 300, net.number 2)
+-- (mat (fn x1 (@add (con 1 (con 0)) (sup 2 (con 1 (con 1 (con 0))) (dup 1 x2 x3 (con 0) x2)))) *)
+c2 : (str, nat, Net) := ("n2", 7, Mat (Lam 1 (App (App (Ref "add") (net.number 1)) (Sup 2 (net.number 2) (Dup 1 2 3 (Con 0 End) (Var 2))))) (More (Era) End))
+-- (@mul (con 1 (dup 1 x1 x2 (con 1 (con 1 (con 0))) (con 1 (con 0)))) ((fn x3 x3) (@mul (con 1 (con 1 (con 1 (con 0)))) (con 1 (con 0)))))
+c3 : (str, nat, Net) := ("n3", 300, App (App (Ref "mul") (Con 1 (More (Dup 1 1 2 (net.number 2) (net.number 1)) End))) (App (Lam 3 (Var 3)) (App (App (Ref "mul") (net.number 3)) (net.number 1))))
+-- (con 1 (@double (con 1 (con 1 (con 1 (con 0))))))
+c4 : (str, nat, Net) := ("n4", 20000, Con 1 (More (App (Ref "double") (net.number 3)) End))
+-- (@add (sup 0 (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0)))) (sup 1 (con 1 (con 0)) (con 0)))
+c5 : (str, nat, Net) := ("n5", 7, App (App (Ref "add") (Sup 0 (net.number 2) (net.number 2))) (Sup 1 (net.number 1) (Con 0 End)))
+-- ((sup 0 @own @own) (sup 2 (@add (@double (con 1 (con 1 (con 0)))) (mat (con 1 (con 1 (con 1 (con 0)))) (con 1 (con 1 (con 0))) (fn x1 x1))) (dup 2 x2 x3 (con 1 (con 1 (con 1 (con 0)))) (@twice * @own x2))))
+c6 : (str, nat, Net) := ("n6", 20000, App (Sup 0 (Ref "own") (Ref "own")) (Sup 2 (App (App (Ref "add") (App (Ref "double") (net.number 2))) (Mat (net.number 3) (More (net.number 2) (More (Lam 1 (Var 1)) End)))) (Dup 2 2 3 (net.number 3) (App (App (App (Ref "twice") (Era)) (Ref "own")) (Var 2)))))
+-- (sup 0 (mat (sup 0 (con 1 (con 1 (con 1 (con 0)))) (con 1 (con 0))) (@twice * @double (con 1 (con 1 (con 0)))) (fn x1 x1)) (con 0))
+c7 : (str, nat, Net) := ("n7", 20000, Sup 0 (Mat (Sup 0 (net.number 3) (net.number 1)) (More (App (App (App (Ref "twice") (Era)) (Ref "double")) (net.number 2)) (More (Lam 1 (Var 1)) End))) (Con 0 End))
+-- (dup 2 x1 x2 (@double (mat (con 2) (@double (@own (con 1 (con 1 (con 0))))) *)) (con 1 (@twice * (fn x3 (sup 2 (con 1 (con 1 (con 1 (con 0)))) (con 1 (con 1 (con 1 (con 0)))))) (@double (@double x2)))))
+c8 : (str, nat, Net) := ("n8", 20000, Dup 2 1 2 (App (Ref "double") (Mat (Con 2 End) (More (App (Ref "double") (App (Ref "own") (net.number 2))) (More (Era) End)))) (Con 1 (More (App (App (App (Ref "twice") (Era)) (Lam 3 (Sup 2 (net.number 3) (net.number 3)))) (App (Ref "double") (App (Ref "double") (Var 2)))) End)))
+-- (mat (mat (@mul (@leb (con 1 (con 1 (con 0))) (con 1 (con 1 (con 0)))) (@add (con 1 (con 1 (con 0))) (con 1 (con 0)))) (@double (sup 2 (con 1 (con 0)) (con 1 (con 1 (con 1 (con 0)))))) (fn x2 (@mul (@twice * @fact (con 1 (con 1 (con 0)))) (mat (con 1 (con 0)) (con 1 (con 1 (con 0))) (fn x3 x3))))) (con 0) (fn x1 (@own (@mul (@add (con 0) (con 0)) (@mul x1 (con 1 (con 0)))))))
+c9 : (str, nat, Net) := ("n9", 300, Mat (Mat (App (App (Ref "mul") (App (App (Ref "leb") (net.number 2)) (net.number 2))) (App (App (Ref "add") (net.number 2)) (net.number 1))) (More (App (Ref "double") (Sup 2 (net.number 1) (net.number 3))) (More (Lam 2 (App (App (Ref "mul") (App (App (App (Ref "twice") (Era)) (Ref "fact")) (net.number 2))) (Mat (net.number 1) (More (net.number 2) (More (Lam 3 (Var 3)) End))))) End))) (More (Con 0 End) (More (Lam 1 (App (Ref "own") (App (App (Ref "mul") (App (App (Ref "add") (Con 0 End)) (Con 0 End))) (App (App (Ref "mul") (Var 1)) (net.number 1))))) End)))
+cases : List (str, nat, Net) := Cons c0 (Cons c1 (Cons c2 (Cons c3 (Cons c4 (Cons c5 (Cons c6 (Cons c7 (Cons c8 (Cons c9 Nil)))))))))
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce (Outcome, Data, NotData, OutOfBudget, Stats)
+use lib.reduce as reduce
+use lib.lower (Mode, Lifted, Direct, Program)
+use lib.lower as lower
+
+cat (xs: List str) : str := strings.concat xs
+ns (n: nat) : str := prim.show_nat n
+
+load : Result str kernel.Env := results.and_then (fn (e: kernel.Env): kernel.load (embed "lib/netdefs.pk") e) (kernel.load (embed "lib/seed.pk") kernel.empty)
+
+stats_of (o: Outcome) : Stats :=
+  match o:
+    Data v s => s
+    NotData r s => s
+    OutOfBudget s => s
+
+tail (s: Stats) : str := if reduce.total s == 0 then "" else prim.append_str ": " (reduce.show_stats s)
+
+result (o: Outcome) : str :=
+  match o:
+    Data v s => net.show v
+    NotData r s => cat (Cons "not data (" (Cons r (Cons ")" Nil)))
+    OutOfBudget s => "out of budget"
+
+one (book: List (str, Net), c: (str, nat, Net)) : str :=
+  match c:
+    (name, budget, n) =>
+      o := reduce.run budget book n
+      s := stats_of o
+      cat (Cons "net " (Cons name (Cons " budget " (Cons (ns budget) (Cons "\n  result " (Cons (result o) (Cons "\n  interactions " (Cons (ns (reduce.total s)) (Cons (tail s) Nil)))))))))
+
+main : str :=
+  match load:
+    Err m => m
+    Ok env =>
+      match lower.entries Lifted uses env:
+        Err m => m
+        Ok book => strings.join "\n" (lists.map (fn (c: (str, nat, Net)): one (lists.append extra book) c) cases)

@@ -1,0 +1,6 @@
+lifted:
+main (con 1 (con 1 (con 1 (con 0))))
+direct:
+main (con 1 (con 1 (con 1 (con 0))))
+zero:
+main (con 0)

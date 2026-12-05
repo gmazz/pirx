@@ -1,0 +1,5 @@
+-- total adds all thirteen counters
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+s0 : reduce.Stats := {app_lam := 1, app_sup := 2, app_era := 4, dup_lam := 8, dup_sup := 16, dup_swap := 32, dup_con := 64, dup_era := 128, dup_ref := 256, mat_con := 512, mat_sup := 1024, mat_era := 2048, call := 4096}
+main : str := strings.join "\n" (Cons (cat (Cons (prim.show_nat (reduce.total s0)) (Cons "|" (Cons (reduce.show_stats s0) Nil)))) Nil)

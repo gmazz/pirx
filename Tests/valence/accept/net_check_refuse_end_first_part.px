@@ -1,0 +1,6 @@
+-- End or More as a field of a chain are refused
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+ok (r: Result str ()) : str := if results.is_ok r then "ok" else "err"
+main : str := strings.join "\n" (Cons (ok (net.check (Con 0 (More End End)))) (Cons (ok (net.check (Con 0 (More (More Era End) End)))) (Cons (ok (net.check (Mat Era (More End End)))) (Cons (ok (net.check (Mat Era (More Era (More (More Era End) End))))) Nil))))

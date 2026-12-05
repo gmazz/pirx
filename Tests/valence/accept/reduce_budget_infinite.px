@@ -1,0 +1,19 @@
+-- a looping net ends with OutOfBudget at every budget
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+cat (xs: List str) : str := strings.concat xs
+sh (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v s => cat (Cons "data " (Cons (net.show v) (Cons " ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.NotData r s => cat (Cons "not data (" (Cons r (Cons ") ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))))
+    reduce.OutOfBudget s => cat (Cons "out of budget ; " (Cons (prim.show_nat (reduce.total s)) (Cons " ; " (Cons (reduce.show_stats s) Nil))))
+bk0 : List (str, Net) := Cons (("loop", Lam 0 (App (Ref "loop") (Var 0)))) Nil
+m0 : Net := App (Ref "loop") (Con 0 End)
+bk1 : List (str, Net) := Cons (("loop", Lam 0 (App (Ref "loop") (Var 0)))) Nil
+m1 : Net := App (Ref "loop") (Con 0 End)
+bk2 : List (str, Net) := Cons (("loop", Lam 0 (App (Ref "loop") (Var 0)))) Nil
+m2 : Net := App (Ref "loop") (Con 0 End)
+bk3 : List (str, Net) := Cons (("loop", Lam 0 (App (Ref "loop") (Var 0)))) Nil
+m3 : Net := App (Ref "loop") (Con 0 End)
+main : str := strings.join "\n" (Cons (sh (reduce.run 0 bk0 m0)) (Cons (sh (reduce.run 1 bk1 m1)) (Cons (sh (reduce.run 5 bk2 m2)) (Cons (sh (reduce.run 50 bk3 m3)) Nil))))

@@ -1,0 +1,6 @@
+fields lifted:
+main (con 0 @:0 @:1)
+@:0 (fn x0 x0)
+@:1 (fn x0 (con 0))
+fields direct:
+main (con 0 (fn x0 x0) (fn x1 (con 0)))

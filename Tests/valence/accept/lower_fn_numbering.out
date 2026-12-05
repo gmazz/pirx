@@ -1,0 +1,13 @@
+two lifted:
+main (con 0 @:0 @:1)
+@:0 (fn x0 x0)
+@:1 (fn x0 (con 0))
+two direct:
+main (con 0 (fn x0 x0) (fn x1 (con 0)))
+nested then next lifted:
+main (con 0 @:0 @:2)
+@:0 (fn x0 (con 0 (@:1 x0)))
+@:1 (fn x0 (fn x1 x0))
+@:2 (fn x0 x0)
+nested then next direct:
+main (con 0 (fn x0 (con 0 (fn x1 x0))) (fn x2 x2))

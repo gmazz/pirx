@@ -1,0 +1,5 @@
+-- applications whose head is a sup, a con, a mat
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+cat (xs: List str) : str := strings.concat xs
+main : str := strings.join "\n" (Cons (net.show (App (Sup 0 (Ref "a") (Ref "b")) Era)) (Cons (net.show (App (Con 1 End) Era)) (Cons (net.show (App (App (Mat Era (More (Ref "a") End)) (Var 1)) (Var 2))) Nil)))

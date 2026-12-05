@@ -1,0 +1,8 @@
+term comp3
+  kernel 9
+  lifted agree, 493 interactions, 8 entries: app_lam 270 dup_con 78 dup_ref 24 mat_con 30 call 91
+  direct agree, 365 interactions, 4 entries: app_lam 188 dup_lam 34 dup_sup 17 dup_con 78 dup_ref 1 mat_con 21 call 26
+term konst
+  kernel 4
+  lifted agree, 5 interactions, 1 entries: app_lam 4 call 1
+  direct agree, 5 interactions, 1 entries: app_lam 4 call 1

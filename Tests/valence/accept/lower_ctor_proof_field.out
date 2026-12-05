@@ -1,0 +1,14 @@
+Ex.intro lifted:
+main (con 0 (con 1 (con 0)) (con 0))
+Ex.intro direct:
+main (con 0 (con 1 (con 0)) (con 0))
+Eq.refl lifted:
+main (con 0)
+Eq.refl direct:
+main (con 0)
+And.intro lifted:
+main (con 0 @rfl1 @rfl1)
+@rfl1 (con 0)
+And.intro direct:
+main (con 0 @rfl1 @rfl1)
+@rfl1 (con 0)

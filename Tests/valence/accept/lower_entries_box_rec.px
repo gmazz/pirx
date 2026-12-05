@@ -1,0 +1,38 @@
+-- Box.rec: a parameter, one field
+use core.kernel as kernel
+use lib.net as net
+use lib.lower as lower
+cat (xs: List str) : str := strings.concat xs
+sline (p: (str, net.Net)) : str :=
+  match p:
+    (n, b) => cat (Cons "@" (Cons n (Cons " " (Cons (net.show b) Nil))))
+pshow (p: lower.Program) : str := strings.join "\n" (Cons (cat (Cons "main " (Cons (net.show p.main) Nil))) (lists.map sline p.book))
+rshow (r: Result str lower.Program) : str :=
+  match r:
+    Err m => "Err"
+    Ok p => pshow p
+bshow (r: Result str (List (str, net.Net))) : str :=
+  match r:
+    Err m => "Err"
+    Ok b => if lists.is_empty b then "empty book" else strings.join "\n" (lists.map sline b)
+dshow (o: Option net.Net) : str :=
+  match o:
+    None => "none"
+    Some n => net.show n
+trt (m: lower.Mode, t: kernel.Term, e: kernel.Env) : str := rshow (lower.translate m t e)
+tr (m: lower.Mode, text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => trt m t e
+dt (text: str, e: kernel.Env) : str :=
+  match kernel.parse text e:
+    Err msg => cat (Cons "PARSE ERROR " (Cons msg Nil))
+    Ok t => dshow (lower.data t e)
+step0 (e: kernel.Env) : Result str kernel.Env := kernel.load ("\n(inductive Nat () () Type (Nat.zero Nat) (Nat.succ (-> Nat Nat)))\n(inductive Bool () () Type (Bool.false Bool) (Bool.true Bool))\n(inductive Unit () () Type (Unit.star Unit))\n(inductive Empty () () Type)\n(inductive Box () ((A Type)) Type (Box.mk (-> A (Box A))))\n(inductive Pair () ((A Type) (B Type)) Type (Pair.mk (-> A (-> B (Pair A B)))))\n(inductive List () ((A Type)) Type (List.nil (List A)) (List.cons (-> A (-> (List A) (List A)))))\n(inductive Tree () () Type (Tree.leaf Tree) (Tree.node (-> Tree (-> Nat (-> Tree Tree)))))\n(inductive Vec () ((A Type)) (-> Nat Type) (Vec.nil (Vec A Nat.zero))\n  (Vec.cons (pi (n Nat) (-> A (-> (Vec A n) (Vec A (Nat.succ n)))))))\n(inductive Eq (u) ((A (sort u)) (a A)) (-> A Prop) (Eq.refl ((@ Eq u) A a a)))\n(inductive False () () Prop)\n(inductive And () ((A Prop) (B Prop)) Prop (And.intro (-> A (-> B (And A B)))))\n(inductive Or () ((A Prop) (B Prop)) Prop (Or.inl (-> A (Or A B))) (Or.inr (-> B (Or A B))))\n(inductive Ex () ((A Type) (p (-> A Prop))) Prop (Ex.intro (pi (w A) (-> (p w) (Ex A p)))))\n(inductive Loop () () Prop (Loop.mk (-> Loop Loop)))\n(inductive Inf () () Type (Inf.mk (-> (-> Nat Inf) Inf)))\n(axiom ax () Nat)\n(axiom axf () (-> Nat Nat))\n(opaque op () Nat Nat.zero)\n(def id1 () (-> Nat Nat) (fn (n Nat) n))\n(def const2 () (-> Nat (-> Nat Nat)) (fn (a Nat) (fn (b Nat) a)))\n(def seven () Nat 7)\n(def idf () (pi (A Type) (-> A A)) (fn (A Type) (fn (x A) x)))\n(def apply1 () (-> (-> Nat Nat) (-> Nat Nat)) (fn (f (-> Nat Nat)) (fn (x Nat) (f x))))\n(def twice1 () (-> (-> Nat Nat) (-> Nat Nat)) (fn (f (-> Nat Nat)) (fn (x Nat) (f (f x)))))\n(def dupl () (-> Nat (Pair Nat Nat)) (fn (n Nat) (Pair.mk Nat Nat n n)))\n(def withlet () Nat (let (x Nat 3) (Nat.succ x)))\n(def pred1 () (-> Nat Nat) (fn (n Nat) ((@ Nat.rec 1) (fn (k Nat) Nat) Nat.zero (fn (k Nat) (fn (r Nat) k)) n)))\n(def tsz () (-> Tree Nat) (fn (t Tree) ((@ Tree.rec 1) (fn (x Tree) Nat) Nat.zero (fn (l Tree) (fn (v Nat) (fn (r Tree) (fn (a Nat) (fn (b Nat) (Nat.succ a)))))) t)))\n(theorem rfl1 () ((@ Eq 1) Nat 1 1) ((@ Eq.refl 1) Nat 1))\n(def castn () (-> ((@ Eq 1) Nat 1 1) Nat) (fn (h ((@ Eq 1) Nat 1 1)) ((@ Eq.rec 1 1) Nat 1 (fn (y Nat) (fn (e ((@ Eq 1) Nat 1 y)) Nat)) 7 1 h)))\n") e
+env0 : Result str kernel.Env := Ok kernel.empty
+env1 : Result str kernel.Env := results.and_then step0 env0
+body (e: kernel.Env) : str := strings.join "\n" (Cons (cat (Cons "lifted:" (Cons "\n" (Cons (bshow (lower.entries lower.Lifted (Cons ("Box.rec") Nil) e)) Nil)))) (Cons (cat (Cons "direct:" (Cons "\n" (Cons (bshow (lower.entries lower.Direct (Cons ("Box.rec") Nil) e)) Nil)))) Nil))
+main : str :=
+  match env1:
+    Err m => cat (Cons "LOAD ERROR " (Cons m Nil))
+    Ok e => body e

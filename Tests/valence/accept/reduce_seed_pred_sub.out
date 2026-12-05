@@ -1,0 +1,2 @@
+data (con 1 (con 1 (con 0))) ; 19 ; app_lam 10 dup_con 3 dup_ref 1 mat_con 1 call 4
+data (con 1 (con 1 (con 1 (con 0)))) ; 84 ; app_lam 46 dup_con 12 dup_ref 4 mat_con 5 call 17
