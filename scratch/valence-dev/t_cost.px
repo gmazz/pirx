@@ -1,0 +1,22 @@
+use core.kernel
+use lib.shelf as shelf
+use lib.shelf (Shelf)
+use lib.moves as moves
+use lib.terms as terms
+pt (s: Shelf, t: str) : Term := results.or_else (Var 99) (parse t s.env)
+loopn (n: nat, s: Shelf, g: moves.Goal, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => loopn k s g (acc + lists.length (moves.of g s))
+loopnorm (n: nat, s: Shelf, g: moves.Goal, acc: nat) : nat :=
+  match n:
+    0 => acc
+    k + 1 => loopnorm k s g (acc + terms.size (results.or_else (Var 0) (terms.normal g.ctx g.prop s.env)))
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      p2 := pt s "(fn (a Nat) (fn (b Nat) (fn (c Nat) ((@ Eq 1) Nat (add (add a b) c) (add a (add b c))))))"
+      nat_t := Const "Nat" Nil
+      g := moves.goal (Cons nat_t (Cons nat_t (Cons nat_t Nil))) (App (App (App p2 (Var 2)) (Var 1)) (App (Const "Nat.succ" Nil) (Var 0)))
+      prim.show_nat (loopn 1000 s g 0)

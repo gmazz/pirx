@@ -1,0 +1,22 @@
+use core.kernel
+use lib.shelf as shelf
+use lib.shelf (Shelf)
+use lib.moves as moves
+use lib.moves (Goal, Step)
+use lib.terms as terms
+
+gshow (g: Goal) : str := strings.concat (Cons "    [" (Cons (strings.join ", " (lists.map show g.ctx)) (Cons "] |- " (Cons (show g.prop) Nil))))
+chk (g: Goal, st: Step, s: Shelf) : str :=
+  -- close the goal over its context and check the built proof with dummy sub-proofs replaced by axioms is too much; just show the term size
+  prim.show_nat (terms.size (st.build (lists.map (fn (x: Goal): Var 0) st.goals)))
+sshow (g: Goal, st: Step, s: Shelf) : str := strings.join "\n" (Cons (strings.concat (Cons "  " (Cons st.label (Cons "  size " (Cons (chk g st s) Nil))))) (lists.map gshow st.goals))
+showall (g: Goal, s: Shelf) : str := strings.join "\n" (Cons (gshow g) (lists.map (fn (st: Step): sshow g st s) (moves.of g s)))
+pt (s: Shelf, t: str) : Term := results.or_else (Var 99) (parse t s.env)
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      lt := App (Const "List" Nil) (Var 0)
+      g1 := moves.goal (Cons lt (Cons (Sort (LSucc LZero)) Nil)) (App (pt s "(fn (A Type) (fn (xs (List A)) ((@ Eq 1) (List A) (append A xs (List.nil A)) xs)))") (Var 1)) 
+      g2 := moves.goal (Cons lt (Cons (Sort (LSucc LZero)) Nil)) (App (App (pt s "(fn (A Type) (fn (xs (List A)) ((@ Eq 1) (List A) (append A xs (List.nil A)) xs)))") (Var 1)) (Var 0))
+      strings.join "\n" (Cons (showall g2 s) Nil)

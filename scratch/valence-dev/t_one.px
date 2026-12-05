@@ -1,0 +1,14 @@
+-- tier 1, then one goal of tier 2 with a small budget (for timing)
+use lib.shelf as shelf
+use lib.engine as engine
+use lib.goals as goals
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      match goals.read goals.all s.env:
+        Err m => m
+        Ok gs =>
+          (s1, r1) := engine.run 20000 (lists.take 6 gs) s
+          (s2, r2) := engine.run 1000 (lists.take 1 (lists.drop 7 gs)) s1
+          engine.log r2 s2
