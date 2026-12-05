@@ -1,0 +1,23 @@
+use core.kernel
+use lib.shelf as shelf
+use lib.shelf (Shelf, Entry)
+desc (e: Entry) : str := strings.join " " (Cons e.name (Cons (prim.show_bool e.usable) (Cons (prim.show_nat e.size) (Cons (prim.show_nat e.used_by) (Cons (strings.join "," e.uses) Nil)))))
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      st := results.or_else (Var 0) (parse "(pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n))" s.env)
+      pf := results.or_else (Var 0) (parse "(fn (n Nat) (sym Nat n n (trans Nat n n n ((@ Eq.refl 1) Nat n) ((@ Eq.refl 1) Nat n))))" s.env)
+      match shelf.admit "foo" st pf 3 s:
+        Err m => m
+        Ok s2 =>
+          again := match shelf.admit "bar" st pf 3 s2:
+            Err m => prim.append_str "again: " m
+            Ok s3 => "again ok?"
+          bad := match shelf.admit "baz" (Const "Nat" Nil) (Const "Nat.zero" Nil) 3 s2:
+            Err m => prim.append_str "notprop: " m
+            Ok s3 => "notprop ok?"
+          wrong := match shelf.admit "qux" st (Lam (Const "Nat" Nil) (Var 0)) 3 s2:
+            Err m => prim.append_str "wrong: " m
+            Ok s3 => "wrong ok?"
+          strings.join "\n" (lists.append (lists.map desc s2.entries) (Cons again (Cons bad (Cons wrong (Cons (strings.join "," (shelf.mentions pf s2)) Nil)))))

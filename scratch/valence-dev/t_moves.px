@@ -1,0 +1,21 @@
+use core.kernel
+use lib.shelf as shelf
+use lib.shelf (Shelf)
+use lib.moves as moves
+use lib.moves (Goal, Step)
+
+gshow (g: Goal) : str := strings.concat (Cons "    [" (Cons (strings.join ", " (lists.map show g.ctx)) (Cons "] |- " (Cons (show g.prop) Nil))))
+sshow (st: Step) : str := strings.join "\n" (Cons (prim.append_str "  " st.label) (lists.map gshow st.goals))
+showall (g: Goal, s: Shelf) : str := strings.join "\n" (Cons (gshow g) (lists.map sshow (moves.of g s)))
+pt (s: Shelf, t: str) : Term := results.or_else (Var 99) (parse t s.env)
+nat_t : Term := Const "Nat" Nil
+main : str :=
+  match shelf.seed (embed "lib/seed.pk"):
+    Err m => m
+    Ok s =>
+      g1 := moves.goal Nil (pt s "(pi (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))")
+      p2 := pt s "(fn (n Nat) ((@ Eq 1) Nat (add Nat.zero n) n))"
+      g2 := moves.goal (Cons nat_t Nil) (App p2 (Var 0))
+      ih := App p2 (Var 0)
+      g3 := moves.goal (Cons ih (Cons nat_t Nil)) (App p2 (App (Const "Nat.succ" Nil) (Var 1)))
+      strings.join "\n" (Cons (showall g1 s) (Cons (showall g2 s) (Cons (showall g3 s) Nil)))

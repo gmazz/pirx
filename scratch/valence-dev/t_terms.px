@@ -1,0 +1,35 @@
+use core.kernel
+use lib.terms as terms
+cn (s: str) : Term := Const s Nil
+env0 : Env := results.or_else empty (load (embed "lib/seed.pk") empty)
+shw (o: Option Term) : str :=
+  match o:
+    None => "none"
+    Some t => show t
+shwr (o: Result str Term) : str :=
+  match o:
+    Err m => prim.append_str "ERR " m
+    Ok t => show t
+shwb (o: Option (List (Option Term))) : str :=
+  match o:
+    None => "nomatch"
+    Some bs => strings.join "," (lists.map shw bs)
+nat_t : Term := cn "Nat"
+plus (a: Term, b: Term) : Term := App (App (cn "add") a) b
+main : str := strings.join "\n" (Cons (show (terms.subst (Var 5) (App (Var 0) (Var 1))))
+  (Cons (show (terms.shift 2 1 (Lam nat_t (App (Var 0) (App (Var 1) (Var 2))))))
+  (Cons (shw (terms.lower 1 0 (Lam nat_t (App (Var 0) (Var 2)))))
+  (Cons (shw (terms.lower 1 0 (Lam nat_t (App (Var 0) (Var 1)))))
+  (Cons (show (terms.abstract (Var 0) (Lam nat_t (plus (Var 1) (Var 0)))))
+  (Cons (show (terms.replace (plus (Var 0) (Var 1)) (Var 7) (Lam nat_t (plus (plus (Var 1) (Var 2)) (Var 0)))))
+  (Cons (shwb (terms.matches 2 (plus (Var 1) (Var 0)) (plus (Var 3) (NatLit 2))))
+  (Cons (shwb (terms.matches 2 (plus (Var 1) (Var 1)) (plus (Var 3) (Var 3))))
+  (Cons (shwb (terms.matches 2 (plus (Var 1) (Var 1)) (plus (Var 3) (Var 4))))
+  (Cons (shwb (terms.matches 3 (plus (Var 1) (Var 3)) (plus (Var 3) (Var 0))))
+  (Cons (strings.join " | " (lists.map show (terms.subterms (App (App (cn "f") (Lam nat_t (Var 0))) (App (cn "g") (Var 3))))))
+  (Cons (show (terms.fill (Cons (cn "a") (Cons (cn "b") Nil)) (Lam nat_t (App (App (Var 1) (Var 2)) (Var 3)))))
+  (Cons (show (terms.expand (App (cn "f") (NatLit 3))))
+  (Cons (shwr (terms.normal (Cons nat_t Nil) (plus (NatLit 0) (Var 0)) env0))
+  (Cons (shwr (terms.normal (Cons nat_t Nil) (plus (Var 0) (NatLit 2)) env0))
+  (Cons (prim.show_nat (terms.size (Lam nat_t (App (Var 0) (cn "x")))))
+  Nil))))))))))))))))

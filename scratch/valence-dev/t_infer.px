@@ -1,0 +1,17 @@
+use core.kernel
+env0 : Env := results.or_else empty (load (embed "lib/seed.pk") empty)
+st : Term := results.or_else (Var 0) (parse "(pi (n Nat) ((@ Eq 1) Nat (add n Nat.zero) n))" env0)
+st2 : Term := results.or_else (Var 0) (parse "(pi (A Type) (pi (xs (List A)) ((@ Eq 1) (List A) (append A xs (List.nil A)) xs)))" env0)
+d (r: Result str Term) : str :=
+  match r:
+    Ok (Sort LZero) => "Sort LZero literally"
+    Ok (Sort (LIMax a b)) => "imax"
+    Ok (Sort (LMax a b)) => "max"
+    Ok (Sort l) => "other sort"
+    Ok t => show t
+    Err m => m
+b (r: Result str bool) : str :=
+  match r:
+    Ok x => prim.show_bool x
+    Err m => m
+main := (d (infer Nil st env0), d (infer Nil st2 env0), b (is_def_eq Nil (Sort (LIMax (LSucc LZero) LZero)) (Sort LZero) env0), b (is_def_eq Nil (Sort (LSucc LZero)) (Sort LZero) env0), kernel.names env0)

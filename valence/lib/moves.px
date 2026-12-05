@@ -1,10 +1,496 @@
--- The five moves (docs/search.md, "Moves"). INTERFACE STUB: the signatures
--- are the contract; the bodies are placeholders.
+-- The five moves (docs/search.md, "Moves").
+--
+-- `of` normalizes the goal's proposition `P` and gives, in order: `intro`
+-- alone when `P` is a `Pi`; otherwise `refl` alone when it applies;
+-- otherwise every `apply`, then every `rewrite`, then every `induction`.
+-- Each step carries its sub-goals (propositions in normal form) and the
+-- function that builds the goal's proof from theirs.
 use core.kernel
-use lib.shelf (Shelf)
+use lib.shelf (Shelf, Entry)
+use lib.shelf as shelf
+use lib.terms as terms
 
 pub Goal := record { ctx: List Term, prop: Term }
 pub Step := record { label: str, goals: List Goal, build: List Term -> Term }
 
 pub goal (ctx: List Term, prop: Term) : Goal := {ctx := ctx, prop := prop}
-pub of (g: Goal, s: Shelf) : List Step := Nil
+
+-- A source of `apply` and `rewrite`: its label (`#i` or the entry's name),
+-- the term that stands for it, and its statement in normal form split into
+-- the leading `Pi` domains (first `Pi` first) and the conclusion.
+Source := record { tag: str, head: Term, arity: nat, doms: List Term, concl: Term }
+
+-- One `rewrite` source in one direction, with the parts of the goal.
+Rw := record {
+  rctx: List Term, renv: Env, lvl: Level, ty: Term, a: Term, b: Term,
+  src: Source, fwd: bool, lhs: Term, rhs: Term, srcty: Term, l: Term, r: Term
+}
+
+-- A constructor of an inductive type: its fields with the parameters put in
+-- (each in the context of the earlier ones), and the positions of the
+-- recursive fields (counted from 1), in order.
+Ctor := record { cname: str, fields: List Term, recs: List nat }
+
+cn (s: str) : Term := Const s Nil
+
+first (ps: List Term) : Term := options.or_else (Var 0) (lists.head ps)
+
+is_prop (ctx: List Term, t: Term, env: Env) : bool :=
+  match infer ctx t env:
+    Err m => false
+    Ok ty =>
+      match is_def_eq ctx ty (Sort LZero) env:
+        Ok x => x
+        Err m => false
+
+-- The leading `Pi` domains of `t` (first first) and the rest.
+strip_pis (t: Term, acc: List Term) : (List Term, Term) :=
+  match t:
+    Pi d body => strip_pis body (Cons d acc)
+    _ => (lists.rev acc, t)
+
+make_source (tag: str, head: Term, st: Term) : Source :=
+  (ds, c) := strip_pis st Nil
+  {tag := tag, head := head, arity := lists.length ds, doms := ds, concl := c}
+
+hyp_sources_go (ctx: List Term, items: List Term, i: nat, env: Env, acc: List Source) : List Source :=
+  match items:
+    Nil => lists.rev acc
+    Cons it rest =>
+      match terms.normal ctx (terms.shift (i + 1) 0 it) env:
+        Err m => hyp_sources_go ctx rest (i + 1) env acc
+        Ok st => hyp_sources_go ctx rest (i + 1) env (Cons (make_source (prim.append_str "#" (prim.show_nat i)) (Var i) st) acc)
+
+entry_source (e: Entry) : Source := make_source e.name (cn e.name) e.normal
+
+-- `Eq u A a b` taken apart.
+eq_parts (t: Term) : Option (Level, Term, Term, Term) :=
+  match terms.spine t:
+    (h, args) =>
+      match h:
+        Const c ls =>
+          if prim.eq_str c "Eq" then
+            match ls:
+              Cons u Nil =>
+                match args:
+                  Cons ty (Cons a (Cons b Nil)) => Some (u, ty, a, b)
+                  _ => None
+              _ => None
+          else None
+        _ => None
+
+eq_term (u: Level, ty: Term, a: Term, b: Term) : Term := terms.apps (Const "Eq" (Cons u Nil)) (Cons ty (Cons a (Cons b Nil)))
+
+-- `intro` --------------------------------------------------------------------
+
+intro_step (ctx: List Term, d: Term, body: Term) : Step :=
+  {label := "intro", goals := Cons (goal (Cons d ctx) body) Nil, build := fn (ps: List Term): Lam d (first ps)}
+
+-- `refl` ---------------------------------------------------------------------
+
+refl_step (ctx: List Term, p: Term, env: Env) : Option Step :=
+  match eq_parts p:
+    None => None
+    Some (u, ty, a, b) =>
+      match is_def_eq ctx a b env:
+        Ok true =>
+          Some {label := "refl", goals := Nil,
+                build := fn (ps: List Term): terms.apps (Const "Eq.refl" (Cons u Nil)) (Cons ty (Cons a Nil))}
+        _ => None
+
+-- `apply` --------------------------------------------------------------------
+
+-- Whether some item `l` of `prev` is unbound and `Var l` occurs in `d`.
+mentions_unbound (prev: List (Option Term), l: nat, d: Term) : bool :=
+  match prev:
+    Nil => false
+    Cons o rest =>
+      match o:
+        None => if terms.occurs l d then true else mentions_unbound rest (l + 1) d
+        Some x => mentions_unbound rest (l + 1) d
+
+-- The sub-goals of the unbound arguments, in order: `argb` holds the binding
+-- of each argument, first `Pi` first, and `doms` the domains from argument
+-- `m` on. The domain of argument `m` lives under the m earlier arguments,
+-- its `Var l` being argument `m - 1 - l`.
+apply_goals (ctx: List Term, env: Env, doms: List Term, argb: List (Option Term), m: nat, acc: List Goal) : Option (List Goal) :=
+  match doms:
+    Nil => Some (lists.rev acc)
+    Cons d rest =>
+      match lists.nth m argb:
+        Some (Some x) => apply_goals ctx env rest argb (m + 1) acc
+        _ =>
+          prev := lists.rev (lists.take m argb)
+          if mentions_unbound prev 0 d then None
+          else
+            d2 := terms.fill (lists.map (fn (o: Option Term): options.or_else (Var 0) o) prev) d
+            if is_prop ctx d2 env then
+              match terms.normal ctx d2 env:
+                Err msg => None
+                Ok n => apply_goals ctx env rest argb (m + 1) (Cons (goal ctx n) acc)
+            else None
+
+-- The arguments: the bound ones, and the proofs of the sub-goals in order.
+fill_args (argb: List (Option Term), ps: List Term, acc: List Term) : List Term :=
+  match argb:
+    Nil => lists.rev acc
+    Cons o rest =>
+      match o:
+        Some x => fill_args rest ps (Cons x acc)
+        None =>
+          match ps:
+            Nil => fill_args rest Nil (Cons (Var 0) acc)
+            Cons q qs => fill_args rest qs (Cons q acc)
+
+apply_step (ctx: List Term, p: Term, env: Env, src: Source) : Option Step :=
+  match terms.matches src.arity src.concl p:
+    None => None
+    Some bs =>
+      argb := lists.rev bs
+      match apply_goals ctx env src.doms argb 0 Nil:
+        None => None
+        Some gs =>
+          hd := src.head
+          Some {label := prim.append_str "apply " src.tag, goals := gs,
+                build := fn (ps: List Term): terms.apps hd (fill_args argb ps Nil)}
+
+apply_steps (ctx: List Term, p: Term, env: Env, srcs: List Source, acc: List Step) : List Step :=
+  match srcs:
+    Nil => lists.rev acc
+    Cons src rest =>
+      match apply_step ctx p env src:
+        None => apply_steps ctx p env rest acc
+        Some st => apply_steps ctx p env rest (Cons st acc)
+
+-- `rewrite` ------------------------------------------------------------------
+
+is_one (u: Level) : bool := same (Sort u) (Sort (LSucc LZero))
+
+has_usable (name: str, s: Shelf) : bool :=
+  match shelf.find name s:
+    Some e => e.usable
+    None => false
+
+-- Whether every pattern variable `j < n` occurs in `t`.
+all_occur (n: nat, t: Term) : bool :=
+  match n:
+    0 => true
+    k + 1 => terms.occurs k t and all_occur k t
+
+is_pattern_var (n: nat, t: Term) : bool :=
+  match t:
+    Var i => i < n
+    _ => false
+
+unwrap_all (bs: List (Option Term)) : List Term := lists.map (fn (o: Option Term): options.or_else (Var 0) o) bs
+
+same_first (u: Term, iv: (Term, List Term)) : bool :=
+  match iv:
+    (x, ys) => same x u
+
+-- The items of `xs` that `lhs` matches, without repeats, with their
+-- bindings, in order of first appearance.
+instances (n: nat, lhs: Term, xs: List Term, acc: List (Term, List Term)) : List (Term, List Term) :=
+  match xs:
+    Nil => lists.rev acc
+    Cons u rest =>
+      seen := lists.any (fn (iv: (Term, List Term)): same_first u iv) acc
+      if seen then instances n lhs rest acc
+      else
+        match terms.matches n lhs u:
+          None => instances n lhs rest acc
+          Some bs => instances n lhs rest (Cons (u, unwrap_all bs) acc)
+
+rewrite_build (rw: Rw, left: bool, side: Term, t0: Term, bl: List Term, t2: Term, s2: Term, p: Term) : Term :=
+  ti := terms.fill bl rw.srcty
+  h := terms.apps rw.src.head (lists.rev bl)
+  h2 := if rw.fwd then h else terms.apps (cn "sym") (Cons ti (Cons (terms.fill bl rw.l) (Cons (terms.fill bl rw.r) (Cons h Nil))))
+  e := terms.apps (cn "cong") (Cons ti (Cons rw.ty (Cons (Lam ti (terms.abstract t0 side)) (Cons t0 (Cons t2 (Cons h2 Nil))))))
+  if left then terms.apps (cn "trans") (Cons rw.ty (Cons rw.a (Cons s2 (Cons rw.b (Cons e (Cons p Nil))))))
+  else
+    back := terms.apps (cn "sym") (Cons rw.ty (Cons rw.b (Cons s2 (Cons e Nil))))
+    terms.apps (cn "trans") (Cons rw.ty (Cons rw.a (Cons s2 (Cons rw.b (Cons p (Cons back Nil))))))
+
+rewrite_label (rw: Rw, left: bool, k: nat) : str :=
+  arrow := if rw.fwd then " -> " else " <- "
+  where_ := if left then "left " else "right "
+  strings.concat (Cons "rewrite " (Cons rw.src.tag (Cons arrow (Cons where_ (Cons (prim.show_nat k) Nil)))))
+
+inst_steps (rw: Rw, left: bool, side: Term, ivs: List (Term, List Term), k: nat, acc: List Step) : List Step :=
+  match ivs:
+    Nil => acc
+    Cons iv rest =>
+      match iv:
+        (t0, bl) =>
+          t2 := terms.fill bl rw.rhs
+          s2 := terms.replace t0 t2 side
+          if same s2 side then inst_steps rw left side rest (k + 1) acc
+          else
+            sub := if left then eq_term rw.lvl rw.ty s2 rw.b else eq_term rw.lvl rw.ty rw.a s2
+            match terms.normal rw.rctx sub rw.renv:
+              Err msg => inst_steps rw left side rest (k + 1) acc
+              Ok n =>
+                st : Step := {label := rewrite_label rw left k, goals := Cons (goal rw.rctx n) Nil,
+                              build := fn (ps: List Term): rewrite_build rw left side t0 bl t2 s2 (first ps)}
+                inst_steps rw left side rest (k + 1) (Cons st acc)
+
+side_steps (rw: Rw, left: bool, acc: List Step) : List Step :=
+  side := if left then rw.a else rw.b
+  inst_steps rw left side (instances rw.src.arity rw.lhs (terms.subterms side) Nil) 0 acc
+
+dir_steps (rw: Rw, acc: List Step) : List Step :=
+  if is_pattern_var rw.src.arity rw.lhs or not (all_occur rw.src.arity rw.lhs) then acc
+  else side_steps rw false (side_steps rw true acc)
+
+rewrite_src (ctx: List Term, env: Env, u: Level, ty: Term, a: Term, b: Term, src: Source, acc: List Step) : List Step :=
+  match eq_parts src.concl:
+    None => acc
+    Some (u2, t, l, r) =>
+      if not (is_one u2) or same l r then acc
+      else
+        fw : Rw := {rctx := ctx, renv := env, lvl := u, ty := ty, a := a, b := b, src := src,
+                    fwd := true, lhs := l, rhs := r, srcty := t, l := l, r := r}
+        bw : Rw := {rctx := ctx, renv := env, lvl := u, ty := ty, a := a, b := b, src := src,
+                    fwd := false, lhs := r, rhs := l, srcty := t, l := l, r := r}
+        dir_steps bw (dir_steps fw acc)
+
+rewrite_all (ctx: List Term, env: Env, u: Level, ty: Term, a: Term, b: Term, srcs: List Source, acc: List Step) : List Step :=
+  match srcs:
+    Nil => lists.rev acc
+    Cons src rest => rewrite_all ctx env u ty a b rest (rewrite_src ctx env u ty a b src acc)
+
+rewrite_steps (ctx: List Term, p: Term, s: Shelf, srcs: List Source) : List Step :=
+  match eq_parts p:
+    None => Nil
+    Some (u, ty, a, b) =>
+      if is_one u and has_usable "cong" s and has_usable "sym" s and has_usable "trans" s then
+        rewrite_all ctx s.env u ty a b srcs Nil
+      else Nil
+
+-- `induction` ----------------------------------------------------------------
+
+is_inductive (k: Option Kind) : bool :=
+  match k:
+    Some Inductive => true
+    _ => false
+
+is_recursor (k: Option Kind) : bool :=
+  match k:
+    Some Recursor => true
+    _ => false
+
+mentions_const (c: str, t: Term) : bool :=
+  match t:
+    Const d ls => prim.eq_str c d
+    App f a => mentions_const c f or mentions_const c a
+    Lam a b => mentions_const c a or mentions_const c b
+    Pi a b => mentions_const c a or mentions_const c b
+    Let a v b => mentions_const c a or mentions_const c v or mentions_const c b
+    _ => false
+
+-- The position of the first item of `xs` that mentions `c`.
+first_mention (c: str, xs: List Term, i: nat) : Option nat :=
+  match xs:
+    Nil => None
+    Cons x rest => if mentions_const c x then Some i else first_mention c rest (i + 1)
+
+lookup_level (ns: List str, ls: List Level, name: str) : Level :=
+  match ns:
+    Nil => LParam name
+    Cons n rest =>
+      match ls:
+        Nil => LParam name
+        Cons l lrest => if prim.eq_str n name then l else lookup_level rest lrest name
+
+inst_level (ns: List str, ls: List Level, l: Level) : Level :=
+  match l:
+    LParam name => lookup_level ns ls name
+    LSucc x => LSucc (inst_level ns ls x)
+    LMax x y => LMax (inst_level ns ls x) (inst_level ns ls y)
+    LIMax x y => LIMax (inst_level ns ls x) (inst_level ns ls y)
+    LZero => LZero
+
+-- `t` with the level parameters `ns` replaced by `ls`.
+inst_univ (ns: List str, ls: List Level, t: Term) : Term :=
+  match t:
+    Sort l => Sort (inst_level ns ls l)
+    Const c cls => Const c (lists.map (fn (x: Level): inst_level ns ls x) cls)
+    App f a => App (inst_univ ns ls f) (inst_univ ns ls a)
+    Lam a b => Lam (inst_univ ns ls a) (inst_univ ns ls b)
+    Pi a b => Pi (inst_univ ns ls a) (inst_univ ns ls b)
+    Let a v b => Let (inst_univ ns ls a) (inst_univ ns ls v) (inst_univ ns ls b)
+    _ => t
+
+-- The `Pi`s of `t` instantiated with `args`, in order.
+inst_params (args: List Term, t: Term) : Option Term :=
+  match args:
+    Nil => Some t
+    Cons x rest =>
+      match t:
+        Pi d body => inst_params rest (terms.subst x body)
+        _ => None
+
+-- Field `j` (from 0) is recursive when it is the type itself, shifted over
+-- the earlier fields; otherwise it may not mention the type.
+classify (iname: str, ty: Term, fields: List Term, j: nat, acc: List nat) : Option (List nat) :=
+  match fields:
+    Nil => Some (lists.rev acc)
+    Cons d rest =>
+      if mentions_const iname d then
+        if same d (terms.shift j 0 ty) then classify iname ty rest (j + 1) (Cons (j + 1) acc)
+        else None
+      else classify iname ty rest (j + 1) acc
+
+ctor_info (iname: str, lnames: List str, ls: List Level, args: List Term, ty: Term, env: Env, cname: str) : Option Ctor :=
+  match type_of cname env:
+    None => None
+    Some ct =>
+      match inst_params args (inst_univ lnames ls ct):
+        None => None
+        Some ct2 =>
+          (fields, concl) := strip_pis ct2 Nil
+          match classify iname ty fields 0 Nil:
+            None => None
+            Some recs => Some {cname := cname, fields := fields, recs := recs}
+
+ctor_infos (iname: str, lnames: List str, ls: List Level, args: List Term, ty: Term, env: Env, cs: List str, acc: List Ctor) : Option (List Ctor) :=
+  match cs:
+    Nil => Some (lists.rev acc)
+    Cons c rest =>
+      match ctor_info iname lnames ls args ty env c:
+        None => None
+        Some ci => ctor_infos iname lnames ls args ty env rest (Cons ci acc)
+
+count_pis (t: Term) : nat :=
+  match t:
+    Pi d body => 1 + count_pis body
+    _ => 0
+
+-- The constructors of `iname` when the type qualifies for `induction` and
+-- `args` are exactly its parameters.
+inductive_info (iname: str, ls: List Level, args: List Term, ty: Term, env: Env) : Option (List Ctor) :=
+  rname := prim.append_str iname ".rec"
+  if not (is_inductive (kind iname env)) or not (is_recursor (kind rname env)) then None
+  else
+    match type_of iname env:
+      None => None
+      Some ity =>
+        match type_of rname env:
+          None => None
+          Some rty =>
+            (rdoms, rconcl) := strip_pis rty Nil
+            match first_mention iname rdoms 0:
+              None => None
+              Some np =>
+                if count_pis ity == np and lists.length args == np then
+                  ctor_infos iname (level_params iname env) ls args ty env (kernel.constructors iname env) Nil
+                else None
+
+-- The `Cons`es of `xs` onto `ctx`, first item first (so the last is nearest).
+push_all (xs: List Term, ctx: List Term) : List Term := lists.fold (fn (c: List Term, x: Term): Cons x c) ctx xs
+
+-- The induction hypotheses: for the h-th recursive field `j`, the motive's
+-- body (in `Cons T ctx`) with that field put in, in the context of the q
+-- fields and the h earlier hypotheses.
+hyps (body: Term, q: nat, recs: List nat, h: nat, acc: List Term) : List Term :=
+  match recs:
+    Nil => lists.rev acc
+    Cons j rest => hyps body q rest (h + 1) (Cons (terms.subst (Var (q - j + h)) (terms.shift (q + h) 1 body)) acc)
+
+field_vars (q: nat, r: nat, j: nat, acc: List Term) : List Term :=
+  match j:
+    0 => acc
+    i + 1 => field_vars q r i (Cons (Var (q - (i + 1) + r)) acc)
+
+lams (binders: List Term, body: Term) : Term := lists.fold_right (fn (d: Term, b: Term): Lam d b) body binders
+
+-- The sub-goal of one constructor: its context, its proposition in normal
+-- form, and the binders of its function in the recursor.
+ctor_goal (ctx: List Term, env: Env, ls: List Level, args: List Term, body: Term, ci: Ctor) : Option (Goal, List Term) :=
+  q := lists.length ci.fields
+  r := lists.length ci.recs
+  ihs := hyps body q ci.recs 0 Nil
+  binders := lists.append ci.fields ihs
+  nctx := push_all binders ctx
+  v := terms.apps (Const ci.cname ls) (lists.append (lists.map (fn (x: Term): terms.shift (q + r) 0 x) args) (field_vars q r q Nil))
+  prop := terms.subst v (terms.shift (q + r) 1 body)
+  match terms.normal nctx prop env:
+    Err m => None
+    Ok n => Some (goal nctx n, binders)
+
+ctor_goals (ctx: List Term, env: Env, ls: List Level, args: List Term, body: Term, cis: List Ctor, acc: List (Goal, List Term)) : Option (List (Goal, List Term)) :=
+  match cis:
+    Nil => Some (lists.rev acc)
+    Cons ci rest =>
+      match ctor_goal ctx env ls args body ci:
+        None => None
+        Some gb => ctor_goals ctx env ls args body rest (Cons gb acc)
+
+minors (bss: List (List Term), ps: List Term, acc: List Term) : List Term :=
+  match bss:
+    Nil => lists.rev acc
+    Cons bs rest =>
+      match ps:
+        Nil => minors rest Nil (Cons (lams bs (Var 0)) acc)
+        Cons q qs => minors rest qs (Cons (lams bs q) acc)
+
+pair_goal (gb: (Goal, List Term)) : Goal :=
+  match gb:
+    (g, bs) => g
+
+pair_binders (gb: (Goal, List Term)) : List Term :=
+  match gb:
+    (g, bs) => bs
+
+ind_step (ctx: List Term, p: Term, env: Env, i: nat, item: Term) : Option Step :=
+  if not (terms.occurs i p) then None
+  else
+    match terms.normal ctx (terms.shift (i + 1) 0 item) env:
+      Err m => None
+      Ok ty =>
+        (hd, args) := terms.spine ty
+        match hd:
+          Const iname ls =>
+            match inductive_info iname ls args ty env:
+              None => None
+              Some cis =>
+                body := terms.abstract (Var i) p
+                motive := Lam ty body
+                match ctor_goals ctx env ls args body cis Nil:
+                  None => None
+                  Some gbs =>
+                    gs := lists.map pair_goal gbs
+                    bss := lists.map pair_binders gbs
+                    rec := Const (prim.append_str iname ".rec") (Cons LZero ls)
+                    Some {label := prim.append_str "induction #" (prim.show_nat i), goals := gs,
+                          build := fn (ps: List Term): terms.apps rec (lists.append args (Cons motive (lists.append (minors bss ps Nil) (Cons (Var i) Nil))))}
+          _ => None
+
+induction_steps (ctx: List Term, items: List Term, p: Term, env: Env, i: nat, acc: List Step) : List Step :=
+  match items:
+    Nil => lists.rev acc
+    Cons it rest =>
+      match ind_step ctx p env i it:
+        None => induction_steps ctx rest p env (i + 1) acc
+        Some st => induction_steps ctx rest p env (i + 1) (Cons st acc)
+
+-- The moves --------------------------------------------------------------------
+
+moves_of (ctx: List Term, p: Term, s: Shelf) : List Step :=
+  match p:
+    Pi d body => Cons (intro_step ctx d body) Nil
+    _ =>
+      env := s.env
+      match refl_step ctx p env:
+        Some st => Cons st Nil
+        None =>
+          srcs := lists.append (hyp_sources_go ctx ctx 0 env Nil) (lists.map entry_source (shelf.usable s))
+          aps := apply_steps ctx p env srcs Nil
+          rws := rewrite_steps ctx p s srcs
+          ins := induction_steps ctx ctx p env 0 Nil
+          lists.append aps (lists.append rws ins)
+
+pub of (g: Goal, s: Shelf) : List Step :=
+  match terms.normal g.ctx g.prop s.env:
+    Err m => Nil
+    Ok p => moves_of g.ctx p s
