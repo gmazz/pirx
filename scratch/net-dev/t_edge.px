@@ -1,0 +1,42 @@
+-- Edge cases of check and run.
+use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
+use lib.net as net
+use lib.reduce as reduce
+
+ok (r: Result str ()) : str :=
+  match r:
+    Ok u => "ok"
+    Err m => prim.append_str "err " m
+
+outcome (o: reduce.Outcome) : str :=
+  match o:
+    reduce.Data v st => strings.concat (Cons (net.show v) (Cons " | " (Cons (reduce.show_stats st) Nil)))
+    reduce.NotData r st => strings.concat (Cons "not data (" (Cons r (Cons ") | " (Cons (reduce.show_stats st) Nil))))
+    reduce.OutOfBudget st => prim.append_str "out of budget | " (reduce.show_stats st)
+
+loop_book : List (str, Net) := Cons ("loop", Ref "loop") (Cons ("id", Lam 0 (Var 0)) (Cons ("bad", Var 3) Nil))
+good_book : List (str, Net) := Cons ("loop", Ref "loop") (Cons ("id", Lam 0 (Var 0)) (Cons ("k", Lam 0 (Lam 1 (Var 0)))  (Cons ("id", Era) Nil)))
+
+checks : List Net := Cons (Var 0) (Cons (Lam 0 (Lam 0 (Var 0))) (Cons (Dup 0 1 1 Era (Var 1)) (Cons (Dup 0 1 2 (Var 1) (Var 2)) (Cons (Con 0 (More Era Era)) (Cons (More Era End) (Cons (App (Lam 0 Era) (Var 0)) (Cons (Lam 0 (Sup 0 (Var 0) Era)) (Cons (Lam 0 (Dup 1 1 2 (Var 0) (Con 0 (More (Var 1) (More (Var 2) End))))) Nil))))))))
+
+r0 : (List (str, Net), Net) := (good_book, Ref "loop")
+r1 : (List (str, Net), Net) := (loop_book, Era)
+r2 : (List (str, Net), Net) := (good_book, App (Ref "id") (Con 3 End))
+r3 : (List (str, Net), Net) := (good_book, App (App (Ref "k") Era) (Con 3 End))
+r4 : (List (str, Net), Net) := (good_book, App Era Era)
+r5 : (List (str, Net), Net) := (good_book, Mat Era (More Era End))
+r6 : (List (str, Net), Net) := (good_book, Dup 0 0 1 Era (Con 0 (More (Var 0) (More (Var 1) End))))
+r7 : (List (str, Net), Net) := (good_book, Dup 0 0 1 (Ref "k") (Con 0 (More (Var 0) (More (Var 1) End))))
+r8 : (List (str, Net), Net) := (good_book, Dup 0 0 1 (App (Ref "k") (Con 5 End)) (Con 0 (More (App (Var 0) Era) (More (Var 1) End))))
+r9 : (List (str, Net), Net) := (good_book, Sup 4 (App (Lam 0 (Var 0)) (Con 2 End)) (Lam 1 (Var 1)))
+r10 : (List (str, Net), Net) := (good_book, Lam 0 (Var 0))
+r11 : (List (str, Net), Net) := (good_book, App (Ref "k") (Sup 2 Era (Con 1 End)))
+runs : List (List (str, Net), Net) := Cons r0 (Cons r1 (Cons r2 (Cons r3 (Cons r4 (Cons r5 (Cons r6 (Cons r7 (Cons r8 (Cons r9 (Cons r10 (Cons r11 Nil)))))))))))
+
+run_one (p: (List (str, Net), Net)) : str :=
+  (b, m) := p
+  strings.concat (Cons (net.show m) (Cons " => " (Cons (outcome (reduce.run 1000 b m)) Nil)))
+
+items_test : str := net.show (net.chain (net.items (More Era (More (Con 1 End) (Var 2)))))
+
+main : str := strings.join "\n" (Cons items_test (lists.append (lists.map (fn (n: Net): strings.concat (Cons (net.show n) (Cons " : " (Cons (ok (net.check n)) Nil)))) checks) (lists.map run_one runs)))

@@ -26,11 +26,11 @@ chain_onto (rev: List Net, acc: Net) : Net :=
 
 pub chain (xs: List Net) : Net := chain_onto (lists.rev xs) End
 
+-- A tail that is not `End` ends the list: `items (More a Era)` is `[a]`.
 items_go (n: Net, acc: List Net) : List Net :=
   match n:
-    End => lists.rev acc
     More a rest => items_go rest (Cons a acc)
-    _ => Nil
+    _ => lists.rev acc
 
 pub items (n: Net) : List Net := items_go n Nil
 

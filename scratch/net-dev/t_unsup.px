@@ -1,0 +1,22 @@
+-- A type with a field that mentions it under a Pi: its constructors
+-- translate, its recursor does not.
+use lib.net as net
+use lib.lower as lower
+
+wtext : str := "(inductive W () () Type (W.leaf W) (W.sup (-> (-> Nat W) W)))"
+
+tr (text: str, env: kernel.Env) : str :=
+  match kernel.parse text env:
+    Err m => prim.append_str "parse: " m
+    Ok t =>
+      match lower.translate lower.Lifted t env:
+        Err m => prim.append_str "Err " m
+        Ok p => net.show p.main
+
+main : str :=
+  match kernel.load (embed "lib/seed.pk") kernel.empty:
+    Err m => m
+    Ok e1 =>
+      match kernel.load wtext e1:
+        Err m => m
+        Ok env => strings.join "\n" (Cons (tr "W.leaf" env) (Cons (tr "(W.sup (fn (n Nat) W.leaf))" env) (Cons (tr "((@ W.rec 1) (fn (x W) Nat) 0 (fn (f (-> Nat W)) (fn (ih (-> Nat Nat)) 1)) W.leaf)" env) Nil)))

@@ -14,9 +14,9 @@
 -- its names occur only in its body. At a CALL the arguments are put in place
 -- of the parameters while the entry is copied (see `call`).
 --
--- Places are never emptied: every variable occurs once in the whole run (no
--- rule copies a term; copies are made only through `dup` nodes), so each
--- place is read at most once.
+-- Reading a place empties it (docs/net.md, clarifications): in a run of a
+-- checked net that goes right every place is read at most once, but the
+-- `Direct` failures read some twice.
 use lib.net (Net, Var, Era, Lam, App, Sup, Dup, Ref, Con, Mat, End, More)
 use lib.net as net
 
@@ -101,6 +101,7 @@ type Tm :=
   | TMore Tm Tm
   | TWait str nat nat Tm   -- name, arity, number of arguments, the arguments newest first
   | TDp nat nat            -- a name of the `dup` node kept at a place: first (0) or second (1)
+  | TGone                  -- in a fired node: what a name received, once it has been read
 
 -- What a place holds: nothing yet; the net it received; a `dup` node that has
 -- not fired (label, value); the second name of the node kept at another
@@ -285,18 +286,29 @@ partial whnf (c: Ctx, t: Tm, s: St) : Res :=
     TMore a b => Fail "ill-formed net" s
     _ => Hd t s
 
+-- Reading empties a place: a place read a second time, like a place that
+-- received nothing, is an unbound variable. A name of a node that is firing
+-- is read from an empty place too.
 partial read (c: Ctx, x: nat, s: St) : Res :=
   match st_get x (store_of s):
-    Got t => whnf c t s
+    Got t => whnf c t (put x Hole s)
     Node l v => side c x 0 s
-    Fired t0 t1 => whnf c t0 s
+    Fired t0 t1 => side c x 0 s
     Second n => side c n 1 s
     _ => Fail "unbound variable" s
 
 -- Name `i` of the node at place `n`.
 partial side (c: Ctx, n: nat, i: nat, s: St) : Res :=
   match st_get n (store_of s):
-    Fired t0 t1 => if i == 0 then whnf c t0 s else whnf c t1 s
+    Fired t0 t1 =>
+      if i == 0 then
+        match t0:
+          TGone => Fail "unbound variable" s
+          _ => whnf c t0 (put n (Fired TGone t1) s)
+      else
+        match t1:
+          TGone => Fail "unbound variable" s
+          _ => whnf c t1 (put n (Fired t0 TGone) s)
     Node l v =>
       match fire c n l v s:
         Hd h s2 => side c n i s2

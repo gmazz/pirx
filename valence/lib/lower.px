@@ -64,29 +64,23 @@ is_kind (k: Option kernel.Kind, want: nat) : bool :=
         _ => false
 
 -- An inductive type: its name, `K`, whether it is in Prop, its constructors,
--- `P`, and for each constructor whether each of its fields is recursive.
-Ind := record { name: str, k: nat, prop: bool, ctors: List str, p: nat, fields: List (List bool) }
+-- `P`, for each constructor whether each of its fields is recursive, and
+-- whether some field mentions the type other than as its head (then its
+-- recursor is not supported; its constructors are).
+Ind := record { name: str, k: nat, prop: bool, ctors: List str, p: nat, fields: List (List bool), bad: bool }
 
-field_kind (tn: str, d: kernel.Term) : Result str bool :=
+is_recursive (tn: str, d: kernel.Term) : bool :=
   (h, args) := terms.spine d
-  if is_const tn h then
-    if lists.any (fn (a: kernel.Term): mentions tn a) args then Err (prim.append_str "not supported: a field of " tn)
-    else Ok true
-  else if mentions tn d then Err (prim.append_str "not supported: a field of " tn)
-  else Ok false
+  is_const tn h
 
-field_kinds (tn: str, ds: List kernel.Term) : Result str (List bool) :=
-  match ds:
-    Nil => Ok Nil
-    Cons d rest =>
-      match field_kind tn d:
-        Err m => Err m
-        Ok b =>
-          match field_kinds tn rest:
-            Err m => Err m
-            Ok bs => Ok (Cons b bs)
+-- A field that mentions the type anywhere but as the head of its type.
+is_bad (tn: str, d: kernel.Term) : bool :=
+  (h, args) := terms.spine d
+  if is_const tn h then lists.any (fn (a: kernel.Term): mentions tn a) args
+  else mentions tn d
 
-ctor_fields (tn: str, p: nat, cs: List str, env: kernel.Env) : Result str (List (List bool)) :=
+-- The field types of each constructor.
+ctor_doms (p: nat, cs: List str, env: kernel.Env) : Result str (List (List kernel.Term)) :=
   match cs:
     Nil => Ok Nil
     Cons c rest =>
@@ -94,12 +88,9 @@ ctor_fields (tn: str, p: nat, cs: List str, env: kernel.Env) : Result str (List 
         None => Err (prim.append_str "no type for " c)
         Some ty =>
           (doms, concl) := pi_doms ty Nil
-          match field_kinds tn (lists.drop p doms):
+          match ctor_doms p rest env:
             Err m => Err m
-            Ok fs =>
-              match ctor_fields tn p rest env:
-                Err m => Err m
-                Ok more => Ok (Cons fs more)
+            Ok more => Ok (Cons (lists.drop p doms) more)
 
 ind_info (tn: str, env: kernel.Env) : Result str Ind :=
   if not (is_kind (kernel.kind tn env) 0) then Err (prim.append_str "not an inductive type: " tn)
@@ -116,9 +107,12 @@ ind_info (tn: str, env: kernel.Env) : Result str Ind :=
             match first_mention tn rdoms 0:
               None => Err (prim.append_str "no motive for " tn)
               Some p =>
-                match ctor_fields tn p cs env:
+                match ctor_doms p cs env:
                   Err m => Err m
-                  Ok fs => Ok {name := tn, k := lists.length doms, prop := is_prop_sort rest, ctors := cs, p := p, fields := fs}
+                  Ok ds =>
+                    fs := lists.map (fn (xs: List kernel.Term): lists.map (fn (d: kernel.Term): is_recursive tn d) xs) ds
+                    bad := lists.any (fn (xs: List kernel.Term): lists.any (fn (d: kernel.Term): is_bad tn d) xs) ds
+                    Ok {name := tn, k := lists.length doms, prop := is_prop_sort rest, ctors := cs, p := p, fields := fs, bad := bad}
 
 index_of (c: str, xs: List str, i: nat) : Option nat :=
   match xs:
@@ -436,7 +430,8 @@ partial meet_rec (r: str, w: W) : Result str W :=
       (ixs, w3) := fresh_vars i w2
       (xs, w4) := fresh_vars 1 w3
       params := lists.concat (Cons ps (Cons ms (Cons ixs (Cons xs Nil))))
-      if ind.prop and c == 0 then Ok (finish r (net.lams params Era) w4)
+      if ind.bad then Err (prim.append_str "not supported: a field of " ind.name)
+      else if ind.prop and c == 0 then Ok (finish r (net.lams params Era) w4)
       else if ind.prop and c == 1 then
         if has_recursive ind.fields then Err (prim.append_str "a type in Prop with one constructor and a recursive field: " ind.name)
         else
