@@ -1,6 +1,10 @@
--- The shelf and its bookkeeping (docs/search.md, "The shelf"). INTERFACE
--- STUB: the signatures are the contract; the bodies are placeholders.
+-- The shelf and its bookkeeping (docs/search.md, "The shelf").
+--
+-- A shelf is a kernel environment and one entry per constant, in the order
+-- of `kernel.names`. Entries are only ever added by `seed` (from a text the
+-- kernel loads) and by `admit` (after `kernel.add_def` accepts the proof).
 use core.kernel
+use lib.terms as terms
 
 pub type Origin := Seed | Found
 
@@ -20,8 +24,105 @@ pub Entry := record {
 
 pub Shelf := record { env: Env, entries: List Entry }
 
-pub seed (text: str) : Result str Shelf := Err "stub"
-pub admit (name: str, statement: Term, proof: Term, cost: nat, s: Shelf) : Result str Shelf := Err "stub"
-pub find (name: str, s: Shelf) : Option Entry := None
-pub usable (s: Shelf) : List Entry := Nil
-pub mentions (t: Term, s: Shelf) : List str := Nil
+-- Whether the kernel's type of `t` is `Sort LZero` (up to its equality: the
+-- type it infers for a `Pi` is a `Sort (imax ...)`).
+is_prop (t: Term, env: Env) : bool :=
+  match infer Nil t env:
+    Err m => false
+    Ok ty =>
+      match is_def_eq Nil ty (Sort LZero) env:
+        Ok b => b
+        Err m => false
+
+proof_size (p: Option Term) : nat :=
+  match p:
+    None => 0
+    Some t => terms.size t
+
+content_hash (statement: Term, p: Option Term) : nat :=
+  match p:
+    None => hash statement
+    Some t => hash (App statement t)
+
+is_theorem (k: Option Kind) : bool :=
+  match k:
+    Some Theorem => true
+    _ => false
+
+seed_entry (name: str, env: Env) : Result str Entry :=
+  match type_of name env:
+    None => Err (prim.append_str "no type for " name)
+    Some ty =>
+      p := value_of name env
+      ok := is_theorem (kind name env) and lists.is_empty (level_params name env)
+      nf := if ok then terms.normal Nil ty env else Ok ty
+      match nf:
+        Err m => Err m
+        Ok n =>
+          Ok {name := name, statement := ty, normal := n, proof := p, origin := Seed,
+              usable := ok, cost := 0, size := proof_size p, uses := Nil, used_by := 0,
+              hash := content_hash ty p}
+
+seed_entries (ns: List str, env: Env) : Result str (List Entry) :=
+  match ns:
+    Nil => Ok Nil
+    Cons n rest =>
+      match seed_entry n env:
+        Err m => Err m
+        Ok e => results.map (fn (es: List Entry): Cons e es) (seed_entries rest env)
+
+pub seed (text: str) : Result str Shelf :=
+  match load text empty:
+    Err m => Err m
+    Ok env =>
+      match seed_entries (kernel.names env) env:
+        Err m => Err m
+        Ok es => Ok {env := env, entries := es}
+
+same_proof (p: Option Term, q: Term) : bool :=
+  match p:
+    None => false
+    Some t => same t q
+
+bump (uses: List str, e: Entry) : Entry :=
+  if lists.member prim.eq_str e.name uses then
+    {name := e.name, statement := e.statement, normal := e.normal, proof := e.proof,
+     origin := e.origin, usable := e.usable, cost := e.cost, size := e.size,
+     uses := e.uses, used_by := e.used_by + 1, hash := e.hash}
+  else e
+
+pub admit (name: str, statement: Term, proof: Term, cost: nat, s: Shelf) : Result str Shelf :=
+  if not (is_prop statement s.env) then Err "not a proposition"
+  else if lists.any (fn (e: Entry): same e.statement statement and same_proof e.proof proof) s.entries then
+    Err "already on the shelf"
+  else
+    match add_def name statement proof s.env:
+      Err m => Err m
+      Ok env2 =>
+        match terms.normal Nil statement env2:
+          Err m => Err m
+          Ok n =>
+            us := mentions proof s
+            e : Entry := {name := name, statement := statement, normal := n, proof := Some proof,
+                          origin := Found, usable := true, cost := cost, size := terms.size proof,
+                          uses := us, used_by := 0, hash := hash (App statement proof)}
+            olds := lists.map (fn (x: Entry): bump us x) s.entries
+            Ok {env := env2, entries := lists.append olds (Cons e Nil)}
+
+pub find (name: str, s: Shelf) : Option Entry := lists.find (fn (e: Entry): prim.eq_str e.name name) s.entries
+
+pub usable (s: Shelf) : List Entry := lists.filter (fn (e: Entry): e.usable) s.entries
+
+-- The names of the constants of `t`, reversed onto `acc` (with repeats).
+consts_onto (t: Term, acc: List str) : List str :=
+  match t:
+    Const c ls => Cons c acc
+    App f a => consts_onto a (consts_onto f acc)
+    Lam a b => consts_onto b (consts_onto a acc)
+    Pi a b => consts_onto b (consts_onto a acc)
+    Let a v b => consts_onto b (consts_onto v (consts_onto a acc))
+    _ => acc
+
+pub mentions (t: Term, s: Shelf) : List str :=
+  cs := consts_onto t Nil
+  lists.map (fn (e: Entry): e.name) (lists.filter (fn (e: Entry): e.usable and lists.member prim.eq_str e.name cs) s.entries)
