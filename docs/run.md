@@ -305,9 +305,10 @@ Known limits of this round:
 - A recursion 1,000,000 deep on a list takes about 460 MB.
 - A union field whose type is a function returning the union itself cannot
   be run (the elaborator does not accept such a type yet).
-- Found 2026-12-05, not fixed: a structurally recursive definition takes
-  about four times longer to prepare for each parameter beyond the
-  decreasing one (0.1 s with 9 other parameters, 2 s with 11, minutes and
-  gigabytes with 13 or more). `pirx elab` is not affected, and neither is a
-  `partial` definition. Until it is fixed, bundle the parameters in a record
-  or mark the definition `partial`.
+- Fixed 2026-12-05: a structurally recursive definition took about four
+  times longer to prepare for each parameter beyond the decreasing one. The
+  cause was in the kernel's comparison of levels: a chain
+  `imax a1 (imax a2 ...)` of closed levels doubled at every link. Now
+  `imax a b` is read as `max a b` as soon as `b` is never `0`. A definition
+  with 40 parameters prepares in 0.01 s (cases `rec_many_params_*` in
+  `Tests/run`, `lvl_imax_chain` in `Tests/kernel`).

@@ -1,0 +1,7 @@
+-- Structural recursion with 40 other parameters (2026-12-05): preparing
+-- such a definition took time that grew fourfold with each parameter.
+go (xs: List nat, a0: nat, a1: nat, a2: nat, a3: nat, a4: nat, a5: nat, a6: nat, a7: nat, a8: nat, a9: nat, a10: nat, a11: nat, a12: nat, a13: nat, a14: nat, a15: nat, a16: nat, a17: nat, a18: nat, a19: nat, a20: nat, a21: nat, a22: nat, a23: nat, a24: nat, a25: nat, a26: nat, a27: nat, a28: nat, a29: nat, a30: nat, a31: nat, a32: nat, a33: nat, a34: nat, a35: nat, a36: nat, a37: nat, a38: nat, a39: nat) : nat :=
+  match xs:
+    Nil => a39
+    Cons x rest => x + go rest a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39
+main := go (Cons 1 (Cons 2 Nil)) 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39

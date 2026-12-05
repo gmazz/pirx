@@ -94,13 +94,27 @@ where
 
 /-! ### Elimination of `imax` -/
 
-/-- `imax a b` with `b` already in pushed-down form. -/
-def mkIMaxCore (a : Level) : Level → Level
-  | zero => zero
-  | succ b => max a (succ b)
-  | max b c => max (mkIMaxCore a b) (mkIMaxCore a c)
-  | imax b c => max (mkIMaxCore a c) (imax b c)
-  | param p => imax a (param p)
+/-- A sufficient test that a level is not `0` for any value of the
+parameters: a successor, a maximum with such a side, or an `imax` whose
+second argument is such a level. -/
+def neverZero : Level → Bool
+  | zero | param _ => false
+  | succ _ => true
+  | max a b => neverZero a || neverZero b
+  | imax _ b => neverZero b
+
+/-- `imax a b` with `b` already in pushed-down form. When `b` is never `0`
+this is `max a b`; without that case a chain `imax a1 (imax a2 ...)` of
+closed levels would double at every step. -/
+def mkIMaxCore (a : Level) (b : Level) : Level :=
+  if neverZero b then max a b else go b
+where
+  go : Level → Level
+    | zero => zero
+    | succ b => max a (succ b)
+    | max b c => max (go b) (go c)
+    | imax b c => max (go c) (imax b c)
+    | param p => imax a (param p)
 
 /-- Push every `imax` down until its second argument is a parameter. The
 result means the same level for every value of the parameters. -/

@@ -265,3 +265,7 @@ for a ruling are listed at the end of `docs/reader.md` and in
   change to the compiler. New corpus: valence 343 programs and 4 driver
   logs. Found on the way: `pirx run` is slow to prepare a structurally
   recursive definition with many parameters (`docs/run.md`).
+- 2026-12-05: that slowdown fixed. It was the kernel's level comparison: a
+  chain of `imax` on closed levels doubled at every link (`Level.mkIMaxCore`).
+  Checked against a direct evaluator on 13,524 levels. Corpora: kernel 368,
+  run 1392; all suites pass.
