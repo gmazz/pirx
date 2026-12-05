@@ -1,18 +1,231 @@
--- Tools on kernel terms (docs/search.md, "Terms"). INTERFACE STUB: the
--- signatures are the contract; the bodies are placeholders.
+-- Tools on kernel terms (docs/search.md, "Terms").
+--
+-- Terms use de Bruijn indices. "Under k binders": the body of a `Lam`, a
+-- `Pi` or a `Let` is under one more binder than the term itself. Every
+-- function here is structural on the term it walks; the depth `k` is passed
+-- down as an ordinary argument.
 use core.kernel
 
-pub size (t: Term) : nat := 0
-pub shift (d: nat, c: nat, t: Term) : Term := t
-pub lower (d: nat, c: nat, t: Term) : Option Term := None
-pub subst (v: Term, t: Term) : Term := t
-pub occurs (i: nat, t: Term) : bool := false
-pub abstract (target: Term, t: Term) : Term := t
-pub replace (target: Term, new: Term, t: Term) : Term := t
-pub apps (head: Term, args: List Term) : Term := head
-pub spine (t: Term) : (Term, List Term) := (t, Nil)
-pub subterms (t: Term) : List Term := Nil
-pub matches (n: nat, pattern: Term, t: Term) : Option (List (Option Term)) := None
-pub fill (bindings: List Term, t: Term) : Term := t
-pub expand (t: Term) : Term := t
-pub normal (ctx: List Term, t: Term, env: Env) : Result str Term := Ok t
+pub size (t: Term) : nat :=
+  match t:
+    App f a => 1 + size f + size a
+    Lam a b => 1 + size a + size b
+    Pi a b => 1 + size a + size b
+    Let a v b => 1 + size a + size v + size b
+    _ => 1
+
+-- `shift` with the depth `k` made explicit: under k binders, `Var i` with
+-- `i >= c + k` goes up by `d`.
+shift_at (d: nat, c: nat, t: Term) : Term :=
+  match t:
+    Var i => if i >= c then Var (i + d) else Var i
+    App f a => App (shift_at d c f) (shift_at d c a)
+    Lam a b => Lam (shift_at d c a) (shift_at d (c + 1) b)
+    Pi a b => Pi (shift_at d c a) (shift_at d (c + 1) b)
+    Let a v b => Let (shift_at d c a) (shift_at d c v) (shift_at d (c + 1) b)
+    _ => t
+
+pub shift (d: nat, c: nat, t: Term) : Term := if d == 0 then t else shift_at d c t
+
+pub lower (d: nat, c: nat, t: Term) : Option Term :=
+  match t:
+    Var i =>
+      if i >= c + d then Some (Var (i - d))
+      else if i >= c then None
+      else Some (Var i)
+    App f a =>
+      match lower d c f:
+        None => None
+        Some f2 =>
+          match lower d c a:
+            None => None
+            Some a2 => Some (App f2 a2)
+    Lam a b =>
+      match lower d c a:
+        None => None
+        Some a2 =>
+          match lower d (c + 1) b:
+            None => None
+            Some b2 => Some (Lam a2 b2)
+    Pi a b =>
+      match lower d c a:
+        None => None
+        Some a2 =>
+          match lower d (c + 1) b:
+            None => None
+            Some b2 => Some (Pi a2 b2)
+    Let a v b =>
+      match lower d c a:
+        None => None
+        Some a2 =>
+          match lower d c v:
+            None => None
+            Some v2 =>
+              match lower d (c + 1) b:
+                None => None
+                Some b2 => Some (Let a2 v2 b2)
+    _ => Some t
+
+-- Under k binders: `Var k` becomes `v` shifted by k, `Var i` above it goes
+-- down by one.
+subst_at (v: Term, k: nat, t: Term) : Term :=
+  match t:
+    Var i =>
+      if i == k then shift k 0 v
+      else if i > k then Var (i - 1)
+      else Var i
+    App f a => App (subst_at v k f) (subst_at v k a)
+    Lam a b => Lam (subst_at v k a) (subst_at v (k + 1) b)
+    Pi a b => Pi (subst_at v k a) (subst_at v (k + 1) b)
+    Let a w b => Let (subst_at v k a) (subst_at v k w) (subst_at v (k + 1) b)
+    _ => t
+
+pub subst (v: Term, t: Term) : Term := subst_at v 0 t
+
+pub occurs (i: nat, t: Term) : bool :=
+  match t:
+    Var j => j == i
+    App f a => occurs i f or occurs i a
+    Lam a b => occurs i a or occurs (i + 1) b
+    Pi a b => occurs i a or occurs (i + 1) b
+    Let a v b => occurs i a or occurs i v or occurs (i + 1) b
+    _ => false
+
+-- Under k binders, with `tg` the target already shifted by k.
+abstract_at (tg: Term, k: nat, t: Term) : Term :=
+  if same t tg then Var k
+  else
+    match t:
+      Var j => if j >= k then Var (j + 1) else Var j
+      App f a => App (abstract_at tg k f) (abstract_at tg k a)
+      Lam a b => Lam (abstract_at tg k a) (abstract_at (shift 1 0 tg) (k + 1) b)
+      Pi a b => Pi (abstract_at tg k a) (abstract_at (shift 1 0 tg) (k + 1) b)
+      Let a v b => Let (abstract_at tg k a) (abstract_at tg k v) (abstract_at (shift 1 0 tg) (k + 1) b)
+      _ => t
+
+pub abstract (target: Term, t: Term) : Term := abstract_at target 0 t
+
+pub replace (target: Term, new: Term, t: Term) : Term := subst new (abstract target t)
+
+pub apps (head: Term, args: List Term) : Term :=
+  match args:
+    Nil => head
+    Cons a rest => apps (App head a) rest
+
+spine_go (t: Term, acc: List Term) : (Term, List Term) :=
+  match t:
+    App f a => spine_go f (Cons a acc)
+    _ => (t, acc)
+
+pub spine (t: Term) : (Term, List Term) := spine_go t Nil
+
+-- The sub-terms not under a binder, in pre-order, reversed onto `acc`.
+subterms_onto (t: Term, acc: List Term) : List Term :=
+  match t:
+    App f a => subterms_onto a (subterms_onto f (Cons t acc))
+    Lam a b => subterms_onto a (Cons t acc)
+    Pi a b => subterms_onto a (Cons t acc)
+    Let a v b => subterms_onto v (subterms_onto a (Cons t acc))
+    _ => Cons t acc
+
+pub subterms (t: Term) : List Term := lists.rev (subterms_onto t Nil)
+
+-- `xs` with item `j` replaced by `v`.
+set_nth (j: nat, v: a, xs: List a) : List a :=
+  match xs:
+    Nil => Nil
+    Cons h t =>
+      match j:
+        0 => Cons v t
+        i + 1 => Cons h (set_nth i v t)
+
+-- Matching under k binders, with the bindings so far.
+match_at (n: nat, k: nat, p: Term, t: Term, bs: List (Option Term)) : Option (List (Option Term)) :=
+  match p:
+    Var i =>
+      if i < k then
+        match t:
+          Var j => if j == i then Some bs else None
+          _ => None
+      else if i < k + n then
+        match lower k 0 t:
+          None => None
+          Some u =>
+            match lists.nth (i - k) bs:
+              Some (Some old) => if same old u then Some bs else None
+              _ => Some (set_nth (i - k) (Some u) bs)
+      else
+        match t:
+          Var j => if j == i - n then Some bs else None
+          _ => None
+    App pf pa =>
+      match t:
+        App tf ta =>
+          match match_at n k pf tf bs:
+            None => None
+            Some bs2 => match_at n k pa ta bs2
+        _ => None
+    Lam pa pb =>
+      match t:
+        Lam ta tb =>
+          match match_at n k pa ta bs:
+            None => None
+            Some bs2 => match_at n (k + 1) pb tb bs2
+        _ => None
+    Pi pa pb =>
+      match t:
+        Pi ta tb =>
+          match match_at n k pa ta bs:
+            None => None
+            Some bs2 => match_at n (k + 1) pb tb bs2
+        _ => None
+    Let pa pv pb =>
+      match t:
+        Let ta tv tb =>
+          match match_at n k pa ta bs:
+            None => None
+            Some bs2 =>
+              match match_at n k pv tv bs2:
+                None => None
+                Some bs3 => match_at n (k + 1) pb tb bs3
+        _ => None
+    _ => if same p t then Some bs else None
+
+pub matches (n: nat, pattern: Term, t: Term) : Option (List (Option Term)) :=
+  match_at n 0 pattern t (lists.repeat n None)
+
+-- Under k binders: `Var (j + k)` with `j < n` becomes item `j` shifted by k,
+-- a variable above them goes down by n.
+fill_at (bs: List Term, n: nat, k: nat, t: Term) : Term :=
+  match t:
+    Var i =>
+      if i < k then Var i
+      else if i < k + n then
+        match lists.nth (i - k) bs:
+          Some u => shift k 0 u
+          None => Var i
+      else Var (i - n)
+    App f a => App (fill_at bs n k f) (fill_at bs n k a)
+    Lam a b => Lam (fill_at bs n k a) (fill_at bs n (k + 1) b)
+    Pi a b => Pi (fill_at bs n k a) (fill_at bs n (k + 1) b)
+    Let a v b => Let (fill_at bs n k a) (fill_at bs n k v) (fill_at bs n (k + 1) b)
+    _ => t
+
+pub fill (bindings: List Term, t: Term) : Term := fill_at bindings (lists.length bindings) 0 t
+
+numeral (k: nat) : Term :=
+  match k:
+    0 => Const "Nat.zero" Nil
+    j + 1 => App (Const "Nat.succ" Nil) (numeral j)
+
+pub expand (t: Term) : Term :=
+  match t:
+    NatLit k => numeral k
+    App f a => App (expand f) (expand a)
+    Lam a b => Lam (expand a) (expand b)
+    Pi a b => Pi (expand a) (expand b)
+    Let a v b => Let (expand a) (expand v) (expand b)
+    _ => t
+
+pub normal (ctx: List Term, t: Term, env: Env) : Result str Term :=
+  results.map expand (normalize ctx t env)
